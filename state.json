@@ -1113,7 +1113,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 24,
+  "Z.ai": 25,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1303,7 +1303,7 @@
   "chats": 5
  },
  "cool": {},
- "tg_offset": 694012120,
+ "tg_offset": 694012122,
  "chat": [
   {
    "role": "user",
@@ -1410,8 +1410,8 @@
   "min_done": false
  },
  "last_release_watch": "2026-11-28",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 9 | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab",
- "last_rumor": "2026-11-28",
+ "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 9 | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | rumor watch failed: 404 Client Error: Not Found for url: https://gener",
+ "last_rumor": "2026-11-29",
  "q_idx": 5,
  "last_web": "2026-11-28T18:26:15.561744+00:00",
  "web": {

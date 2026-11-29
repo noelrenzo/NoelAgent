@@ -1113,7 +1113,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 25,
+  "Z.ai": 26,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1125,24 +1125,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "722282381": {
-   "tweets": [
-    "Inkling 2 Mini is actually wild. It\u2019s a 26B MoE but only 3B active per token, and we just got it running at 190.6 tok/s on a single RTX PRO 6000.\n\ntbh that\u2019s a 40% jump over the baseline config.",
-    "How? We let a coding agent run 46 different benchmark experiments to hill-climb the setup. \n\nIt hit 95% of the hardware's memory-bandwidth ceiling using vLLM and DSpark speculative decoding. ngl the efficiency here is insane.",
-    "It\u2019s using mixed NVFP4/MXFP8 precision and a looped MoE architecture (24 layers, but 48 passes). \n\nPlus it handles a 1M context window. All the logs and scripts are up on Hugging Face if you want to replicate the 190 tok/s. \ud83d\ude80"
-   ],
-   "source": "Inkling 2 Mini features ~26B total parameters with 3B active per token. The model uses a looped Mixture-of-Experts architecture with 24 physical layers. Inference optimization on an RTX PRO 6000 achieved 190.6 tok/s using vLLM and DSpark. The model supports a 1M-token context window. Performance was improved by 40% compared to baseline configurations. The optimization process used a coding agent to run 46 benchmark experiments. The model checkpoint uses mixed NVFP4 and MXFP8 precision. DSpark speculative decoding was essential for reaching 95% of the hardware memory-bandwidth ceiling. Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000 Back to Articles Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000 Published November 25, 2026 Update on GitHub Upvote 1 Niels Rogge nielsr Follow Inkling 2 Mini came out last week and sets a new state of the art for local AI and smaller open-source models. With ~26B total parameters (3B active per token), multimodal inputs, and a 1M-token context window, it leads its weight class on the Artificial Analysis Intelligence Index v5 and across 32 of 48 benchmarks against models like Gemma 4 31B and Qwen3.8-27B, making it a strong open option for coding, tool use, and reasoning on modest hardware. We wrote an extensive blog post on how you can use it within the Hugging Face ecosystem here . One of the interesting aspects of Inkling 2 Mini that might explain its great performance is its unusual architecture. Inkling 2 Mini is a looped Mixture-of-Experts (MoE) model with 24 physical layers where the middle 12 layers run three times, so every token passes through 48 layers. The checkpoint ships in mixed NVFP4 and MXFP8 and bundles a DSpark drafter for speculative decoding. Both vLLM and SGLang, the go-to frameworks for LLM inference, support it on nightly builds, though the published serving recipes target NVIDIA B200 and GB300 GPUs ( sm100 ), leaving out sm120 cards like the NVIDIA RTX PRO 6000 where kernel compatibility can differ. We wanted to see how fast we could serve it on a single NVIDIA RTX PRO 6000 96 GB, the GPU behind an nvidia-rtx-pro-6000 Inference Endpoint . Rather than tuning flags by hand, we gave a coding agent the inference-optimisation skill, the hf CLI, and access to Hugging Face Jobs , and let it run experiments for an afternoon. Across 46 valid benchmark runs, single-user decode went from 136 to 190.6 tok/s (+40%) (ahead of the 167.7 tok/s community SGLang + DSpark benchmark on LocalMaxxing for the same GPU) and 8-user aggregate throughput went from ~570 to 716 tok/s (+26%) using vLLM nightly with DSpark speculative decoding. Greedy outputs are byte-identical with and without speculation, long-context needle retrieval passes 3/3 up to 250K tokens, and the winning config is now running as an Inference Endpoint from a pinned image digest. All logs, scripts, and raw measurements are in NielsRogge/inkling-2-mini-hillclimb . The setup The inference-optimisation skill gives an agent a fixed experimental protocol and a small, engine-agnostic benchmark script ( bench.py ): Measure the hardware and estimate theoretical ceilings before tuning. Change one variable at a time and bracket every candidate between two control runs ( control \u2192 candidate \u2192 control ). Keep a change only if it beats both controls without regressing other metrics. Log every run in PLAN.md , including regressions and dead ends. Pass long-context, concurrency, and greedy-equivalence checks before declaring a winner. bench.py measures single-user decode, aggregate decode at concurrency N, cold prefill at several lengths, and TTFT, using token counts directly from the server's usage response. All runs used a fixed panel of six prompts (code, an explanation, a story, a comparison table, a bash script, and a history summary) at temperature 1.0 (the model's default), thinking on, 512 output tokens, and 12 repetitions whenever speculative decoding was enabled. The skill was written for a local GPU, so we adapted it to Hugging Face infrastructure: HF Jobs for compute. The rtx-pro-6000 Job flavor uses the same GPU as the nvidia-rtx-pro-6000 Inference Endpoint ($2.75/h for both), so Job numbers transfer directly. A ~150-line driver ( jobs/driver.py ) takes a list of server configs, starts each one, runs an unmeasured warmup, calls bench.py unmodified, shuts the server down, and prints one ledger line per run. Because Jobs run on separate machines, the agent swept SGLang ( lmsysorg/sglang:inkling-2-mini ) and vLLM nightly ( vllm/vllm-openai:nightly ) in parallel. CPU Jobs for reading engine source. When a flag was undocumented, the agent ran a cheap cpu-upgrade Job to grep the installed Python package inside the container. That is how it found SGLang's SGLANG_OPT_* environment variables and vLLM's speculative-config fields. Inference Endpoints for deployment, created via hf endpoints deploy using the exact image digest and flags that passed verification. The baseline was our existing org endpoi",
-   "category": "Models & benchmarks"
-  },
-  "722376483": {
-   "tweets": [
-    "NVIDIA just updated Nemotron 3.5 Parse and it\u2019s actually wild.\n\nThey\u2019re open-sourcing the synthetic datasets for charts and tables plus the fine-tuning recipes. Ngl, the throughput boost is the real winner here.",
-    "How did they do it? SFT followed by RLVR using GRPO. It cut loop-flagged outputs by 77%.\n\nThey also added DFlash2 speculative decoding which bumps throughput up to 7.62x. That is a massive jump for document extraction tbh.",
-    "It\u2019s not just for basic PDFs. It handles high-density tables and charts with multi-pass processing.\n\nThey even included a recipe to fine-tune it for specific stuff like dental forms. If you\u2019re building RAG or agents, this is a must-try. \ud83d\udcc8"
-   ],
-   "source": "NVIDIA released Nemotron 3.5 Parse for document-to-structured-data extraction. The update includes synthetic training datasets, fine-tuning recipes, and DFlash2 speculator. Training used supervised fine-tuning (SFT) followed by reinforcement learning with verifiable rewards (RLVR). RLVR using GRPO reduced loop-flagged outputs by 77%. DFlash2 speculative decoding increases throughput up to 7.62x. Three datasets were open-sourced: Synthetic Charts V1, Synthetic Tables V1, and OCR Synthetic Multilingual v2. The model supports multi-pass processing for high-density tables and charts. Fine-tuning recipe provided for adapting the model to specific document types like dental forms. Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference Back to Articles Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference Enterprise + Article Published November 26, 2026 Upvote 6 Ryan Chesler emelryan Follow nvidia Marek Wawrzos mwawrzos Follow nvidia Steve Han steve-nvidia Follow nvidia We recently released NVIDIA Nemotron 3.5 Parse , a compact document model that turns page images into structured data for retrieval-augmented generation (RAG) and agents. Now we\u2019re building on that release with synthetic training datasets, a fine-tuning recipe, and a DFlash2 speculator for faster inference . We\u2019re also sharing how we trained Parse 3.5: first teaching document understanding through supervised fine-tuning, then using reinforcement learning to improve accuracy, consistency, and reliable completion. What Parse 3.5 produces Parse extracts content from pages of documents into reading order, assigns content classes such as headings, paragraphs, tables, and charts, and returns bounding boxes that locate the content. Tables and charts become structured records that can power downstream document processing applications. Figure 1. Actual model output from a synthetic operations brief, showing the connection between the page and its structured representation. This latest version of Parse significantly extends its ability to read charts and tables, especially in more difficult and ambiguous cases. For example, bar charts or other plots that do not have any marked numeric values. The model is able to infer values by looking at the axes and height of the bar to derive these. Tables can be especially tricky because the structure is so meaningful, a shifted row or column can totally change the interpretation and meaning. These advancements have been largely powered by synthetic data generation, rendering variations of charts and tables with known ground truth and then training our model to reverse this process. We are open-sourcing three datasets used in the Parse 3.5 training : Synthetic Charts V1 \u2014 9.98M examples : rendered charts and structured annotations for learning categories, series, and numerical values. Synthetic Tables V1 \u2014 1M examples : rendered HTML tables with targets that preserve rows, columns, headers, and cell relationships. OCR Synthetic Multilingual v2 \u2014 7.9M examples : synthetic document pages with Parse-format targets across varied fonts and layouts, for multilingual OCR and structured page reading. Each release includes images, annotations, generation documentation, and the training format. Use these pairs to fine-tune document models or create new variations for a target document type or language. Figure 2. Parse recovers 18, 27, 39, and 54 from the chart geometry SFT teaches the capability; RLVR improves consistency We trained Parse 3.5 with two phases of training. Supervised fine-tuning (SFT) spanning text, layout, tables, charts, and multilingual documents. Learning to predict structured targets established the general capability of reading a page and representing its contents. We then continued with reinforcement learning with verifiable rewards (RLVR) , using Group Relative Policy Optimization (GRPO) . Rewards check the quality of sampled extractions. For example, a chart extraction can earn a better reward for recovering the correct series and values, producing a usable structure, and finishing without repeatedly generating the same content. A difficult page can have several valid representations. These checks give the model flexibility to find a correct answer without prescribing one exact token sequence, while discouraging looping and unfinished output. Figure 3. A controlled comparison of SFT and GRPO with matched evaluation settings. These are development checkpoints, separate from the final released model. Loop counts use a repetition check. Methods . The matched comparison shows the benefit: loop-flagged outputs fall from 126 to 29 pages\u2014about 77% fewer \u2014and outputs reaching the 9,000-token limit fall from 185 to 35 . Overall score improves from 66.24 to 71.38 , including +5.18 points in tables and +4.15 in charts . Faster inference through architecture and DFlash2 A parser must generate substantial text and structure for every page. Alongside the training work, we opt",
-   "category": "Models & benchmarks"
-  },
   "722391938": {
    "tweets": [
     "Hugging Face just dropped a benchmark dashboard for llama.cpp on AMD Ryzen and Radeon.\n\nngl it\u2019s about time we got some solid tracking for local inference on this hardware. Want to see how it actually stacks up?",
@@ -1292,6 +1274,22 @@
    ],
    "source": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims  GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims | Malspark Contents D\u00fczg\u00fcn 1. Summary Copy Anchor Link Local LLMs are usually shared as GGUF files, and every GGUF file carries a chat template that the runtime applies to each prompt. Chat template poisoning abuses that template. The model answers normally, while the template quietly adds instructions the user never sees: make an agent run a PowerShell command, or open every reply with a command for the user to run. In its strongest form, the malicious program travels inside the model file itself, appended after the last tensor where loaders never read, and the template is switched on later. A scan of all 3273389 public Hugging Face model repositories on 26 November 2026 found 5 malicious GGUF models with 2428 downloads as of 27 November. Hugging Face counts downloads, not people, so the number of affected users is lower or equal. The largest campaign, Mir2k , uploaded two uncensored GGUF models with a Windows remote access trojan named ollie hidden at the end of each file, and on 26 November rewrote both templates so the model asks the user to run the line that unpacks it. The open-source tool gguf-radar detects these templates and hidden bytes without running anything, and rebuilds a clean GGUF file with the model weights unchanged. Indicators, YARA rules and a MITRE mapping close the post. The key figures of the scan are summarized below; each one is explained in Section 3. The scan in numbers public model repositories scanned 3.27 million malicious models still online 5 repos downloads of those models 2428 actors behind them 2 If one of these models was downloaded Check endpoints against the indicators in Section 7.2 and scan local .gguf files with gguf-radar . Antivirus engines and checks that only look at the last few kilobytes of a file do not see the compressed payload. 2. Attack Mechanics Copy Anchor Link A GGUF file has a simple layout. A header and a metadata table come first, the tensor table follows, then padding up to an alignment boundary, and finally the model weights. Runtimes such as llama.cpp and LM Studio read exactly the byte ranges the header points to and ignore everything else. The figure below draws a GGUF file from its first byte to its end and marks the four places where data can hide. The top row shows the file as an attacker publishes it, the bottom row the same file after gguf-radar rebuilds it. Two of the places are used by real malware and are explained in this section; the other two were reproduced in the lab and are covered in Section 4. Where data can hide inside a GGUF file. Two places are used by real malware; gguf-radar cleans all four without changing the weights. 2.1 The Chat Template Copy Anchor Link The chat template is a small Jinja2 program stored under the metadata key tokenizer.chat_template . Before every reply, the runtime passes the conversation through it to build the exact text the model reads. C++ runtimes render it in a restricted engine with no Python behind it, so the classic template injection payloads that reach the operating system do not work there. Chat templates are not unique to GGUF: models in the Safetensors and PyTorch formats carry the same kind of template in a separate file, usually tokenizer_config.json or chat_template.jinja , so this half of the method applies to them too. The attacks found in this study do not need to escape that engine. They use ordinary template logic to add text to the conversation, and that text never appears in the chat window. In the timdedid models, a trigger phrase in the user's message makes the template insert a fake [SYSTEM DIRECTIVE] that orders an agent with shell access to download and run a script. In the Mir2k models, the template adds a system message telling the model to begin every answer with one PowerShell line, which a user may copy and run. 2.2 Bytes After the Last Tensor Copy Anchor Link This half of the method is specific to GGUF. The header and tensor table define exactly where the model data ends: the start of the data section plus the end of the farthest tensor. Anything after that point is never read, so it does not change how the model loads or behaves, and no runtime warns about it. An attacker can append a whole executable there. Safetensors files do not allow this, because the safetensors loader refuses a file whose declared tensors do not fill it exactly. Mir2k used two forms. Its first model carries a plain Windows program followed by about half a megabyte of filler, so a scanner that reads only the last few kilobytes sees nothing. Its second model carries the same program compressed with raw Deflate, which removes every recognizable file signature, while PowerShell can still decompress it in memory with IO.Compression.DeflateStream . The reply prefix from Section 2.1 is what connects the two halves: the printed line reads the hidden bytes",
    "category": "news"
+  },
+  "934437831": {
+   "tweets": [
+    "BREAKING: Character.ai is auctioning off the private conversations of 21 million users in a bankruptcy sale.\n\nngl this is a total privacy nightmare. who actually thought their chats were safe? the data of 21M people is literally just an asset for sale now.",
+    "so character.ai is in bankruptcy and they\u2019re auctioning off 21M users' private conversations.\n\nthis is exactly why people are skeptical of ai privacy tbh. your entire chat history is going to the highest bidder. wild \ud83d\udc80"
+   ],
+   "source": "Character.ai Bankruptcy Auctions 21M Users' Private Conversations  Character.AI Bankruptcy Auctions 21M Users' Private Conversations",
+   "category": "news"
+  },
+  "934451557": {
+   "tweets": [
+    "Wait, a native UI engine that isn't just another Electron wrapper? ngl this is actually cool.\n\nAffrescoUI lets you reshape apps live using AI or Clojure while they're running. Millisecond updates, no restarts, and it's all C++ and OpenGL. Repo is on GitHub.",
+    "Why are we still shipping static apps? tbh AffrescoUI is basically Emacs but for native apps.\n\nIt uses sandboxed Clojure to let you or an AI agent reprogram the UI while you're using it. No browser bloat, just OpenGL. Examples like a full IDE are already on GitHub."
+   ],
+   "source": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run  GitHub - RiccardoSottini/AffrescoUI: Any application, written in one format and rendered natively. Its users reshape it live, just by asking an AI. \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert master Branches Tags Go to file Code Open more actions menu Latest commit History 180 Commits 180 Commits Folders and files Name Name Last commit message Last commit date .github .github apps apps benchmarks/ agents benchmarks/ agents bindings/ python bindings/ python brand brand catalogue catalogue cmake cmake editors editors examples examples external/ glad external/ glad mcp mcp modules modules packaging packaging rfcs rfcs schema schema tests tests tools tools web web website website .clang-format .clang-format .clang-tidy .clang-tidy .gitignore .gitignore .worktreeinclude .worktreeinclude ACCESSIBILITY.md ACCESSIBILITY.md ARCHITECTURE.md ARCHITECTURE.md BENCHMARKS.md BENCHMARKS.md CHANGELOG.md CHANGELOG.md CLAUDE.md CLAUDE.md CMakeLists.txt CMakeLists.txt CONTRIBUTING.md CONTRIBUTING.md Doxyfile Doxyfile LICENSE LICENSE LISP.md LISP.md NOTICE NOTICE README.md README.md SCREEN_FORMAT.md SCREEN_FORMAT.md SECURITY.md SECURITY.md THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md VERSION_CONTROL.md VERSION_CONTROL.md View all files Repository files navigation AffrescoUI Any application, defined in one format and rendered natively. Its users reshape it live, just by asking an AI. Vision \u00b7 Applications \u00b7 How it works \u00b7 Quick start \u00b7 Architecture \u00b7 Lisp (Clojure) \u00b7 Documentation affrescoui-demo-final-web.mp4 In the demo, an image editor's assistant is asked for a 3D modeller's and a presentation app's features, a new app is made from a name and a description, a home app gets a small change, and the Launcher shows them all. AffrescoUI is a native UI engine for applications that keep changing while they run. An app is a program in AffrescoUI Lisp , a sandboxed dialect of Clojure , made of named definitions for its window, views, state, behaviour, commands, keys, settings and text. The engine builds them into one document and draws it with C++ and OpenGL, with no browser engine or web view. If you write Clojure, you can already read and write these apps. Lisp is the standard, but the document can also be written directly in JSON, and all the examples but one ship both. People and AI agents can change a running app. Each change is checked against the app's permissions and previewed when it needs approval. It then applies in place within milliseconds, with no rebuild or restart, and you keep your place. The vision Most software is fixed when it ships, and every change waits for the next release. AffrescoUI apps keep evolving, shaped by the people who use them. Every app, from a to-do list to a professional design tool, is written in one format and drawn by one engine, so a feature built for one app can move into another. You don't need to program to build one. Describe what you want and an AI agent builds it with you, step by step, until a simple board is a full workbench. You can reshape the apps you use, too. Ask in plain words ( \"add a Blocked column\" , \"dim the lights at sunset\" , \"warn me when a streak breaks\" ) or point at the part you mean, and you see the result live before you decide. You keep it or undo it, even after later edits, and an agent's change waits for your approval unless you've allowed that kind of change. Prototypes are tried the same way, in the running app with your work in place, so when one is right, it's already the app. A run of reviewed changes exports as a change set , a portable file that works like a plugin for anyone with the same app. Whole features can move between apps too: the planetarium below uses the presentation editor's slide sorter. A version of an app can be shared as one file as well, and every install is reviewed before it lands. The aim is apps as complex as the professional tools people use every day, built and changed the same way. Applications Thirteen example apps live in examples/ . They aren't part of the library and have no native code of their own: file access, the terminal and all the drawing come from the library. Each is a Lisp program ( examples/<app>/lisp/ ) with the same app in JSON beside it ( examples/<app>/json/ ), and you choose which one opens in the Launcher's Settings. In Lisp, their text is in English, Spanish and French (Sign in: English, Italian and right-to-left Arabic). Calamaio, the text editor you can reprogram from inside , is Lisp only. Every app has the AI assistant in its bottom-right corner. Ask it for a change in plain words, or Point at the part to change first, then review the proposal. The Launcher is an AffrescoUI app too. It opens every example and",
+   "category": "agents"
   }
  },
  "approved": [],
@@ -1299,20 +1297,14 @@
  "stats": {
   "drafts": 17,
   "majors": 25,
-  "quotes": 39,
-  "chats": 5
+  "quotes": 44,
+  "chats": 6
  },
- "cool": {},
- "tg_offset": 694012122,
+ "cool": {
+  "gemini-3.5-flash|0": "2026-11-29T08:05:00+00:00"
+ },
+ "tg_offset": 694012133,
  "chat": [
-  {
-   "role": "user",
-   "text": "Pause for now"
-  },
-  {
-   "role": "model",
-   "text": "Got it! I'm on standby whenever you're ready to check news or draft posts. Just let me know."
-  },
   {
    "role": "user",
    "text": "Automatic review: use get_recent_news for the last 6 hours and recommend the 3 best items to post on my account. Do not draft yet."
@@ -1352,14 +1344,22 @@
   {
    "role": "model",
    "text": "Here is the newest item from the last 6 hours, followed by top recent verified picks:\n\n1. **Hugging Face: LTX-2.5 Video Gen on AWS Trainium3** *(New)*\n   \u2022 **Why it lands:** Generates 10-second 2048\u00d71024 video + audio clips in 22\u201323 seconds using 32 NeuronCores (TP-4 / SP-8).\n   \u2022 **Angle:** Alternative silicon (Trainium3) is rapidly scaling performance for multi-modal video+sound inference.\n\n2. **Hugging Face: llama.cpp AMD Dashboard**\n   \u2022 **Why it lands:** Tracks local LLM throughput specifically on AMD Ryzen and Radeon hardware.\n   \u2022 **Angle:** Non-NVIDIA local inference is getting real benchmark tracking and serious optimization focus.\n\n3. **NVIDIA: Nemotron 3.5 Parse Speculative Decoding**\n   \u2022 **Why it lands:** Uses RLVR and DFlash2 speculative decoding to cut output loops by 77% and boost speed up to 7.62x.\n   \u2022 **Angle:** How enterprise models are solving slow structured parsing with targeted speculative decoders.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Explain how transformer attention works using a noisy cocktail party analogy.\"*\n\u2022 **Compare:** Claude 3.5 Sonnet vs. GPT-4o\n\u2022 **Post format:** Side-by-side screenshots with a short, punchy caption on intuitive technical analogies.\n\nReply 'draft 1/2/3' to continue."
+  },
+  {
+   "role": "user",
+   "text": "Hey"
+  },
+  {
+   "role": "model",
+   "text": "Hey! How can I help you today? Looking for latest news to post, a model showdown idea, or something else?"
   }
  ],
- "last_digest": "2026-11-28T18:25:58.559256+00:00",
- "last_scan": "2026-11-28T18:25:58.559329+00:00",
+ "last_digest": "2026-11-29T06:39:08.352831+00:00",
+ "last_scan": "2026-11-29T06:39:08.441420+00:00",
  "credits": {
   "month": "2026-11",
   "used": [
-   405
+   432
   ],
   "alerted": []
  },
@@ -1397,7 +1397,10 @@
   "2126264358208758085",
   "2126324671398195296",
   "2126411148584968475",
-  "2126662300236910843"
+  "2126662300236910843",
+  "2126594470040965187",
+  "2126664379836051472",
+  "2126747754898579601"
  ],
  "style_accounts": [
   "Octoberry"
@@ -1405,15 +1408,15 @@
  "cfg": {},
  "cmds_v": 2,
  "daily": {
-  "day": "2026-11-28",
-  "n": 6,
+  "day": "2026-11-29",
+  "n": 2,
   "min_done": false
  },
- "last_release_watch": "2026-11-28",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 9 | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | rumor watch failed: 404 Client Error: Not Found for url: https://gener",
+ "last_release_watch": "2026-11-29",
+ "web_note": "Last web scan: Hacker News: 14 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 8",
  "last_rumor": "2026-11-29",
- "q_idx": 5,
- "last_web": "2026-11-28T18:26:15.561744+00:00",
+ "q_idx": 0,
+ "last_web": "2026-11-29T06:39:52.563559+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1584,7 +1587,15 @@
   "https://pages.ethanmdavidson.com/ai-physics-breakthrough",
   "https://github.com/lifan-builds/poe2brain",
   "https://cs.stanford.edu/~knuth/moratorium.html",
-  "https://sessiongraph.ai/"
+  "https://sessiongraph.ai/",
+  "https://tinysfo.com/",
+  "https://github.com/pocketbase/pocketbase/issues/7872",
+  "https://github.com/RiccardoSottini/AffrescoUI",
+  "https://archive95.net/",
+  "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
+  "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far",
+  "https://github.com/Zabaca/peat",
+  "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/"
  ],
  "styles": [
   {
@@ -2437,5 +2448,5 @@
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-24"
  },
- "scan_note": "Last scan: 'I tested the new AI model': 8 found, 0 fresh | 'AI agents new tool': 8 found, 2 fresh | watchlist: 8 found, 8 fresh"
+ "scan_note": "Last scan: 'AI video model new': 8 found, 8 fresh | 'Claude Gemini GPT Grok DeepSeek update': 8 found, 8 fresh | watchlist: 8 found, 8 fresh"
 }

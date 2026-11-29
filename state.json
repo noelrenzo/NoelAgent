@@ -1113,7 +1113,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 28,
+  "Z.ai": 29,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1404,10 +1404,13 @@
   "2126745597239582961"
  ],
  "style_accounts": [
-  "Octoberry"
+  "Octoberry",
+  "e1genqq",
+  "jony_palino",
+  "iiamjeph"
  ],
  "cfg": {},
- "cmds_v": 2,
+ "cmds_v": 5,
  "daily": {
   "day": "2026-11-29",
   "n": 3,
@@ -1609,8 +1612,55 @@
  ],
  "styles": [
   {
+   "label": "@Octoberry (reference)",
+   "sections": [
+    "news",
+    "web",
+    "quote",
+    "takes",
+    "general"
+   ],
+   "notes": "Casual, short, reaction-style posts: hands-on model tests with real usage stats, quick opinions on model news ('ngl', 'lol'), memes and quote tweets, shares test links."
+  },
+  {
+   "label": "@e1genqq repo roundup",
+   "sections": [
+    "repo"
+   ],
+   "notes": "Hook line about a whole studio or workflow built from N free GitHub repos, 1-2 punchy setup lines, then a numbered list '01 Name \u2192 what it does' each followed by its GitHub link, a closing flow line (Brief \u2192 build \u2192 polish \u2192 ship) and a short 'bookmark this' call to action. Energetic and direct."
+  },
+  {
+   "label": "@e1genqq article",
+   "sections": [
+    "article"
+   ],
+   "notes": "Long practical how-to article: strong thesis intro, numbered sections (01, 02...), concrete steps with examples or code snippets, a 'rule to remember', licensing or caveat notes, short punchy paragraphs, takeaway at the end."
+  },
+  {
+   "label": "@iiamjeph free deals",
+   "sections": [
+    "deals",
+    "freetools"
+   ],
+   "notes": "Alert-style opener in caps with an emoji (like 'FREE X ACCESS FOR 1 MONTH'), one line on the extra perk, 'try it here' plus the link, 2-3 plain steps, and honest caveats (only continue if checkout says $0 due today, cancel before it renews, price after). For tool lists: '32 free tools, save it' style with the link."
+  },
+  {
+   "label": "@jony_palino comparison",
+   "sections": [
+    "comparison"
+   ],
+   "notes": "Title line 'A vs B vs C vs D.' then two or three lines starting with '>' giving short takes on the matchup that mattered and what stood out; paired with a side-by-side grid video of the same prompt's outputs."
+  },
+  {
    "label": "@Octoberry (auto)",
-   "notes": "High-energy and hype-focused, blending technical benchmarks with aggressive comparisons and provocative industry commentary. The writing uses punchy, short-form sentences and repetitive lists to emphasize strong opinions on model performance. Types: Model comparisons; Industry rumors; Technical showcases; Provocative claims; Listicles; News comment"
+   "notes": "High-energy and hype-focused, blending technical benchmarks with aggressive comparisons and provocative industry commentary. The writing uses punchy, short-form sentences and repetitive lists to emphasize strong opinions on model performance. Types: Model comparisons; Industry rumors; Technical showcases; Provocative claims; Listicles; News comment",
+   "sections": [
+    "news",
+    "web",
+    "quote",
+    "takes",
+    "general"
+   ]
   }
  ],
  "style_refresh": {
@@ -2461,5 +2511,104 @@
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-24"
- }
+ },
+ "avail": {
+  "t": "2026-11-29T23:21:50.002573+00:00",
+  "names": [
+   "gemini-2.5-flash",
+   "gemini-2.5-pro",
+   "gemini-2.5-flash-preview-tts",
+   "gemini-2.5-pro-preview-tts",
+   "gemma-4-26b-a4b-it",
+   "gemma-4-31b-it",
+   "gemini-flash-latest",
+   "gemini-flash-lite-latest",
+   "gemini-pro-latest",
+   "gemini-2.5-flash-lite",
+   "gemini-2.5-flash-image",
+   "gemini-3-flash-preview",
+   "gemini-3.1-pro-preview",
+   "gemini-3.1-pro-preview-customtools",
+   "gemini-3.1-flash-lite-preview",
+   "gemini-3.1-flash-lite",
+   "gemini-3-pro-image-preview",
+   "gemini-3-pro-image",
+   "nano-banana-pro-preview",
+   "gemini-3.1-flash-image-preview",
+   "gemini-3.1-flash-image",
+   "gemini-3.1-flash-lite-image",
+   "gemini-nano-banana-2.1",
+   "gemini-3.5-flash",
+   "gemini-3.5-flash-lite",
+   "gemini-omni-flash-preview",
+   "gemini-omni-1.1-flash",
+   "gemini-omni-1.2-flash",
+   "gemini-3.5-transcribe",
+   "gemini-3.6-flash",
+   "gemini-3.7-flash",
+   "gemini-3.8-flash",
+   "gemini-4-argon",
+   "gemini-4-carbon",
+   "gemini-4-hydrogen",
+   "gemini-4-neon",
+   "lyria-3-clip-preview",
+   "lyria-3-pro-preview",
+   "lyria-3.5",
+   "gemini-3.1-flash-tts-preview",
+   "gemini-3.8-flash-tts",
+   "gemini-3.8-flash-lite-tts",
+   "gemini-robotics-er-2-preview",
+   "gemini-2.5-computer-use-preview-10-2025",
+   "antigravity-preview-05-2026",
+   "antigravity-preview-09-2026",
+   "antigravity-preview-latest",
+   "deep-research-max-preview-04-2026",
+   "deep-research-preview-04-2026"
+  ]
+ },
+ "styles_seeded": true,
+ "sa_v": 3,
+ "seen_sec": [
+  "https://www.bleepingcomputer.com/news/security/new-balance-japan-suffers-breach-exposing-37-million-customer-records/",
+  "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+  "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+  "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+  "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+  "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
+  "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
+  "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+  "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+  "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
+  "https://thehackernews.com/2026/11/1password-hacked-customer-data-and.html",
+  "https://thehackernews.com/2026/11/drupal-warns-of-new-highly-critical.html",
+  "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html",
+  "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+  "https://thehackernews.com/2026/11/drupal-fail2install-exploit-details.html",
+  "https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html",
+  "https://thehackernews.com/2026/11/hackers-compromise-24-check-point.html",
+  "https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html",
+  "https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html",
+  "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html",
+  "https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html",
+  "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+  "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/",
+  "https://www.securityweek.com/in-other-news-tanker-cyberattacks-eu-quantum-act-new-virustotal-capabilities/",
+  "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+  "https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/",
+  "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+  "https://www.securityweek.com/fifa-says-it-has-been-victim-of-a-cyberattack-accessing-personal-and-business-information/",
+  "https://www.securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks/",
+  "https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/",
+  "https://www.securityweek.com/drupal-installer-patch-left-a-gap-attackers-are-already-exploiting/",
+  "https://www.securityweek.com/1password-breach-exposes-customer-data-internal-source-code/",
+  "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/23/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/18/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/17/cisa-adds-one-known-exploited-vulnerability-catalog",
+  "https://www.cisa.gov/news-events/alerts/2026/11/13/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+ ],
+ "sec_init": true
 }

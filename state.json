@@ -1113,7 +1113,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 27,
+  "Z.ai": 28,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1125,15 +1125,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "722391938": {
-   "tweets": [
-    "Hugging Face just dropped a benchmark dashboard for llama.cpp on AMD Ryzen and Radeon.\n\nngl it\u2019s about time we got some solid tracking for local inference on this hardware. Want to see how it actually stacks up?",
-    "It tracks prompt processing (PP512) and text generation (TG128) across quants like Q4_K_M and BF16.\n\nCurrently covers Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201) for models like Qwen and Gemma.",
-    "Benchmarks run weekly so you can actually see if performance is tanking or peaking with new kernel updates.\n\nEverything is public in a Hugging Face storage bucket if you want to dig in yourself \ud83d\udcc8"
-   ],
-   "source": "Hugging Face launched a benchmark dashboard for llama.cpp on AMD Ryzen and Radeon hardware. The dashboard tracks prompt processing (PP512) and text generation (TG128) performance. Supported hardware includes Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201). Benchmarks are scheduled weekly using the llama-bench tool. The dashboard includes metrics for various quantizations including Q4_K_M, Q8_0, BF16, and F16. Benchmark results are stored in a public Hugging Face storage bucket. The project aims to help developers track performance changes across model and kernel updates. The dashboard supports various model architectures including dense and mixture-of-experts. Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon Back to Articles Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon Team Article Published November 26, 2026 Upvote 14 +8 angt angt Follow ggml-org Simon Pagezy pagezyhf Follow ggml-org Abdennacer Badaoui badaoui Follow ggml-org The llama.cpp \u00d7 AMD Benchmark dashboard is available on Hugging Face. It lets you track prompt processing and text generation performance across llama.cpp builds, models, and quantizations, so you can explore how local inference performs on AMD Ryzen and Radeon hardware. Local inference performance changes as models, kernels, and builds evolve. We want those changes to be easy to inspect for any AMD developer: pick a hardware, a model and a build, compare quantizations, and follow performance over time. The benchmark workflow and underlying results are public, so you can also inspect how we benchmark inference performance. Quick start You can choose Hardware , Model , and llama.cpp build in the Configuration sidebar. The current hardware choices are Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201). In the Overview tab, compare quantizations for one hardware, model, and build. The two charts show PP512 (512 input tokens, no generation) and TG128 (128 generated tokens), both starting at context depth zero. In the Build history tab, track PP512 and TG128 across all recorded builds for the selected hardware, model, and quantization. In the Context scaling tab, see how token-generation throughput changes as the existing context grows, for the selected build, hardware, model, and quantization. What the numbers mean The dashboard shows two separate tests, both measured in tokens per second: Test Workload What it helps you assess PP512 Process 512 input tokens How quickly the model processes a prompt TG128 Generate 128 tokens How quickly the model produces output Both tests start at context depth zero ( n_depth=0 ). PP512 measures processing 512 input tokens without generation; TG128 measures generating 128 tokens without a pre-existing context. The plotted value is the mean throughput ( avg_ts ). These are useful reference workloads, while the Context scaling tab lets you explore token generation throughput as the context grows. How we run the benchmarks We benchmark the prebuilt binaries distributed through llama-install.sh , the build and installation project behind llama.app . The public gfx1151 and gfx1201 workflows are scheduled weekly and run the standard benchmarks using the llama-bench tool with Flash Attention on and off, with 10 repetitions per configuration. The model set evolves and currently includes Inkling 2 Mini, Qwen, Gemma, gpt-oss, and LFM models, covering both dense and mixture-of-experts architectures. Available GGUF formats include Q4_K_M , Q8_0 , other quantizations, and higher-precision formats such as BF16 and F16 . Inspect and reuse the results The explorer reads directly from the public ggml-org/install.sh-benches-data Storage Bucket on Hugging Face. The data source link beside the chart title opens the folder for the selected build, hardware, and model. Standard results use <build>/<hardware>/<model>/<quant>.jsonl . Workload sweeps use the same folder <quant>-tg.jsonl filename. Use them to investigate a result, make your own charts, or compare with a local run. Join the conversation Thanks to the AMD team for providing test infrastructure and helping validate the setup! Try the dashboard , inspect the data , and let us know which models and workloads you would like to see next. More from this author How we optimized our workflows and overcame GitHub Actions limitations 8 November 16, 2026 Hot llama.cpp v1.0.0 : A stronger foundation for the local AI ecosystem 238 November 13, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 14 +2",
-   "category": "Models & benchmarks"
-  },
   "722399582": {
    "tweets": [
     "DeepMind just dropped Mass Spec Skills for Google Antigravity and it\u2019s actually wild.\n\nTbh most mass spec data is basically \"dark matter\" because we can't annotate 90%+ of the signals. How are we supposed to find new drugs if we can't even ID the molecules?",
@@ -1290,17 +1281,27 @@
    ],
    "source": "Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run  GitHub - RiccardoSottini/AffrescoUI: Any application, written in one format and rendered natively. Its users reshape it live, just by asking an AI. \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert master Branches Tags Go to file Code Open more actions menu Latest commit History 180 Commits 180 Commits Folders and files Name Name Last commit message Last commit date .github .github apps apps benchmarks/ agents benchmarks/ agents bindings/ python bindings/ python brand brand catalogue catalogue cmake cmake editors editors examples examples external/ glad external/ glad mcp mcp modules modules packaging packaging rfcs rfcs schema schema tests tests tools tools web web website website .clang-format .clang-format .clang-tidy .clang-tidy .gitignore .gitignore .worktreeinclude .worktreeinclude ACCESSIBILITY.md ACCESSIBILITY.md ARCHITECTURE.md ARCHITECTURE.md BENCHMARKS.md BENCHMARKS.md CHANGELOG.md CHANGELOG.md CLAUDE.md CLAUDE.md CMakeLists.txt CMakeLists.txt CONTRIBUTING.md CONTRIBUTING.md Doxyfile Doxyfile LICENSE LICENSE LISP.md LISP.md NOTICE NOTICE README.md README.md SCREEN_FORMAT.md SCREEN_FORMAT.md SECURITY.md SECURITY.md THIRD_PARTY_NOTICES.md THIRD_PARTY_NOTICES.md VERSION_CONTROL.md VERSION_CONTROL.md View all files Repository files navigation AffrescoUI Any application, defined in one format and rendered natively. Its users reshape it live, just by asking an AI. Vision \u00b7 Applications \u00b7 How it works \u00b7 Quick start \u00b7 Architecture \u00b7 Lisp (Clojure) \u00b7 Documentation affrescoui-demo-final-web.mp4 In the demo, an image editor's assistant is asked for a 3D modeller's and a presentation app's features, a new app is made from a name and a description, a home app gets a small change, and the Launcher shows them all. AffrescoUI is a native UI engine for applications that keep changing while they run. An app is a program in AffrescoUI Lisp , a sandboxed dialect of Clojure , made of named definitions for its window, views, state, behaviour, commands, keys, settings and text. The engine builds them into one document and draws it with C++ and OpenGL, with no browser engine or web view. If you write Clojure, you can already read and write these apps. Lisp is the standard, but the document can also be written directly in JSON, and all the examples but one ship both. People and AI agents can change a running app. Each change is checked against the app's permissions and previewed when it needs approval. It then applies in place within milliseconds, with no rebuild or restart, and you keep your place. The vision Most software is fixed when it ships, and every change waits for the next release. AffrescoUI apps keep evolving, shaped by the people who use them. Every app, from a to-do list to a professional design tool, is written in one format and drawn by one engine, so a feature built for one app can move into another. You don't need to program to build one. Describe what you want and an AI agent builds it with you, step by step, until a simple board is a full workbench. You can reshape the apps you use, too. Ask in plain words ( \"add a Blocked column\" , \"dim the lights at sunset\" , \"warn me when a streak breaks\" ) or point at the part you mean, and you see the result live before you decide. You keep it or undo it, even after later edits, and an agent's change waits for your approval unless you've allowed that kind of change. Prototypes are tried the same way, in the running app with your work in place, so when one is right, it's already the app. A run of reviewed changes exports as a change set , a portable file that works like a plugin for anyone with the same app. Whole features can move between apps too: the planetarium below uses the presentation editor's slide sorter. A version of an app can be shared as one file as well, and every install is reviewed before it lands. The aim is apps as complex as the professional tools people use every day, built and changed the same way. Applications Thirteen example apps live in examples/ . They aren't part of the library and have no native code of their own: file access, the terminal and all the drawing come from the library. Each is a Lisp program ( examples/<app>/lisp/ ) with the same app in JSON beside it ( examples/<app>/json/ ), and you choose which one opens in the Launcher's Settings. In Lisp, their text is in English, Spanish and French (Sign in: English, Italian and right-to-left Arabic). Calamaio, the text editor you can reprogram from inside , is Lisp only. Every app has the AI assistant in its bottom-right corner. Ask it for a change in plain words, or Point at the part to change first, then review the proposal. The Launcher is an AffrescoUI app too. It opens every example and",
    "category": "agents"
+  },
+  "974752144": {
+   "tweets": [
+    "getting your entire 20-year google account nuked just because gemini triggered a false positive ban is actually terrifying ngl\n\ngoogle really needs to limit the blast radius of gemini bans and clarify their ToS. losing gmail and family sharing over an AI prompt is crazy",
+    "gemini usage triggering full google account bans is wild tbh.\n\npeople are losing 20-year gmail access and family plans over this. google HAS to fix their detection systems and limit the blast radius of AI bans. why is a gemini flag nuking someone's entire digital life?"
+   ],
+   "source": "Google account banned due to Gemini usage?  Jon Klaric on X: \"I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn\u2026 / X Post Log in Sign up Post Log in Sign up Jon Klaric on X: \"I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn an income, pay my family\u2019s bills etc. Google absolutely needs to either limit the blast radius of Gemini account bans, clean up their ToS plus clearly define what is/isn\u2019t allowed, and/or make their detection systems less sensitive to reduce false positives - probably all of the above.\" Conversation Jon Klaric @complex_maths I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn an income, pay my family\u2019s bills etc. Google absolutely needs to either limit the blast radius of Gemini account bans, clean up their ToS plus clearly define what is/isn\u2019t allowed, and/or make their detection systems less sensitive to reduce false positives - probably all of the above. Noah @itsnoahd 18h Sigh\u2026 my google account got banned. 2:23 AM \u00b7 Nov 29, 2026 \u00b7 555.2K Views 229 569 7.1K 994 Log in or sign up for X See what\u2019s happening and join the conversation Continue with phone Continue with Apple Continue with Google or Log in with username or email Relevant people Jon Klaric @ complex_maths Follow Father of 2. Mathematician, Physicist, Data Scientist and Software Dev/\u2018Engineer\u2019; and now comedian! Aspiring to be Bandit Heeler. What\u2019s happening Show more Jon Klaric @complex_maths I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn an income, pay my family\u2019s bills etc. Google absolutely needs to either limit the blast radius of Gemini account bans, clean up their ToS plus clearly define what is/isn\u2019t allowed, and/or make their detection systems less sensitive to reduce false positives - probably all of the above. Noah @itsnoahd 18h Sigh\u2026 my google account got banned. 2:23 AM \u00b7 Nov 29, 2026 \u00b7 555.2K Views 229 569 7.1K 994 LinkedIn Thot Leader @danhwylie 10h Also the recovery process for it can't be \"Have a popular twitter account\"! 2 3 507 12K SCP-079 @Fateweaver2 13h Fan account I think someone put it succinctly, because Google is now a secondary ID provider there should be a law that prevents this sort of account wide nuking over something so trivial. 2 4 283 11K Jackson Clifford Forsey @Techno_Jack 12h \"Unfowtunately Noah . . . you've used the wong pwompt \ud83d\ude0f . . . and now my fwend . . . you must die \ud83d\ude14\" -Gemini I feel the same way 2 178 17K",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 17,
-  "majors": 25,
-  "quotes": 44,
-  "chats": 7
+  "drafts": 0,
+  "majors": 0,
+  "quotes": 0,
+  "chats": 0
  },
- "cool": {},
+ "cool": {
+  "gemini-3.5-flash|0": "2026-11-30T08:05:00+00:00"
+ },
  "tg_offset": 694012134,
  "chat": [
   {
@@ -1352,12 +1353,12 @@
    "text": "Here is what I can do for you:\n\n**Content & Drafting**\n\u2022 **News Picks & Recommendations** \u2014 Top verified AI news + Model Showdown ideas.\n\u2022 **Draft Posts / Threads** \u2014 Turn confirmed news items or links into X posts.\n\u2022 **Repo Roundups** \u2014 Generate a curated GitHub repo list on any theme (`draft_repo_roundup`).\n\u2022 **Deep-Dive Articles** \u2014 Draft a long-form article on a topic (`draft_article`).\n\u2022 **Quote-Tweet Ideas** \u2014 Get 4 framing options for any post text (`quote_options`).\n\n**Account & Bot Settings**\n\u2022 **View Settings & Sources** \u2014 Check active feeds, watchlist, and preferences (`list_settings`).\n\u2022 **Manage Feeds** \u2014 Add/remove RSS feeds, news blogs, or subreddits.\n\u2022 **Manage Watchlist** \u2014 Track specific X handles for trends.\n\u2022 **Style Learning** \u2014 Learn or update writing patterns from X accounts.\n\u2022 **Schedule & Timing** \u2014 Adjust daily post limits, digest hours, or timezone settings.\n\nWhat would you like to do?"
   }
  ],
- "last_digest": "2026-11-29T06:39:08.352831+00:00",
- "last_scan": "2026-11-29T06:39:08.441420+00:00",
+ "last_digest": "2026-11-29T17:45:31.613710+00:00",
+ "last_scan": "2026-11-29T17:45:31.613779+00:00",
  "credits": {
   "month": "2026-11",
   "used": [
-   439
+   482
   ],
   "alerted": []
  },
@@ -1398,7 +1399,9 @@
   "2126662300236910843",
   "2126594470040965187",
   "2126664379836051472",
-  "2126747754898579601"
+  "2126747754898579601",
+  "2126891549716090955",
+  "2126745597239582961"
  ],
  "style_accounts": [
   "Octoberry"
@@ -1407,14 +1410,14 @@
  "cmds_v": 2,
  "daily": {
   "day": "2026-11-29",
-  "n": 2,
+  "n": 3,
   "min_done": false
  },
  "last_release_watch": "2026-11-29",
- "web_note": "Last web scan: Hacker News: 14 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 8",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 9 | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab",
  "last_rumor": "2026-11-29",
- "q_idx": 0,
- "last_web": "2026-11-29T06:39:52.563559+00:00",
+ "q_idx": 2,
+ "last_web": "2026-11-29T17:50:19.425303+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1593,16 +1596,25 @@
   "https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/",
   "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far",
   "https://github.com/Zabaca/peat",
-  "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/"
+  "https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/",
+  "https://twitter.com/complex_maths/status/2126864616538165581",
+  "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+  "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+  "http://telecom.csail.mit.edu/judy-sammel.html",
+  "https://github.com/abedegno/borland-reborn",
+  "https://github.com/dwmkerr/hacker-laws",
+  "https://pequalnp.com/pnp",
+  "https://github.com/shifulegend/claude-ready",
+  "https://arxiv.org/abs/2611.27425"
  ],
  "styles": [
   {
    "label": "@Octoberry (auto)",
-   "notes": "Combines energetic, informal internet commentary with quick analytical takes on new AI releases and performance metrics. Frequently uses line breaks for readability, direct callouts, rhetorical questions, and casual tech slang like 'tbh' and 'ngl'. Types: Benchmark Analyses; Model Comparisons; Reactionary Takes; Rhetorical Questions; Industry Comme"
+   "notes": "High-energy and hype-focused, blending technical benchmarks with aggressive comparisons and provocative industry commentary. The writing uses punchy, short-form sentences and repetitive lists to emphasize strong opinions on model performance. Types: Model comparisons; Industry rumors; Technical showcases; Provocative claims; Listicles; News comment"
   }
  ],
  "style_refresh": {
-  "Octoberry": "2026-11-22T10:17:32.970403+00:00"
+  "Octoberry": "2026-11-29T17:57:24.768041+00:00"
  },
  "last_cmp": "2026-11-29",
  "cmp_used": [
@@ -2444,11 +2456,10 @@
   }
  ],
  "gem_fail": 0,
- "last_weekly": "2026-11-22T20:31:26.804502+00:00",
- "last_bundle": "2026-11-28",
+ "last_weekly": "2026-11-29T17:57:24.768091+00:00",
+ "last_bundle": "2026-11-29",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-24"
- },
- "scan_note": "Last scan: 'AI video model new': 8 found, 8 fresh | 'Claude Gemini GPT Grok DeepSeek update': 8 found, 8 fresh | watchlist: 8 found, 8 fresh"
+ }
 }

@@ -1113,7 +1113,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 26,
+  "Z.ai": 27,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1298,21 +1298,11 @@
   "drafts": 17,
   "majors": 25,
   "quotes": 44,
-  "chats": 6
+  "chats": 7
  },
- "cool": {
-  "gemini-3.5-flash|0": "2026-11-29T08:05:00+00:00"
- },
- "tg_offset": 694012133,
+ "cool": {},
+ "tg_offset": 694012134,
  "chat": [
-  {
-   "role": "user",
-   "text": "Automatic review: use get_recent_news for the last 6 hours and recommend the 3 best items to post on my account. Do not draft yet."
-  },
-  {
-   "role": "model",
-   "text": "No news came through in the last 6 hours, so here are the top 3 verified items from the last 24 hours:\n\n1. **Google DeepMind: Quantum Algorithm Agents**\n   \u2022 **Why it lands:** Shows real scientific impact (290x speedup on arcsin, 11.8x lower fusion sim cost) using Gemini 4 and Lean theorem prover.\n   \u2022 **Angle:** Agent swarms aren't just writing CRUD apps; they're solving core quantum computing routines.\n\n2. **OpenAI x Cisco: Shirudo Security**\n   \u2022 **Why it lands:** Concrete open-source Linux security runtime using eBPF, shielded Java4Shell via Codex.\n   \u2022 **Angle:** Focus on AI moving directly into real-time OS defense without system restarts.\n\n3. **Ai2: RoboTrack Robotic Perception**\n   \u2022 **Why it lands:** Exposes the benchmark vs. real-world performance gap in robotic manipulation.\n   \u2022 **Angle:** Highlighting synthetic data scaling (15M tracks) for complex physical robot tasks.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Write a 1-sentence micro-narrative where a single line of code saves a space station.\"*\n\u2022 **Compare:** Claude 3.5 Sonnet vs. GPT-4o\n\u2022 **Post format:** Side-by-side screenshots with a punchy caption on creative brevity.\n\nReply 'draft 1/2/3' to continue."
-  },
   {
    "role": "user",
    "text": "Automatic review: use get_recent_news for the last 6 hours and recommend the 3 best items to post on my account. Do not draft yet."
@@ -1352,6 +1342,14 @@
   {
    "role": "model",
    "text": "Hey! How can I help you today? Looking for latest news to post, a model showdown idea, or something else?"
+  },
+  {
+   "role": "user",
+   "text": "Menu"
+  },
+  {
+   "role": "model",
+   "text": "Here is what I can do for you:\n\n**Content & Drafting**\n\u2022 **News Picks & Recommendations** \u2014 Top verified AI news + Model Showdown ideas.\n\u2022 **Draft Posts / Threads** \u2014 Turn confirmed news items or links into X posts.\n\u2022 **Repo Roundups** \u2014 Generate a curated GitHub repo list on any theme (`draft_repo_roundup`).\n\u2022 **Deep-Dive Articles** \u2014 Draft a long-form article on a topic (`draft_article`).\n\u2022 **Quote-Tweet Ideas** \u2014 Get 4 framing options for any post text (`quote_options`).\n\n**Account & Bot Settings**\n\u2022 **View Settings & Sources** \u2014 Check active feeds, watchlist, and preferences (`list_settings`).\n\u2022 **Manage Feeds** \u2014 Add/remove RSS feeds, news blogs, or subreddits.\n\u2022 **Manage Watchlist** \u2014 Track specific X handles for trends.\n\u2022 **Style Learning** \u2014 Learn or update writing patterns from X accounts.\n\u2022 **Schedule & Timing** \u2014 Adjust daily post limits, digest hours, or timezone settings.\n\nWhat would you like to do?"
   }
  ],
  "last_digest": "2026-11-29T06:39:08.352831+00:00",
@@ -1359,7 +1357,7 @@
  "credits": {
   "month": "2026-11",
   "used": [
-   432
+   439
   ],
   "alerted": []
  },
@@ -1606,7 +1604,7 @@
  "style_refresh": {
   "Octoberry": "2026-11-22T10:17:32.970403+00:00"
  },
- "last_cmp": "2026-11-28",
+ "last_cmp": "2026-11-29",
  "cmp_used": [
   "Create a single self-contained HTML file (no external dependencies, standard HTML5 Canvas) that simulates an interactive",
   "Generate a single-file playable 3D HTML game using Three.js via CDN. Theme: Synthwave Cyberpunk Endless Runner. Requirem",
@@ -1631,7 +1629,11 @@
   "Create a single self-contained HTML file using pure HTML5 Canvas (no external JS libraries) that renders a procedural Au",
   "Write a single self-contained HTML file (pure HTML5 Canvas, no external libraries) that simulates a squishy 2D soft-body",
   "Create a single self-contained HTML file using Three.js (via CDN) and Tailwind CSS that renders an interactive 3D Mass S",
-  "Write a single self-contained HTML file containing a fully playable 2D space navigation game called 'Orbital Escape' usi"
+  "Write a single self-contained HTML file containing a fully playable 2D space navigation game called 'Orbital Escape' usi",
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders a dynamic 3D Tornado and Weather Supercel",
+  "Design a responsive, ultra-sleek UI/UX landing page for 'RoboTrack'\u2014a next-gen robotic point tracking and AI vision plat",
+  "Write a single self-contained HTML file (standard HTML5 Canvas, zero external dependencies) containing a playable 2D arc",
+  "Create a single self-contained HTML file featuring an interactive Multi-Agent Swarm Intelligence & Topology Visualizer u"
  ],
  "month_log": [
   {

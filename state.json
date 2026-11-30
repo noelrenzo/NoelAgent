@@ -1113,7 +1113,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 29,
+  "Z.ai": 30,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1412,8 +1412,8 @@
  "cfg": {},
  "cmds_v": 5,
  "daily": {
-  "day": "2026-11-29",
-  "n": 3,
+  "day": "2026-11-30",
+  "n": 0,
   "min_done": false
  },
  "last_release_watch": "2026-11-29",

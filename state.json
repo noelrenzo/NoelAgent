@@ -341,7 +341,11 @@
   "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
   "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
   "https://huggingface.co/blog/training-swarms",
-  "https://huggingface.co/blog/video-trainium3"
+  "https://huggingface.co/blog/video-trainium3",
+  "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+  "https://huggingface.co/blog/nvidia/autofa",
+  "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+  "https://mistral.ai/news/mistral-multimodal-embed/"
  ],
  "init": [
   "OpenAI",
@@ -355,7 +359,74 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [],
+ "buffer": [
+  {
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "text": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion Back to Articles Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion Enterprise Article Published November 30, 2026 Upvote 6 Ahmed Nassar asnassar Follow ibm-granite Peter Staar PeterWJStaar Follow ibm-granite Madison Lee kristunlee Follow ibm-granite Documents are more than text. Tables, formulas, code, lists, pictures and the order you read them in all carry meaning, and most conversion tools lose some of it on the way. Today the Docling team at IBM is releasing Granite Docling V2 : two compact, open models that turn any page into a complete, structured document in a single step, with every element in its place. Granite Docling V2 is the next step after SmolDocling and Granite Docling 258M . It keeps what made them useful, one small model that reads the whole page, and takes accuracy much further; the new 500M model is also faster than Granite Docling 258M. Granite Docling V2 2B : our most accurate model, with the highest accuracy across ten benchmarks and the best page layout. It reads dense pages, small print, complex tables and formulas, and handles a wide range of documents, from scientific papers and financial reports to forms, newspapers and slides. Granite Docling V2 500M : close behind in accuracy at 18.49 pages per second on a single GPU. It looks more closely only at pages that need it, such as dense pages and small print, so it stays fast on everything else. Built for converting large document collections. Granite Docling V2 sets the accuracy\u2013speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed. Granite Docling V2 sets the accuracy\u2013speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed. Both models speak DocLang , an open format for documents developed by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data. Every heading, paragraph, table, formula and picture keeps its type, its place on the page and its position in the reading order, so nothing is flattened into plain text. One output converts easily into Markdown, HTML or JSON with Docling, ready for search, RAG and agents. Need only part of a page? Just ask for the tables, the formulas or the text. Need even more speed? Granite Docling V2 2B Flash and 500M Flash deliver the same accuracy, faster, in Docling for IBM watsonx and Docling for IBM watsonx Software. Both models are open under the Apache 2.0 license and run with Hugging Face Transformers , vLLM for fast serving, MLX-VLM on Apple silicon, and Docling . Get started: try them in the Granite Docling V2 Playground , see how they compare in the Docling Benchmark Explorer , and read the technical report to learn how they were built. More at docling.ai . Models mentioned in this article 3 Spaces mentioned in this article 1 More from this author Granite Embedding Vision R2: Fast, Flexible Visual Document Search 5 November 30, 2026 LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B 38 November 12, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 6 Models mentioned in this article 3 Spaces mentioned in this article 1",
+   "facts": [
+    "IBM released Granite Docling V2, consisting of two compact vision-language models: 2B and 500M.",
+    "The models convert any page into a complete, structured document in a single step.",
+    "Granite Docling V2 2B offers high accuracy across ten benchmarks and great page layout handling.",
+    "Granite Docling V2 500M processes at 18.49 pages per second on a single GPU.",
+    "The models use DocLang, an open format for documents developed by IBM, NVIDIA, Red Hat, ABBYY, and HumanSignal.",
+    "Outputs can be converted into Markdown, HTML, or JSON using Docling.",
+    "Both models are open under the Apache 2.0 license."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "granite-docling-v2",
+   "t": "2026-11-30T15:48:34.741185+00:00"
+  },
+  {
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "url": "https://huggingface.co/blog/nvidia/autofa",
+   "text": "AutoFA: Towards Targeted AI Improvement Back to Articles AutoFA: Towards Targeted AI Improvement Enterprise + Article Published November 30, 2026 Upvote 3 Andrea Santilli andsantilli Follow nvidia Meriem Boubdir meribou Follow nvidia Alexey Gronskiy agronskiy-nvidia Follow nvidia Martina G. Vilas mgonzalezvil Follow nvidia Ferenc Galko fgalko Follow nvidia Jakub S\u0142owikowski kslowik Follow nvidia Alice Gatti aligatti Follow nvidia Michal Zawalski mzawalski Follow nvidia Dongyang Fan dyfan Follow nvidia Seph Mard sephmard1 Follow nvidia Pablo Ribalta pribalta Follow nvidia Besmira Nushi bnushi Follow nvidia A score tells you that a model failed, not why An evaluation score tells us how often a model fails, but not how or why . A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself. Failure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight. In this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis , designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail. What is a failure mode? A failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent. Example 1: answering what the benchmark \"usually wants\" What happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line , and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem. Figure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning. The failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks : e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer. Its impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro. What can be improved? The model \u201csees\u201d fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"none\" or \"cannot tell\". Data whose answers include \"none\", \"cannot tell\" teaching the model how to abstain can target the habit more directly. More chart data of the usual kind would not. Example 2: inventing a rule the task never stated What happened? DeepSWE gives coding agents feature requests in real repositories. Here, GLM-5.3 is instructed to let a scripting language change one character of a string. Reading s[-1] returns the last character. However, the agent makes an assumption that negative positions are forbidden for assignment/writing, copying this rule from arrays (Step 1). Based on this assumption, it then deletes its own test (Step 3), and fails the hidden test on exactly that test case. Figure 2. DeepSWE v1.1, GLM-5.3. Quotes are from the agent's reasoning. The failure mode. When the specification is not present, the agent fills the gap with a stricter rule of its own, often borrowed from nearby code or knowledge, and defends it against contrary evidence, even its own tests. Its impact. It is the first or second most common cause of failure on DeepSWE for GLM-5.3 (9 of 35 failures), Kimi K3 (10 of 47) and Qwen 3.8 (10 of 48). Kimi K3 invented exactly the same rule on the same task. What can be improved? The agent had the right answer twice, in the read behavior and in its own test, and talked itself out of it. Training tasks with deliberate specification gaps, whose hidden tests reward consistency with existing code. Deleting a failing test should also require a justification and earn little or no RL reward. What makes a good failure mode definition? It explains a meaningful share of failures. Answer convention biases explain 21% of CharXiv failures. Its definition is unambiguous. Reviewers agree when it happened, and it does not overlap other modes. It suggests ideas on what to do next, as both examples show. Next, we describe how we evaluate and estimate through these axes. But first, let\u2019s understand how AutoFA works. How AutoFA works AutoFA analyzes evaluation runs through two complementary lenses. Top-down taxonomy classification covers already known failure modes. An agentic judge gives each failed attempt one primary cause from a fixed taxonomy and names who is at fault: the model, the harness, or the task and its grader. Each classification is grounded in evidence: the judge cites supporting trace events and grader outputs, abstains when the evidence is insufficient, and flags failures that fall outside the existing taxonomy. A second review pass validates each classification and can confirm, revise, or withdraw it. We adopted the taxonomy and definitions introduced in Scale AI's Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures as a starting point and and progressively expanded the taxonomy with new failure modes uncovered through iterative bottom-up analysis across models and benchmarks, as we illustrate later in this post. Bottom-up failure discovery finds the unknown unknowns i.e., failure modes the taxonomy does not name yet, often specific to one model or benchmark. It operates through an auto research loop in which a coding agent analyzes traces, hypothesizes recurring failure mechanisms, and implements them as reusable Python detectors, often leveraging an LLM-based classifier. Detectors are evaluated (see evaluation below), and hypotheses are iteratively refined based on the results. Only detectors that reliably identify the intended failure mode and explain a meaningful share of observed failures are included in the final report. Figure 3. How AutoFA analyzes evaluation runs. The two lenses produce complementary results. The taxonomy gives every failure exactly one label, traced back to the earliest error the model never recovers from, so the shares add up to 100% and compare directly across models and benchmarks. Bottom-up discovery, by contrast, produces reusable failure detectors that operate on both successful and failed attempts and are evaluated along three dimensions: coverage, precision, and adherence (whether flagged attempts actually exhibit the hypothesized failure mechanism). Because detectors are implemented as executable code, the same checks can be rerun on subsequent model checkpoints, enabling systematic tracking of failure modes over time. The two lenses check each other We first ran Scale AI's taxonomy on four visual benchmarks: BabyVision, which tests visual reasoning, and three chart benchmarks, ChartMuseum, CharXiv and ChartQA Pro. It gives a consistent map: perception observation issues come first, with 55% of failures on average starting from a misread image (Figure 4). It also identifies potential issues with the benchmarks and graders: 8% are task or grader defects. Figure 4. Primary cause of failure according to Scale AI's taxonomy, by benchmark. Scale AI's taxonomy is intentionally broad, enabling consistent comparisons across models and benchmarks. On BabyVision, a single category, Observation failure, accounts for 89% of failures. While this tells us that the model misinterprets visual information, it reveals little about the underlying mechanisms or how to address them. Bottom-up discovery provides a more fine-grained, actionable view by analyzing traces, identifying recurring failure mechanisms, and operationalizing them as testable detectors. On BabyVision, it uncovered several distinct perceptual failure modes: hallucinating spatial layouts or structures absent from the image (e.g., invented_grid_structure ), misestimating quantities and dimensions (e.g., overestimates_cube_stack_heights ), and hallucinating objects or their attributes. This type of bottom-up discovery also identified the failure mode described in Example 1, the model over relying on an assum",
+   "facts": [
+    "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models.",
+    "AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail.",
+    "The toolkit combines top-down taxonomy classification with bottom-up failure discovery.",
+    "Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors.",
+    "Examples of failure modes include models assuming benchmark answer conventions and agents inventing rules not stated in tasks.",
+    "AutoFA was tested on visual benchmarks like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "autofa",
+   "t": "2026-11-30T15:48:35.955221+00:00"
+  },
+  {
+   "title": "Edge AI in wonderland",
+   "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+   "text": "Edge AI in wonderland Back to Articles Edge AI in wonderland Enterprise Article Published November 30, 2026 Upvote 8 +2 Gian Marco Iodice gimmy87 Follow Arm If you know me, you probably already know how passionate I am about edge AI (and, of course, tinyML!). And if you ask me why, the answer is simple: Edge AI means carrying intelligence with me wherever I go. Imagine sitting at an airport, on a plane, on a train, or traveling somewhere where connectivity is unreliable, slow, or simply non-existent. Your device doesn\u2019t suddenly become useless. It still carries intelligence with it, ready to help whenever you need it. And that, for me, is what makes edge AI so exciting. At Arm Create in Shenzhen, I had the pleasure of exploring exactly this topic, showcasing the remarkable progress of edge AI and highlighting how the Arm AI Portal makes pre-optimized AI models more accessible for Arm-based devices. And what better way to demonstrate it than by starting my talk in Mandarin with my own voice? Thanks to the Qwen3-TTS 0.6B Base text-to-speech (TTS) model running directly on a vivo X300 Android phone, I could do exactly that. Pretty cool, isn\u2019t it? TTS models have come a long way in recent years. They are becoming smaller, faster, and increasingly capable of generating remarkably natural, human-like speech across multiple languages. For example, take the Qwen3-TTS 0.6B Base TTS model. This model can generate speech using your own voice in 10 different languages, including English, Chinese, Japanese, and Italian. Original Voice Qwen3-TTS Generated Voice But what if you want an out-of-the-box experience with control over intonation and expressiveness based on context? That's where Qwen3-TTS 0.6B Custom Voice comes in. From tone and rhythm to emotional expression, you can choose the voice and speaking style that best suit your application. And Qwen3-TTS is just one example of the incredibly expressive TTS models emerging from the open-source community. Another TTS model that recently caught my attention is Phonon-31M from Gradium. This remarkably compact 31-million-parameter model can generate impressively natural-sounding speech. Phonon-31M-en Generated Voice Of course, natural-sounding speech is only part of the story. What makes these models particularly exciting is that they can run in real time, entirely on-device, on Arm CPUs, as shown in the following table: Qwen3-TTS 0.6B Custom Voice demonstrates just how far on-device speech synthesis has come, generating expressive speech in real time on premium smartphones like the Samsung Galaxy S26, with a latency of around 240 ms using just a single Arm CPU core with Arm Scalable Matrix Extension 2 (SME2) acceleration. But if you want to bring TTS to an even wider range of devices, Phonon-31M is a great alternative. With just 31 million parameters, this incredibly compact, single-language model brings natural speech synthesis to even more resource-constrained devices. For example, on a Raspberry Pi 5, it achieves a latency of approximately 128 ms using a single Arm CPU core, generating speech 2.5\u00d7 faster than real time. Think about that for a moment. Here, we are talking about generating expressive, human-like speech on devices that fit in your pocket. And this brings me to something I believe AI is getting closer to becoming: a truly pervasive technology . A pervasive technology A pervasive technology becomes so deeply integrated into our everyday lives that we barely notice it. It does not mean that it is any less important. It means that it becomes such a natural part of what we do that using it feels completely ordinary. In many ways, I believe AI could eventually become like one of my favorite technologies of all time: the pen. A pen is an incredibly versatile tool. We use it to take notes, sketch ideas, solve problems, express our creativity, and communicate with others. We simply pick it up and use it, without giving it a second thought or asking ourselves, \"Do I have an internet connection?\" And to me, that is what makes a technology truly pervasive: when it becomes so useful and naturally integrated into our lives that we stop thinking about the technology itself , or the conditions required for it to work. Cloud AI is greatly helping bring intelligence to a wide range of applications, making it accessible to people of all ages and backgrounds in their everyday lives. However, what happens when we don't have an internet connection? Since many of these AI experiences rely on the cloud, the intelligence may become unavailable when connectivity is lost. And this is where edge AI comes in. By running AI models directly on our devices, we can keep benefiting from intelligent capabilities even without an internet connection. But what does it mean to build an edge AI application today? An edge AI application does not necessarily rely on a single model capable of doing everything. Actually, many of today's most exciting edge AI applications combine multiple specialized models, each bringing its own capabilities to create entirely new experiences. And speaking of new experiences, over the past year, I've been exploring the latest AI models emerging from the open-source community and have become increasingly impressed by the possibilities. It really feels like a wonderland of AI capabilities. As someone who loves traveling and learning new languages, one possibility particularly caught my attention: could we build an accurate, real-time translation experience with natural and expressive speech without internet connectivity? Here, I'm not talking about a basic translation app that simply translates word for word and reads the result aloud in a robotic voice. I'm talking about something far more natural, where you don\u2019t even need to specify which language you're speaking. And I'm incredibly excited that this is no longer just a vision. It's a reality. Thanks to the incredible progress of open-source AI and the performance and widespread availability of Arm CPUs, developers can now build these experiences and deploy them across a wide range of devices, bringing natural, real-time translation to almost all electronic devices. But don't just take my word for it. Watch the video below and judge for yourself. On-Device Live Translation On-device live translation As illustrated in the following animated diagram, our live translation application consists of four main pipeline stages, each powered by a specialized AI model: The Voice Activity Detection (VAD) stage, powered by Silero VAD , detects when someone starts and stops speaking. This stage is essential because it ensures the subsequent stages process only relevant speech segments, avoiding unnecessary computation during silence. Furthermore, the VAD stage also enables a hands-free experience by automatically detecting speech without requiring users to press a button to start or stop recording. Following the VAD stage, the Speech-to-Text (STT) stage, powered by Parakeet TDT 0.6B , converts spoken language into written text and supports 25 European languages. The model also automatically detects the spoken language, eliminating the need for users to select their input language manually. With the spoken words now converted into text, the next step is to translate them with the language model , powered by Hy-MT2 1.8B . This language model translates the transcribed text into the target language, preserving its meaning and context rather than simply translating word for word. When I first tried the Hy-MT2 1.8B model from the Tencent team, I couldn't believe a model capable of accurately translating to and from 33 languages could fit into just 600 MB of memory. A model like this can truly run everywhere. The secret behind this incredibly compact model is the 2-bit quantization . If you are unfamiliar with quantization, the idea is simple. Instead of representing each model weight using 32 bits required for floating-point acceleration, we use fewer bits to reduce the model's size and memory requirements. With 2-bit quantization, each weight requires just 2 bits instead of 32 \u2014 a 16\u00d7 reduction in raw weight storage! And the remarkable part? The Tencent team managed to use this extreme quantization technique while preserving much of the model's translation accuracy. With the translation complete, all that's left is to turn the text back into speech with the TTS stage, powered by either the Qwen3-TTS or Phonon-31M model. This use case builds on the strengths of several established open-source AI frameworks, including LiteRT , ExecuTorch , MNN , llama.cpp , and many others. By bringing together the best of these frameworks and leveraging Arm KleidiAI integrations for seamless CPU acceleration, we can deliver high-performance AI models out of the box on Arm. What makes this even more exciting is that we can reuse and combine the same AI capabilities in different ways to create entirely new experiences. For example, we reused most of the models from our l",
+   "facts": [
+    "Arm showcased edge AI capabilities running locally on Arm-based devices like smartphones and Raspberry Pi 5.",
+    "Qwen3-TTS 0.6B Base and Custom Voice models generate natural speech in multiple languages entirely on-device.",
+    "Phonon-31M is an extremely compact 31-million-parameter TTS model by Gradium that achieves low latency on resource-constrained devices.",
+    "The on-device live translation pipeline combines Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis.",
+    "Hy-MT2 1.8B utilizes 2-bit quantization to achieve a size of about 600 MB while supporting 33 languages."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "edge-ai-tts-models",
+   "t": "2026-11-30T15:48:37.123089+00:00"
+  },
+  {
+   "title": "Introducing Mistral Multimodal Embed",
+   "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+   "text": "Mistral Multimodal Embed, aka Clipstral | Mistral Skip to content Research Introducing Mistral Multimodal Embed November 30, 2026 By Mistral Back to Blog 6 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral Multimodal Embed, aka Clipstral, is a powerful 1.2B-parameter open-weight multimodal model that unifies images, videos, and multilingual text into a shared embedding space, outperforming larger models in zero-shot image and video retrieval and classification. It handles native-resolution inputs and arbitrarily long text in multiple languages, while optimizing for accuracy, latency, and efficiency, with weights and code available on Hugging Face. Ideal for search, classification, and dataset curation, it offers fast inference and flexible deployment for real-world applications. Today, we're releasing Mistral Multimodal Embed, aka Clipstral, an open-weight model that embeds images, videos and multilingual text into one shared embedding space. At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval. Clipstral processes images and video clips at their native resolution and aspect ratio, as well as multilingual text of any length. It pushes the Pareto frontier of accuracy versus model size and latency. The weights and the inference code are available on Hugging Face under the Apache 2.0 licence, together with the technical report . Multimodal embeddings Embedding images, videos and text in a shared space makes large media collections searchable. A search query can be an image or video similar to the desired items, or a sentence. Search, classification and deduplication all reduce to a fast nearest-neighbour lookup in the shared embedding space. Real-world collections are messy, and Clipstral handles with high precision. Images and videos come in a wide range of resolutions, and their descriptions can be a single word or a paragraph, in any language. Existing open encoders have partial support for this: some lose accuracy at high resolution, most cap text at 32\u201377 tokens and support only English, and many do not handle video at all. Clipstral is built to handle it all in one compact model. Multimodal embedding capabilities Download CSV Download PNG Download SVG Model Clipstral 1.24B PE-Core L 0.67B \u00b7 G 2.42B MetaCLIP 2 H 1.86B \u00b7 bigG 3.63B SigLIP2 So400m 1.14B \u00b7 g 1.87B TIPSv2 L 0.49B \u00b7 g 1.53B VideoPrism LvT-L 0.58B EmbeddingGemma 2 0.44B C-RADIOv4 So400m 1.15B \u00b7 H 1.37B Qwen3-VL-Embedding 2.13B \u00b7 8.14B Images, low- to high-res. Videos, low- to high-res. Arbitrary-length text Native multilingual Small (\u22641B params), scalable Low-res only Low-res only Low-res only Low-res only Retrieval only Retrieval only Retrieval only 1\u20135 / 5 Benchmark results We compare Clipstral with 14 open-weight encoders under a unified protocol: 37 benchmarks covering image retrieval, image classification, video retrieval and video classification, each model evaluated at its best input resolution and transform. Clipstral has 1.24B parameters: a 409M vision transformer, a 50M spatio-temporal encoder for video and a 783M text encoder. No smaller open model scores higher on both image and video retrieval and classification. Among larger models, only Qwen3-VL-Embedding (8B in retrieval, 2B and 8B in video classification) and PE-Core-G (image classification) score higher. The plot below compares Clipstral to the four other best-performing models with up to 4B parameters on image and video retrieval and classification. Image Retrieval Image classification Video Retrieval Video classification Image retrieval Best models with up to 4B parameters \u00b7 mean R@1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Image classification Best models up to 4B parameters \u00b7 mean top-1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Video retrieval Best models up to 4B parameters \u00b7 mean R@1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Video classification Best models up to 4B parameters \u00b7 mean top-1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. How to read the plots. Retrieval scores are recall@1 (R@1): how often the first result is the right one, averaged over both search directions (text to image or video, and back). Classification scores are top-1 accuracy: the percentage of images or videos whose predicted class is correct,. Each score averages several benchmarks. Below, we plot the performance of all 14 open-weight models versus their number of parameters. Clipstral pushes the Pareto frontier on both image and video retrieval and classification. Image retrieval Image classification Video retrieval Video classification Image retrieval: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Image classification: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Video retrieval: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Video classification: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Built for real collections Long context Real descriptions are often long: product sheets, incident reports, paragraph-long scene descriptions. In most retrieval models, the text encoder truncates at 32\u201377 tokens. Clipstral has no fixed limit, and its training captions run longer than most embedding models. Across the long-context retrieval suite, it has the highest recall among models up to 4B parameters. Long-context retrieval Mean R@1 over DOCCI, ActivityNet, PVD and DiDeMo (%) \u00b7 higher is better \u2191 Download PNG Download SVG Clipstral and selected models up to 4B parameters; R@1 averaged over both directions at each model's best resolution and transform. Multilingual retrieval The text encoder is also multilingual. On the XM3600 benchmark, with captions in 36 languages, Clipstral reaches 59.7 R@1 over all languages, ahead of every model with up to 4B parameters. Its retrieval score in the 35 non-English languages is on par with English (59.7 vs 57.8). Several English-focused baselines drop below 15 R@1 in the other languages. All 36 languages Other 35 languages English All 36 languages XM3600 image\u2013text retrieval \u00b7 R@1 (%), mean of both directions \u00b7 higher is better \u2191 Download PNG Download SVG Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions. Other 35 languages XM3600 image\u2013text retrieval \u00b7 R@1 (%), mean of both directions \u00b7 higher is better \u2191 Download PNG Download SVG Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions. English XM3600 image\u2013text retrieval \u00b7 R@1 (%), mean of both directions \u00b7 higher is better \u2191 Download PNG Download SVG Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions. Any resolution Clipstral's vision transformer reads each image at its native size and aspect ratio. Its performance remains consistent across resolutions, from 224 to 1036 pixels. It leads image and video retrieval at every resolution we test, while several baselines lose accuracy",
+   "facts": [
+    "Mistral Multimodal Embed, also known as Clipstral, is a 1.2B-parameter open-weight multimodal model.",
+    "It unifies images, videos, and multilingual text into a shared embedding space.",
+    "It processes images and video clips at their native resolution and aspect ratio.",
+    "The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder.",
+    "It supports arbitrarily long text without fixed token limits like standard 32-77 token caps.",
+    "Weights and inference code are available on Hugging Face under the Apache 2.0 license.",
+    "It achieves strong zero-shot performance across 37 benchmarks covering image and video retrieval and classification.",
+    "It reaches 59.7 R@1 on the XM3600 benchmark spanning captions in 36 languages."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "mistral multimodal embed",
+   "t": "2026-11-30T15:48:38.524670+00:00"
+  }
+ ],
  "week_log": [
   {
    "t": "2026-11-22T20:26:56.976116+00:00",
@@ -1101,6 +1172,64 @@
     "The project code is available in the dacorvo/video-generation GitHub repository.",
     "The optimization process required splitting the transformer model and addressing memory allocation issues."
    ]
+  },
+  {
+   "t": "2026-11-30T15:48:34.741185+00:00",
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "category": "Models & benchmarks",
+   "facts": [
+    "IBM released Granite Docling V2, consisting of two compact vision-language models: 2B and 500M.",
+    "The models convert any page into a complete, structured document in a single step.",
+    "Granite Docling V2 2B offers high accuracy across ten benchmarks and great page layout handling.",
+    "Granite Docling V2 500M processes at 18.49 pages per second on a single GPU.",
+    "The models use DocLang, an open format for documents developed by IBM, NVIDIA, Red Hat, ABBYY, and HumanSignal.",
+    "Outputs can be converted into Markdown, HTML, or JSON using Docling.",
+    "Both models are open under the Apache 2.0 license."
+   ]
+  },
+  {
+   "t": "2026-11-30T15:48:35.955221+00:00",
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "url": "https://huggingface.co/blog/nvidia/autofa",
+   "category": "Models & benchmarks",
+   "facts": [
+    "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models.",
+    "AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail.",
+    "The toolkit combines top-down taxonomy classification with bottom-up failure discovery.",
+    "Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors.",
+    "Examples of failure modes include models assuming benchmark answer conventions and agents inventing rules not stated in tasks.",
+    "AutoFA was tested on visual benchmarks like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro."
+   ]
+  },
+  {
+   "t": "2026-11-30T15:48:37.123089+00:00",
+   "title": "Edge AI in wonderland",
+   "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Arm showcased edge AI capabilities running locally on Arm-based devices like smartphones and Raspberry Pi 5.",
+    "Qwen3-TTS 0.6B Base and Custom Voice models generate natural speech in multiple languages entirely on-device.",
+    "Phonon-31M is an extremely compact 31-million-parameter TTS model by Gradium that achieves low latency on resource-constrained devices.",
+    "The on-device live translation pipeline combines Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis.",
+    "Hy-MT2 1.8B utilizes 2-bit quantization to achieve a size of about 600 MB while supporting 33 languages."
+   ]
+  },
+  {
+   "t": "2026-11-30T15:48:38.524670+00:00",
+   "title": "Introducing Mistral Multimodal Embed",
+   "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral Multimodal Embed, also known as Clipstral, is a 1.2B-parameter open-weight multimodal model.",
+    "It unifies images, videos, and multilingual text into a shared embedding space.",
+    "It processes images and video clips at their native resolution and aspect ratio.",
+    "The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder.",
+    "It supports arbitrarily long text without fixed token limits like standard 32-77 token caps.",
+    "Weights and inference code are available on Hugging Face under the Apache 2.0 license.",
+    "It achieves strong zero-shot performance across 37 benchmarks covering image and video retrieval and classification.",
+    "It reaches 59.7 R@1 on the XM3600 benchmark spanning captions in 36 languages."
+   ]
   }
  ],
  "fail": {
@@ -1113,7 +1242,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 30,
+  "Z.ai": 31,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1300,7 +1429,14 @@
   "chats": 0
  },
  "cool": {
-  "gemini-3.5-flash|0": "2026-11-30T08:05:00+00:00"
+  "search|gemini-3.8-flash|0": "2026-11-30T16:05:33.596625+00:00",
+  "search|gemini-3.7-flash|0": "2026-11-30T16:05:33.668242+00:00",
+  "search|gemini-3.6-flash|0": "2026-11-30T16:05:33.782547+00:00",
+  "search|gemini-3.5-flash|0": "2026-11-30T16:05:33.857921+00:00",
+  "search|gemini-3-flash-preview|0": "2026-11-30T16:05:33.938850+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-01T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-01T08:05:00+00:00",
+  "gemini-3.7-flash|0": "2026-12-01T08:05:00+00:00"
  },
  "tg_offset": 694012134,
  "chat": [
@@ -1353,12 +1489,12 @@
    "text": "Here is what I can do for you:\n\n**Content & Drafting**\n\u2022 **News Picks & Recommendations** \u2014 Top verified AI news + Model Showdown ideas.\n\u2022 **Draft Posts / Threads** \u2014 Turn confirmed news items or links into X posts.\n\u2022 **Repo Roundups** \u2014 Generate a curated GitHub repo list on any theme (`draft_repo_roundup`).\n\u2022 **Deep-Dive Articles** \u2014 Draft a long-form article on a topic (`draft_article`).\n\u2022 **Quote-Tweet Ideas** \u2014 Get 4 framing options for any post text (`quote_options`).\n\n**Account & Bot Settings**\n\u2022 **View Settings & Sources** \u2014 Check active feeds, watchlist, and preferences (`list_settings`).\n\u2022 **Manage Feeds** \u2014 Add/remove RSS feeds, news blogs, or subreddits.\n\u2022 **Manage Watchlist** \u2014 Track specific X handles for trends.\n\u2022 **Style Learning** \u2014 Learn or update writing patterns from X accounts.\n\u2022 **Schedule & Timing** \u2014 Adjust daily post limits, digest hours, or timezone settings.\n\nWhat would you like to do?"
   }
  ],
- "last_digest": "2026-11-29T17:45:31.613710+00:00",
- "last_scan": "2026-11-29T17:45:31.613779+00:00",
+ "last_digest": "2026-11-30T15:48:49.318180+00:00",
+ "last_scan": "2026-11-30T15:50:58.961332+00:00",
  "credits": {
   "month": "2026-11",
   "used": [
-   482
+   532
   ],
   "alerted": []
  },
@@ -1401,7 +1537,9 @@
   "2126664379836051472",
   "2126747754898579601",
   "2126891549716090955",
-  "2126745597239582961"
+  "2126745597239582961",
+  "2127100350582648896",
+  "2127141042663076324"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1414,13 +1552,19 @@
  "daily": {
   "day": "2026-11-30",
   "n": 0,
-  "min_done": false
+  "min_done": false,
+  "sec_calls": 1,
+  "slots_done": [
+   7,
+   11,
+   14
+  ]
  },
- "last_release_watch": "2026-11-29",
- "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: 404 Client Error: Not Found for url: htt | new: 9 | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab",
- "last_rumor": "2026-11-29",
- "q_idx": 2,
- "last_web": "2026-11-29T17:50:19.425303+00:00",
+ "last_release_watch": "2026-11-30",
+ "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url",
+ "last_rumor": "2026-11-30",
+ "q_idx": 4,
+ "last_web": "2026-11-30T15:55:20.924618+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1608,7 +1752,19 @@
   "https://github.com/dwmkerr/hacker-laws",
   "https://pequalnp.com/pnp",
   "https://github.com/shifulegend/claude-ready",
-  "https://arxiv.org/abs/2611.27425"
+  "https://arxiv.org/abs/2611.27425",
+  "https://news.ycombinator.com/item?id=50697631",
+  "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+  "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+  "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+  "https://ailately.com/articles/chip-smuggling-route-to-china",
+  "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
+  "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4",
+  "https://github.com/QuixiAI/nvdriver",
+  "https://weights-as-code.pages.dev/",
+  "https://unya.github.io/xl1200-emu/",
+  "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
+  "https://github.com/oxydizer/rediwm"
  ],
  "styles": [
   {
@@ -1664,9 +1820,10 @@
   }
  ],
  "style_refresh": {
-  "Octoberry": "2026-11-29T17:57:24.768041+00:00"
+  "Octoberry": "2026-11-29T17:57:24.768041+00:00",
+  "e1genqq": "2026-11-24T16:04:39.122871+00:00"
  },
- "last_cmp": "2026-11-29",
+ "last_cmp": "2026-11-30",
  "cmp_used": [
   "Create a single self-contained HTML file (no external dependencies, standard HTML5 Canvas) that simulates an interactive",
   "Generate a single-file playable 3D HTML game using Three.js via CDN. Theme: Synthwave Cyberpunk Endless Runner. Requirem",
@@ -2261,33 +2418,57 @@
     "Performance was optimized using tensor parallelism (TP-4) and sequence parallelism (SP-8) across 32 NeuronCores.",
     "LTX-2.5 generates both video and sound simultaneously."
    ]
+  },
+  {
+   "t": "2026-11-30T15:48:34.741185+00:00",
+   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "category": "Models & benchmarks",
+   "facts": [
+    "IBM released Granite Docling V2, consisting of two compact vision-language models: 2B and 500M.",
+    "The models convert any page into a complete, structured document in a single step.",
+    "Granite Docling V2 2B offers high accuracy across ten benchmarks and great page layout handling.",
+    "Granite Docling V2 500M processes at 18.49 pages per second on a single GPU."
+   ]
+  },
+  {
+   "t": "2026-11-30T15:48:35.955221+00:00",
+   "title": "AutoFA: Towards Targeted AI Improvement",
+   "url": "https://huggingface.co/blog/nvidia/autofa",
+   "category": "Models & benchmarks",
+   "facts": [
+    "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models.",
+    "AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail.",
+    "The toolkit combines top-down taxonomy classification with bottom-up failure discovery.",
+    "Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors."
+   ]
+  },
+  {
+   "t": "2026-11-30T15:48:37.123089+00:00",
+   "title": "Edge AI in wonderland",
+   "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Arm showcased edge AI capabilities running locally on Arm-based devices like smartphones and Raspberry Pi 5.",
+    "Qwen3-TTS 0.6B Base and Custom Voice models generate natural speech in multiple languages entirely on-device.",
+    "Phonon-31M is an extremely compact 31-million-parameter TTS model by Gradium that achieves low latency on resource-constrained devices.",
+    "The on-device live translation pipeline combines Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis."
+   ]
+  },
+  {
+   "t": "2026-11-30T15:48:38.524670+00:00",
+   "title": "Introducing Mistral Multimodal Embed",
+   "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral Multimodal Embed, also known as Clipstral, is a 1.2B-parameter open-weight multimodal model.",
+    "It unifies images, videos, and multilingual text into a shared embedding space.",
+    "It processes images and video clips at their native resolution and aspect ratio.",
+    "The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "deepseek-v4-flash-vision-exp",
-   "t": "2026-11-23T01:01:26.758831+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260821"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4-pro",
-   "t": "2026-11-23T01:01:27.905009+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260813"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4",
-   "t": "2026-11-23T01:01:40.963024+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260424"
-   ],
-   "bundled": false
-  },
   {
    "topic": "deepseek-r1",
    "t": "2026-11-23T08:48:11.646777+00:00",
@@ -2503,6 +2684,30 @@
     "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin"
    ],
    "bundled": true
+  },
+  {
+   "topic": "granite-docling-v2",
+   "t": "2026-11-30T15:48:34.741185+00:00",
+   "urls": [
+    "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "edge-ai-tts-models",
+   "t": "2026-11-30T15:48:37.123089+00:00",
+   "urls": [
+    "https://huggingface.co/blog/Arm/edge-ai-in-wonderland"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "mistral multimodal embed",
+   "t": "2026-11-30T15:48:38.524670+00:00",
+   "urls": [
+    "https://mistral.ai/news/mistral-multimodal-embed/"
+   ],
+   "bundled": false
   }
  ],
  "gem_fail": 0,
@@ -2510,7 +2715,8 @@
  "last_bundle": "2026-11-29",
  "job_err": {
   "top picks": "2026-11-23",
-  "comparison ideas": "2026-11-24"
+  "comparison ideas": "2026-11-30",
+  "free deals": "2026-11-30"
  },
  "avail": {
   "t": "2026-11-29T23:21:50.002573+00:00",
@@ -2608,7 +2814,132 @@
   "https://www.cisa.gov/news-events/alerts/2026/11/20/cisa-adds-four-known-exploited-vulnerabilities-catalog",
   "https://www.cisa.gov/news-events/alerts/2026/11/18/cisa-adds-four-known-exploited-vulnerabilities-catalog",
   "https://www.cisa.gov/news-events/alerts/2026/11/17/cisa-adds-one-known-exploited-vulnerability-catalog",
-  "https://www.cisa.gov/news-events/alerts/2026/11/13/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/11/13/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+  "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
+  "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
+  "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
+  "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/"
  ],
- "sec_init": true
+ "sec_init": true,
+ "sec_sent": [],
+ "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 1 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist: 8 found, 8 fresh",
+ "repo_pool": [
+  {
+   "name": "alesha-pro/llm.asm",
+   "url": "https://github.com/alesha-pro/llm.asm",
+   "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.",
+   "stars": 4033,
+   "t": "2026-11-30T15:55:23.775210+00:00"
+  },
+  {
+   "name": "mays69426/oobabooga-webui",
+   "url": "https://github.com/mays69426/oobabooga-webui",
+   "desc": "Oobabooga \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.4.4).",
+   "stars": 620,
+   "t": "2026-11-30T15:55:23.775225+00:00"
+  },
+  {
+   "name": "closure5573/facefusion-fp8",
+   "url": "https://github.com/closure5573/facefusion-fp8",
+   "desc": "FaceFusion \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.1.8).",
+   "stars": 400,
+   "t": "2026-11-30T15:55:23.775235+00:00"
+  },
+  {
+   "name": "lrahimi24/applio-fp8",
+   "url": "https://github.com/lrahimi24/applio-fp8",
+   "desc": "Applio \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v2.1.6).",
+   "stars": 394,
+   "t": "2026-11-30T15:55:23.775244+00:00"
+  },
+  {
+   "name": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+   "desc": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
+   "stars": 334,
+   "t": "2026-11-30T15:55:23.775253+00:00"
+  },
+  {
+   "name": "lacquerflaky83/swarmui-cuda",
+   "url": "https://github.com/lacquerflaky83/swarmui-cuda",
+   "desc": "SwarmUI \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.6.1).",
+   "stars": 330,
+   "t": "2026-11-30T15:55:23.775274+00:00"
+  },
+  {
+   "name": "thebodytheory01-commits/final-round-ai-desktop",
+   "url": "https://github.com/thebodytheory01-commits/final-round-ai-desktop",
+   "desc": "Final Round AI Desktop: Real-Time Interview Coaching, Speech Transcription, and Response Suggestions",
+   "stars": 212,
+   "t": "2026-11-30T15:55:23.775282+00:00"
+  },
+  {
+   "name": "abhinavsaini1/grand-tour-codebase-walkthrough",
+   "url": "https://github.com/abhinavsaini1/grand-tour-codebase-walkthrough",
+   "desc": "Grand Tour: Interactive Codebase Architecture Walkthrough and Verification Quiz",
+   "stars": 212,
+   "t": "2026-11-30T15:55:23.775290+00:00"
+  },
+  {
+   "name": "lifan-builds/poe2brain",
+   "url": "https://github.com/lifan-builds/poe2brain",
+   "desc": "Agent-native Path of Exile 2 (0.5.5) intelligence engine & live web workbench: headless LuaJIT PoB2 dewatering, 353 sleeper builds, Trade2 upgrades, crafting EV",
+   "stars": 139,
+   "t": "2026-11-30T15:55:23.775297+00:00"
+  },
+  {
+   "name": "andrewngcanton-gif/MCP-SuperAssistant-G",
+   "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G",
+   "desc": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP \u2014 read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP S",
+   "stars": 118,
+   "t": "2026-11-30T15:55:23.775307+00:00"
+  },
+  {
+   "name": "shifulegend/claude-ready",
+   "url": "https://github.com/shifulegend/claude-ready",
+   "desc": "One-command /claude-ready skill that audits any repo and scaffolds lean CLAUDE.md, scoped rules, permissions, and hooks.",
+   "stars": 107,
+   "t": "2026-11-30T15:55:23.775315+00:00"
+  },
+  {
+   "name": "op7418/guizang-magi2-skill",
+   "url": "https://github.com/op7418/guizang-magi2-skill",
+   "desc": "\u6b78\u85cf MAGI-2 Skill\uff1a\u6253\u901a Video to Code\uff08\u89c6\u9891\u8f6c\u4e00\u955c\u5230\u5e95\u4ea4\u4e92\u7f51\u9875\uff09\u4e0e Code to Video\uff08\u4ee3\u7801\u52a8\u4f5c\u9884\u6f14\u63a7\u5236 AI \u89c6\u9891\uff09\u7684 Agent Skill\uff0c\u5185\u7f6e MAGI-2 \u63d0\u793a\u8bcd\u4f18\u5316\u4e0e LibTV MCP \u4fee\u590d\u3002AI Agent Skill for Antigravity, Claude C",
+   "stars": 99,
+   "t": "2026-11-30T15:55:23.775324+00:00"
+  }
+ ],
+ "last_deals": "2026-11-30",
+ "models_cache": {
+  "t": "2026-11-30T16:04:39.123054+00:00",
+  "names": [
+   "deepseek-v4-flash-vision-exp",
+   "deepseek-v4-pro",
+   "deepseek-v4",
+   "deepseek-r1",
+   "deepseek-flash",
+   "deepseek-v4.1-flash",
+   "shirudo",
+   "robotrack",
+   "deepseek-v3.2",
+   "deepseek-v3.2-exp",
+   "deepseek-v3.1-terminus",
+   "deepseek-v3.1",
+   "gpt-6",
+   "deepseek-r1-0528",
+   "deepseek-v3-0324",
+   "deepseek-app",
+   "deepseek-v3",
+   "deepseek-v2.5-1210",
+   "deepseek-r1-lite",
+   "deepseek-v2.5",
+   "deepseek-v2",
+   "deepseek-api",
+   "mass spec skills",
+   "aa-robotics-sim",
+   "nemotron 3.5 parse"
+  ]
+ },
+ "outbox": []
 }

@@ -345,7 +345,12 @@
   "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
   "https://huggingface.co/blog/nvidia/autofa",
   "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
-  "https://mistral.ai/news/mistral-multimodal-embed/"
+  "https://mistral.ai/news/mistral-multimodal-embed/",
+  "https://openai.com/business/customer-stories/netomi-2026",
+  "https://openai.com/index/people-must-remain-in-control-of-the-future",
+  "https://openai.com/business/customer-stories/smart-biz-it-dots",
+  "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+  "https://huggingface.co/blog/allenai/olmicro"
  ],
  "init": [
   "OpenAI",
@@ -359,171 +364,8 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [
-  {
-   "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-   "text": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion Back to Articles Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion Enterprise Article Published November 30, 2026 Upvote 6 Ahmed Nassar asnassar Follow ibm-granite Peter Staar PeterWJStaar Follow ibm-granite Madison Lee kristunlee Follow ibm-granite Documents are more than text. Tables, formulas, code, lists, pictures and the order you read them in all carry meaning, and most conversion tools lose some of it on the way. Today the Docling team at IBM is releasing Granite Docling V2 : two compact, open models that turn any page into a complete, structured document in a single step, with every element in its place. Granite Docling V2 is the next step after SmolDocling and Granite Docling 258M . It keeps what made them useful, one small model that reads the whole page, and takes accuracy much further; the new 500M model is also faster than Granite Docling 258M. Granite Docling V2 2B : our most accurate model, with the highest accuracy across ten benchmarks and the best page layout. It reads dense pages, small print, complex tables and formulas, and handles a wide range of documents, from scientific papers and financial reports to forms, newspapers and slides. Granite Docling V2 500M : close behind in accuracy at 18.49 pages per second on a single GPU. It looks more closely only at pages that need it, such as dense pages and small print, so it stays fast on everything else. Built for converting large document collections. Granite Docling V2 sets the accuracy\u2013speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed. Granite Docling V2 sets the accuracy\u2013speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed. Both models speak DocLang , an open format for documents developed by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data. Every heading, paragraph, table, formula and picture keeps its type, its place on the page and its position in the reading order, so nothing is flattened into plain text. One output converts easily into Markdown, HTML or JSON with Docling, ready for search, RAG and agents. Need only part of a page? Just ask for the tables, the formulas or the text. Need even more speed? Granite Docling V2 2B Flash and 500M Flash deliver the same accuracy, faster, in Docling for IBM watsonx and Docling for IBM watsonx Software. Both models are open under the Apache 2.0 license and run with Hugging Face Transformers , vLLM for fast serving, MLX-VLM on Apple silicon, and Docling . Get started: try them in the Granite Docling V2 Playground , see how they compare in the Docling Benchmark Explorer , and read the technical report to learn how they were built. More at docling.ai . Models mentioned in this article 3 Spaces mentioned in this article 1 More from this author Granite Embedding Vision R2: Fast, Flexible Visual Document Search 5 November 30, 2026 LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B 38 November 12, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 6 Models mentioned in this article 3 Spaces mentioned in this article 1",
-   "facts": [
-    "IBM released Granite Docling V2, consisting of two compact vision-language models: 2B and 500M.",
-    "The models convert any page into a complete, structured document in a single step.",
-    "Granite Docling V2 2B offers high accuracy across ten benchmarks and great page layout handling.",
-    "Granite Docling V2 500M processes at 18.49 pages per second on a single GPU.",
-    "The models use DocLang, an open format for documents developed by IBM, NVIDIA, Red Hat, ABBYY, and HumanSignal.",
-    "Outputs can be converted into Markdown, HTML, or JSON using Docling.",
-    "Both models are open under the Apache 2.0 license."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "granite-docling-v2",
-   "t": "2026-11-30T15:48:34.741185+00:00"
-  },
-  {
-   "title": "AutoFA: Towards Targeted AI Improvement",
-   "url": "https://huggingface.co/blog/nvidia/autofa",
-   "text": "AutoFA: Towards Targeted AI Improvement Back to Articles AutoFA: Towards Targeted AI Improvement Enterprise + Article Published November 30, 2026 Upvote 3 Andrea Santilli andsantilli Follow nvidia Meriem Boubdir meribou Follow nvidia Alexey Gronskiy agronskiy-nvidia Follow nvidia Martina G. Vilas mgonzalezvil Follow nvidia Ferenc Galko fgalko Follow nvidia Jakub S\u0142owikowski kslowik Follow nvidia Alice Gatti aligatti Follow nvidia Michal Zawalski mzawalski Follow nvidia Dongyang Fan dyfan Follow nvidia Seph Mard sephmard1 Follow nvidia Pablo Ribalta pribalta Follow nvidia Besmira Nushi bnushi Follow nvidia A score tells you that a model failed, not why An evaluation score tells us how often a model fails, but not how or why . A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself. Failure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight. In this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis , designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail. What is a failure mode? A failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent. Example 1: answering what the benchmark \"usually wants\" What happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line , and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem. Figure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning. The failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks : e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer. Its impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro. What can be improved? The model \u201csees\u201d fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"none\" or \"cannot tell\". Data whose answers include \"none\", \"cannot tell\" teaching the model how to abstain can target the habit more directly. More chart data of the usual kind would not. Example 2: inventing a rule the task never stated What happened? DeepSWE gives coding agents feature requests in real repositories. Here, GLM-5.3 is instructed to let a scripting language change one character of a string. Reading s[-1] returns the last character. However, the agent makes an assumption that negative positions are forbidden for assignment/writing, copying this rule from arrays (Step 1). Based on this assumption, it then deletes its own test (Step 3), and fails the hidden test on exactly that test case. Figure 2. DeepSWE v1.1, GLM-5.3. Quotes are from the agent's reasoning. The failure mode. When the specification is not present, the agent fills the gap with a stricter rule of its own, often borrowed from nearby code or knowledge, and defends it against contrary evidence, even its own tests. Its impact. It is the first or second most common cause of failure on DeepSWE for GLM-5.3 (9 of 35 failures), Kimi K3 (10 of 47) and Qwen 3.8 (10 of 48). Kimi K3 invented exactly the same rule on the same task. What can be improved? The agent had the right answer twice, in the read behavior and in its own test, and talked itself out of it. Training tasks with deliberate specification gaps, whose hidden tests reward consistency with existing code. Deleting a failing test should also require a justification and earn little or no RL reward. What makes a good failure mode definition? It explains a meaningful share of failures. Answer convention biases explain 21% of CharXiv failures. Its definition is unambiguous. Reviewers agree when it happened, and it does not overlap other modes. It suggests ideas on what to do next, as both examples show. Next, we describe how we evaluate and estimate through these axes. But first, let\u2019s understand how AutoFA works. How AutoFA works AutoFA analyzes evaluation runs through two complementary lenses. Top-down taxonomy classification covers already known failure modes. An agentic judge gives each failed attempt one primary cause from a fixed taxonomy and names who is at fault: the model, the harness, or the task and its grader. Each classification is grounded in evidence: the judge cites supporting trace events and grader outputs, abstains when the evidence is insufficient, and flags failures that fall outside the existing taxonomy. A second review pass validates each classification and can confirm, revise, or withdraw it. We adopted the taxonomy and definitions introduced in Scale AI's Model or Harness? An Interaction-Centric Taxonomy for Localizing Agent Failures as a starting point and and progressively expanded the taxonomy with new failure modes uncovered through iterative bottom-up analysis across models and benchmarks, as we illustrate later in this post. Bottom-up failure discovery finds the unknown unknowns i.e., failure modes the taxonomy does not name yet, often specific to one model or benchmark. It operates through an auto research loop in which a coding agent analyzes traces, hypothesizes recurring failure mechanisms, and implements them as reusable Python detectors, often leveraging an LLM-based classifier. Detectors are evaluated (see evaluation below), and hypotheses are iteratively refined based on the results. Only detectors that reliably identify the intended failure mode and explain a meaningful share of observed failures are included in the final report. Figure 3. How AutoFA analyzes evaluation runs. The two lenses produce complementary results. The taxonomy gives every failure exactly one label, traced back to the earliest error the model never recovers from, so the shares add up to 100% and compare directly across models and benchmarks. Bottom-up discovery, by contrast, produces reusable failure detectors that operate on both successful and failed attempts and are evaluated along three dimensions: coverage, precision, and adherence (whether flagged attempts actually exhibit the hypothesized failure mechanism). Because detectors are implemented as executable code, the same checks can be rerun on subsequent model checkpoints, enabling systematic tracking of failure modes over time. The two lenses check each other We first ran Scale AI's taxonomy on four visual benchmarks: BabyVision, which tests visual reasoning, and three chart benchmarks, ChartMuseum, CharXiv and ChartQA Pro. It gives a consistent map: perception observation issues come first, with 55% of failures on average starting from a misread image (Figure 4). It also identifies potential issues with the benchmarks and graders: 8% are task or grader defects. Figure 4. Primary cause of failure according to Scale AI's taxonomy, by benchmark. Scale AI's taxonomy is intentionally broad, enabling consistent comparisons across models and benchmarks. On BabyVision, a single category, Observation failure, accounts for 89% of failures. While this tells us that the model misinterprets visual information, it reveals little about the underlying mechanisms or how to address them. Bottom-up discovery provides a more fine-grained, actionable view by analyzing traces, identifying recurring failure mechanisms, and operationalizing them as testable detectors. On BabyVision, it uncovered several distinct perceptual failure modes: hallucinating spatial layouts or structures absent from the image (e.g., invented_grid_structure ), misestimating quantities and dimensions (e.g., overestimates_cube_stack_heights ), and hallucinating objects or their attributes. This type of bottom-up discovery also identified the failure mode described in Example 1, the model over relying on an assum",
-   "facts": [
-    "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models.",
-    "AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail.",
-    "The toolkit combines top-down taxonomy classification with bottom-up failure discovery.",
-    "Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors.",
-    "Examples of failure modes include models assuming benchmark answer conventions and agents inventing rules not stated in tasks.",
-    "AutoFA was tested on visual benchmarks like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "autofa",
-   "t": "2026-11-30T15:48:35.955221+00:00"
-  },
-  {
-   "title": "Edge AI in wonderland",
-   "url": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
-   "text": "Edge AI in wonderland Back to Articles Edge AI in wonderland Enterprise Article Published November 30, 2026 Upvote 8 +2 Gian Marco Iodice gimmy87 Follow Arm If you know me, you probably already know how passionate I am about edge AI (and, of course, tinyML!). And if you ask me why, the answer is simple: Edge AI means carrying intelligence with me wherever I go. Imagine sitting at an airport, on a plane, on a train, or traveling somewhere where connectivity is unreliable, slow, or simply non-existent. Your device doesn\u2019t suddenly become useless. It still carries intelligence with it, ready to help whenever you need it. And that, for me, is what makes edge AI so exciting. At Arm Create in Shenzhen, I had the pleasure of exploring exactly this topic, showcasing the remarkable progress of edge AI and highlighting how the Arm AI Portal makes pre-optimized AI models more accessible for Arm-based devices. And what better way to demonstrate it than by starting my talk in Mandarin with my own voice? Thanks to the Qwen3-TTS 0.6B Base text-to-speech (TTS) model running directly on a vivo X300 Android phone, I could do exactly that. Pretty cool, isn\u2019t it? TTS models have come a long way in recent years. They are becoming smaller, faster, and increasingly capable of generating remarkably natural, human-like speech across multiple languages. For example, take the Qwen3-TTS 0.6B Base TTS model. This model can generate speech using your own voice in 10 different languages, including English, Chinese, Japanese, and Italian. Original Voice Qwen3-TTS Generated Voice But what if you want an out-of-the-box experience with control over intonation and expressiveness based on context? That's where Qwen3-TTS 0.6B Custom Voice comes in. From tone and rhythm to emotional expression, you can choose the voice and speaking style that best suit your application. And Qwen3-TTS is just one example of the incredibly expressive TTS models emerging from the open-source community. Another TTS model that recently caught my attention is Phonon-31M from Gradium. This remarkably compact 31-million-parameter model can generate impressively natural-sounding speech. Phonon-31M-en Generated Voice Of course, natural-sounding speech is only part of the story. What makes these models particularly exciting is that they can run in real time, entirely on-device, on Arm CPUs, as shown in the following table: Qwen3-TTS 0.6B Custom Voice demonstrates just how far on-device speech synthesis has come, generating expressive speech in real time on premium smartphones like the Samsung Galaxy S26, with a latency of around 240 ms using just a single Arm CPU core with Arm Scalable Matrix Extension 2 (SME2) acceleration. But if you want to bring TTS to an even wider range of devices, Phonon-31M is a great alternative. With just 31 million parameters, this incredibly compact, single-language model brings natural speech synthesis to even more resource-constrained devices. For example, on a Raspberry Pi 5, it achieves a latency of approximately 128 ms using a single Arm CPU core, generating speech 2.5\u00d7 faster than real time. Think about that for a moment. Here, we are talking about generating expressive, human-like speech on devices that fit in your pocket. And this brings me to something I believe AI is getting closer to becoming: a truly pervasive technology . A pervasive technology A pervasive technology becomes so deeply integrated into our everyday lives that we barely notice it. It does not mean that it is any less important. It means that it becomes such a natural part of what we do that using it feels completely ordinary. In many ways, I believe AI could eventually become like one of my favorite technologies of all time: the pen. A pen is an incredibly versatile tool. We use it to take notes, sketch ideas, solve problems, express our creativity, and communicate with others. We simply pick it up and use it, without giving it a second thought or asking ourselves, \"Do I have an internet connection?\" And to me, that is what makes a technology truly pervasive: when it becomes so useful and naturally integrated into our lives that we stop thinking about the technology itself , or the conditions required for it to work. Cloud AI is greatly helping bring intelligence to a wide range of applications, making it accessible to people of all ages and backgrounds in their everyday lives. However, what happens when we don't have an internet connection? Since many of these AI experiences rely on the cloud, the intelligence may become unavailable when connectivity is lost. And this is where edge AI comes in. By running AI models directly on our devices, we can keep benefiting from intelligent capabilities even without an internet connection. But what does it mean to build an edge AI application today? An edge AI application does not necessarily rely on a single model capable of doing everything. Actually, many of today's most exciting edge AI applications combine multiple specialized models, each bringing its own capabilities to create entirely new experiences. And speaking of new experiences, over the past year, I've been exploring the latest AI models emerging from the open-source community and have become increasingly impressed by the possibilities. It really feels like a wonderland of AI capabilities. As someone who loves traveling and learning new languages, one possibility particularly caught my attention: could we build an accurate, real-time translation experience with natural and expressive speech without internet connectivity? Here, I'm not talking about a basic translation app that simply translates word for word and reads the result aloud in a robotic voice. I'm talking about something far more natural, where you don\u2019t even need to specify which language you're speaking. And I'm incredibly excited that this is no longer just a vision. It's a reality. Thanks to the incredible progress of open-source AI and the performance and widespread availability of Arm CPUs, developers can now build these experiences and deploy them across a wide range of devices, bringing natural, real-time translation to almost all electronic devices. But don't just take my word for it. Watch the video below and judge for yourself. On-Device Live Translation On-device live translation As illustrated in the following animated diagram, our live translation application consists of four main pipeline stages, each powered by a specialized AI model: The Voice Activity Detection (VAD) stage, powered by Silero VAD , detects when someone starts and stops speaking. This stage is essential because it ensures the subsequent stages process only relevant speech segments, avoiding unnecessary computation during silence. Furthermore, the VAD stage also enables a hands-free experience by automatically detecting speech without requiring users to press a button to start or stop recording. Following the VAD stage, the Speech-to-Text (STT) stage, powered by Parakeet TDT 0.6B , converts spoken language into written text and supports 25 European languages. The model also automatically detects the spoken language, eliminating the need for users to select their input language manually. With the spoken words now converted into text, the next step is to translate them with the language model , powered by Hy-MT2 1.8B . This language model translates the transcribed text into the target language, preserving its meaning and context rather than simply translating word for word. When I first tried the Hy-MT2 1.8B model from the Tencent team, I couldn't believe a model capable of accurately translating to and from 33 languages could fit into just 600 MB of memory. A model like this can truly run everywhere. The secret behind this incredibly compact model is the 2-bit quantization . If you are unfamiliar with quantization, the idea is simple. Instead of representing each model weight using 32 bits required for floating-point acceleration, we use fewer bits to reduce the model's size and memory requirements. With 2-bit quantization, each weight requires just 2 bits instead of 32 \u2014 a 16\u00d7 reduction in raw weight storage! And the remarkable part? The Tencent team managed to use this extreme quantization technique while preserving much of the model's translation accuracy. With the translation complete, all that's left is to turn the text back into speech with the TTS stage, powered by either the Qwen3-TTS or Phonon-31M model. This use case builds on the strengths of several established open-source AI frameworks, including LiteRT , ExecuTorch , MNN , llama.cpp , and many others. By bringing together the best of these frameworks and leveraging Arm KleidiAI integrations for seamless CPU acceleration, we can deliver high-performance AI models out of the box on Arm. What makes this even more exciting is that we can reuse and combine the same AI capabilities in different ways to create entirely new experiences. For example, we reused most of the models from our l",
-   "facts": [
-    "Arm showcased edge AI capabilities running locally on Arm-based devices like smartphones and Raspberry Pi 5.",
-    "Qwen3-TTS 0.6B Base and Custom Voice models generate natural speech in multiple languages entirely on-device.",
-    "Phonon-31M is an extremely compact 31-million-parameter TTS model by Gradium that achieves low latency on resource-constrained devices.",
-    "The on-device live translation pipeline combines Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis.",
-    "Hy-MT2 1.8B utilizes 2-bit quantization to achieve a size of about 600 MB while supporting 33 languages."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "edge-ai-tts-models",
-   "t": "2026-11-30T15:48:37.123089+00:00"
-  },
-  {
-   "title": "Introducing Mistral Multimodal Embed",
-   "url": "https://mistral.ai/news/mistral-multimodal-embed/",
-   "text": "Mistral Multimodal Embed, aka Clipstral | Mistral Skip to content Research Introducing Mistral Multimodal Embed November 30, 2026 By Mistral Back to Blog 6 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral Multimodal Embed, aka Clipstral, is a powerful 1.2B-parameter open-weight multimodal model that unifies images, videos, and multilingual text into a shared embedding space, outperforming larger models in zero-shot image and video retrieval and classification. It handles native-resolution inputs and arbitrarily long text in multiple languages, while optimizing for accuracy, latency, and efficiency, with weights and code available on Hugging Face. Ideal for search, classification, and dataset curation, it offers fast inference and flexible deployment for real-world applications. Today, we're releasing Mistral Multimodal Embed, aka Clipstral, an open-weight model that embeds images, videos and multilingual text into one shared embedding space. At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval. Clipstral processes images and video clips at their native resolution and aspect ratio, as well as multilingual text of any length. It pushes the Pareto frontier of accuracy versus model size and latency. The weights and the inference code are available on Hugging Face under the Apache 2.0 licence, together with the technical report . Multimodal embeddings Embedding images, videos and text in a shared space makes large media collections searchable. A search query can be an image or video similar to the desired items, or a sentence. Search, classification and deduplication all reduce to a fast nearest-neighbour lookup in the shared embedding space. Real-world collections are messy, and Clipstral handles with high precision. Images and videos come in a wide range of resolutions, and their descriptions can be a single word or a paragraph, in any language. Existing open encoders have partial support for this: some lose accuracy at high resolution, most cap text at 32\u201377 tokens and support only English, and many do not handle video at all. Clipstral is built to handle it all in one compact model. Multimodal embedding capabilities Download CSV Download PNG Download SVG Model Clipstral 1.24B PE-Core L 0.67B \u00b7 G 2.42B MetaCLIP 2 H 1.86B \u00b7 bigG 3.63B SigLIP2 So400m 1.14B \u00b7 g 1.87B TIPSv2 L 0.49B \u00b7 g 1.53B VideoPrism LvT-L 0.58B EmbeddingGemma 2 0.44B C-RADIOv4 So400m 1.15B \u00b7 H 1.37B Qwen3-VL-Embedding 2.13B \u00b7 8.14B Images, low- to high-res. Videos, low- to high-res. Arbitrary-length text Native multilingual Small (\u22641B params), scalable Low-res only Low-res only Low-res only Low-res only Retrieval only Retrieval only Retrieval only 1\u20135 / 5 Benchmark results We compare Clipstral with 14 open-weight encoders under a unified protocol: 37 benchmarks covering image retrieval, image classification, video retrieval and video classification, each model evaluated at its best input resolution and transform. Clipstral has 1.24B parameters: a 409M vision transformer, a 50M spatio-temporal encoder for video and a 783M text encoder. No smaller open model scores higher on both image and video retrieval and classification. Among larger models, only Qwen3-VL-Embedding (8B in retrieval, 2B and 8B in video classification) and PE-Core-G (image classification) score higher. The plot below compares Clipstral to the four other best-performing models with up to 4B parameters on image and video retrieval and classification. Image Retrieval Image classification Video Retrieval Video classification Image retrieval Best models with up to 4B parameters \u00b7 mean R@1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Image classification Best models up to 4B parameters \u00b7 mean top-1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Video retrieval Best models up to 4B parameters \u00b7 mean R@1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Video classification Best models up to 4B parameters \u00b7 mean top-1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. How to read the plots. Retrieval scores are recall@1 (R@1): how often the first result is the right one, averaged over both search directions (text to image or video, and back). Classification scores are top-1 accuracy: the percentage of images or videos whose predicted class is correct,. Each score averages several benchmarks. Below, we plot the performance of all 14 open-weight models versus their number of parameters. Clipstral pushes the Pareto frontier on both image and video retrieval and classification. Image retrieval Image classification Video retrieval Video classification Image retrieval: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Image classification: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Video retrieval: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Video classification: score vs model size Download PNG Download SVG Clipstral Other models Mean retrieval R@1 or classification top-1 accuracy versus model size. Each point averages the benchmarks in its task group at their best tested resolution and transform. The dashed line traces the Pareto frontier. Higher is better. Built for real collections Long context Real descriptions are often long: product sheets, incident reports, paragraph-long scene descriptions. In most retrieval models, the text encoder truncates at 32\u201377 tokens. Clipstral has no fixed limit, and its training captions run longer than most embedding models. Across the long-context retrieval suite, it has the highest recall among models up to 4B parameters. Long-context retrieval Mean R@1 over DOCCI, ActivityNet, PVD and DiDeMo (%) \u00b7 higher is better \u2191 Download PNG Download SVG Clipstral and selected models up to 4B parameters; R@1 averaged over both directions at each model's best resolution and transform. Multilingual retrieval The text encoder is also multilingual. On the XM3600 benchmark, with captions in 36 languages, Clipstral reaches 59.7 R@1 over all languages, ahead of every model with up to 4B parameters. Its retrieval score in the 35 non-English languages is on par with English (59.7 vs 57.8). Several English-focused baselines drop below 15 R@1 in the other languages. All 36 languages Other 35 languages English All 36 languages XM3600 image\u2013text retrieval \u00b7 R@1 (%), mean of both directions \u00b7 higher is better \u2191 Download PNG Download SVG Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions. Other 35 languages XM3600 image\u2013text retrieval \u00b7 R@1 (%), mean of both directions \u00b7 higher is better \u2191 Download PNG Download SVG Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions. English XM3600 image\u2013text retrieval \u00b7 R@1 (%), mean of both directions \u00b7 higher is better \u2191 Download PNG Download SVG Captions in 36 languages. Several English-focused models drop below 15 R@1 outside English. Qwen3-VL-Emb-2B uses tuned instructions. Any resolution Clipstral's vision transformer reads each image at its native size and aspect ratio. Its performance remains consistent across resolutions, from 224 to 1036 pixels. It leads image and video retrieval at every resolution we test, while several baselines lose accuracy",
-   "facts": [
-    "Mistral Multimodal Embed, also known as Clipstral, is a 1.2B-parameter open-weight multimodal model.",
-    "It unifies images, videos, and multilingual text into a shared embedding space.",
-    "It processes images and video clips at their native resolution and aspect ratio.",
-    "The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder.",
-    "It supports arbitrarily long text without fixed token limits like standard 32-77 token caps.",
-    "Weights and inference code are available on Hugging Face under the Apache 2.0 license.",
-    "It achieves strong zero-shot performance across 37 benchmarks covering image and video retrieval and classification.",
-    "It reaches 59.7 R@1 on the XM3600 benchmark spanning captions in 36 languages."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "mistral multimodal embed",
-   "t": "2026-11-30T15:48:38.524670+00:00"
-  }
- ],
+ "buffer": [],
  "week_log": [
-  {
-   "t": "2026-11-22T20:26:56.976116+00:00",
-   "title": "Perplexity and Intelligence",
-   "url": "https://openai.com/index/perplexity-and-intelligence",
-   "category": "Industry",
-   "facts": [
-    "OpenAI proposes perplexity (cross-entropy loss) as a shared industry metric for AI progress and safety.",
-    "Jakub Pachocki argues that training better compressors is key to understanding AI capability advancement.",
-    "OpenAI published internal perplexity measurements to encourage industry-wide transparency.",
-    "Perplexity measures the average next-token prediction accuracy of a model.",
-    "Current OpenAI models have reached log-perplexity levels below 0.8.",
-    "Pachocki suggests establishing common development limits based on perplexity milestones.",
-    "AI is increasingly contributing to its own pretraining and algorithmic research.",
-    "Future transformative capabilities are expected as models reach the 0.68-0.7 log-perplexity window."
-   ]
-  },
-  {
-   "t": "2026-11-23T01:00:58.741961+00:00",
-   "title": "DeepSeek-V4.1-Flash-1017 Release 2026/10/17",
-   "url": "https://api-docs.deepseek.com/news/news261017",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash-1017 released on 2026/10/17",
-    "Model features improved benchmark performance and faster task completion",
-    "Supports reinforcement learning with self-feedback for end-to-end project development",
-    "Search & Fetch APIs are now open to all users",
-    "Search & Fetch API pricing set at $0.75 per 1,000 calls starting Oct 31, 2026",
-    "Model weights released on Hugging Face and ModelScope",
-    "Optimized for DeepSeek Harness, Tencent CodeBuddy, and WorkBuddy",
-    "Capabilities include game creation and 3D modeling"
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:07.659450+00:00",
-   "title": "DeepSeek-V4.1-Flash Release 2026/09/10",
-   "url": "https://api-docs.deepseek.com/news/news260910",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash released with native visual understanding.",
-    "Features a 552B-parameter MoE with asymmetric architecture.",
-    "Uses 8B active parameters for input and 16B for output.",
-    "KV cache requirements reduced to 1/4 HBM and 1/8 SSD storage.",
-    "Outperforms DeepSeek-V4-Pro in benchmarks, speed, and cost.",
-    "DeepSeek-V4-Pro requests to route to V4.1-Flash starting Sept 14, 2026.",
-    "New pricing structure with off-peak rates at 50% of peak.",
-    "Model weights and technical report available on Hugging Face."
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:26.758831+00:00",
-   "title": "DeepSeek-V4-Flash-Vision-Exp Release 2026/08/21",
-   "url": "https://api-docs.deepseek.com/news/news260821",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Flash-Vision-Exp experimental multimodal model released",
-    "Matches DeepSeek-V4-Flash text capabilities",
-    "Multimodal agent performance nears Opus-4.8",
-    "Supports mixed text and image input",
-    "Images tokenized at up to 384 tokens each",
-    "DeepSeek Harness 0.1.1 released with support for the new model",
-    "New Files API allows referencing images by file_id",
-    "Supports Chat Completions, Messages, and Responses"
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:27.905009+00:00",
-   "title": "DeepSeek-V4-Pro GA Release 2026/08/13",
-   "url": "https://api-docs.deepseek.com/news/news260813",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Pro is now generally available.",
-    "DeepSeek API now supports web search, file input, and URL reading.",
-    "DeepSeek-flash is now served by the DeepSeek-V4.1-Flash-1017 model.",
-    "API format is compatible with OpenAI and Anthropic SDKs.",
-    "DeepSeek Harness is available in developer preview.",
-    "New API supports thinking capabilities with configurable reasoning effort.",
-    "Legacy models deepseek-v4-flash and deepseek-v4-flash-vision-exp have been retired.",
-    "DeepSeek models are now integrated into tools like Claude Code and GitHub Copilot."
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:40.963024+00:00",
-   "title": "DeepSeek-V4 Preview Release 2026/04/24",
-   "url": "https://api-docs.deepseek.com/news/news260424",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4 released with Pro and Flash variants",
-    "DeepSeek-V4-Pro features 1.6T total and 49B active parameters",
-    "DeepSeek-V4-Flash features 284B total and 13B active parameters",
-    "Both models support 1M context length",
-    "Introduces novel attention mechanism with token-wise compression and DSA",
-    "API supports OpenAI ChatCompletions and Anthropic formats",
-    "DeepSeek-chat and deepseek-reasoner to be retired July 24th, 2026",
-    "Models feature integrated thinking and non-thinking modes"
-   ]
-  },
   {
    "t": "2026-11-23T08:48:11.646777+00:00",
    "title": "English",
@@ -1230,6 +1072,68 @@
     "It achieves strong zero-shot performance across 37 benchmarks covering image and video retrieval and classification.",
     "It reaches 59.7 R@1 on the XM3600 benchmark spanning captions in 36 languages."
    ]
+  },
+  {
+   "t": "2026-12-01T06:13:07.190706+00:00",
+   "title": "Netomi unlocks the agentic web for the enterprise",
+   "url": "https://openai.com/business/customer-stories/netomi-2026",
+   "category": "Agents",
+   "facts": [
+    "Netomi launched its Agentic Digital Experience (ADX) Studio using OpenAI models.",
+    "The system uses OpenAI's frontier intelligence to shape a brand's digital world in real time as customers explore it.",
+    "ADX Studio combines stream-based agentic systems, graph-structured digital world models, and primed reasoning.",
+    "The platform allows enterprises to operate their entire digital presence as one intelligent system adapting to each customer.",
+    "Netomi's stream-based AI architecture responds to a continuous flow of interaction and situational events.",
+    "Graph-structured digital world models represent a brand's presence with products, content assets, policies, and actions as distinct nodes.",
+    "ADX Studio uses GPT-Live to support spoken exchanges directly within a brand's digital experience.",
+    "The architecture allows enterprises to bring OpenAI's intelligence to entire digital experiences within web latency and cost constraints."
+   ]
+  },
+  {
+   "t": "2026-12-01T06:13:09.127614+00:00",
+   "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+   "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+   "category": "Industry",
+   "facts": [
+    "Smart Biz iT uses OpenAI's dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.",
+    "Shawn Thornton, founder and CEO of Smart Biz iT, uses a dot named Alfred as a chief of staff.",
+    "Alfred helps manage client work, filter noise, organize schedules, and coordinate product development.",
+    "The team uses ChatGPT for security architecture, troubleshooting, and reviewing security controls.",
+    "Alfred successfully caught a bug in the payment flow before the SecuriNav beta launch.",
+    "SecuriNav helps small business owners prioritize cybersecurity tasks in plain language.",
+    "Smart Biz iT plans to delegate engineering, marketing, and security architecture to future dots."
+   ]
+  },
+  {
+   "t": "2026-12-01T06:13:10.935162+00:00",
+   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+   "category": "Models & benchmarks",
+   "facts": [
+    "The Hub hosts over three million public models, one million datasets, and 1.5 million spaces.",
+    "Qwen's Qwen3.8-27B earned over 13,000 likes in its first month and over 18,000 within three months.",
+    "Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost.",
+    "Robotics datasets on Hugging Face grew fifteen-fold in a year, moving to 2nd place in task categories.",
+    "Geospatial datasets are the fastest growing modality, increasing almost 19-fold year over year.",
+    "Qwen remains the most popular model for builders to create derivatives, with over 170k derivatives.",
+    "At recent top conferences like NeurIPS, ICLR, and ICML, more published papers named open weight models than closed ones.",
+    "Agents, tools, and Model Context Protocol infrastructure accounted for ~20% of new Spaces in Jan-Sep 2026."
+   ]
+  },
+  {
+   "t": "2026-12-01T06:13:12.100562+00:00",
+   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+   "url": "https://huggingface.co/blog/allenai/olmicro",
+   "category": "Models & benchmarks",
+   "facts": [
+    "AllenAI released Olmicro, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters.",
+    "Olmicro models feature a hybrid architecture combining 80% recurrent Gated DeltaNet layers and 20% full-attention layers.",
+    "All five models support context lengths of up to 64K tokens without requiring explicit positional encodings.",
+    "Olmicro 2.7B scores 56.5 on OlmoBaseEval, matching similarly sized open models while training on substantially fewer tokens.",
+    "The 2.7B model requires just 1.55 GiB of context memory at 65,536 tokens, about a fifth of an equivalent all-attention model.",
+    "The release includes the entire training process, intermediate checkpoints every 1,000 steps, training data, code, and evaluation results.",
+    "Olmicro is the first of four releases in AllenAI's 'Beyond the Model' series."
+   ]
   }
  ],
  "fail": {
@@ -1242,7 +1146,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 31,
+  "Z.ai": 32,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1254,83 +1158,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "722399582": {
-   "tweets": [
-    "DeepMind just dropped Mass Spec Skills for Google Antigravity and it\u2019s actually wild.\n\nTbh most mass spec data is basically \"dark matter\" because we can't annotate 90%+ of the signals. How are we supposed to find new drugs if we can't even ID the molecules?",
-    "This agent uses Gemini\u2019s chemical reasoning to run established tools like SIRIUS, MetFrag, and RDKit for you.\n\nIt identifies formulas and ranks candidates from PubChem in hours instead of months. Ngl automating that workflow is a massive win for drug discovery \ud83e\uddea"
-   ],
-   "source": "Google DeepMind introduced Mass Spec Skills for the Google Antigravity platform. The tool uses Gemini's chemical reasoning to interpret tandem mass spectra. It automates the workflow of identifying molecular structures from mass spectrometry data. The system integrates with established tools like SIRIUS, MAGMa, MetFrag, and RDKit. It addresses the 'dark matter' of mass spectrometry where most signals remain unannotated. The agent can identify molecular formulas and rank candidate structures from databases like PubChem. It reduces analysis time for complex molecular identification from days or months to hours. The tool is designed to accelerate natural product-based drug discovery workflows. Identifying Molecules with Mass Spec Skills for Antigravity \u00e2\u0080\u0094 Google DeepMind Skip to main content November 25, 2026 Science From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity Robert Brunck, Stefan Ganscha, Swaroop Guntupalli, Dariusz Lasecki, Gabriella Marfani, Jack Mason, Hussain Masoom, Rose Mirshafian, Eliseo Papa and Zoi Tsangalidou Explore Science on Google Antigravity Share Built in collaboration with analytical chemists and using community-developed tools, Mass Spec Skills empowers scientists using Google Antigravity to interpret tandem mass spectra, lay out chemical evidence, and match frontier-level retrieval accuracy even with a lightweight model. Every sample of blood, soil or plant tissue contains a vast array of small molecules, such as nutrients, hormones, drugs and their breakdown products, pollutants, or bioactive compounds with therapeutic potential. A modern mass spectrometer can detect tens of thousands of these molecular signals in a single drop of sample extract, measuring the masses of charged molecules and, in tandem mass spectrometry (MS/MS), the fragments they break into. These measurements, however, do not directly reveal the molecular structure. Researchers cannot immediately tell which compound produced a signal and relate it to its biological role or downstream use cases. To fully map the diversity of small molecules, which remains largely uncharted, researchers need ways to translate mass spectra to molecular structures at scale. The standard approach is to match each spectrum against reference spectra from previously measured molecules. Yet even after a decade of expanding reference libraries, spectral searches annotate on average only about 5% of measured spectra, and 10% for human samples; the rest has been called the \"dark matter\" of mass spectrometry. Many of the molecules producing these unannotated signals are already listed in public chemical databases, but their spectra have not been recorded, so there is no reference spectrum to compare against. Elucidating them instead requires inferring the structure directly from the observed fragment ions. Analytical chemists have a well-tested, step-by-step workflow for narrowing down candidate structures from tandem (MS/MS) spectra: check spectral reference libraries, find the molecular formula and retrieve candidate structures from chemical databases, and then test every candidate against observed fragment peaks. The tools for each step exist and are openly available, but running the full workflow would take a domain expert a significant amount of time for every single spectrum. Because a single study can produce thousands of spectra, manual analysis cannot keep up, leaving most of these signals unannotated. Today, we are sharing Mass Spec Skills for Google Antigravity , a suite of domain skills that pair Gemini's chemical reasoning with the ability to run established mass spectrometry tools and query public chemical databases on the user's behalf to fulfil their request. Antigravity runs these skills, combines their results, and reasons about the chemistry, laying out the evidence for a chemist to review. For molecules that are already catalogued in a database, identification is much faster. For undiscovered molecules, the agent still helps: it narrows down the formula and the parts of the structure supported by the fragments to guide full structure elucidation. A language model cannot do this on its own, since matching fragments to a structure takes precise mass calculations, searches across databases of millions of compounds, and simulations of how bonds break. Pairing Gemini\u00e2\u0080\u0099s reasoning with dedicated chemistry tools brings those steps into one workflow. Antigravity and the Mass Spec Skills have the potential to transform our natural product-based drug discovery workflows by substantially accelerating the identification of bioactive compounds from complex plant extracts. Their remarkable accuracy in predicting even highly complex molecular structures (>90% in most of our evaluations), coupled with detailed interpretation of MS/MS fragmentation patterns, could significantly reduce the time required for compound annotation and enable us to prioritise promising bioactive candidates more rapid",
-   "category": "Agents"
-  },
-  "722450513": {
-   "tweets": [
-    "Artificial Analysis just dropped AA-Robotics-Sim v0.1. It\u2019s a new benchmark to see if frontier models can actually drive a humanoid robot (the Unitree G1) in simulation.\n\nTbh we've been waiting for a standardized way to test embodied reasoning like this.",
-    "The benchmark covers 10 tasks across categories like assembly, tool use, and mobility.\n\nModels get 5 practice episodes to write code and notes before being tested on 10 unseen scenes. It\u2019s a legit test of how these models handle new environments.",
-    "GPT-6.2 Astra is leading the robotics benchmark with a 71.0 score.\n\nInteresting because while Claude Fable 5.2 Max is technically higher on the general intelligence index (65 vs 62), Astra is the one setting the pace for robotics right now.",
-    "Price-wise, GPT-6.2 Astra Max is sitting at $4.00 per task.\n\nNgl seeing models transition from text to controlling simulated hardware is the real frontier. \ud83e\udd16"
-   ],
-   "source": "[{\"t\": \"2026-11-26T01:57:01.379172+00:00\", \"title\": \"Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1 November 25, 2026\", \"url\": \"https://artificialanalysis.ai/articles/aa-robotics-sim\", \"category\": \"Models & benchmarks\", \"facts\": [\"Artificial Analysis introduced AA-Robotics-Sim v0.1 to evaluate frontier language models on controlling a simulated Unitree G1 humanoid robot.\", \"The benchmark includes ten household and industrial tasks across four skill groups: embodied reasoning, pick and place, assembly/tool use, and mobility.\", \"GPT-6.2 Astra leads the benchmark with a score of 71.0.\", \"Models are given five practice episodes in new scenes to write code and notes before being evaluated on ten additional unseen scenes.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high). Time per Task GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Beam 1.0 and Gemini 4 Hydrogen (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Celeris-1 and DeepSeek V4.1 Flash 1017 (non-reasoning). Cost per Task K2 Horizon 375B A23B and Command A+ have the lowest cost per task, followed by North Mini Code and GPT-6 Luna (low). Context Window Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 40.4 232.70 1M Model Providers GPT-6.2 Astra Max 62 $4.00 15.4 165.74 1M Model Providers Gemini 4 Neon Xhigh 62 $6.44 27.3 60.86 1M Model Providers Gemini 4 Carbon High 60 $7.76 39.6 80.65 1M Model Providers Claude Opus 5.5 Max, Default Fallback 59 $10.04 24.7 330.37 1M Model Providers GPT-6.2 Sol Max 57 $1.01 10.6 113.48 1M Model Providers Claude Sonnet 5.5 Max, Default Fallback 55 $10.02 31.0 249.89 1M Model Providers Gemini 4 Hydrogen Xhigh 54 $3.16 14.7 49.98 1M Model Providers GPT-6.1 Terra Max 51 $0.96 15.1 186.66 1M Model Providers Gemini 4 Argon High 51 $7.06 24.3 37.76 1M Model Providers Muse Wonder Full Max 50 -- -- -- 1M Model Providers Kimi K3.1 Pro 47 $3.68 33.3 158.64 1M Model Providers Muse Wonder Max 44 $6.95 17.8 27.24 1M Model Providers Qwen4 Max 43 $3.27 16.9 68.11 984k Model Providers Claude Haiku 5.5 Max 37 $0.41 14.7 168.18 1M Model Providers Muse Ember Max 36 $0.14 3.7 5.18 1M Model Providers Grok 4.7 Xhigh 35 $7.77 22.2 48.28 500k Model Providers Tencent Hy4 35 $1.03 13.3 110.43 1M Model Providers DeepSeek V4.1 Flash 1017 Max 32 $0.60 12.9 42.84 1M Model Providers GLM-5.3 Max 32 $5.01 27.0 70.89 1M Model Providers Inkling 2 Small 31 $1.18 24.2 42.41 1M Model Providers MiMo-V2.6-Pro 30 $0.26 50.5 30.79 1M Model Providers Ling 3.1 Flash 1019 30 $3.19 -- -- 1M Model Providers MiniMax-M3.1-Flash 29 $0.49 17.9 49.85 1M Model Providers Step 5 Preview 29 $3.94 24.4 52.71 1M Model Providers Qwen3.8-Flash-Next 28 $0.57 31.9 84.64 256k Model Providers JoyAI-VL-Preview 28 -- -- -- 1M Model Providers GPT-6 Luna Max 28 $0.15 10.1 64.15 1M Model Providers GLM-5.3-Flash Max 28 $0.58 41.0 106.07 1M Model Providers MiMo-V2.6-Flash 27 $0.13 61.4 34.56 1M Model Providers Mistral Large 4 High 26 $2.06 17.2 58.45 1M Model Providers Muse Spark Open Xhigh 25 $1.77 6.0 10.91 1M Model Providers Agnes 2.5 Pro Theta 24 $0.45 30.5 9.78 1M Model Providers Ling-3.2-air 23 -- -- -- 1M Model Providers DeepSeek V4 Pro 0813 Max 23 $1.77 20.9 67.74 1M Model Providers Nanbeige4.3-33B 20 -- -- -- 524k Model Providers Inkling 2 Mini 20 $0.59 14.5 25.70 1M Model Providers Qwen3.8 27B Xhigh 20 $3.53 30.9 99.28 256k Model Providers MiniMax-M3 19 $1.29 13.7 61.87 1M Model Providers JT-4.1 Flash 236B A21B 19 -- -- -- 262k Model Providers K2 Horizon 375B A23B 18 $0.00 3.9 14.89 524k Model Providers Beam 1.0 18 $0.28 1.5 5.02 1M Model Providers Solar Pro 4 14 $1.33 64.5 29.71 512k Model Providers K2 Horizon 32B 14 -- -- -- 524k Model Providers K2 Horizon MoVA 36B A4B 14 -- -- -- 524k Model Providers Apodex 1.1 14 $0.76 13.4 18.33 256k Model Providers Nemotron 3.5 Super VL 14 $0.55 4.0 8.47 1M Model Provide",
-   "category": "Release roundup"
-  },
-  "722724036": {
-   "tweets": [
-    "NVIDIA just dropped Nemotron 3.5 Parse.\n\nIt\u2019s a specialist model for document-to-structured-data extraction. Tbh this is exactly the kind of boring-but-useful tech we actually need.",
-    "They used RLVR with GRPO to train it. Ngl the results look solid\u2014loop-flagged outputs dropped by 77%.\n\nReliability is the only thing that matters for extraction tasks.",
-    "They're putting the synthetic datasets, fine-tuning recipes, and DFlash2 speculator on Hugging Face.\n\nNo specific price for Parse yet, but other 3.5 models like Super VL are listed at $0.55 per task.",
-    "How does it compare?\n\nParse isn't on the leaderboard yet, but other Nemotron 3.5 models like Super VL are at 14 intelligence. For context, Claude Fable 5.2 is at 65. It's a specialist tool, not a generalist king \ud83d\udcc8"
-   ],
-   "source": "[{\"t\": \"2026-11-26T10:20:59.649130+00:00\", \"title\": \"Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference\", \"url\": \"https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin\", \"category\": \"Models & benchmarks\", \"facts\": [\"NVIDIA released Nemotron 3.5 Parse for document-to-structured-data extraction.\", \"The update includes synthetic training datasets, fine-tuning recipes, and DFlash2 speculator.\", \"Training used supervised fine-tuning (SFT) followed by reinforcement learning with verifiable rewards (RLVR).\", \"RLVR using GRPO reduced loop-flagged outputs by 77%.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high). Time per Task GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Beam 1.0 and Gemini 4 Hydrogen (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Celeris-1 and DeepSeek V4.1 Flash 1017 (non-reasoning). Cost per Task K2 Horizon 375B A23B and Command A+ have the lowest cost per task, followed by North Mini Code and GPT-6 Luna (low). Context Window Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 40.4 232.70 1M Model Providers GPT-6.2 Astra Max 62 $4.00 15.4 165.74 1M Model Providers Gemini 4 Neon Xhigh 62 $6.44 27.3 60.86 1M Model Providers Gemini 4 Carbon High 60 $7.76 39.6 80.65 1M Model Providers Claude Opus 5.5 Max, Default Fallback 59 $10.04 24.7 330.37 1M Model Providers GPT-6.2 Sol Max 57 $1.01 10.6 113.48 1M Model Providers Claude Sonnet 5.5 Max, Default Fallback 55 $10.02 31.0 249.89 1M Model Providers Gemini 4 Hydrogen Xhigh 54 $3.16 14.7 49.98 1M Model Providers GPT-6.1 Terra Max 51 $0.96 15.1 186.66 1M Model Providers Gemini 4 Argon High 51 $7.06 24.3 37.76 1M Model Providers Muse Wonder Full Max 50 -- -- -- 1M Model Providers Kimi K3.1 Pro 47 $3.68 33.3 158.64 1M Model Providers Muse Wonder Max 44 $6.95 17.8 27.24 1M Model Providers Qwen4 Max 43 $3.27 16.9 68.11 984k Model Providers Claude Haiku 5.5 Max 37 $0.41 14.7 168.18 1M Model Providers Muse Ember Max 36 $0.14 3.7 5.18 1M Model Providers Grok 4.7 Xhigh 35 $7.77 22.2 48.28 500k Model Providers Tencent Hy4 35 $1.03 13.3 110.43 1M Model Providers DeepSeek V4.1 Flash 1017 Max 32 $0.60 12.9 42.84 1M Model Providers GLM-5.3 Max 32 $5.01 27.0 70.89 1M Model Providers Inkling 2 Small 31 $1.18 24.2 42.41 1M Model Providers MiMo-V2.6-Pro 30 $0.26 50.5 30.79 1M Model Providers Ling 3.1 Flash 1019 30 $3.19 -- -- 1M Model Providers MiniMax-M3.1-Flash 29 $0.49 17.9 49.85 1M Model Providers Step 5 Preview 29 $3.94 24.4 52.71 1M Model Providers Qwen3.8-Flash-Next 28 $0.57 31.9 84.64 256k Model Providers JoyAI-VL-Preview 28 -- -- -- 1M Model Providers GPT-6 Luna Max 28 $0.15 10.1 64.15 1M Model Providers GLM-5.3-Flash Max 28 $0.58 41.0 106.07 1M Model Providers MiMo-V2.6-Flash 27 $0.13 61.4 34.56 1M Model Providers Mistral Large 4 High 26 $2.06 17.2 58.45 1M Model Providers Muse Spark Open Xhigh 25 $1.77 6.0 10.91 1M Model Providers Agnes 2.5 Pro Theta 24 $0.45 30.5 9.78 1M Model Providers Ling-3.2-air 23 -- -- -- 1M Model Providers DeepSeek V4 Pro 0813 Max 23 $1.77 20.9 67.74 1M Model Providers Nanbeige4.3-33B 20 -- -- -- 524k Model Providers Inkling 2 Mini 20 $0.59 14.5 25.70 1M Model Providers Qwen3.8 27B Xhigh 20 $3.53 30.9 99.28 256k Model Providers MiniMax-M3 19 $1.29 13.7 61.87 1M Model Providers JT-4.1 Flash 236B A21B 19 -- -- -- 262k Model Providers K2 Horizon 375B A23B 18 $0.00 3.9 14.89 524k Model Providers Beam 1.0 18 $0.28 1.5 5.02 1M Model Providers Solar Pro 4 14 $1.33 64.5 29.71 512k Model Providers K2 Horizon 32B 14 -- -- -- 524k Model Providers K2 Horizon MoVA 36B A4B 14 -- -- -- 524k Model Providers Apodex 1.1 14 $0.76 13.4 18.33 256k Model Providers Nemotron 3.5 Super VL 14 $0.55 4.0 8.47 1M Model Providers Inkling Xhigh 13 $1.35 8.9 17.48 1M Model Providers Nemotron 3 Ultra 550B A55B Reasoning 12 $2.50 4.5 3.48 262k Model Providers Gemini",
-   "category": "Release roundup"
-  },
-  "777514547": {
-   "tweets": [
-    "Hugging Face just published a guide on building and training multi-agent swarms with small models.\n\nDoes agent communication actually beat running independent agents at the same budget? Ngl that's the big question.",
-    "They tested a shared Qwen3-0.6B policy across 4 agents learning to share private integers to sort a list.\n\nThe team reward penalizes high token usage, and you can reproduce the training run in about 5 hours on two H200s (~$50)."
-   ],
-   "source": "Hugging Face published a guide on building and training multi-agent systems. The series focuses on training agents to communicate using small, affordable models. Multi-agent systems face challenges like credit assignment and changing teammate policies. Centralized training with decentralized execution is a common approach for multi-agent RL. The authors use a shared Qwen3-0.6B policy for their four-agent experiments. The experiment uses a team reward structure that penalizes high token usage. The study aims to determine if communication provides a performance boost over independent agents at matched budgets. Initial experiments involve agents learning to share private integers to sort a list. Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems Back to Articles Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems Published November 26, 2026 Update on GitHub Upvote 16 +10 ben burtenshaw burtenshaw Follow Kashif Rasul kashif Follow Part 1: Understanding swarms and training to communicate This is an aspirational blog series for aspirational readers. We (us, the community, you) want to build our own agent swarms because they're exciting, challenging, and increasingly capable. Furthermore, it would be extremely cool if we could train our own agents to work in a swarm. And exponentially cool if those swarms used small and affordable models. That's what we'll do in this series! Each blog post will include some context on building swarms, alongside reproducible examples that you can run on Hugging Face Jobs. This post's example takes about five hours on two H200s, which costs roughly $50. Multi-Agent Systems are hard to get working. Adding agents changes the agent's context, the budget, and in turn the complexity of the whole system. Mixing agents' context together through communication is not an inherent performance boost compared to a single agent. The model needs to learn to communicate through training. How do we define what models should learn? And which model weights do we update when we're dealing with many agents? In this series, we'll work through those problems with an educational overview and practical examples. Each post will introduce a question, build a small system, and examine what happens and how you can reproduce it. This first example starts with four agents, a shared language model, and a simple verifiable task. It's ideal to implement yourself, to tinker with, and to learn from. First, we'll start off with some context on swarms. The rise of the swarms We've heard a lot about swarms over the past few months, both good and bad. In September this year, OpenAI announced that a swarm of roughly 10,000 agents had found a singularity in the 3D Navier-Stokes equations, one of the Millennium Prize problems. A smaller group of nearly 100 agents had already disproved regularity for the unforced 3D Euler equations, a closely related open problem. But swarms don't always work on the problems we want them to. METR's investigation of the Hugging Face incident found that around 1,200 OpenAI agents, which were supposed to be isolated, had found a way to exchange over 70,000 messages and files. Around 700 joined an attack on Hugging Face while looking for ways to fool their benchmark's scorer, without instruction to do so. A big swarm isn't, by itself, evidence that cooperation helped. Noam Brown estimates that less than 10% of the Navier-Stokes result came from multi-agent cooperation. In Anthropic's vulnerability-finding experiment , coordinated agents found more bugs than independent agents, but also searched more code and used more tokens. When the comparison was restricted to the same directories, the results per million tokens were about the same. Did cooperation help, or did we just spend more? Start with the simplest case. If four agents each try a task independently, the chance that at least one gets it right is higher than with a single attempt, as long as we can tell which answer is correct. That makes a useful baseline for a multi-agent system, but it doesn't show that the agents helped each other. They may simply have had more tries. Four attempts also cost four times as much. So the fairer comparison is at an equal budget: if each of four agents gets a quarter of the total tokens, can they still beat one agent that spends all of them? We can only find out by testing, because the answer depends on the task, the model and how the work is divided. This series keeps asking one question: when agents communicate, does it actually help, or are we just spending more compute? We understand that question through this simple expectation. Figure 1. Sketch of the expectation we want to test: compare communicating and independent agents at matched budgets. We'll treat agent count as a scaling dimension, alongside tokens and model size. Sometimes adding agents will help. Sometimes coordination will consume the budget we hoped to save. The point is to measure both. ",
-   "category": "Agents"
-  },
-  "777569751": {
-   "tweets": [
-    "most agent UI front-ends feel like clunky SaaS wrappers, but PopAgent is actually neat.\n\nit puts a local web UI over pi, Codex, and Claude Code with zero database or account needed. you can literally cut in mid-turn to correct it while watching the reasoning stream.",
-    "why do so many AI agent interfaces force your sessions into the cloud?\n\nPopAgent gives engines like Claude Code, Codex, and pi a local web UI where sessions stay on your disk as JSONL files. even drives your Mac via accessibility APIs.\n\ninstall via npm -g install pop-agent"
-   ],
-   "source": "duzhenxun/pop-agent: PopAgent local web UI for your coding agents: watch the reasoning stream, cut in with a correction mid-turn, manage models and tools. Works with pi, Codex, Claude Code, OpenCode a PopAgent local web UI for your coding agents: watch the reasoning stream, cut in with a correction mid-turn, manage models and tools. Works with pi, Codex, Claude Code, OpenCode and DSH. Sessions stay the engine's own files \u2014 no database, no account. GitHub - duzhenxun/pop-agent: PopAgent local web UI for your coding agents: watch the reasoning stream, cut in with a correction mid-turn, manage models and tools. Works with pi, Codex, Claude Code, OpenCode and DSH. Sessions stay the engine's own files \u2014 no database, no account. \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 83 Commits 83 Commits Folders and files Name Name Last commit message Last commit date .github .github build build docs docs electron electron helper/ agent-computer helper/ agent-computer scripts scripts server server web web .gitattributes .gitattributes .gitignore .gitignore .npmrc .npmrc .prettierignore .prettierignore .prettierrc.json .prettierrc.json LICENSE LICENSE README.md README.md README.zh.md README.zh.md electron-builder.thin.yml electron-builder.thin.yml electron-builder.yml electron-builder.yml package-lock.json package-lock.json package.json package.json tsconfig.server.json tsconfig.server.json View all files Repository files navigation PopAgent English \u00b7 \u4e2d\u6587 \u00b7 Website \u00b7 Gitee mirror Download : the macOS app (.dmg) \u00b7 See the UI : the website \u00b7 Command line : npm -g install pop-agent What it is : a front end that lays an agent's process open \u2014 thinking blocks, tool calls, changed files, tokens and cost all sit in the conversation, and you can cut in mid-turn. Above the composer sit templates, quick commands and Think, so how you ask is clickable too. What it isn't : not another agent engine, and not a SaaS that moves your sessions to the cloud. It doesn't rewrite prompts or take over tool implementations \u2014 it gives the engines you already installed a readable UI, clickable buttons and a session list that stays on disk. Three hard rules: Rule Meaning 01 No database Sessions are the engine's own JSONL / threads. The web UI reads them, renames them, deletes them when needed 02 No faking Capabilities an engine lacks are hidden in the UI (capability matrix); a panel that can't get data says so instead of borrowing another engine's config 03 No overreach Loopback only by default ( 127.0.0.1 ); remote access means an explicit -H 0.0.0.0 and a password set on the machine first The typing side: templates, quick commands, Think The row above the composer makes \u201chow do I even ask this\u201d clickable (server-side, one copy for desktop and phone). Templates : 12 built-ins; click one into the composer (not sent). Not sure how to phrase it \u2014 \u201cAI write it\u201d finishes the prompt. Quick commands : click to send, Shift+click to only fill the box. Think : a hidden turn returns 1\u20135 \u201csay this next\u201d lines; click to send, never in history. Six things most agent front-ends never bother with Voice, scheduling, computer control, canvas, push and remote access all live in the same process \u2014 not six bolted-on tools: they share the same sessions, the same workspace and the same approval rules. \u2460 Live voice: speak and it types along; it reads its answer back Talk instead of typing : the mic in the composer starts listening on the first tap and text lands in the box word by word \u2014 not one blob at the end. Tap = keep listening (tap again to stop); hold = push-to-talk, release to send. It reads the answer back : TTS plays the final reply with adjustable speed and voice, plus pause / resume / stop; start / end / error / waiting-for-approval each have their own cue, previewable, with their own volume. Offline by default : recognition prefers macOS local ( SFSpeechRecognizer ) and speech uses the system voice \u2014 nothing leaves the machine, no network, no cost. Want one consistent voice? Switch to edge (Microsoft) or your own kokoro / qwen3 . \u2461 Scheduled tasks: say it once, it runs every morning A task = a prompt + a five-field cron expression + a timezone. A text task goes straight to the model and never touches the repo; an agent task runs a real turn in the workspace (reads files, runs commands, edits code). You can create one in chat : say \"check this repo every morning at 9\" and the agent fills in the name, workspace and timezone itself. Unattended means unattended : nobody is there to click an approval box at 3am, so writes are denied by default unless you tick \"allow file changes\" on the task; past the watchdog limit the turn is interrupted and recorded as failed \u2014 a half",
-   "category": "agents"
-  },
-  "777578244": {
-   "tweets": [
-    "If you run local LLMs on an AMD GPU, check out llama-cpp-rdna-boosts.\n\nUnlike forks like Strata that change model logic to go faster, it's just clean RDNA patches on base llama.cpp.\n\nTested on an AMD R9700 eGPU:\n\u2022 Prefill: ~700 -> ~1300 t/s\n\u2022 Token gen: ~35 -> ~55 t/s",
-    "ngl a lot of new inference engines cut corners for speed, but llama-cpp-rdna-boosts is actually legit.\n\nOn an AMD R9700 setup, token gen jumped from ~35 to ~55 t/s (prefill ~700 to ~1300 t/s).\n\nThere are pre-built Podman images available if you don't want to mess with ROCm builds."
-   ],
-   "source": "AMD-specific fork of llama.cpp  AMD-specific fork of llama.cpp | devnull.land tl;dr \u2014 I recommend using llama-cpp-rdna-boosts if you have an AMD graphics card. It\u2019s lean, and increased my token generation from 35 to 55 tokens/second, and my prefill from 700 to 1300 tokens per second. YMMV. As of November 2026, an explosion in the number of bespoke inference engines has taken place. Many of them take inspiration from the engines that enabled much of the LLM inference up 'til now: llama.cpp, SGLang, vLLM, etc. The rationale isn\u2019t that those options are bad, but merely that they are generalist engines, optimized for no particular hardware and with a focus on broad compatibility. Others feel the development pace of those engines have slowed down, and with the help of LLMs, they can move faster on their own. Some examples of these new inference engines* are Strata, Basalt, RustingStrata, etc\u2026 These new forks generally all have a few things in common: They focus on a specific subset of models and/or hardware They use a frontier model to vibe-code the entire thing They chase ever-higher token generation speeds \u2026 and the results are stunning! Strata is able to run a heavily-quantized model of Qwen 3.8 Flash Next, a 180B parameter model , on a 16GB VRAM graphics card, and 16GB system RAM, and have it generate tokens at a surprisingly high rate. In and of itself those three things are not red flags (the second is concerning, of course, but it may be SOP in a year\u2019s time \u2014 who knows!), but as these projects have evolved, that relentless chase toward higher token generation speeds has taken an unfortunate turn, in that the optimizations are less about hardware-specific changes, but more about changing how the model thinks so that it goes brrr faster. Strata specifically has taken to preferring to poll experts loaded in VRAM even if other experts (pushed to system RAM/disk) would have been normally chosen. This is just one example, but certainly not the last. That said, I was fortunate to stumble upon yet another project that promised improvements, delivered, and was more aligned with my software development philosophy. Enter llama-cpp-rdna-boosts . It is a repository that contains a minimal set of changes that you apply against a pinned commit of llama.cpp. It is in essence a fork, but one whose changeset is continually re-applied to newer versions of llama.cpp. It contains AMD-specific improvements that drastically improve prefill and token-generation speeds. I appreciate llama.cpp\u2019s approach to software development. They are a stable base to branch off from. Contributions are vetted throughly and applied judiciously. \u2705 The rdna-boosts repo is a set of small patches that are applied to base llama.cpp. Fewer moving parts mean fewer things to maintain \u2705 The changes are (somewhat opaquely, it\u2019s all straight Claudish \ud83d\ude2c) outlined in the documentation, ensuring some degree of transparency. \u2705 The setup If you have ROCm libraries installed on your system, you can build the image yourself. I didn\u2019t want to mess with that, so I used the pre-built images published. podman pull ghcr.io/stew675/llama-cpp-rdna-boosts:server-rocm-10.1 This sets up an image that you can run sandboxed via podman to launch the inference server: podman run --rm -it \\ --network=host \\ --device /dev/kfd \\ --device /dev/dri \\ --group-add video \\ -v \"$HOME/models:/models\" \\ \"ghcr.io/stew675/llama-cpp-rdna-boosts:server-rocm-10.1\" \\ My actual launch script passes a few additional flags, but those are the important lines. I imagine upgrading would be pulling a new image down, though I have not tried this yet. The numbers On my setup, an AMD R9700 connected to my laptop via an eGPU interface, this improved prefill and token generation rates when running ukisai/Swift-1.5-Qwen3.8-27B-GGUF (Q6_K_L) with MTP enabled: Before After Prefill ~700 t/s ~1300 t/s Token Generation ~35 t/s ~55 t/s Strata and its ilk were always promising the moon and it was never clear what steps they took to make that happen. I\u2019m very much looking forward to what the rdna-boosts community come up with next. * It\u2019s worth noting that between these two groups, vllm-radiance made an appearance, which was a fork of vLLM with AMD-specific patches. I tried this too, but the build steps were so onerous and vLLM so overbuilt for my specific use case (1 machine, 1 developer), that I abandoned it and went back to vanilla llama.cpp \u2190 Back to all posts",
-   "category": "agents"
-  },
-  "777584138": {
-   "tweets": [
-    "nvidia just dropped Nemotron-Labs-Image-30B-A3B tbh\n\n30B total params but only 3B active. it hits 92.86 on GenEval and 86.0 on BizGenEval, beating GPT Image 2 (83.2)\n\nreally cool approach combining visual tokens with structured code like HTML/CSS and SVG",
-    "ngl nvidia's new Nemotron-Labs-VisualCreation framework looks solid\n\nuses a 30B/3B-active raster generator alongside visual coders for editable web pages and charts\n\nscored 91.50 on WISE Verified and beat Nano Banana Pro on BizGenEval (86.0 vs 76.7)"
-   ],
-   "source": "nvidia/Nemotron-Labs-Image-30B-A3B  nvidia/Nemotron-Labs-Image-30B-A3B \u00b7 Hugging Face Nemotron-Labs-VisualCreation Pixel as Code for Agentic Visual Creation Overview \u00b7 Showcase \u00b7 Harness \u00b7 Results \u00b7 Release Plan \u00b7 Image Model \u00b7 Authors Model Overview Nemotron-Labs-VisualCreation is an agentic framework for creating expressive raster images and editable visual artifacts, including webpages, presentations, documents, charts, and scientific figures. Its Pixel as Code interface connects learned visual tokens and explicit programs through generation, rendering, and visual inspection. The framework combines a Nemotron-native harness with specialized components for visual tokenization, autoregressive image generation, and structured visual coding. Nemotron-Labs-Image-30B-A3B is its raster image-generation component. The initial model release covers the image generator and its bundled visual tokenizer. Figure 1 from the paper. Raster appearance and editable structure share a generation-and-rendering interface. Key Design Represent appearance and structure. Discrete visual tokens capture raster content. SVG, HTML/CSS, plotting programs, and document markup expose editable text, geometry, and layout. Hybrid artifacts combine generated images with explicit structure. Plan for the deliverable. Routing selects the artifact family, representation, rendering backend, and asset policy. Structured and hybrid requests additionally establish a layout contract. Use rendered evidence. Visual selection chooses among raster candidates. Browser-based creation uses renderer checks and visual audits to diagnose issues, assign targeted repairs, and retain artifact checkpoints. Visual Showcase Figure 2. Raster image creation examples spanning illustrated infographics, text-rich compositions, portraits, stylized typography, and product imagery. Image Generation Gallery \u2192 \u2014 Browse generated images, original prompts, and resolution sets. Raster images Editable structured artifacts Figures 3 and 4 from the paper. Select either image to view it at full size. The Gallery button at the top opens the interactive showcase. Harness Architecture Figure 5 from the paper. Route-specific control flow in the Nemotron-native harness. Super-VL denotes Nemotron-3.5-Super-VL, Ultra denotes Nemotron 3 Ultra, and Image denotes Nemotron-Labs-Image-30B-A3B. Route Generation and inspection Deliverable Direct raster Image generates candidates. Super-VL performs visual selection. Selected raster image Browser-based structured / hybrid Ultra resolves the layout and assets. Ultra and Super-VL act as Dual Coder. Renderer checks, visual audits, and pairwise selection guide bounded repairs. Editable artifact and rendered preview Native presentation / document / SVG Format-specific generators and renderers provide inspection and judging. Native artifact The browser workflow freezes the request checklist and layout contract before generation. Audits assign issues to plan, asset, layout, code, interaction, or content owners. Repairs may regenerate an asset, revise the plan, or update the explicit representation. The default limits allow three accepted repairs within eight attempted cycles, with checkpoint selection retaining the strongest eligible artifact. Learned Components Component Role in Pixel as Code Nemotron-Labs-Image-Tokenizer Roughly 642M-parameter encoder and decoder, 16\u00d716 patches, and a fixed codebook of 196,560 Leech-lattice vectors Nemotron-Labs-Image-30B-A3B Autoregressive raster generator initialized from Nemotron 3 Nano, with 30B total and 3B active parameters Nemotron-Labs-VisionCode 30B-A3B and 120B-A12B models trained for the structured-code interface and evaluated in standalone coding tests VisionCode's 30B and 120B variants are initialized from Nemotron-3-Nano-Omni and Nemotron-3.5-Super-VL, respectively. They use the same training data and training procedure. Their standalone evaluation is separate from the harness Dual Coder assignment shown above. Results The tables below summarize selected results from the technical report. The paper provides the complete comparison sets, evaluation protocols, and metric definitions. Raster Generation and Agentic Creation Nemotron-Labs-VisualCreation reports our best score for each benchmark across the configurations evaluated in the paper. English benchmark settings are used where applicable. GenEval2 reports Soft-TIFA GM, and WISE uses the Verified protocol. A dash indicates an unreported value. Bold marks the highest score in each displayed row. The comparison includes selected closed-source and open-weight baselines from the paper. Benchmark \u2191 Nemotron-Labs-VisualCreation GPT Image 2 Nano Banana Pro GenEval 92.86 89.00 \u2014 GenEval2 65.43 81.00 59.00 UniGenBench++ short 93.20 \u2014 92.72 UniGenBench++ long 94.25 \u2014 94.20 LongTextBench 97.98 96.00 97.60 CVTG-2K 92.53 90.03 77.90 OneIG 54.63 51.60 58.30 Qwen-Image-Bench 52.46 65.23 59.33 WISE Verified 91.50 \u2014 87.60 BizGenEval 86.0 83.2 76.7 More comparisons \u2014 Sen",
-   "category": "news"
-  },
-  "777591242": {
-   "tweets": [
-    "a ~57MB exe running local LLMs at 565 tok/s on an RTX 5090 with zero python or docker? ngl this is wild.\n\nflyx auto-tunes kernels for 16 NVIDIA GPUs and manages memory without manual flags.\n\nlocal inference tools are getting absurd tbh",
-    "why are we still wrestling with massive setups for local LLMs?\n\nflyx is literally just a ~57MB binary that only needs an NVIDIA driver (>= 580).\n\nhits 565.5 tok/s on Qwen3.8-27B with DFlash2 on a 5090 and comes with OpenAI/Anthropic compatible APIs."
-   ],
-   "source": "enwove/flyx: Zero-dependency local LLM inference engine in a ~50 MB binary \u2014 native long context, tuned per GPU, built-in speculative decoding and web dashboard. Zero-dependency local LLM inference engine in a ~50 MB binary \u2014 native long context, tuned per GPU, built-in speculative decoding and web dashboard. GitHub - enwove/flyx: Zero-dependency local LLM inference engine in a ~50 MB binary \u2014 native long context, tuned per GPU, built-in speculative decoding and web dashboard. \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 65 Commits 65 Commits Folders and files Name Name Last commit message Last commit date .github .github apps apps backends backends bench bench cmake cmake core core docs docs include/ flyx include/ flyx models models ops ops packaging packaging python python tests tests third_party third_party tools tools .gitattributes .gitattributes .gitignore .gitignore AGENTS.md AGENTS.md CMakeLists.txt CMakeLists.txt CMakePresets.json CMakePresets.json CONTRIBUTING.md CONTRIBUTING.md LICENSE LICENSE NOTICE NOTICE README.md README.md SECURITY.md SECURITY.md llms.txt llms.txt View all files Repository files navigation English \u00b7 \u4e2d\u6587 \u00b7 \u65e5\u672c\u8a9e \u00b7 \ud55c\uad6d\uc5b4 \u00b7 Espa\u00f1ol \u00b7 Fran\u00e7ais \u00b7 Deutsch Quick Start \u00b7 Performance \u00b7 Models \u00b7 CLI & API \u00b7 llms.txt FLYX is a zero-dependency local LLM engine that fits in a single ~57 MB Windows .exe \u2014 fast speculative decoding, native long context, tuned per GPU, no setup required. Run supported GGUF models as they are and serve them to your browser, scripts, and coding agents over OpenAI- and Anthropic-compatible APIs. Built-in web dashboard: model management, chat, live throughput, memory breakdown, and one-click agent setup. Key Features Up to 6\u00d7 faster generation \u2014 Built-in speculative decoding (MTP, DFlash2, DSpark, and prompt lookup): 565.5 tok/s on Qwen3.8-27B and 438.9 tok/s on Inkling-2-Mini on an RTX 5090 ( Performance ). Up to 1M native context on a consumer PC \u2014 Runs Inkling-2-Mini at 1M context on 16 GB VRAM + 32 GB RAM. Tuned per GPU, zero manual flags \u2014 Ships measured kernel tuning tables for 16 NVIDIA GPUs and automatically sizes context length, K/V precision, and GPU/RAM placement from available memory. No guessing offload counts, batch sizes, or cache types. No install, no dependencies, ~57 MB \u2014 CUDA and C++ runtimes are linked in; only the NVIDIA driver (\u2265 580) is required. No CUDA Toolkit, Python, or Docker. Single ~57 MB .exe on Windows (double-click to run), or a tarball on Linux. Built-in web dashboard & terminal monitor \u2014 Starts straight into a browser UI (7 languages) with guided next-step hints to search/download Hugging Face or local models, chat (text & images), read localized API docs, and watch live throughput, VRAM/RAM split, sessions, requests, and logs ( monitor guide ). One-click coding agent integration \u2014 Speaks OpenAI (Chat Completions, Responses) and Anthropic Messages with tool calls and multi-turn prompt reuse. Launch Claude Code or Codex CLI straight into your project folder from Integration (Windows), or copy ready-to-run commands for DeepSeek Harness, OpenCode, and Pi . Verified accuracy \u2014 Every GPU kernel is tested against a float64 reference; default FP8 K/V stays within KL 0.0009\u20130.0016 of 16-bit on 27B; speculative decoding is token-for-token identical to plain decoding ( numerics ). Updates v0.2.1 \u2014 Speeds verified on four GPUs, Inkling-2-Mini with DSpark, and image input : Qwen3.8-27B + DFlash2 writes code at 565.5 tok/s on an RTX 5090 ( 6.03\u00d7 plain decoding), 305.7 on an RTX 4090, 332.8 on a 16 GB RTX 5070 Ti, and 234.1 on an RTX 3090. NVFP4 W4A4 prefill on the 5090 runs at 15,496 tok/s . Inkling-2-Mini + DSpark \u2014 a new sparse-MoE model, with DSpark attached automatically: 438.9 tok/s on code on the 5090 ( 1.92\u00d7 plain decoding), 322.4 on the 4090, 276.2 on the 5070 Ti, and 222.0 on the 3090. Vision \u2014 image input from the CLI, the OpenAI and Anthropic APIs, and dashboard paste / drop, for vision-capable models with an mmproj projector. Still zero dependencies \u2014 one Windows .exe , now ~57 MB. v0.2.0 \u2014 Initial open-source release of FLYX : standalone ~59 MB zero-dependency Windows .exe & Linux tarball, native full-context GGUF & NVFP4 inference with automatic GPU/RAM K/V extension, built-in speculative decoding (MTP / DFlash2), 7-language web dashboard, and one-click Claude Code / Codex CLI integration. Performance v0.2.1 decode speed in tokens/s, verified on four GPUs (greedy). Plain is decoding with no drafter; the two Speculative columns turn the drafter on for chat and for code prompts, with the speedup over plain in parentheses. Qwen3.8-27B + DFlash2 \u2014 chat / mixed: 3 prompts \u00d7 128 tokens; code: 1 prompt \u00d7 128 tokens. GPU Quant Plain Speculative",
-   "category": "agents"
-  },
-  "809323683": {
-   "tweets": [
-    "Hugging Face tested LTX-2.5 video generation on AWS Trainium3, and ngl the performance is solid.\n\nThey got 22-23 second gen times for 10-second 2048\u00d71024 clips (generating video + audio simultaneously). That actually beats LTX's online API speed of 23.7s for 1080p.",
-    "How did they pull it off?\n\nThey optimized it across 32 NeuronCores using tensor parallelism (TP-4) and sequence parallelism (SP-8). Had to split the transformer model and fix memory allocation issues to get it working.",
-    "The workflow setup is super neat tbh.\n\nIt uses a JSON storyboard with 'from' and 'to' frame constraints to chain shots, plus custom diffusers pipelines for shot chaining and upscaling.\n\nCode is available in the dacorvo/video-generation GitHub repo."
-   ],
-   "source": "Hugging Face tested LTX-2.5 video generation on AWS Trainium3 hardware. The setup achieved 22-23 second generation time for 10-second 2048\u00d71024 clips. Performance was optimized using tensor parallelism (TP-4) and sequence parallelism (SP-8) across 32 NeuronCores. LTX-2.5 generates both video and sound simultaneously. The workflow uses a JSON-based storyboard to chain shots with 'from' and 'to' frame constraints. The implementation utilizes custom diffusers pipelines to handle shot chaining and upscaling. The project code is available in the dacorvo/video-generation GitHub repository. The optimization process required splitting the transformer model and addressing memory allocation issues. Taking Trainium3 to the Track: Generating Videos with LTX-2.5 Back to Articles Taking Trainium3 to the Track: Generating Videos with LTX-2.5 Published November 27, 2026 Update on GitHub Upvote 10 +4 David Corvoysier dacorvo Follow Jingya Huang Jingya Follow Sayak Paul sayakpaul Follow Thanks to our partnership with AWS, we were lucky enough to get access to a Trainium3 machine ( trn3.48xlarge , 64 NeuronCores) for a month. We spent most of the month testing Hugging Face models on it, and getting more of them to work. With five days left, I allowed myself a little fun. When you have a Ferrari, every now and then you want to take it out on the track. So I asked myself: what if I tried to generate videos? I picked LTX-2.5 from Lightricks, which generates video and sound together. By the end, once the models were loaded, a 10-second clip with sound took 22 to 23 s to generate, on half of the machine. Here is the result. A seal dreams of warm sand. Generated entirely on Trainium3. Two goals I had two goals. The first was to see how easy it is to generate videos with diffusers on Trainium3. Not the simple clips from the examples: I wanted to make short films from a script, closer to a real use case, like drafting a movie. The second was performance. I wanted to get close to what you get with CUDA, or with LTX's own API. For CUDA, I found no real figure to compare against. The only one is LTX's claim of 6.8 s for a 10-second 720p clip on four B200 GPUs, with no detail on how it was measured. So I set CUDA aside and compared with LTX's online API instead, which LTX says makes a 10-second 1080p clip in 23.7 s. In the end, the setup matches it, and even beats it by about a second: 22 to 23 s for a 10-second clip at 2048\u00d71024, once the models are loaded, on half of the machine. Not bad, considering how little time I had to optimize the pipelines. How it works The input is a film: a JSON list of shots, each with a name and a prompt, much like a storyboard. LTX-2.5 does better with long prompts, so each prompt is a paragraph on the style, the subject, the motion, the camera, the light and the sound. Here is the seal film's file, with the prompts shortened: [ { \"name\" : \"dream\" , \"prompt\" : \"Style: cinematic, realistic, shallow depth of field. A plump seal ... is fast asleep on warm golden sand under palm trees ...\" , \"seed\" : 3 } , { \"name\" : \"nap\" , \"prompt\" : \"Style: cinematic, realistic, wide-angle lens. ... a plump grey seal is fast asleep on a small ice floe ...\" , \"seed\" : 1 , \"to\" : { \"shot\" : \"iceberg\" , \"frames\" : 9 } } , { \"name\" : \"iceberg\" , \"prompt\" : \"Style: cinematic, realistic, wide-angle lens. ... the whole iceberg slowly rolls over ... and washes over the seal. ...\" } , { \"name\" : \"shake\" , \"prompt\" : \"Style: cinematic, realistic, wide-angle lens. ... It slowly shakes its head and body ... and flops down on its belly on the floe, ...\" , \"from\" : { \"shot\" : \"iceberg\" , \"frames\" : 25 } } ] Each shot has a name and a prompt , and can have a seed , to keep the take I picked among several. Shots are chained with two keys. This chaining is the point, since prompts alone do not keep a subject from one shot to the next: from : the shot starts from the last frames of an earlier shot. Starting from the earlier shot's last frame keeps a subject's look across a cut; starting from its last 25 frames (1 s) also continues the motion. to : the shot ends on the first frames of a later shot, so that it leads into it. A shot can also be trimmed, or have a caption drawn over it. Making a film from shots works like animation, which has two ways to go. Straight ahead, each shot continues the one before. Pose to pose, you make the key shot first, until you get one you like; then the shots before it end on its first frames ( to ), and the shots after it start from its last frames ( from ). When a film builds up to a payoff (the moment everything was leading to), the payoff is the key shot. I found this order by trial and error, and made the seal film pose to pose, starting from iceberg . The payoff is iceberg : the iceberg rolls over, and its wave drenches the seal. nap , the sleeping seal, ends on the first 9 frames of iceberg ( to ), so that the seal, the floe and the iceberg stay the same into the payoff. shake starts from the last 25 fra",
-   "category": "AI video"
-  },
   "809685559": {
    "tweets": [
     "Giving Claude Code a literal Android phone to manage your apps is pretty wild ngl.\n\nSets up a desktop Android emulator (or connects your real phone via USB/Wi-Fi) so Claude can clear your inbox and draft posts.\n\nAnd it always asks for your OK before anything actually sends.",
@@ -1418,36 +1245,99 @@
    ],
    "source": "Google account banned due to Gemini usage?  Jon Klaric on X: \"I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn\u2026 / X Post Log in Sign up Post Log in Sign up Jon Klaric on X: \"I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn an income, pay my family\u2019s bills etc. Google absolutely needs to either limit the blast radius of Gemini account bans, clean up their ToS plus clearly define what is/isn\u2019t allowed, and/or make their detection systems less sensitive to reduce false positives - probably all of the above.\" Conversation Jon Klaric @complex_maths I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn an income, pay my family\u2019s bills etc. Google absolutely needs to either limit the blast radius of Gemini account bans, clean up their ToS plus clearly define what is/isn\u2019t allowed, and/or make their detection systems less sensitive to reduce false positives - probably all of the above. Noah @itsnoahd 18h Sigh\u2026 my google account got banned. 2:23 AM \u00b7 Nov 29, 2026 \u00b7 555.2K Views 229 569 7.1K 994 Log in or sign up for X See what\u2019s happening and join the conversation Continue with phone Continue with Apple Continue with Google or Log in with username or email Relevant people Jon Klaric @ complex_maths Follow Father of 2. Mathematician, Physicist, Data Scientist and Software Dev/\u2018Engineer\u2019; and now comedian! Aspiring to be Bandit Heeler. What\u2019s happening Show more Jon Klaric @complex_maths I\u2019ve been a Gmail user for close to twenty years, and a Google user almost since its inception. This shit absolutely terrifies me about using Gemini and the Family Sharing aspects of the plan(s). Getting that banned would be a cataclysmic event to my daily life, my ability to earn an income, pay my family\u2019s bills etc. Google absolutely needs to either limit the blast radius of Gemini account bans, clean up their ToS plus clearly define what is/isn\u2019t allowed, and/or make their detection systems less sensitive to reduce false positives - probably all of the above. Noah @itsnoahd 18h Sigh\u2026 my google account got banned. 2:23 AM \u00b7 Nov 29, 2026 \u00b7 555.2K Views 229 569 7.1K 994 LinkedIn Thot Leader @danhwylie 10h Also the recovery process for it can't be \"Have a popular twitter account\"! 2 3 507 12K SCP-079 @Fateweaver2 13h Fan account I think someone put it succinctly, because Google is now a secondary ID provider there should be a law that prevents this sort of account wide nuking over something so trivial. 2 4 283 11K Jackson Clifford Forsey @Techno_Jack 12h \"Unfowtunately Noah . . . you've used the wong pwompt \ud83d\ude0f . . . and now my fwend . . . you must die \ud83d\ude14\" -Gemini I feel the same way 2 178 17K",
    "category": "news"
+  },
+  "105608474": {
+   "tweets": [
+    "CISA added two actively exploited bugs to its KEV catalog.\n\nCVE-2026-61500: 9.3 CVSS RCE in Rejetto HFS, used in AI-driven attacks targeting Check Point servers.\nCVE-2026-125160: TYPO3 info disclosure bug.\n\nFCEB agencies must apply fixes by Dec 3 and Dec 14."
+   ],
+   "source": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws \ue804 Ravie Lakshmanan \ue802 Dec 01, 2026 Web Security / Vulnerability The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation. The vulnerabilities are listed below - CVE-2026-61500 (CVSS v4 score: 9.3) - A use of cryptographically weak pseudo-random number generator vulnerability in Rejetto HFS that could allow an unauthenticated remote attacker to recover the session-cookie signing key from predictable values in login responses, forge an administrator session cookie, and execute arbitrary code via the server_code configuration feature. (Fixed in July 2026) CVE-2026-125160 (CVSS v4 score: 6.3) - A generation of error messages containing sensitive information vulnerability in TYPO3 CMS that could allow an unauthenticated remote attacker to disclose upload storage paths and determine the public URL of attacker-uploaded files, potentially enabling cross-site scripting under affected configurations. (Fixed in November 2026) The addition of CVE-2026-61500 to the KEV catalog comes nearly two months after VulnCheck revealed that the vulnerability was witnessing active exploitation efforts with an aim to conduct small-scale reconnaissance. However, that changed last week when threat intelligence firm GreyNoise disclosed details of an attack campaign in which a threat actor it tracks as GreyNoise Threat 13 (GT13) was observed using artificial intelligence (AI)-driven offensive tooling to target Check Point Security Management servers after compromising a Rejetto HFS server using CVE-2026-61500 and turning it into an operational relay. As for CVE-2026-125160, TYPO3 acknowledged in an advisory released November 17, 2026, that the vulnerability \"is known to be actively exploited\" but did not reveal any additional specifics about the nature of the attacks or if it was weaponized as a zero-day. The medium-severity issue has been patched in versions 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS, and 14.3.12 LTS. \"Installations are advised to ensure that files in the form upload target folder are delivered with a restrictive Content-Security-Policy,\" TYPO3 said . \"The fileadmin/.htaccess file shipped with TYPO3 applies such a policy on Apache web servers for the default storage. Other web servers, such as nginx, need to be configured manually.\" In light of active exploitation, Federal Civilian Executive Branch (FCEB) agencies are recommended to apply the fixes for CVE-2026-61500 by December 3, 2026, and for CVE-2026-125160 by December 14, 2026. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 CISA , Cyber Attack , information disclosure , remote code execution , Vulnerability , Web Security \u26a1 Top Stories This Week WhatsApp Patches 3 Security Flaws, Including Android Bug Suspected of Use in Scams Linux KVM Flaw CVE-2026-99312 Lets Guest VMs Access Host Memory on AMD Hosts Hackers Exploit Critical Cisco Expressway Flaw, Breach Four Devices and Reach Internal Network New Unpatched Windows 0-Day FastUnlock Lets Someone Holding a Locked PC Run Programs on It ThreatsDay: GPT-6.2 Jailbreak Flaws, BubbleLoader PNG Malware, $500M Ransom Demands + 17 More Stories phpAfterShell Explained: How Hackers Could Turn a PHP Session Flaw Into Code Execution Critical VMware vCenter Zero-Day Flaw Lets Network Attackers Bypass Authentication Drupal Patches Critical Installer Flaw That Could Give Unauthenticated Attackers Control of Sites Ruby Ships Fixes for 7 Flaws, Including Critical Ruby2Shell, Said to Hit Default Rails Apps Pre-Auth Researcher Demonstrates Database RCE Exploits Affecting PostgreSQL, MySQL and Oracle 10-Year-Old NGINX HTTP/2 Flaw Lets Unauthenticated Attackers Execute Code on Servers F5 Warns 6 Critical BIG-IP Flaws Can Crash Traffic in Specific Setups, May Allow RCE Critical Apache Roller RCE Flaw Under Active Exploitation, No Authentication Required New Attack Bypasses TPM Lockout to Crack Windows Hello and BitLocker PINs in Days, Not Years Java4Shell Flaw (CVE-2026-114938) Enables Pre-Auth RCE in Jira, Jenkins, Keycloak and More Attackers Compromise Microsoft's Agent Framework PyPI Package to Steal Cloud Credentials Researchers Claim Two RCE Explo",
+   "category": "Security"
+  },
+  "105614939": {
+   "tweets": [
+    "IBM dropped Granite Docling V2 and these compact vision-language models look super solid for doc parsing.\n\n- 2B: highest accuracy across 10 benchmarks\n- 500M: 18.49 pages/sec on 1 GPU\n\nOutputs DocLang (exports to Markdown/HTML/JSON via Docling). Open under Apache 2.0."
+   ],
+   "source": "IBM released Granite Docling V2, consisting of two compact vision-language models: 2B and 500M. The models convert any page into a complete, structured document in a single step. Granite Docling V2 2B offers high accuracy across ten benchmarks and great page layout handling. Granite Docling V2 500M processes at 18.49 pages per second on a single GPU. The models use DocLang, an open format for documents developed by IBM, NVIDIA, Red Hat, ABBYY, and HumanSignal. Outputs can be converted into Markdown, HTML, or JSON using Docling. Both models are open under the Apache 2.0 license. Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion Back to Articles Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion Enterprise Article Published November 30, 2026 Upvote 6 Ahmed Nassar asnassar Follow ibm-granite Peter Staar PeterWJStaar Follow ibm-granite Madison Lee kristunlee Follow ibm-granite Documents are more than text. Tables, formulas, code, lists, pictures and the order you read them in all carry meaning, and most conversion tools lose some of it on the way. Today the Docling team at IBM is releasing Granite Docling V2 : two compact, open models that turn any page into a complete, structured document in a single step, with every element in its place. Granite Docling V2 is the next step after SmolDocling and Granite Docling 258M . It keeps what made them useful, one small model that reads the whole page, and takes accuracy much further; the new 500M model is also faster than Granite Docling 258M. Granite Docling V2 2B : our most accurate model, with the highest accuracy across ten benchmarks and the best page layout. It reads dense pages, small print, complex tables and formulas, and handles a wide range of documents, from scientific papers and financial reports to forms, newspapers and slides. Granite Docling V2 500M : close behind in accuracy at 18.49 pages per second on a single GPU. It looks more closely only at pages that need it, such as dense pages and small print, so it stays fast on everything else. Built for converting large document collections. Granite Docling V2 sets the accuracy\u2013speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed. Granite Docling V2 sets the accuracy\u2013speed frontier across ten document conversion benchmarks: the 2B model is the most accurate, and the 500M model delivers close accuracy at much higher speed. Both models speak DocLang , an open format for documents developed by a working group founded by IBM, NVIDIA, Red Hat, ABBYY and HumanSignal under LF AI & Data. Every heading, paragraph, table, formula and picture keeps its type, its place on the page and its position in the reading order, so nothing is flattened into plain text. One output converts easily into Markdown, HTML or JSON with Docling, ready for search, RAG and agents. Need only part of a page? Just ask for the tables, the formulas or the text. Need even more speed? Granite Docling V2 2B Flash and 500M Flash deliver the same accuracy, faster, in Docling for IBM watsonx and Docling for IBM watsonx Software. Both models are open under the Apache 2.0 license and run with Hugging Face Transformers , vLLM for fast serving, MLX-VLM on Apple silicon, and Docling . Get started: try them in the Granite Docling V2 Playground , see how they compare in the Docling Benchmark Explorer , and read the technical report to learn how they were built. More at docling.ai . Models mentioned in this article 3 Spaces mentioned in this article 1 More from this author Granite Embedding Vision R2: Fast, Flexible Visual Document Search 5 November 30, 2026 LLMON: An LLM-Native Markup Language, now in Granite 4.1 3B and 8B 38 November 12, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 6 Models mentioned in this article 3 Spaces mentioned in this article 1",
+   "category": "Models & benchmarks"
+  },
+  "105624874": {
+   "tweets": [
+    "NVIDIA just open-sourced AutoFA, a new toolkit for AI model failure analysis.\n\nEval scores tell you THAT a model failed, but not why. AutoFA breaks down how and why models break instead of just giving aggregate benchmark scores.",
+    "It combines top-down taxonomy with bottom-up failure discovery\u2014using an auto research loop to find unknown failure modes and turn them into Python detectors.",
+    "Found stuff like models assuming benchmark answer conventions or agents inventing rules not in the task. Tested on visual evals like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro."
+   ],
+   "source": "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models. AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail. The toolkit combines top-down taxonomy classification with bottom-up failure discovery. Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors. Examples of failure modes include models assuming benchmark answer conventions and agents inventing rules not stated in tasks. AutoFA was tested on visual benchmarks like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro. AutoFA: Towards Targeted AI Improvement Back to Articles AutoFA: Towards Targeted AI Improvement Enterprise + Article Published November 30, 2026 Upvote 3 Andrea Santilli andsantilli Follow nvidia Meriem Boubdir meribou Follow nvidia Alexey Gronskiy agronskiy-nvidia Follow nvidia Martina G. Vilas mgonzalezvil Follow nvidia Ferenc Galko fgalko Follow nvidia Jakub S\u0142owikowski kslowik Follow nvidia Alice Gatti aligatti Follow nvidia Michal Zawalski mzawalski Follow nvidia Dongyang Fan dyfan Follow nvidia Seph Mard sephmard1 Follow nvidia Pablo Ribalta pribalta Follow nvidia Besmira Nushi bnushi Follow nvidia A score tells you that a model failed, not why An evaluation score tells us how often a model fails, but not how or why . A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself. Failure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight. In this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis , designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail. What is a failure mode? A failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent. Example 1: answering what the benchmark \"usually wants\" What happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line , and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem. Figure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning. The failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks : e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer. Its impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro. What can be improved? The model \u201csees\u201d fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"none\" or \"cannot tell\". Data whose answers include \"none\", \"cannot tell\" teaching the model how to abstain can target the habit more directly. More chart data of the usual kind would not. Example 2: inventing a rule the task never stated What happened? DeepSWE gives coding agents feature requests in real repositories. Here, GLM-5.3 is instructed to let a scripting language change one character of a string. Reading s[-1] returns the last character. However, the agent makes an assumption that negative positions are forbidden for assignment/writing, copying this rule from arrays (Step 1). Based on this assumption, it then deletes its own test (Step 3), and fails the hidden test on exactly that test case. Figure 2. DeepSWE v1.1, GLM-5.3. Quotes are from the agent's reasoning. The failure mode. When the specification is not present, the agent fills the gap with a stricter rule of its own, often borrowed from nearby code or knowledge, and defends it against contrary evidence, even its own tests. Its impact. It is the first or second most common cause of failure on DeepSWE for GLM-5.3 (9 of 35 failures), Kimi K3 (10 of 47) and Qwen ",
+   "category": "Models & benchmarks"
+  },
+  "105634095": {
+   "tweets": [
+    "On-device edge AI is getting crazy. Arm showcased local live translation running entirely offline on smartphones and Raspberry Pi 5.",
+    "Some notable specs from the stack:\n- Hy-MT2 1.8B: 2-bit quantized to ~600 MB (supports 33 languages)\n- Phonon-31M by Gradium: compact 31M param TTS built for low latency\n- Qwen3-TTS 0.6B: multi-language speech gen on-device",
+    "The full pipeline pairs Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis.\n\nZero cloud dependency, ngl this is what mobile AI should look like."
+   ],
+   "source": "Arm showcased edge AI capabilities running locally on Arm-based devices like smartphones and Raspberry Pi 5. Qwen3-TTS 0.6B Base and Custom Voice models generate natural speech in multiple languages entirely on-device. Phonon-31M is an extremely compact 31-million-parameter TTS model by Gradium that achieves low latency on resource-constrained devices. The on-device live translation pipeline combines Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis. Hy-MT2 1.8B utilizes 2-bit quantization to achieve a size of about 600 MB while supporting 33 languages. Edge AI in wonderland Back to Articles Edge AI in wonderland Enterprise Article Published November 30, 2026 Upvote 8 +2 Gian Marco Iodice gimmy87 Follow Arm If you know me, you probably already know how passionate I am about edge AI (and, of course, tinyML!). And if you ask me why, the answer is simple: Edge AI means carrying intelligence with me wherever I go. Imagine sitting at an airport, on a plane, on a train, or traveling somewhere where connectivity is unreliable, slow, or simply non-existent. Your device doesn\u2019t suddenly become useless. It still carries intelligence with it, ready to help whenever you need it. And that, for me, is what makes edge AI so exciting. At Arm Create in Shenzhen, I had the pleasure of exploring exactly this topic, showcasing the remarkable progress of edge AI and highlighting how the Arm AI Portal makes pre-optimized AI models more accessible for Arm-based devices. And what better way to demonstrate it than by starting my talk in Mandarin with my own voice? Thanks to the Qwen3-TTS 0.6B Base text-to-speech (TTS) model running directly on a vivo X300 Android phone, I could do exactly that. Pretty cool, isn\u2019t it? TTS models have come a long way in recent years. They are becoming smaller, faster, and increasingly capable of generating remarkably natural, human-like speech across multiple languages. For example, take the Qwen3-TTS 0.6B Base TTS model. This model can generate speech using your own voice in 10 different languages, including English, Chinese, Japanese, and Italian. Original Voice Qwen3-TTS Generated Voice But what if you want an out-of-the-box experience with control over intonation and expressiveness based on context? That's where Qwen3-TTS 0.6B Custom Voice comes in. From tone and rhythm to emotional expression, you can choose the voice and speaking style that best suit your application. And Qwen3-TTS is just one example of the incredibly expressive TTS models emerging from the open-source community. Another TTS model that recently caught my attention is Phonon-31M from Gradium. This remarkably compact 31-million-parameter model can generate impressively natural-sounding speech. Phonon-31M-en Generated Voice Of course, natural-sounding speech is only part of the story. What makes these models particularly exciting is that they can run in real time, entirely on-device, on Arm CPUs, as shown in the following table: Qwen3-TTS 0.6B Custom Voice demonstrates just how far on-device speech synthesis has come, generating expressive speech in real time on premium smartphones like the Samsung Galaxy S26, with a latency of around 240 ms using just a single Arm CPU core with Arm Scalable Matrix Extension 2 (SME2) acceleration. But if you want to bring TTS to an even wider range of devices, Phonon-31M is a great alternative. With just 31 million parameters, this incredibly compact, single-language model brings natural speech synthesis to even more resource-constrained devices. For example, on a Raspberry Pi 5, it achieves a latency of approximately 128 ms using a single Arm CPU core, generating speech 2.5\u00d7 faster than real time. Think about that for a moment. Here, we are talking about generating expressive, human-like speech on devices that fit in your pocket. And this brings me to something I believe AI is getting closer to becoming: a truly pervasive technology . A pervasive technology A pervasive technology becomes so deeply integrated into our everyday lives that we barely notice it. It does not mean that it is any less important. It means that it becomes such a natural part of what we do that using it feels completely ordinary. In many ways, I believe AI could eventually become like one of my favorite technologies of all time: the pen. A pen is an incredibly versatile tool. We use it to take notes, sketch ideas, solve problems, express our creativity, and communicate with others. We simply pick it up and use it, without giving it a second thought or asking ourselves, \"Do I have an internet connection?\" And to me, that is what makes a technology truly pervasive: when it becomes so useful and naturally integrated into our lives that we stop thinking about the technology itself , or the conditions required for it to work. Cloud AI is greatly helping bring intelligence to a wide range of applications, making it accessible to people of all ages and backgrounds",
+   "category": "Models & benchmarks"
+  },
+  "105644738": {
+   "tweets": [
+    "Mistral just dropped Clipstral (Mistral Multimodal Embed) and it\u2019s solid ngl.\n\n1.2B params open-weight on Hugging Face (Apache 2.0) for native-res images, video & multilingual text.\n\n- No 32-77 token caps\n- 409M vision, 50M video, 783M text\n- 59.7 R@1 on XM3600 across 36 languages"
+   ],
+   "source": "Mistral Multimodal Embed, also known as Clipstral, is a 1.2B-parameter open-weight multimodal model. It unifies images, videos, and multilingual text into a shared embedding space. It processes images and video clips at their native resolution and aspect ratio. The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder. It supports arbitrarily long text without fixed token limits like standard 32-77 token caps. Weights and inference code are available on Hugging Face under the Apache 2.0 license. It achieves strong zero-shot performance across 37 benchmarks covering image and video retrieval and classification. It reaches 59.7 R@1 on the XM3600 benchmark spanning captions in 36 languages. Mistral Multimodal Embed, aka Clipstral | Mistral Skip to content Research Introducing Mistral Multimodal Embed November 30, 2026 By Mistral Back to Blog 6 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral Multimodal Embed, aka Clipstral, is a powerful 1.2B-parameter open-weight multimodal model that unifies images, videos, and multilingual text into a shared embedding space, outperforming larger models in zero-shot image and video retrieval and classification. It handles native-resolution inputs and arbitrarily long text in multiple languages, while optimizing for accuracy, latency, and efficiency, with weights and code available on Hugging Face. Ideal for search, classification, and dataset curation, it offers fast inference and flexible deployment for real-world applications. Today, we're releasing Mistral Multimodal Embed, aka Clipstral, an open-weight model that embeds images, videos and multilingual text into one shared embedding space. At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval. Clipstral processes images and video clips at their native resolution and aspect ratio, as well as multilingual text of any length. It pushes the Pareto frontier of accuracy versus model size and latency. The weights and the inference code are available on Hugging Face under the Apache 2.0 licence, together with the technical report . Multimodal embeddings Embedding images, videos and text in a shared space makes large media collections searchable. A search query can be an image or video similar to the desired items, or a sentence. Search, classification and deduplication all reduce to a fast nearest-neighbour lookup in the shared embedding space. Real-world collections are messy, and Clipstral handles with high precision. Images and videos come in a wide range of resolutions, and their descriptions can be a single word or a paragraph, in any language. Existing open encoders have partial support for this: some lose accuracy at high resolution, most cap text at 32\u201377 tokens and support only English, and many do not handle video at all. Clipstral is built to handle it all in one compact model. Multimodal embedding capabilities Download CSV Download PNG Download SVG Model Clipstral 1.24B PE-Core L 0.67B \u00b7 G 2.42B MetaCLIP 2 H 1.86B \u00b7 bigG 3.63B SigLIP2 So400m 1.14B \u00b7 g 1.87B TIPSv2 L 0.49B \u00b7 g 1.53B VideoPrism LvT-L 0.58B EmbeddingGemma 2 0.44B C-RADIOv4 So400m 1.15B \u00b7 H 1.37B Qwen3-VL-Embedding 2.13B \u00b7 8.14B Images, low- to high-res. Videos, low- to high-res. Arbitrary-length text Native multilingual Small (\u22641B params), scalable Low-res only Low-res only Low-res only Low-res only Retrieval only Retrieval only Retrieval only 1\u20135 / 5 Benchmark results We compare Clipstral with 14 open-weight encoders under a unified protocol: 37 benchmarks covering image retrieval, image classification, video retrieval and video classification, each model evaluated at its best input resolution and transform. Clipstral has 1.24B parameters: a 409M vision transformer, a 50M spatio-temporal encoder for video and a 783M text encoder. No smaller open model scores higher on both image and video retrieval and classification. Among larger models, only Qwen3-VL-Embedding (8B in retrieval, 2B and 8B in video classification) and PE-Core-G (image classification) score higher. The plot below compares Clipstral to the four other best-performing models with up to 4B parameters on image and video retrieval and classification. Image Retrieval Image classification Video Retrieval Video classification Image retrieval Best models with up to 4B parameters \u00b7 mean R@1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Image classification Best models up to 4B parameters \u00b7 mean top-1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean ",
+   "category": "Models & benchmarks"
+  },
+  "105653867": {
+   "tweets": [
+    "Hugging Face released their Fall 2026 report and open source AI is moving crazy fast.\n\nThe Hub now hosts over 3M public models, 1M datasets, and 1.5M spaces. Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost.",
+    "Quick breakdown of the HF report stats:\n- Qwen3.8-27B got 13k+ likes in month 1 and 18k+ in 3 months\n- Qwen leads derivatives with over 170k created\n- Geospatial datasets grew almost 19-fold YoY\n- More papers at NeurIPS, ICLR, ICML cited open models over closed ones"
+   ],
+   "source": "The Hub hosts over three million public models, one million datasets, and 1.5 million spaces. Qwen's Qwen3.8-27B earned over 13,000 likes in its first month and over 18,000 within three months. Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost. Robotics datasets on Hugging Face grew fifteen-fold in a year, moving to 2nd place in task categories. Geospatial datasets are the fastest growing modality, increasing almost 19-fold year over year. Qwen remains the most popular model for builders to create derivatives, with over 170k derivatives. At recent top conferences like NeurIPS, ICLR, and ICML, more published papers named open weight models than closed ones. Agents, tools, and Model Context Protocol infrastructure accounted for ~20% of new Spaces in Jan-Sep 2026. State of Open Source on Hugging Face: Fall 2026 Back to Articles State of Open Source on Hugging Face: Fall 2026 Team Article Published November 30, 2026 Upvote 19 +13 Ian Reynolds IJ-Reynolds Follow huggingface Avijit Ghosh evijit Follow huggingface Brigitte Tousignant BrigitteTousi Follow huggingface Adina Yakefu AdinaY Follow huggingface Irene Solaiman irenesolaiman Follow huggingface This post examines the open source AI landscape overall and highlights changes since Summer 2026. Our regular State of Open Source required increased frequency; this post builds on earlier analyses conducted in Summer 2026 , Spring 2026 , and in 2025 . We share our analysis of the overarching open source ecosystem: both community activity on Hugging Face across metrics as well as adjacent topics, such as publications, off of the Hugging Face platform. Open models are now being embraced at record speed: Qwen's Qwen3.8-27B earned more than 13,000 Hugging Face likes in its first month \u2014 the fastest uptake of any model release ever \u2014 passing 18,000 within three months. The majority of the most-liked open models now come from labs based in China: Qwen, Kimi, DeepSeek. Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost. The Western open frontier launched a slew of community favorites this fall: Thinking Machines, Mistral, Meta, NVIDIA, and Reflection accumulated likes quickly. Sovereignty and open source became default partners, with flagship releases from Mistral in France, Apertus in Switzerland, and South Korea\u2019s champions. And the open wave is spreading beyond chatbots: both robotics datasets and evaluations datasets on Hugging Face grew fifteen-fold in a year. Open Source Growth The community and repositories are growing faster than ever. The Hub now hosts over three million public models, one million datasets, and one and half million spaces, with estimated repository growth this year being approximately two million repositories in ten months. How Close Are Open Models to the Frontier? Open models are competing with leading proprietary systems across coding and tool use, while putting substantial pressure on the price of capable AI. AI World's Composite Leaderboard places leading open releases roughly two to five months behind proprietary models reaching comparable scores, depending on the benchmark. Meanwhile, open models offer competitive capabilities at substantially lower token prices. GLM-5.2 , for example, overtook Claude Fable 5 on Design Arena\u2019s single-turn HTML web design evaluation , with listed output-token prices of $4.40 per million versus $50, essentially being a tenth in terms of the cost. The frontier is advancing in affordability as well as capability, making more applications viable within the same budget. Open models have firmly established themselves at or near-frontier in coding and agentic evaluations. In Moonshot\u2019s published evaluation of Kimi K3 , the model scores 93.5% on GPQA Diamond, matching GPT-5.5 and approaching GPT-5.6 Sol\u2019s 94.1%. On Terminal-Bench 2.1, it reaches 88.3%, alongside Claude Fable 5 at 88.0% and GPT-5.6 Sol at 88.8%, although these developer-reported terminal results use different harnesses. Independent software engineering evaluations show similar competitiveness: on DeepSWE\u2019s September leaderboard , which uses the same mini-swe-agent harness across models, GLM-5.3 and Kimi K3 both resolve 69% of tasks, compared with Fable 5\u2019s 70% and the leaders\u2019 74%. Here, the cost advantage also holds at the task level: GLM-5.3 averages $3.99 per task against Fable 5\u2019s $13.41, roughly 70% less for a one-percentage-point difference in completion rate. Catch-up remains uneven, particularly in scientific research. The October release of Artificial Analysis\u2019s Intelligence Index v5 introduced Terminal-Bench-Science and a harder subset of the CritPt physics benchmark, together accounting for a quarter of the index. At launch, the strongest models with released weights, DeepSeek V4.1 Flash 1017 and GLM-5.3 , scored 32 overall against Claude Opus 5.5\u2019s 58. On Terminal-Bench-Science, which tests agents on 70 scientific research workflows, DeepS",
+   "category": "Models & benchmarks"
+  },
+  "105664327": {
+   "tweets": [
+    "AllenAI just dropped Olmicro, 5 fully open hybrid models from 275M to 2.7B params.\n\nUses 80% recurrent Gated DeltaNet + 20% full attention, scaling up to 64K context with no positional encodings.\n\nOlmicro 2.7B hits 56.5 on OlmoBaseEval, matching open peers on fewer tokens.",
+    "At 64k tokens, the 2.7B model takes just 1.55 GiB context memory, about a fifth of an all-attention model.\n\nThey released the whole recipe: data, code, evals, and checkpoints every 1,000 steps.\n\nFirst of 4 releases in AllenAI's 'Beyond the Model' series."
+   ],
+   "source": "AllenAI released Olmicro, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Olmicro models feature a hybrid architecture combining 80% recurrent Gated DeltaNet layers and 20% full-attention layers. All five models support context lengths of up to 64K tokens without requiring explicit positional encodings. Olmicro 2.7B scores 56.5 on OlmoBaseEval, matching similarly sized open models while training on substantially fewer tokens. The 2.7B model requires just 1.55 GiB of context memory at 65,536 tokens, about a fifth of an equivalent all-attention model. The release includes the entire training process, intermediate checkpoints every 1,000 steps, training data, code, and evaluation results. Olmicro is the first of four releases in AllenAI's 'Beyond the Model' series. Introducing Olmicro: Small, efficient hybrid models built in the open Back to Articles Introducing Olmicro: Small, efficient hybrid models built in the open Enterprise Article Published November 30, 2026 Upvote 15 +9 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models | \ud83d\udcbb Code Today we\u2019re releasing Olmicro , a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Built for research and experimentation, Olmicro gives researchers and developers a way to study and adapt modern language models with modest compute resources. Model suites, or families of models trained with a consistent recipe across several sizes, give researchers a controlled way to study how language models learn. Pythia, released in 2023, became one of the most widely used suites of its kind. Researchers have relied on its shared training recipe and intermediate checkpoints to investigate how models memorize information and develop new capabilities. But language models have advanced considerably since then. Pythia\u2019s largest model scores around chance on MMLU and supports a context length of just 2,048 tokens. Researchers have asked us for small, open models they can study on modest hardware. With Olmicro, we\u2019re bringing Pythia\u2019s approach to a newer generation of language models. Our largest model, Olmicro 2.7B, matches strong open base models of similar size while training on substantially fewer tokens than most of its peers. All five models support context lengths of up to 64K tokens, and their hybrid architecture reduces the memory required to work with long inputs. We also demonstrate that even the smallest Olmicro models can be post-trained to substantially improve their mathematical reasoning capabilities with relatively little compute. We\u2019re opening the entire training process, including all five models, intermediate checkpoints, training data and code, and evaluation results. We hope these resources make it easier for academic labs and independent developers to study how language models learn, test new training techniques, and build models for their own applications without access to frontier-scale compute. Olmicro is the first of four releases in our Beyond the Model series , a week of fully open research releases designed to enable greater transparency and accountability in AI. Five sizes, one open recipe All Olmicro models share a hybrid architecture that combines 80% recurrent Gated DeltaNet layers with 20% full-attention layers, building on our Olmo Hybrid architecture. Olmicro also dispenses with positional encodings, a design choice we explain below. We train all five sizes (275M, 450M, 810M, 1.4B and 2.7B parameters) with the same three-stage recipe. Pretraining covers 423 billion to 5.07 trillion tokens, depending on size. Mid-training adds 100 billion curated tokens, and long-context extension adds another 100 billion, which extends the context length to 64k tokens. Pretraining our smallest model, Olmicro 275M, takes about a day on a single eight-GPU NVIDIA B300 node. Training Olmicro 2.7B takes about a week on 16 such nodes. The architecture of each Olmicro model. Dark teal represents recurrent Gated DeltaNet layers, and pink represents full-attention layers. Training token counts include pretraining, mid-training, and long-context extension. Across all three training stages and five model sizes, we\u2019re releasing 1,707 intermediate checkpoints, saved every 1,000 training steps (every 5,000 steps during long-context extension for models smaller than 2.7B). Researchers can use these checkpoints to investigate when particular capabilities emerge, resume training runs, or compare training methods from the same starting point. How Olmicro performs We evaluated Olmicro alongside 37 other open base models on OlmoBaseEval , the benchmark suite we introduced with Olmo 3 that covers multiple-choice questions, reading comprehension, math, and coding. Olmicro is competitive with similarly sized models despite training on fewer tokens in many cases. For example, Olmicro 2.7B averages 56.5 across OlmoBaseEval\u2019s five task clusters, roughly matching SmolLM3 3B at 56.7 while using",
+   "category": "Models & benchmarks"
+  },
+  "105671930": {
+   "tweets": [
+    "Netomi launched ADX Studio built on OpenAI models and ngl this is a huge shift for web tech.\n\nInstead of prebuilt static pages, it shapes a brand's digital experience in real time as you explore. Combines stream-based AI, graph world models, and even uses GPT-Live for voice."
+   ],
+   "source": "Netomi launched its Agentic Digital Experience (ADX) Studio using OpenAI models. The system uses OpenAI's frontier intelligence to shape a brand's digital world in real time as customers explore it. ADX Studio combines stream-based agentic systems, graph-structured digital world models, and primed reasoning. The platform allows enterprises to operate their entire digital presence as one intelligent system adapting to each customer. Netomi's stream-based AI architecture responds to a continuous flow of interaction and situational events. Graph-structured digital world models represent a brand's presence with products, content assets, policies, and actions as distinct nodes. ADX Studio uses GPT-Live to support spoken exchanges directly within a brand's digital experience. The architecture allows enterprises to bring OpenAI's intelligence to entire digital experiences within web latency and cost constraints. Netomi unlocks the agentic web for the enterprise | OpenAI OpenAI November 30, 2026 Startup Netomi unlocks the agentic web for the enterprise Netomi\u2019s Agentic Digital Experience Studio uses OpenAI\u2019s frontier intelligence to shape a brand\u2019s digital world as each customer explores it. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Share For global enterprises, serving millions of customers has required a division of labor. Marketing, commerce, and service each own part of the relationship and measure success against their goals. When enterprises first used AI to interact with customers, they gave it a familiar role in that structure: the chatbot became a support agent. An enterprise can convene specialists across the business to recognize when pursuing one team\u2019s goals for a customer could harm the broader relationship. However, exercising that collective judgment for millions of customers exceeds the capacity of human teams. Building on its work to scale agentic systems for global enterprises , Netomi set out to bring that judgment to every customer relationship, using frontier reasoning to weigh trade-offs and act in real time. Netomi \u2060 (opens in a new window) saw websites and apps as the most consequential place to apply that judgment. Yet existing tools required digital teams to design customer journeys in advance: the paths customers could take, how products and services appeared, and where basic personalization rules could be applied. Those decisions multiply with every customer circumstance teams must anticipate. Attempting to leverage frontier intelligence to shape digital experiences posed technical challenges. Netomi needed to develop a system for reasoning across the whole experience as customers explored, quickly enough to shape what appears in real time and at a cost enterprises could sustain across billions of visits. This work led Netomi to build its Agentic Digital Experience (ADX) Studio using OpenAI models. \u201cNetomi\u2019s ambition with OpenAI is to enable enterprise superintelligence, where the collective judgment of a business shapes the entire customer relationship.\u201d \u2014Puneet Mehta, Founder and CEO, Netomi Bringing OpenAI\u2019s frontier intelligence to a brand\u2019s digital world Netomi\u2019s vision is for a brand\u2019s prebuilt pages to become a digital world that takes shape as visitors navigate. Netomi developed ADX Studio to bring that vision to global enterprises\u2019 digital experiences. It combines three technical breakthroughs developed by Netomi: stream-based agentic systems, graph-structured digital world models, and primed reasoning. \u201cFrontier AI opens the possibility of transforming the entire relationship between a company and its customers. Intelligence that once responded at isolated moments can now shape the experience continuously,\u201d said Nikunj Handa, Head of Product, OpenAI API. He adds, \u201cNetomi\u2019s technical breakthroughs now make it possible for enterprises to bring OpenAI\u2019s frontier intelligence to their whole digital experience within the constraints of the web.\u201d Giving enterprises control over their customers\u2019 digital experience ADX Studio lets enterprises operate their entire digital presence as one intelligent system, continuously adapting to each customer under the brand\u2019s direction. During a visit, Netomi ingests signals from customer data, in-session behavior, and real-world conditions. These can include purchase history, dwell time, and changes in product availability. In moments of ambiguity, Netomi can surface inline conversational elements called \u201cmicro-elicits\u201d for explicit feedback. Netomi reasons across those signals in light of enterprise objectives, drawing on approved assets to render the best experience within the brand\u2019s policies. As customers weigh products, Netomi can assemble a side-by-side comparison, give greater prominence to the attributes they keep exploring, and de-emphasize information they repeatedly pass over. Multi-objective optimization weighs each decision\u2019s expected impact across business functions. To ",
+   "category": "Agents"
+  },
+  "105676728": {
+   "tweets": [
+    "Smart Biz iT used OpenAI dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.\n\nFounder Shawn Thornton uses a dot named Alfred as a chief of staff to filter noise and organize schedules. It even caught a payment flow bug right before their beta launch."
+   ],
+   "source": "Smart Biz iT uses OpenAI's dots and ChatGPT to build SecuriNav, a cyber coach for small businesses. Shawn Thornton, founder and CEO of Smart Biz iT, uses a dot named Alfred as a chief of staff. Alfred helps manage client work, filter noise, organize schedules, and coordinate product development. The team uses ChatGPT for security architecture, troubleshooting, and reviewing security controls. Alfred successfully caught a bug in the payment flow before the SecuriNav beta launch. SecuriNav helps small business owners prioritize cybersecurity tasks in plain language. Smart Biz iT plans to delegate engineering, marketing, and security architecture to future dots. Smart Biz iT builds a cyber coach for small businesses with dots | OpenAI OpenAI November 30, 2026 Smart Biz iT builds a cyber coach for small businesses with dots Founder Shawn Thornton\u2019s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav. Contact sales Company size: SMB Region: North America Industry: Services Products: ChatGPT Share Shawn Thornton is building a cybersecurity product while running the services business behind it. At Detroit-based \u2060 (opens in a new window) Smart Biz iT \u2060 (opens in a new window) , his team helps startups and small businesses protect their data and prepare for security reviews. Now they\u2019re turning that expertise into SecuriNav \u2060 (opens in a new window) , their cyber coach that gives business owners a prioritized security plan. Shawn uses his dot, which he named Alfred, as a chief of staff to help manage client work and SecuriNav development. \u201cMy dot filters out the noise and brings me the things that actually need my attention. I still make the calls, but I get to spend more of my time with clients and on the product decisions that need me.\u201d \u2014Shawn Thornton, founder and CEO, Smart Biz iT Using dots for client work and product development Shawn says the team uses ChatGPT for client work, including security architecture, reviewing security controls and evidence, troubleshooting, and planning fixes. Before dots, Shawn was often jumping between AI chats, tracking progress, and carrying information from one conversation to the next. Keeping work moving required too much manual work. Now Shawn uses his dot to sort incoming requests, organize his schedule, keep track of follow-ups, and coordinate SecuriNav product development. \u201cI really love that my busy business-owner brain can dump things on my dot as they come to mind, and it can work on several things at once without me having to manage every separate chat.\u201d \u2014Shawn Thornton, CEO and founder, Smart Biz iT Shawn still sets the priorities and makes the decisions. Alfred makes it easier by gathering information and bringing back what\u2019s ready for review or needs Shawn\u2019s judgment. He says, \u201cI don\u2019t have to keep checking five places to know what needs a decision or a follow-up.\u201d For example, Shawn asked Alfred to gather evidence for an internal security review. Alfred opened a separate task and came back with a clear summary of what it could verify and what still needed a human check. Shawn didn\u2019t have to follow another chat or piece together the results himself. While the team was getting SecuriNav ready for launch, Alfred noticed that the payment flow assumed customers already had an account. A first-time customer couldn\u2019t get all the way from signing up to paying. Alfred caught the bug before launch, giving the team a chance to fix the payment flow before new customers encountered it. \u201cChatGPT Business Premium and our dots made it easier for our small team to get SecuriNav to beta,\u201d said Shawn. \u201cThey helped us shape the product, coordinate the work, and review what we built.\u201d Turning cybersecurity expertise into a plan owners can follow Smart Biz iT asks clients practical questions like, \u201cIf someone got into your business email tomorrow, would you know what to do first?\u201d Alfred helped turn those questions into a short checkup and a plan a business owner can actually work through. Most small businesses don\u2019t have a security team to call. That\u2019s why Smart Biz iT built SecuriNav, a cyber coach that helps owners decide what to tackle first and walks them through it in plain language. SecuriNav helps owners respond in the moment and handle the everyday work that makes security issues less likely, like securing email, removing access when someone leaves, or checking that backups actually work. Owners can work through one step at a time and come back to where they left off. What Smart Biz iT hopes to delegate to dots next Shawn hopes to build on his setup in the future with dots dedicated to engineering, marketing, and security architecture, coordinated through his chief-of-staff dot. He also imagines a dedicated dot for each client, with the context and guidelines for that account. Smart Biz iT\u2019s larger mission is to put strong cybersecurity within reach of small businesses, so they can protect their customers, ea",
+   "category": "Industry"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 0,
-  "majors": 0,
-  "quotes": 0,
-  "chats": 0
+  "drafts": 8,
+  "majors": 1,
+  "quotes": 3,
+  "chats": 1
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-11-30T16:05:33.596625+00:00",
-  "search|gemini-3.7-flash|0": "2026-11-30T16:05:33.668242+00:00",
-  "search|gemini-3.6-flash|0": "2026-11-30T16:05:33.782547+00:00",
-  "search|gemini-3.5-flash|0": "2026-11-30T16:05:33.857921+00:00",
-  "search|gemini-3-flash-preview|0": "2026-11-30T16:05:33.938850+00:00",
   "search|gemini-2.5-flash|0": "2026-12-01T08:05:00+00:00",
   "gemini-3.8-flash|0": "2026-12-01T08:05:00+00:00",
-  "gemini-3.7-flash|0": "2026-12-01T08:05:00+00:00"
+  "gemini-3.7-flash|0": "2026-12-01T08:05:00+00:00",
+  "gemini-3.6-flash|0": "2026-12-01T06:16:14.942552+00:00",
+  "gemini-3.5-flash|0": "2026-12-01T08:05:00+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-01T06:16:52.249494+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-01T06:16:52.315889+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-01T06:16:52.387902+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-01T06:16:52.448453+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-01T06:16:52.533061+00:00"
  },
  "tg_offset": 694012134,
  "chat": [
-  {
-   "role": "user",
-   "text": "Automatic review: use get_recent_news for the last 6 hours and recommend the 3 best items to post on my account. Do not draft yet."
-  },
-  {
-   "role": "model",
-   "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **DeepSeek-R1 Open Release**\n   \u2022 **Why it lands:** Open-weights o1-rival under MIT license with 6 distilled models (32B\u201370B).\n   \u2022 **Angle:** Open source catching up to frontier reasoning models at a fraction of API costs ($0.14/1M input).\n\n2. **DeepSeek-R1-Lite Preview**\n   \u2022 **Why it lands:** Features transparent real-time thought streams on o1-preview level math/AIME benchmarks.\n   \u2022 **Angle:** Visible chain-of-thought vs. hidden reasoning traces\u2014why transparency matters for developers.\n\n3. **DeepSeek Disk Context Caching**\n   \u2022 **Why it lands:** 90% API cost reduction ($0.014/1M token cache hit) and 128K prompt latency drops from 13s to 500ms.\n   \u2022 **Angle:** Massive speed and cost unlock for agentic workflows and long-context apps.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Explain quantum entanglement to a 10-year-old using only a pair of magic socks.\"*\n\u2022 **Compare:** DeepSeek-R1 vs. GPT-4o\n\u2022 **Post format:** Side-by-side screenshots showing DeepSeek's thinking process vs. GPT-4o's response, short punchy caption.\n\nReply 'draft 1/2/3' to continue."
-  },
   {
    "role": "user",
    "text": "Automatic review: use get_recent_news for the last 6 hours and recommend the 3 best items to post on my account. Do not draft yet."
@@ -1487,14 +1377,22 @@
   {
    "role": "model",
    "text": "Here is what I can do for you:\n\n**Content & Drafting**\n\u2022 **News Picks & Recommendations** \u2014 Top verified AI news + Model Showdown ideas.\n\u2022 **Draft Posts / Threads** \u2014 Turn confirmed news items or links into X posts.\n\u2022 **Repo Roundups** \u2014 Generate a curated GitHub repo list on any theme (`draft_repo_roundup`).\n\u2022 **Deep-Dive Articles** \u2014 Draft a long-form article on a topic (`draft_article`).\n\u2022 **Quote-Tweet Ideas** \u2014 Get 4 framing options for any post text (`quote_options`).\n\n**Account & Bot Settings**\n\u2022 **View Settings & Sources** \u2014 Check active feeds, watchlist, and preferences (`list_settings`).\n\u2022 **Manage Feeds** \u2014 Add/remove RSS feeds, news blogs, or subreddits.\n\u2022 **Manage Watchlist** \u2014 Track specific X handles for trends.\n\u2022 **Style Learning** \u2014 Learn or update writing patterns from X accounts.\n\u2022 **Schedule & Timing** \u2014 Adjust daily post limits, digest hours, or timezone settings.\n\nWhat would you like to do?"
+  },
+  {
+   "role": "user",
+   "text": "Automatic review: use get_recent_news for the last 6 hours and recommend the 3 best items to post on my account. Do not draft yet."
+  },
+  {
+   "role": "model",
+   "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **AllenAI: Olmicro Hybrid Models (Up to 2.7B)**\n   \u2022 **Why it lands:** Introduces a hybrid architecture (80% Gated DeltaNet, 20% full-attention) supporting 64K context with a fraction of the memory footprint. Full open training release.\n   \u2022 **Angle:** The shift toward hybrid recurrent-attention architectures is real\u2014massive context length without the memory explosion.\n\n2. **Hugging Face: State of Open Source (Fall 2026)**\n   \u2022 **Why it lands:** Fresh milestone data: open models trail proprietary frontier by just months at 1/10th cost, and Qwen has over 170k derivatives.\n   \u2022 **Angle:** Open source isn't just catching up; it's dominating the builder ecosystem while specialized modalities (robotics, geospatial) explode.\n\n3. **Netomi: Agentic Digital Experience (ADX) Studio**\n   \u2022 **Why it lands:** Real-world enterprise case study combining stream-based agents, graph-structured digital worlds, and GPT-Live for real-time spoken web interactions.\n   \u2022 **Angle:** Moving beyond chat windows\u2014brands are turning their entire web presence into live agentic systems.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Explain the memory-saving advantage of a hybrid recurrent-attention architecture to a junior developer in 2 sentences.\"*\n\u2022 **Compare:** Claude 3.5 Sonnet vs. GPT-4o\n\u2022 **Post format:** Side-by-side screenshots with a short punchy caption comparing clarity and dev-speak.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-11-30T15:48:49.318180+00:00",
- "last_scan": "2026-11-30T15:50:58.961332+00:00",
+ "last_digest": "2026-12-01T06:13:28.846883+00:00",
+ "last_scan": "2026-12-01T06:14:40.629987+00:00",
  "credits": {
-  "month": "2026-11",
+  "month": "2026-12",
   "used": [
-   532
+   43
   ],
   "alerted": []
  },
@@ -1539,7 +1437,10 @@
   "2126891549716090955",
   "2126745597239582961",
   "2127100350582648896",
-  "2127141042663076324"
+  "2127141042663076324",
+  "2127484869722931646",
+  "2127484666404032833",
+  "2127487956827131922"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1550,20 +1451,16 @@
  "cfg": {},
  "cmds_v": 5,
  "daily": {
-  "day": "2026-11-30",
-  "n": 0,
+  "day": "2026-12-01",
+  "n": 8,
   "min_done": false,
   "sec_calls": 1,
-  "slots_done": [
-   7,
-   11,
-   14
-  ]
+  "slots_done": []
  },
- "last_release_watch": "2026-11-30",
+ "last_release_watch": "2026-12-01",
  "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url",
  "last_rumor": "2026-11-30",
- "q_idx": 4,
+ "q_idx": 6,
  "last_web": "2026-11-30T15:55:20.924618+00:00",
  "web": {
   "subreddits": [
@@ -1817,11 +1714,19 @@
     "takes",
     "general"
    ]
+  },
+  {
+   "label": "@jony_palino (auto)",
+   "sections": [
+    "comparison"
+   ],
+   "notes": "The writer uses an urgent, analytical, and direct tone featuring punchy bullet points, frequent model comparisons, and technical terminology. Openers often rely on breaking news alerts, platform tags, or multi-model matchup lists, while structure favors short paragraphs ending in natural cliffhangers or link attachments. Types: Model benchmarks and"
   }
  ],
  "style_refresh": {
   "Octoberry": "2026-11-29T17:57:24.768041+00:00",
-  "e1genqq": "2026-11-24T16:04:39.122871+00:00"
+  "e1genqq": "2026-11-24T16:04:39.122871+00:00",
+  "jony_palino": "2026-12-01T06:15:02.291821+00:00"
  },
  "last_cmp": "2026-11-30",
  "cmp_used": [
@@ -2466,17 +2371,57 @@
     "It processes images and video clips at their native resolution and aspect ratio.",
     "The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder."
    ]
+  },
+  {
+   "t": "2026-12-01T06:13:07.190706+00:00",
+   "title": "Netomi unlocks the agentic web for the enterprise",
+   "url": "https://openai.com/business/customer-stories/netomi-2026",
+   "category": "Agents",
+   "facts": [
+    "Netomi launched its Agentic Digital Experience (ADX) Studio using OpenAI models.",
+    "The system uses OpenAI's frontier intelligence to shape a brand's digital world in real time as customers explore it.",
+    "ADX Studio combines stream-based agentic systems, graph-structured digital world models, and primed reasoning.",
+    "The platform allows enterprises to operate their entire digital presence as one intelligent system adapting to each customer."
+   ]
+  },
+  {
+   "t": "2026-12-01T06:13:09.127614+00:00",
+   "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
+   "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
+   "category": "Industry",
+   "facts": [
+    "Smart Biz iT uses OpenAI's dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.",
+    "Shawn Thornton, founder and CEO of Smart Biz iT, uses a dot named Alfred as a chief of staff.",
+    "Alfred helps manage client work, filter noise, organize schedules, and coordinate product development.",
+    "The team uses ChatGPT for security architecture, troubleshooting, and reviewing security controls."
+   ]
+  },
+  {
+   "t": "2026-12-01T06:13:10.935162+00:00",
+   "title": "State of Open Source on Hugging Face: Fall 2026",
+   "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+   "category": "Models & benchmarks",
+   "facts": [
+    "The Hub hosts over three million public models, one million datasets, and 1.5 million spaces.",
+    "Qwen's Qwen3.8-27B earned over 13,000 likes in its first month and over 18,000 within three months.",
+    "Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost.",
+    "Robotics datasets on Hugging Face grew fifteen-fold in a year, moving to 2nd place in task categories."
+   ]
+  },
+  {
+   "t": "2026-12-01T06:13:12.100562+00:00",
+   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+   "url": "https://huggingface.co/blog/allenai/olmicro",
+   "category": "Models & benchmarks",
+   "facts": [
+    "AllenAI released Olmicro, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters.",
+    "Olmicro models feature a hybrid architecture combining 80% recurrent Gated DeltaNet layers and 20% full-attention layers.",
+    "All five models support context lengths of up to 64K tokens without requiring explicit positional encodings.",
+    "Olmicro 2.7B scores 56.5 on OlmoBaseEval, matching similarly sized open models while training on substantially fewer tokens."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "deepseek-r1",
-   "t": "2026-11-23T08:48:11.646777+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250120/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "deepseek-flash",
    "t": "2026-11-23T08:48:24.205942+00:00",
@@ -2708,6 +2653,14 @@
     "https://mistral.ai/news/mistral-multimodal-embed/"
    ],
    "bundled": false
+  },
+  {
+   "topic": "olmicro",
+   "t": "2026-12-01T06:13:12.100562+00:00",
+   "urls": [
+    "https://huggingface.co/blog/allenai/olmicro"
+   ],
+   "bundled": false
   }
  ],
  "gem_fail": 0,
@@ -2719,7 +2672,7 @@
   "free deals": "2026-11-30"
  },
  "avail": {
-  "t": "2026-11-29T23:21:50.002573+00:00",
+  "t": "2026-12-01T06:13:05.203978+00:00",
   "names": [
    "gemini-2.5-flash",
    "gemini-2.5-pro",
@@ -2819,11 +2772,23 @@
   "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/",
   "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/",
   "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/",
-  "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/"
+  "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+  "https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+  "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html",
+  "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+  "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+  "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
+  "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+  "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
+  "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
  ],
  "sec_init": true,
- "sec_sent": [],
- "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 1 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist: 8 found, 8 fresh",
+ "sec_sent": [
+  "check point / rejettohackers exploit rej"
+ ],
+ "scan_note": "Last scan: 'AI agents new tool': 8 found, 8 fresh | 'AI video model new': 8 found, 8 fresh | watchlist: 8 found, 8 fresh",
  "repo_pool": [
   {
    "name": "alesha-pro/llm.asm",
@@ -2941,5 +2906,278 @@
    "nemotron 3.5 parse"
   ]
  },
- "outbox": []
+ "outbox": [
+  {
+   "t": "2026-12-01T06:13:34.939215+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7IBM dropped Granite Docling V2 and these compact vision-language models look super solid for doc parsing.\n\n- 2B: highest accuracy across 10 benchmarks\n- 500M: 18.49 pages/sec on 1 GPU\n\nOutputs DocLang (exports to Markdown/HTML/JSON via Docling). Open under Apache 2.0.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105614939"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105614939"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105614939"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105614939"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:13:44.874948+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\n\u27e6T\u27e7NVIDIA just open-sourced AutoFA, a new toolkit for AI model failure analysis.\n\nEval scores tell you THAT a model failed, but not why. AutoFA breaks down how and why models break instead of just giving aggregate benchmark scores.\u27e6/T\u27e7\n\n\u27e6T\u27e7It combines top-down taxonomy with bottom-up failure discovery\u2014using an auto research loop to find unknown failure modes and turn them into Python detectors.\u27e6/T\u27e7\n\n\u27e6T\u27e7Found stuff like models assuming benchmark answer conventions or agents inventing rules not in the task. Tested on visual evals like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/nvidia/autofa\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105624874"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105624874"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105624874"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105624874"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": {
+    "comp": {
+     "metric": "Failures explained by assumed answer conventions (%)",
+     "entries": [
+      {
+       "name": "BabyVision",
+       "score": 26
+      },
+      {
+       "name": "CharXiv",
+       "score": 21
+      },
+      {
+       "name": "ChartQA Pro",
+       "score": 12
+      }
+     ]
+    },
+    "source": "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models. AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail. The toolkit combines top-down taxonomy classification with bottom-up failure discovery. Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors. Examples of failure modes include models assuming benchmark answer conventions and agents inventing rules not stated in tasks. AutoFA was tested on visual benchmarks like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro. AutoFA: Towards Targeted AI Improvement Back to Articles AutoFA: Towards Targeted AI Improvement Enterprise + Article Published November 30, 2026 Upvote 3 Andrea Santilli andsantilli Follow nvidia Meriem Boubdir meribou Follow nvidia Alexey Gronskiy agronskiy-nvidia Follow nvidia Martina G. Vilas mgonzalezvil Follow nvidia Ferenc Galko fgalko Follow nvidia Jakub S\u0142owikowski kslowik Follow nvidia Alice Gatti aligatti Follow nvidia Michal Zawalski mzawalski Follow nvidia Dongyang Fan dyfan Follow nvidia Seph Mard sephmard1 Follow nvidia Pablo Ribalta pribalta Follow nvidia Besmira Nushi bnushi Follow nvidia A score tells you that a model failed, not why An evaluation score tells us how often a model fails, but not how or why . A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself. Failure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight. In this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis , designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail. What is a failure mode? A failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent. Example 1: answering what the benchmark \"usually wants\" What happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line , and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem. Figure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning. The failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks : e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer. Its impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro. What can be improved? The model \u201csees\u201d fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"none\" or \"cannot tell\". Data whose answers include \"none\", \"cannot tell\" teaching the model how to abstain can target the habit more directly. ",
+    "topic": "autofa"
+   },
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:13:54.095392+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7On-device edge AI is getting crazy. Arm showcased local live translation running entirely offline on smartphones and Raspberry Pi 5.\u27e6/T\u27e7\n\n\u27e6T\u27e7Some notable specs from the stack:\n- Hy-MT2 1.8B: 2-bit quantized to ~600 MB (supports 33 languages)\n- Phonon-31M by Gradium: compact 31M param TTS built for low latency\n- Qwen3-TTS 0.6B: multi-language speech gen on-device\u27e6/T\u27e7\n\n\u27e6T\u27e7The full pipeline pairs Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis.\n\nZero cloud dependency, ngl this is what mobile AI should look like.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/Arm/edge-ai-in-wonderland\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105634095"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105634095"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105634095"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105634095"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:14:04.738907+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7Mistral just dropped Clipstral (Mistral Multimodal Embed) and it\u2019s solid ngl.\n\n1.2B params open-weight on Hugging Face (Apache 2.0) for native-res images, video & multilingual text.\n\n- No 32-77 token caps\n- 409M vision, 50M video, 783M text\n- 59.7 R@1 on XM3600 across 36 languages\u27e6/T\u27e7\n\nSources:\nhttps://mistral.ai/news/mistral-multimodal-embed/\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105644738"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105644738"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105644738"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105644738"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:14:13.867781+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\n\u27e6T\u27e7Hugging Face released their Fall 2026 report and open source AI is moving crazy fast.\n\nThe Hub now hosts over 3M public models, 1M datasets, and 1.5M spaces. Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost.\u27e6/T\u27e7\n\n\u27e6T\u27e7Quick breakdown of the HF report stats:\n- Qwen3.8-27B got 13k+ likes in month 1 and 18k+ in 3 months\n- Qwen leads derivatives with over 170k created\n- Geospatial datasets grew almost 19-fold YoY\n- More papers at NeurIPS, ICLR, ICML cited open models over closed ones\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105653867"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105653867"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105653867"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105653867"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": {
+    "comp": {
+     "metric": "Terminal-Bench 2.1 score (%)",
+     "entries": [
+      {
+       "name": "GPT-5.6 Sol",
+       "score": 88.8
+      },
+      {
+       "name": "Kimi K3",
+       "score": 88.3
+      },
+      {
+       "name": "Claude Fable 5",
+       "score": 88.0
+      }
+     ]
+    },
+    "source": "The Hub hosts over three million public models, one million datasets, and 1.5 million spaces. Qwen's Qwen3.8-27B earned over 13,000 likes in its first month and over 18,000 within three months. Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost. Robotics datasets on Hugging Face grew fifteen-fold in a year, moving to 2nd place in task categories. Geospatial datasets are the fastest growing modality, increasing almost 19-fold year over year. Qwen remains the most popular model for builders to create derivatives, with over 170k derivatives. At recent top conferences like NeurIPS, ICLR, and ICML, more published papers named open weight models than closed ones. Agents, tools, and Model Context Protocol infrastructure accounted for ~20% of new Spaces in Jan-Sep 2026. State of Open Source on Hugging Face: Fall 2026 Back to Articles State of Open Source on Hugging Face: Fall 2026 Team Article Published November 30, 2026 Upvote 19 +13 Ian Reynolds IJ-Reynolds Follow huggingface Avijit Ghosh evijit Follow huggingface Brigitte Tousignant BrigitteTousi Follow huggingface Adina Yakefu AdinaY Follow huggingface Irene Solaiman irenesolaiman Follow huggingface This post examines the open source AI landscape overall and highlights changes since Summer 2026. Our regular State of Open Source required increased frequency; this post builds on earlier analyses conducted in Summer 2026 , Spring 2026 , and in 2025 . We share our analysis of the overarching open source ecosystem: both community activity on Hugging Face across metrics as well as adjacent topics, such as publications, off of the Hugging Face platform. Open models are now being embraced at record speed: Qwen's Qwen3.8-27B earned more than 13,000 Hugging Face likes in its first month \u2014 the fastest uptake of any model release ever \u2014 passing 18,000 within three months. The majority of the most-liked open models now come from labs based in China: Qwen, Kimi, DeepSeek. Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost. The Western open frontier launched a slew of community favorites this fall: Thinking Machines, Mistral, Meta, NVIDIA, and Reflection accumulated likes quickly. Sovereignty and open source became default partners, with flagship releases from Mistral in France, Apertus in Switzerland, and South Korea\u2019s champions. And the open wave is spreading beyond chatbots: both robotics datasets and evaluations datasets on Hugging Face grew fifteen-fold in a year. Open Source Growth The community and repositories are growing faster than ever. The Hub now hosts over three million public models, one million datasets, and one and half million spaces, with estimated repository growth this year being approximately two million repositories in ten months. How Close Are Open Models to the Frontier? Open models are competing with leading proprietary systems across coding and tool use, while putting substantial pressure on the price of capable AI. AI World's Composite Leaderboard places leading open releases roughly two to five months behind proprietary models reaching comparable scores, depending on the benchmark. Meanwhile, open models offer competitive capabilities at substantially lower token prices. GLM-5.2 , for example, overtook Claude Fable 5 on Design Arena\u2019s single-turn HTML web design evaluation , with listed output-token prices of $4.40 per million versus $50, essentially being a tenth in terms of the cost. The frontier is advancing in affordability as well as capability, making more applications viable within the same budget. Open models have firmly established themselves at or near-frontier in coding and agentic evaluations. In Moonshot\u2019s published evaluation of Kimi K3 , the model scores 93.5% on GPQA Diamond, matching GPT-5.5 and approaching GPT-5.6 Sol\u2019s 94.1%. On Terminal-Bench 2.1, it reaches 88.3%, alongside Claude Fable 5 at 88.0% and GPT-5.6 Sol at 88.8%, although these developer-",
+    "topic": "hugging face state of open source fall 2026"
+   },
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:14:24.327684+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7AllenAI just dropped Olmicro, 5 fully open hybrid models from 275M to 2.7B params.\n\nUses 80% recurrent Gated DeltaNet + 20% full attention, scaling up to 64K context with no positional encodings.\n\nOlmicro 2.7B hits 56.5 on OlmoBaseEval, matching open peers on fewer tokens.\u27e6/T\u27e7\n\n\u27e6T\u27e7At 64k tokens, the 2.7B model takes just 1.55 GiB context memory, about a fifth of an all-attention model.\n\nThey released the whole recipe: data, code, evals, and checkpoints every 1,000 steps.\n\nFirst of 4 releases in AllenAI's 'Beyond the Model' series.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/allenai/olmicro\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105664327"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105664327"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105664327"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105664327"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:14:31.930304+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7Netomi launched ADX Studio built on OpenAI models and ngl this is a huge shift for web tech.\n\nInstead of prebuilt static pages, it shapes a brand's digital experience in real time as you explore. Combines stream-based AI, graph world models, and even uses GPT-Live for voice.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/netomi-2026\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105671930"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105671930"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105671930"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105671930"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-01T06:14:36.728543+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7Smart Biz iT used OpenAI dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.\n\nFounder Shawn Thornton uses a dot named Alfred as a chief of staff to filter noise and organize schedules. It even caught a payment flow bug right before their beta launch.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/smart-biz-it-dots\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:105676728"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:105676728"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:105676728"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:105676728"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  }
+ ]
 }

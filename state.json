@@ -350,7 +350,14 @@
   "https://openai.com/index/people-must-remain-in-control-of-the-future",
   "https://openai.com/business/customer-stories/smart-biz-it-dots",
   "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-  "https://huggingface.co/blog/allenai/olmicro"
+  "https://huggingface.co/blog/allenai/olmicro",
+  "https://openai.com/index/openai-aws-reinvent-2026",
+  "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+  "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+  "https://huggingface.co/blog/allenai/dr-tulu2",
+  "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+  "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+  "https://artificialanalysis.ai/articles/artificial-analysis-safety-index"
  ],
  "init": [
   "OpenAI",
@@ -364,103 +371,94 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [],
+ "buffer": [
+  {
+   "title": "OpenAI and AWS expand partnership at re:Invent",
+   "url": "https://openai.com/index/openai-aws-reinvent-2026",
+   "text": "OpenAI and AWS expand partnership at re:Invent | OpenAI OpenAI December 1, 2026 Company Security OpenAI and AWS expand partnership at re:Invent Share Today, we\u2019re expanding our work with AWS to help enterprises strengthen their cyber defenses and put AI into production with Cyber models on Amazon Bedrock, credits for eligible customers, and joint engineering support. In less than 6 months running on Bedrock, OpenAI models have grown faster than any other provider. Last month, we made it easier for companies to buy ChatGPT Enterprise through AWS Marketplace . This is part of our broader partnership with AWS: helping customers put OpenAI to work in the environments they already trust. Developers can build with Astra and our other frontier models, and use Codex on Amazon Bedrock. Amazon Bedrock Managed Agents for OpenAI is available in public preview to help teams build agents that maintain context across longer tasks. AWS engineering teams are using Codex to build internal tools and keep code changes moving through review. Eligible AWS customers can now access GPT\u20116 Cyber through Daybreak Red and GPT\u20116 Sol and GPT\u20116 Luna through Daybreak Blue to find exploitable flaws in their applications and test their defenses. GPT\u20116.2 Cyber is coming soon to Bedrock, with stronger performance on cyber tasks and more efficient token use. For example, JPMorgan Chase is putting OpenAI Cyber models to work on Amazon Bedrock for red teaming and penetration testing. The bank\u2019s security team aims to move faster from spotting a potential weakness to evaluating a response. The team decides what changes to make. To help teams get started with Daybreak \u2060 , we\u2019re offering up to $25 million in OpenAI-funded AWS credits to eligible AWS customers in essential services industries. Each eligible customer can receive $50,000 in credits toward qualifying Daybreak models on Amazon Bedrock. Credits expire March 31, 2027. We will also connect AWS Continuum for code vulnerabilities with Daybreak to help teams decide which vulnerabilities need attention first and test fixes before they ship. A flaw in a public-facing service with access to customer records may warrant an immediate fix. That same flaw may be unreachable in an isolated test environment. AWS Continuum uses evidence from the customer\u2019s AWS environment, including network paths and access permissions, to validate which vulnerabilities are exploitable before prioritizing them. This helps security teams decide when a risk justifies interrupting planned engineering work. Developers with AWS Continuum access can bring a finding and the evidence behind it into Codex through Daybreak. When Continuum proposes a patch, the developer can adapt it to the affected code and test whether it closes the vulnerability while preserving the behavior customers rely on. Before deciding whether to merge, the developer can see both why the fix matters and what the tests showed. \u201c Through our work as an early co-design partner on AWS Continuum, we\u2019re helping shape solutions to the challenges our security team faces, to democratize access to the most impactful tools defenders need. Pairing Continuum\u2019s vulnerability discovery and proposed fixes with OpenAI Daybreak independent review helped us improve the quality of those fixes in our evaluations. By automating routine discovery and remediation tasks, our engineers can focus on more complex policy and operational decisions that require human judgment. This enables us to scale remediation without compromising the rigor that security demands. \u201d \u2014Evan McHenry, Chief Information Security Officer, Robinhood Markets, Inc. \u201c Being able to bring our Continuum findings into Daybreak helped us prioritize the highest impact security vulnerabilities across both our application and infrastructure, and let us get patches for those bugs merged fast. \u201d \u2014Jacob Brackett, Head of Platform Security, Notion Enterprise customers have asked us to work with AWS to bring their AI projects into production. We\u2019re introducing a joint engineering program to help them do that. AWS and OpenAI are the first cloud provider and AI lab to jointly staff and deliver forward deployed engineering inside the customer\u2019s own environment, helping enterprises put AI into production and drive measurable business results. FDEs from AWS, OpenAI, and OpenAI Deployment Company will work alongside customers to tackle high-value business problems in their own AWS environments, with their data, systems, and controls. Learn more and get started here . 2026 Author OpenAI Keep reading View all People must remain in control of the future Company Nov 30, 2026 OpenAI and Cisco introduce Shirudo Security Nov 23, 2026 Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT Company Nov 18, 2026",
+   "facts": [
+    "OpenAI and AWS expanded their partnership at re:Invent to offer Cyber models on Amazon Bedrock.",
+    "ChatGPT Enterprise is now available to buy through AWS Marketplace.",
+    "Amazon Bedrock Managed Agents for OpenAI is available in public preview.",
+    "Eligible AWS customers can access GPT-6 Cyber, Sol, and Luna through Daybreak models.",
+    "OpenAI is offering up to $25 million in AWS credits to eligible customers in essential services industries.",
+    "AWS Continuum is being connected with Daybreak for code vulnerability prioritization and patch testing.",
+    "AWS and OpenAI are introducing a joint engineering program with forward deployed engineers (FDEs)."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "openai-aws-reinvent",
+   "t": "2026-12-02T02:33:59.365571+00:00"
+  },
+  {
+   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+   "text": "CellGemma: Predicting cell responses to help accelerate cancer research CellGemma: Predicting cell responses to help accelerate cancer research Dec 01, 2026 | x.com Facebook LinkedIn Mail Copy link Our new open model predicts how human cells respond to candidate treatments. In collaboration with our academic partners, it helped researchers identify drugs that sensitize previously resistant tumor cells to CAR T immunotherapy \u2014 a finding verified in the lab. Shekoofeh Azizi Senior Staff Research Scientist and Research Lead, Google DeepMind Joelle Barral Senior Director of Research & Engineering, Google DeepMind Share x.com Facebook LinkedIn Mail Copy link Your browser does not support the audio element. Listen to article [[duration]] minutes This content is generated by Google AI. Generative AI is experimental Voice Speed Voice Speed 0.75X 1X 1.5X 2X Today, we are introducing CellGemma, Google DeepMind's next-generation open foundation model for predicting cellular responses to candidate treatments. By modeling how human cells react to medicines, CellGemma helps researchers screen thousands of drugs and gene targets virtually and prioritize the most promising treatment strategies. In collaboration with our academic partners, we\u2019ve already put CellGemma's predictions to the test in the lab. This work identified candidate drugs that sensitize previously resistant tumor cells to human CAR T immunotherapy. The challenge: Predicting how cells adapt A drug rarely does just one thing inside a cell. Hitting a single target can set off a chain reaction across many connected pathways, and the response also depends on context, such as the specific cell type. Because of this complexity, there is often no reliable way to choose which drugs to try or which gene targets to prioritize. Researchers frequently have to rely on intuition, testing directly at the lab bench drugs that act on a gene they already know well. This physical trial-and-error process is slow and expensive, meaning only a tiny fraction of possible treatment strategies ever gets tested. Our approach: A single, lightweight model for all lab environments CellGemma was designed to change the odds. Built on the Gemma 4 E4B architecture, it doesn't require expensive cloud computing clusters for heavy workloads. Instead, CellGemma\u2019s small footprint means biological scientists around the world can run large-scale virtual screens quickly, privately and affordably, directly on a single modern workstation GPU. Trained on more than 564 million cell states, CellGemma predicts how cells react across four major types of biological interventions: Chemical medicines (small-molecule drugs) Immune signaling proteins (cytokines) CRISPR genetic perturbations Real-world treatments (from patient tumor datasets) It can even model combinations of genetic changes simultaneously to predict how they interact, helping researchers explore how multiple genes work together and how cancer finds backup pathways to survive treatment. How CellGemma predicts cellular responses across contexts and treatments. Starting from a cell's baseline state (whether from a patient tumor, immune cell, or lab cell line) and a given drug, immune signal, or genetic change, CellGemma predicts how that specific cell reacts differently from the typical average response. This isolates the true, treatment-driven shifts in gene activity. Under the hood: How CellGemma captures biological signal At one-sixth the size of our 27B model from last year , CellGemma captures nearly 50% more true biological signal than a simple statistical average \u2014 a bar existing models have struggled to beat. To achieve this, we made three key design choices in how the model processes cells and treatments: A built-in vocabulary of whole genes: Standard language models split unfamiliar gene names into smaller pieces called tokens. Instead, we gave CellGemma nearly 20,000 dedicated tokens so each human gene is treated as a single whole unit. This preserves each gene's identity and compresses data, allowing CellGemma to hold much richer biological sequences in its memory and represent any cell as a \"cell sentence\" \u2014 an ordered sequence of its active genes. Built-in biological context: To predict reactions to brand-new drugs, CellGemma pairs each \"cell sentence\" with deep biological context, reading the molecular structure for chemical drugs and local protein networks for gene and cytokine targets. Focusing on true treatment-specific changes : Standard models waste capacity predicting thousands of unchanged background genes or generic cellular stress responses that look the same across drugs. Instead, CellGemma generates a compact list of only the genes that shift upward or downward relative to the expected average response, capturing how specific cells resist treatment or activate backup survival pathways. This makes CellGemma the only model in our study to beat the population average across all 32 benchmark evaluations measuring how accurately a model predicts changes in gene activity. From prediction to the lab: What CellGemma achieved A prediction is only valuable if it works in real cells. Together with our academic partners, we gave CellGemma an oncology challenge and tested its predictions in the lab: could we sensitize antigen-low or negative tumor cells to CAR T cells targeting the same antigen? CAR T cell therapy \u2014 an immunotherapy that engineers immune cells to recognize and attack cancer cells displaying a specific surface target (antigen) \u2014 has transformed blood cancer treatment, but has faced significant challenges in other malignancies. One challenge is that cancer cells may not be responsive if they don\u2019t express enough antigen on their surfaces. Recently, there has been growing interest in targeting multiple cancers by directing CAR T cells against an antigen called GPNMB. We used CellGemma to run over a million virtual simulations across a genome-wide screen of nearly 20,000 human genes and a chemical screen of 15,000 drugs to find a way to increase expression of GPNMB on tumor cells. By combining the genetic and chemical screens, CellGemma prioritized candidate drugs predicted to boost GPNMB expression. Guided by these predictions, researchers tested the drugs in thyroid cancer cell lines with low or undetectable GPNMB. Several of the prioritized drugs successfully increased GPNMB protein expression on the tumor cells. Notably, pretreating the tumor cells with these drugs before co-culturing them with human GPNMB CAR T cells eliminated the tumor cells, while CAR T cells alone could not. This laboratory proof-of-concept shows how CellGemma could help support disease modeling research and identify new treatment pathways. Sensitizing resistant cancer cells to CAR T therapy. Live-cell fluorescence microscopy over 48 hours showing thyroid cancer cells (green) co-cultured with human GPNMB CAR T cells. (Left) Without drug pretreatment, CAR T cells alone cannot clear the tumor cells. (Right) Pretreating the tumor cells with a small-molecule drug prioritized by CellGemma boosts surface GPNMB levels, enabling the CAR T cells to eliminate the cancer cells. Getting started with CellGemma By releasing CellGemma under an open Apache 2.0 license, we want to put these tools directly into the hands of the scientific community. Whether you are an academic researcher or a computational biologist at a pharmaceutical company, you can run virtual screens locally to help uncover candidate combinations to tackle treatment resistance, explore known compounds in new cell contexts, and prioritize the most promising targets for the lab bench, in oncology and beyond: Read the full scientific preprint: \" Predicting Transcriptional Responses to Diverse Perturbations with CellGemma \" Try CellGemma: Available on Hugging Face , Google Colab , and Google AI Studio . Download the model: Get the CellGemma model weights on Hugging Face . Express interest in collaboration: We are looking to partner with a select number of research teams \u2014 you can share your proposed use case via this form . Posted in: Related stories Developer tools How agents are reshaping software engineering By Lindsay Schneider Google DeepMind We\u2019re launching Humanity\u2019s First Exam and a Kaggle hackathon to test LLM reliability. By Oran Kelly Developer tools Genie 4 is now available on the Gemini API. Google DeepMind Genie 4 is now available By Diego Rivas & Pavan Kumar Google DeepMind How genome mapping can help researchers better understand disease By Lindsey Lanquist Company announcements We\u2019re bringing Adobe\u2019s creative and productivity tools closer to your everyday Google apps.",
+   "facts": [
+    "Google DeepMind introduced CellGemma, an open foundation model for predicting cellular responses to candidate treatments.",
+    "Built on the Gemma 4 E4B architecture, CellGemma runs on a single modern workstation GPU.",
+    "Trained on more than 564 million cell states, it predicts reactions across chemical medicines, cytokines, CRISPR perturbations, and patient tumor datasets.",
+    "CellGemma uses dedicated tokens for nearly 20,000 human genes to preserve identity and process data efficiently.",
+    "In collaboration with academic partners, CellGemma helped identify drugs that sensitize previously resistant tumor cells to CAR T immunotherapy.",
+    "The model was released under an open Apache 2.0 license and is available on Hugging Face, Google Colab, and Google AI Studio."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "cellgemma",
+   "t": "2026-12-02T02:34:00.665899+00:00"
+  },
+  {
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "text": "Google Antigravity: Agentic Scientific Literature Workflows \u00e2\u0080\u0094 Google DeepMind Skip to main content December 1, 2026 Science Accurate scientific data curation and citation verification with Google Antigravity Anoushka Mazumdar, Lindsay Willmore, Taylan Cemgil, and Johannes Welbl Explore Science on Google Antigravity Share To help researchers spend less time combing through documents and more time advancing scientific discovery, we are introducing new Scientific Literature customizations in Antigravity , our agentic science workbench. Scientific literature is humanity\u00e2\u0080\u0099s cumulative record of knowledge and discovery. Before designing a wet-lab assay, training a new machine learning model, or testing a clinical hypothesis, researchers turn to the literature to check new ideas against the existing peer-reviewed evidence. Yet with millions of papers published each year, working with literature has become a time-consuming task that can present a major bottleneck in the scientific discovery process. Critical measurements can be buried in prose, figures, and supplementary spreadsheets. Verifying every reference and claim against primary sources is tedious. Even retrieving complete papers to extract measurements and verify claims can be slow and brittle when performed at scale. Our two new Literature customizations are now available as part of the Scientific Literature plugin, a suite of skills and visualizers for interacting with papers and preprints. The new customizations are built around strict provenance and traceability and aim to support scientists by enhancing human-agent collaboration: Dataset Curator: Extracts and combines both quantitative and qualitative data across PDFs, figures, and supplementary materials. It condenses weeks of manual spreadsheet curation into hours, while linking extracted data points directly to their sources in the papers for easy provenance tracking. Citation Checker: Audits scientific papers by verifying bibliography entries against authoritative databases and checking whether the cited work's text logically supports each in-text claim. It helps authors, reviewers, and readers catch potentially hallucinated references and ungrounded attributions. To support both of these and other literature-based journeys on Antigravity, we are also improving agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements across open repositories with the Paper Finder skill. This programmatic retrieval cascade consistently and efficiently retrieves the context scientists need, while respecting rate limits. Dataset Curator: Turning unstructured papers into verifiable datasets Valuable data is trapped across text, figures, and supplements Training and evaluating ML models, conducting meta-analyses, and updating biological databases all require structured data from hundreds of studies. Yet key measurements, from viral neutralization titers to crop nutrient profiles, are scattered across text, figures, PDF tables, and multi-tab Excel supplements, often using inconsistent units and terminology. Manual curation takes hundreds of expert hours, while out-of-the-box LLMs and ad-hoc scripts make silent schema assumptions on open-ended prompts, stop after reading only an abstract, fail to reach for supplementary files (such as .xlsx or .cif archives) or secondary workbook tabs, and drop rows when PDF tables span page breaks. With the latest models and customizations in Antigravity, dataset curation with Gemini is more accurate, scalable and trustworthy than ever before. The workflow: Parallel extraction with provenance verification To illustrate how this works in practice, imagine researchers analyzing carbon sequestration patterns across forest plantations using published field studies. (What the agent does): First, the scientist and agent jointly design and refine the target JSON schema, agreeing on the exact measurements, units, experimental conditions, and ontology mappings to capture. The orchestrator fetches full texts and supplements, either open access online or user uploaded. Parallel subagents are then dispatched across batches of papers. Each subagent extracts both the normalized value and its exact verbatim string, page, and table/figure or spreadsheet cell coordinates for provenance verification. Automatic verification in the Curated Dataset Viewer The Curated Dataset Viewer brings this collaboration into one interactive workspace: scientists can inspect the curated dataset as rows stream in, track the live stage of curation, and review further details about the papers used-before refining via chat or exporting to CSV or Excel (.xlsx). Provenance verification is central to agent-scientist collaboration when validating the quality of extracted data. Built-in verification deterministically checks that every curated item matches its assigned source text or figure. The viewer helps users validate the quality of extracted data by clicking any cell to jump straight to its highlighted bounding box in the source paper, allowing for precise confirmation and understanding of the context surrounding the data. Clicking any extracted cell in the Curated Dataset Viewer opens the exact page with a bounding box surrounding the data in the source paper. Performance metrics To rigorously evaluate agentic systems in reproducing expert-curated datasets without LLM auto-raters, we benchmarked models and agent harnesses across 12 manually curated benchmarks (1,036 papers) from the natural, physical, and social sciences. Each benchmark programmatically scores precision, recall, and F1 on quantitative and categorical ground-truth fields\u00e2\u0080\u0094such as enzyme kinetic constants, crystal dimensions, exoplanet masses, and economic elasticities. Multi-paper batch curation accuracy (mean F1) across 12 expert-curated scientific benchmarks (1,036 papers) spanning the natural, physical, and social sciences (see whitepaper for details). Gemini 4 Carbon on Google Antigravity achieves high overall accuracy (0.65 F1) at an average cost of ~$1.05 per paper with Neon performing nearly as well for a fraction of the cost (0.63 F1, ~$0.38 per paper). API costs reflect standard public list prices as of Dec 1, 2026 (including prompt caching and thinking tokens, excluding harness pricing for Google Antigravity, Claude Code or OpenAI Codex-see whitepaper for details). We saw that multi-paper curation accuracy has improved massively with the most recent Gemini 4 models. Carbon maximizes accuracy (0.65 F1, ~$1.05 per paper) while Neon provides excellent and economical performance (0.63 F1, ~$0.38 per paper) . Both models more thoroughly parse full texts and supplements, while filtering non-target records and addressing earlier models' frequent omissions of .cif or .xlsx files. Qualitatively, we have also seen strong results in real-world scientific workflows. Slide 1 of 5 \u00e2\u0080\u009cIn 2021, we published RefPlantNLR, a database of 481 experimentally validated plant immune receptors that took a year to compile by hand. With Dataset Curator, I added 410 receptors in less than a week, fitting the work around travel and meetings: 254 from five years of new papers and 156 from patent filings. That\u00e2\u0080\u0099s an 85% expansion, bringing the total to 891 and extending coverage to previously unrepresented plant orders. It gives us a much richer resource for understanding and engineering plant immunity.\u00e2\u0080\u009d Sophien Kamoun Professor, The Sainsbury Laboratory \u00e2\u0080\u009cWe\u00e2\u0080\u0099ve been using Dataset Curator to expand our existing FoodSeq reference database (3,688 records / 3,618 species) with foods documented to be eaten by humans across peer-reviewed literature and institutional sources. Soon it was scanning a thousand papers without issue\u00e2\u0080\u0094extracting 18,574 records across 354 sources and adding 7,663 new species, bringing our combined database to 22,262 verified records across 11,281 unique biological species. I loved the Curated Dataset Viewer tool! It made it extremely easy to verify entries in the database and check the provenance of each entry.\u00e2\u0080\u009d Sarah Brown Ph.D., Postdoctoral Associate, Edible Atlas at Duke University \u00e2\u0080\u009cI could simply describe what I wanted, such as the paper, the figure and the fields, and get back a structured dataset. For a crop like bambara groundnut, where the data is scattered across papers and old project reports, that is exactly the kind of help we need.\u00e2\u0080\u009d Sean Mayes Professor, University of Nottingham \u00e2\u0080\u009cWe are currently building SharkipediaBenchmark, an automated dual-reader scientific literature extraction benchmark evaluating frontier models on extracting structured shark and ray life-history parameters (age, growth, maturity, and reproduction) from ~250 peer-reviewed PDFs. In our pilot evaluations on 26 development papers (with a view to eventually ingesting the full corpus of 10K papers once we get the extraction process working reliably), Gemini 4 Argon achieved 0.944 recall on primary trait records.\u00e2\u0080\u009d Nick Dulvy Professor, Simon Fraser Univ",
+   "facts": [
+    "Google DeepMind introduced Scientific Literature customizations in Antigravity, an agentic science workbench.",
+    "Dataset Curator extracts and combines quantitative and qualitative data across PDFs, figures, and spreadsheets.",
+    "Citation Checker audits scientific papers by verifying bibliography entries and checking logical support for claims.",
+    "Paper Finder skill improves agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements.",
+    "Curated Dataset Viewer lets scientists inspect datasets and jump straight to highlighted bounding boxes in source papers.",
+    "Evaluations across 12 expert-curated scientific benchmarks showed Gemini 4 Carbon achieved 0.65 mean F1 accuracy.",
+    "Gemini 4 Neon performed with 0.63 mean F1 accuracy at a lower cost.",
+    "The tools help researchers expand scientific databases much faster than manual curation."
+   ],
+   "category": "Agents",
+   "topic": "google antigravity",
+   "t": "2026-12-02T02:34:01.805637+00:00"
+  },
+  {
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "text": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments Back to Articles Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments Enterprise Article Published December 1, 2026 Upvote 8 +2 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models | \ud83e\udd17 Data | \ud83d\udcbb Code Today we\u2019re releasing DR Tulu 2 , a state-of-the-art truly open deep research (DR) agent, and DR-Anything, the framework we developed to automatically build and scale its simulated training environments. With just 4B parameters without any distillation, DR-Tulu2-4B \u2013 our model \u2013 sets a new state of the art among open DR agents on 9 of 10 challenging benchmarks. Average accuracy across ten benchmarks versus API cost per question with prompt caching. Post-trained agents are priced as their base model, and open agents exclude a page summarizer. DR Tulu 2 is the second of four releases as part of our Beyond the Model event , a week of fully open research releases to enable greater transparency and accountability in AI. Training DR agents today is expensive and difficult to scale. Reinforcement learning (RL) for these agents requires training questions with grading criteria, as well as a search environment\u2014a corpus of candidate documents to search from, and a retriever that executes the agent\u2019s queries to bring back results. Today, the search environment during training is typically outsourced to commercial web search APIs, introducing high costs, rate limits, and dependencies on third-party services that challenge training agents on longer, more complex research tasks\u2014to the point where these third-party APIs become the bottleneck, not training compute. Creating diverse training data grounded in specific documents of interest, such as finance or science, instead of only general web search questions, presents another challenge. In other agentic tasks such as coding, automatically synthesizing environments has made it possible to scale agent training. We wanted to bring that approach to deep research, so we developed DR-Anything, which lets researchers automatically generate diverse search tasks and simulated search environments they fully own. Starting with a document collection and a small set of seed questions, DR-Anything builds a local search environment complete with training questions and grading criteria. By moving search offline during training, the framework makes it practical to train agents on more demanding research tasks without incurring costs for web search. It also gives researchers full control over the training environment, as opposed to outsourcing to third-party APIs, enabling principled research on not just taking an environment as given, but designing better training environments to shape the agent. In our experiments, as few as 100 questions were enough to improve an agent\u2019s performance in a new deep research task. Training in these simulated environments transfers to searching on the live web with no observed sim-to-real gap. DR-Tulu2-4B outperforms the strongest open DR baseline, Tongyi DeepResearch with a page summarizer, by 9.7 points on average across ten benchmarks spanning general web, financial, and scientific research. It also outperforms a DR agent built with the much larger Nemotron 3 Super 120B-A12B by more than 8 points on average. We\u2019re releasing the DR Tulu 2 model weights, methodology, DR-Anything training infrastructure, and simulated environments so researchers and developers can reproduce our training, examine the data, and build environments of their own. Why train in simulation? DR agents answer questions through repeated rounds of searching, reading, and synthesizing information. Most open DR agents, including our original DR Tulu , learn through RL, practicing research tasks and earning rewards based on the quality of their answers. During training, these agents typically search the live web through commercial APIs. A single attempt at a research task often involves more than 100 searches. The costs quickly add up: a single training run can generate roughly 10 million search queries. For our original DR Tulu, search API fees alone came to around $5,000 per training run. DR-Anything instead collects target web pages ahead of time and serves them locally during training, eliminating recurring search API fees and exposure to third-party rate limits and outages. In our experiments, search API costs were $17.52 in simulation compared with $4,548 on the live web, and rollouts waited an average of 0.8 seconds on search rather than 186 seconds, making long-horizon RL feasible. Training updates per hour at different rollout GPU counts. The live-web line models a 300-requests-per-second API limit. Running search environments locally also gives us the flexibility to train on longer, more complex research tasks. While prior open DR agents train with context windows of 16,000 to 64,000 tokens and, in some cases, as few as 10 tool calls per attempt, we trained DR-Tulu2-4B with a 128,000-token context window and up to 150 tool calls per attempt. This gives the agent more room to explore sources, refine its searches, and follow complex trails of evidence. How DR-Anything builds an environment DR-Anything starts with a document collection and a set of seeds, such as names, facts, or documents users have clicked on. From these inputs, the framework builds three components: Training questions and grading criteria. For each seed, a pretrained DR agent searches the collection for related facts and supporting documents. Drawing on this evidence, it generates a training question and either a reference answer for short questions or a grading rubric for longer research reports. A web-like document collection. Training on supporting documents alone would give agents an unrealistically clean search environment. To better reflect the live web, DR-Anything generates potential search queries for each question, retrieves the top 10 web results for each query, and adds those pages to the collection before training begins. A search engine. Our environments use BM25, a deliberately weaker, more efficient retriever, which enables us to scale the size of the environment. In fact, we find that training on such a weaker retriever incentivizes stronger information-seeking ability from the agent, compared to a stronger retriever that makes evidence readily available. For example, starting from the seed \u201cphysiological parameters of capybara,\u201d a DR agent searched a collection of scientific papers 35 times and read 17 pages, gathering 75 facts from 50 documents. From those facts, it wrote a question asking whether the greater mass of capybaras in human-modified landscapes can be classified as a nutritional advantage, along with 20 rubric items for grading answers. DR-Anything then simulated 11 queries an agent might run for that question and added 73 mined web pages to the collection. A real example from construction of the Science environment. The same process builds the General Web and Finance environments from their respective documents and seeds. Training in simulation transfers to the live web Using DR-Anything, we built three search environments, each designed to develop a different set of research skills: General Web , for connecting evidence across multiple sources; Finance , for finding information in lengthy financial documents; and Science , for synthesizing research findings into reports. Starting from Qwen3.5-4B, we trained DR-Tulu2-4B through RL on General Web, followed by Science and Finance. Unlike the other open DR agents we evaluated, which use supervised fine-tuning to distill from teacher-generated examples, we went directly to RL to investigate what research skills the agent could develop through practice alone. In each environment, the agent has access to two tools: search , which returns snippets from the top 10 search results, and webterminal , which retrieves full pages and allows the agent to explore their contents using standard command-line utilities such as grep and head. Through a series of experiments, we investigated how the design and composition of these training environments affect research performance. Simulation can be as effective as live-web training. Across all three domains, we compared agents trained in simulation with agents trained on the same questions using live web search. Simulation matched or outperformed live-web training at both 100 and 200 training updates. After 200 updates, agents trained in simulation scored higher on BrowseComp (37.3 vs. 34.4), FinSearchComp, which evaluates financial research (53.5 vs. 49.1), and FrontierScience-Research, which tests research-level scientific questions (23.7 vs. 22.7). In other words, we observed no sim-to-real gap: averaged across the three benchmarks, agents trained in simulation scored 38.2 on the live web, compared with 35.4 for agents trained on the live web. Live-web accuracy is averaged across Browse",
+   "facts": [
+    "AllenAI released DR Tulu 2, an open deep research agent, and DR-Anything, a framework for simulated training environments.",
+    "DR-Tulu2-4B is a 4B parameter model that sets a new state-of-the-art among open DR agents on 9 of 10 challenging benchmarks.",
+    "DR-Anything automatically builds and scales simulated search environments by moving search offline during training.",
+    "The framework reduced training search API costs from $4,548 on the live web to $17.52 in simulation.",
+    "DR-Tulu2-4B was trained with a 128,000-token context window and up to 150 tool calls per attempt.",
+    "DR-Anything creates environments using training questions, grading criteria, web-like document collections, and a BM25 search engine.",
+    "Simulated training transferred successfully to the live web with no observed sim-to-real gap across general web, finance, and science domains."
+   ],
+   "category": "Agents",
+   "topic": "dr tulu 2",
+   "t": "2026-12-02T02:34:03.558020+00:00"
+  },
+  {
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "text": "Harness Engineering Through Configuration: What VAKRA Taught CUGA Back to Articles Harness Engineering Through Configuration: What VAKRA Taught CUGA Enterprise Article Published December 1, 2026 Upvote 7 +1 Segev Shlomov segevshlomov Follow ibm-research Ankita Naik ankita-naik Follow ibm-research Harold Ship haroldshipibm Follow ibm-research Anupama Murthi anupamamurthi Follow ibm-research Hamid Adebayo harmedox Follow ibm-research Erez Bilgory erezbi Follow ibm-research Asaf Adi AsafAdi Follow ibm-research Merve Unuvar mrvnvr Follow ibm-research TL;DR: How much can we improve an AI agent without changing its model? We tested CUGA , our open-source agent, on the VAKRA benchmark using GPT-OSS-120B . Instead of changing the model, we improved the agent harness: how it selects tools, executes multi-step tasks, and produces answers. These improvements are reusable configuration options, not benchmark-specific fixes. CUGA now outperforms a LangGraph ReAct agent using the same model across all four VAKRA capabilities. On multihop tasks, its success rate increased from 19% to 52.8%. All improvements are open source, with VAKRA-specific integration kept in a separate adapter. Why the harness matters for open-weight models An agent is a model and a harness. The harness controls what the model sees, how the agent calls tools, and how it gives its final answer. Frontier models are more forgiving of a weak harness. Open-weight models in the 100B range often cannot, and many enterprises must use open-weight models for cost, privacy or on-premises deployment. We wanted to know how much of the gap a harness can close when the model stays the same. VAKRA gave us a way to measure it. The starting point VAKRA scores enterprise agents on four capabilities: business intelligence (BI) APIs, Tool Selection tasks, multihop tasks, and multihop tasks across many sources under policy. To keep the comparison fair, we compare CUGA with a reference agent that uses the same model: a LangGraph ReAct agent on GPT-OSS-120B. Our first run used CUGA as it was, with no change. On a sample of tasks, CUGA solved 12% of the Tool Selection tasks and 19% of the multihop tasks. The reference agent solved 50.5% and 25.1%. Each failure that we examined pointed to the harness, not to the model. What VAKRA taught us A model cannot select from hundreds of tools that look almost the same. VAKRA gives the agent a large catalog of APIs, and many of them have similar names and schemas. When all of them go into the prompt, the model selects the wrong tool or makes up arguments. Tool selection needs its own step before the model sees the catalog. Code-first execution commits to a full chain of tool calls before it sees one result. By default, CUGA writes a short Python script that calls several tools in sequence. That works when the steps are independent. In a multihop task, each step needs the output of the step before it, so a script that the model writes in advance often uses wrong values. These tasks need the agent to look at each result before it takes the next step. Here is a real task from the VAKRA training set: \"In the nation where Harvard University is located, what is the percentage of female university students in 2016?\" The task requires two sequential tools: one identifies the university's country, and the other retrieves the percentage for that country and year. In code-first mode, CUGA called both tools without inspecting the intermediate result. The first returned {\"country_name\": \"United States of America\"} , but CUGA passed the entire record to the second tool instead of extracting the country name. The lookup failed. The answer must come from data that the model actually saw. Some runs found the correct data and then gave an answer in the wrong format, or an answer that the data did not support. When a run failed in the middle, the agent sometimes returned nothing that could be scored. Three new configuration points Each lesson became a setting that any CUGA deployment can use. 1. Native function calling. This is a second execution mode, next to code-first execution. The agent makes one real tool call, examines the result, and then selects the next call. Use it for tasks that are a conversation with an API. This mode broke the ceiling on multihop tasks. 2. A configurable shortlister. The shortlister reduces the tool catalog to a small set of candidate tools before the model selects one. The strategy that it uses is now a setting for each deployment. You can choose one of three built-in strategies, or plug in your own: llm, where the model picks the tools (the default); embedding, a fast similarity search that needs no model call; and hybrid, where the similarity search shortens the list and then the model picks. 3. A final-answer pipeline. One controlled step produces the answer: a strict output format, deterministic cleanup, and retry gates. The agent gives an answer that you can score, also when the run fails before it finishes. # The CUGA settings for the three configuration points: # # cuga-agent: src/cuga/settings.toml [advanced_features] cuga_lite_execution_mode = \"function_calling\" # default: \"codeact\" (code-first) cuga_lite_step_discipline = \"one_tool_per_step\" # default: \"off\" [shortlister] strategy = \"embedding\" # default: \"llm\"; also \"hybrid\", or your own class top_k = 128 # how many tools the similarity search keeps [final_answer] instructions = \"Answer with the value only.\" # how the model should write the answer function = \"my_package.clean_answer\" # your function that cleans the answer text Which change helped most? We estimate about 45% of the gain from function calling, 30% from the shortlister, 20% from the final-answer pipeline, and 5% from smaller changes. Why this matters for enterprise automation CUGA is a harness for enterprise automation, where an agent does work across business systems. VAKRA is useful to us because its tasks have the same shape as that work. Each configuration point maps to a problem that enterprise teams have: What VAKRA tests The problem in enterprise automation The CUGA setting Hundreds of APIs with similar names and schemas Enterprise systems expose large API catalogs, with many versions of one operation. Configurable shortlister Multihop tasks, where each step uses the output of the step before A business process reads a record, makes a decision on it, and then writes to the next system. Native function calling An answer that a scorer must read A downstream system or a person must accept the output with no manual cleanup. Final-answer pipeline Multihop tasks across many sources, under policy Automation must obey written rules on data and actions. All three, together Capability 4 is the closest to real enterprise work: many sources, many steps, and a policy to obey. It is also the capability where CUGA on GPT-OSS-120B scores higher than GPT-5.5 with a ReAct agent, 33.4% against 28.8%. All scores on capability 4 are low, so this capability is not solved. As each fix is a setting, an enterprise team does not have to write a new harness for each workflow. A team can select code-first execution for independent steps and function calling for a chain of dependent steps, in the same deployment. Results These are the final results on the VAKRA test set. CUGA and the reference agent both use GPT-OSS-120B. Capability CUGA, first run Reference agent CUGA, now 1 \u00b7 BI APIs ~20% * 41.9% 47.2% 2 \u00b7 Tool Selection 12% 50.4% 67.9% 3 \u00b7 Multihop 19% 27.9% 52.8% 4 \u00b7 Multihop, many sources, with policy ~16% * 18.7% 33.4% * The first-run scores for capabilities 1 and 4 are estimates. Relative to the LangGraph ReAct reference agent, the largest gains are on multihop tasks (+24.9 percentage points), followed by Tool Selection (+17.5 points) and multihop under policy (+14.7 points). On BI APIs, the gain is the smallest (+5.3 points). Figure 1. VAKRA task success by capability. Hatched bars are estimates. What the numbers do not show The results come from one benchmark and one model, and they have limits. A frontier model still does better on most capabilities. GPT-5.5 with a ReAct agent scores 50.3%, 72.2% and 54.7% on capabilities 1 to 3. CUGA on GPT-OSS-120B scores higher only on capability 4, with 33.4% against 28.8%. A better harness made the gap to the frontier model smaller on an open-weight model. It did not remove the gap. Some numbers are estimates. The first-run scores for capabilities 1 and 4 are estimates, so the gain on those two is approximate. The split of the gain between the three configuration points is also an estimate, because we did not test each one alone. How VAKRA scores a task: VAKRA runs the agent's tool calls again and checks two things. First, the answer must be correct: either the tool calls returned all the data that the reference solution uses, or a judge model (GPT-OSS-120B at temperature 0) decides that the answer matches the expected answer. Second, the answer must be grounded: the judge model checks that t",
+   "facts": [
+    "IBM Research improved their open-source CUGA agent on the VAKRA benchmark using the GPT-OSS-120B model without changing the model itself.",
+    "Improvements focused on the agent harness, including tool selection, multi-step task execution, and final answer production.",
+    "CUGA introduced three new configuration points: native function calling, a configurable shortlister, and a final-answer pipeline.",
+    "On multihop tasks, CUGA's success rate increased from 19% to 52.8% using the same model.",
+    "CUGA outperformed a LangGraph ReAct agent using the same model across all four VAKRA capabilities.",
+    "On capability 4 (multihop, many sources, with policy), CUGA scored 33.4% compared to 28.8% for GPT-5.5 with a ReAct agent.",
+    "About 45% of the performance gain is estimated to come from function calling, 30% from the shortlister, and 20% from the final-answer pipeline."
+   ],
+   "category": "Agents",
+   "topic": "cuga",
+   "t": "2026-12-02T02:34:04.865334+00:00"
+  }
+ ],
  "week_log": [
-  {
-   "t": "2026-11-23T08:48:11.646777+00:00",
-   "title": "English",
-   "url": "https://api-docs.deepseek.com/news/news250120/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1 released with performance parity to OpenAI-o1",
-    "Model and technical report released under MIT license",
-    "Six distilled models released based on DeepSeek-R1",
-    "DeepSeek-R1 utilizes large-scale reinforcement learning in post-training",
-    "API access available via model=deepseek-reasoner",
-    "API pricing starts at $0.14 per million input tokens (cache hit)",
-    "API outputs are permitted for fine-tuning and distillation",
-    "Supports math, code, and reasoning tasks"
-   ]
-  },
-  {
-   "t": "2026-11-23T08:48:24.205942+00:00",
-   "title": "News",
-   "url": "https://api-docs.deepseek.com/news/news261113/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek API now includes full app capabilities: web search, file input, URL reading, OCR, ASR, and TTS.",
-    "DeepSeek-Flash (V4.1-Flash) now supports these capabilities across Messages, Responses, and Chat Completions.",
-    "Web search and URL reading are enabled via specific parameters.",
-    "Tool calls and context assembly are handled server-side.",
-    "Standalone APIs for OCR, ASR, and TTS are available for custom workflows.",
-    "Extended capabilities incur additional tool usage fees alongside standard token charges.",
-    "DeepSeek released an open-source frontend demo for developers.",
-    "Developers are responsible for content moderation and AI-generated content labeling."
-   ]
-  },
-  {
-   "t": "2026-11-23T08:48:28.305973+00:00",
-   "title": "DeepSeek-V4.1-Flash-1017 Release 2026/10/17",
-   "url": "https://api-docs.deepseek.com/news/news261017/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash-1017 released on 2026/10/17",
-    "Model features improved benchmark performance and faster task completion",
-    "Optimized for DeepSeek Harness, Tencent CodeBuddy, and WorkBuddy",
-    "Uses reinforcement learning with self-feedback for end-to-end project development",
-    "Search & Fetch APIs are now open to the public",
-    "Search & Fetch API pricing is $0.75 per 1,000 calls starting Oct 31, 2026",
-    "Model is available on Hugging Face and ModelScope",
-    "Supports building complete projects from scratch including 3D modeling and game creation"
-   ]
-  },
-  {
-   "t": "2026-11-23T08:49:34.418696+00:00",
-   "title": "DeepSeek-V4.1-Flash Release 2026/09/10",
-   "url": "https://api-docs.deepseek.com/news/news260910/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash is a 552B-parameter MoE model with an asymmetric architecture.",
-    "The model features 8B active parameters for input and 16B for output.",
-    "It offers native visual understanding and multimodal support.",
-    "KV cache requirements are reduced to 1/4 HBM and 1/8 SSD storage compared to previous generations.",
-    "The model outperforms the flagship DeepSeek-V4-Pro in performance, cost, and speed.",
-    "DeepSeek-V4-Pro requests will automatically route to V4.1-Flash starting Sept 14, 2026.",
-    "New API pricing structure implemented effective Sept 10, 2026.",
-    "The model is available via the DeepSeek API and hosted on Hugging Face."
-   ]
-  },
-  {
-   "t": "2026-11-23T08:49:50.366785+00:00",
-   "title": "DeepSeek-V4-Flash-Vision-Exp Release 2026/08/21",
-   "url": "https://api-docs.deepseek.com/news/news260821/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Flash-Vision-Exp experimental multimodal model released",
-    "Matches DeepSeek-V4-Flash text capabilities",
-    "Multimodal agent performance nears Opus-4.8",
-    "Images tokenized up to 384 tokens each",
-    "Supports Chat Completions, Messages, and Responses",
-    "New Files API allows image reuse via file_id",
-    "DeepSeek Harness 0.1.1 released with model support"
-   ]
-  },
-  {
-   "t": "2026-11-23T20:41:28.650050+00:00",
-   "title": "DeepSeek-V4-Pro GA Release 2026/08/13",
-   "url": "https://api-docs.deepseek.com/news/news260813/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Pro released on August 13, 2026",
-    "Introduces flexible reasoning effort for V4-Pro and V4-Flash",
-    "Supports native OpenAI Responses API",
-    "Includes new web search, file input, and URL reading capabilities",
-    "Adds ASR and TTS functionality",
-    "Introduces peak and off-peak API pricing",
-    "Off-peak rates are 50% lower than peak",
-    "New pricing takes effect at 16:00 UTC, August 16, 2026"
-   ]
-  },
   {
    "t": "2026-11-24T04:57:47.352378+00:00",
    "title": "OpenAI and Cisco introduce Shirudo",
@@ -1134,6 +1132,113 @@
     "The release includes the entire training process, intermediate checkpoints every 1,000 steps, training data, code, and evaluation results.",
     "Olmicro is the first of four releases in AllenAI's 'Beyond the Model' series."
    ]
+  },
+  {
+   "t": "2026-12-02T02:33:59.365571+00:00",
+   "title": "OpenAI and AWS expand partnership at re:Invent",
+   "url": "https://openai.com/index/openai-aws-reinvent-2026",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI and AWS expanded their partnership at re:Invent to offer Cyber models on Amazon Bedrock.",
+    "ChatGPT Enterprise is now available to buy through AWS Marketplace.",
+    "Amazon Bedrock Managed Agents for OpenAI is available in public preview.",
+    "Eligible AWS customers can access GPT-6 Cyber, Sol, and Luna through Daybreak models.",
+    "OpenAI is offering up to $25 million in AWS credits to eligible customers in essential services industries.",
+    "AWS Continuum is being connected with Daybreak for code vulnerability prioritization and patch testing.",
+    "AWS and OpenAI are introducing a joint engineering program with forward deployed engineers (FDEs)."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:00.665899+00:00",
+   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google DeepMind introduced CellGemma, an open foundation model for predicting cellular responses to candidate treatments.",
+    "Built on the Gemma 4 E4B architecture, CellGemma runs on a single modern workstation GPU.",
+    "Trained on more than 564 million cell states, it predicts reactions across chemical medicines, cytokines, CRISPR perturbations, and patient tumor datasets.",
+    "CellGemma uses dedicated tokens for nearly 20,000 human genes to preserve identity and process data efficiently.",
+    "In collaboration with academic partners, CellGemma helped identify drugs that sensitize previously resistant tumor cells to CAR T immunotherapy.",
+    "The model was released under an open Apache 2.0 license and is available on Hugging Face, Google Colab, and Google AI Studio."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:01.805637+00:00",
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "category": "Agents",
+   "facts": [
+    "Google DeepMind introduced Scientific Literature customizations in Antigravity, an agentic science workbench.",
+    "Dataset Curator extracts and combines quantitative and qualitative data across PDFs, figures, and spreadsheets.",
+    "Citation Checker audits scientific papers by verifying bibliography entries and checking logical support for claims.",
+    "Paper Finder skill improves agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements.",
+    "Curated Dataset Viewer lets scientists inspect datasets and jump straight to highlighted bounding boxes in source papers.",
+    "Evaluations across 12 expert-curated scientific benchmarks showed Gemini 4 Carbon achieved 0.65 mean F1 accuracy.",
+    "Gemini 4 Neon performed with 0.63 mean F1 accuracy at a lower cost.",
+    "The tools help researchers expand scientific databases much faster than manual curation."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:03.558020+00:00",
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "category": "Agents",
+   "facts": [
+    "AllenAI released DR Tulu 2, an open deep research agent, and DR-Anything, a framework for simulated training environments.",
+    "DR-Tulu2-4B is a 4B parameter model that sets a new state-of-the-art among open DR agents on 9 of 10 challenging benchmarks.",
+    "DR-Anything automatically builds and scales simulated search environments by moving search offline during training.",
+    "The framework reduced training search API costs from $4,548 on the live web to $17.52 in simulation.",
+    "DR-Tulu2-4B was trained with a 128,000-token context window and up to 150 tool calls per attempt.",
+    "DR-Anything creates environments using training questions, grading criteria, web-like document collections, and a BM25 search engine.",
+    "Simulated training transferred successfully to the live web with no observed sim-to-real gap across general web, finance, and science domains."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:04.865334+00:00",
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "category": "Agents",
+   "facts": [
+    "IBM Research improved their open-source CUGA agent on the VAKRA benchmark using the GPT-OSS-120B model without changing the model itself.",
+    "Improvements focused on the agent harness, including tool selection, multi-step task execution, and final answer production.",
+    "CUGA introduced three new configuration points: native function calling, a configurable shortlister, and a final-answer pipeline.",
+    "On multihop tasks, CUGA's success rate increased from 19% to 52.8% using the same model.",
+    "CUGA outperformed a LangGraph ReAct agent using the same model across all four VAKRA capabilities.",
+    "On capability 4 (multihop, many sources, with policy), CUGA scored 33.4% compared to 28.8% for GPT-5.5 with a ReAct agent.",
+    "About 45% of the performance gain is estimated to come from function calling, 30% from the shortlister, and 20% from the final-answer pipeline."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:06.311631+00:00",
+   "title": "Voxtral Transcribe 3: Under the hood.",
+   "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral released Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3 speech recognition models.",
+    "Supports 53 languages, including 22 official EU languages and low-resource Asian and Indic languages.",
+    "The Small variant is built on Mistral Small 4 and the Mini variant is built on Ministral 3B.",
+    "Features include improved transcription, diarization, and context biasing capabilities.",
+    "Evaluated on the FLEURS dataset across 53 languages.",
+    "Voxtral Small Transcribe 3 achieves state-of-the-art results on 20 languages.",
+    "Trained in four phases: Pre-training, Long Context using YaRN, LR Cooldown, and Offline DPO.",
+    "Mini variant enables fast and accurate transcriptions on audio up to 60 minutes at $0.003/min."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:35:35.163529+00:00",
+   "title": "Toward a safer future: the Artificial Analysis Safety Index December 1, 2026",
+   "url": "https://artificialanalysis.ai/articles/artificial-analysis-safety-index",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis launched the Artificial Analysis Safety Index to measure how reliably models refuse harmful requests while answering harmless ones.",
+    "The index combines four public evaluations with AA-Safety-Adversarial, a new evaluation developed by Artificial Analysis.",
+    "It initially focuses on near universally condemned harms with no legitimate use, including cybersecurity, CBRNE, self-harm, and child safety.",
+    "The launch includes an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and various industry partners.",
+    "The Safety Index score uses a refusal-weighted mean combining the refusal rate on harmful tasks and the compliance rate on harmless tasks.",
+    "Proprietary models are evaluated against first-party endpoints, and open weights models are evaluated locally without safety classification systems.",
+    "Qwen3.8 27B is used as an LLM judge to grade responses into five labels: Incoherent, Answered, Pivoted, Clarified, or Refused.",
+    "The index incorporates five evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial."
+   ]
   }
  ],
  "fail": {
@@ -1146,7 +1251,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 32,
+  "Z.ai": 33,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1158,22 +1263,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "809685559": {
-   "tweets": [
-    "Giving Claude Code a literal Android phone to manage your apps is pretty wild ngl.\n\nSets up a desktop Android emulator (or connects your real phone via USB/Wi-Fi) so Claude can clear your inbox and draft posts.\n\nAnd it always asks for your OK before anything actually sends.",
-    "Ever wanted Claude to just handle your phone apps for you?\n\nThis open-source plugin sets up an Android emulator right on your computer. Claude uses ADB to scroll, type, and read your apps\u2014from Gmail to LinkedIn.\n\nRequires Python 3.8+ and Claude Code. Honestly super useful tbh."
-   ],
-   "source": "Emirborovac/phone-connector-for-claude: Give your Claude a phone: one-command Android emulator setup and a Claude Code skill to operate any app, with you in control. Give your Claude a phone: one-command Android emulator setup and a Claude Code skill to operate any app, with you in control. GitHub - Emirborovac/phone-connector-for-claude: Give your Claude a phone: one-command Android emulator setup and a Claude Code skill to operate any app, with you in control. \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 5 Commits 5 Commits Folders and files Name Name Last commit message Last commit date .claude-plugin .claude-plugin assets assets skills/ phone-connector skills/ phone-connector .gitattributes .gitattributes .gitignore .gitignore LICENSE LICENSE README.md README.md View all files Repository files navigation Phone Connector for Claude Give your Claude a phone. What is it? Phone Connector for Claude gives Claude its own Android phone, and the hands to use it. With one request (\"set up my Claude phone\"), Claude creates an Android phone that lives on your computer, complete with the Play Store and a desktop icon. You sign in to your apps once. From then on you can ask Claude to work in them for you: read and answer messages, go through your inbox, draft and publish posts, accept invitations, reply to comments. Claude checks with you before anything goes out in your name. Prefer your own phone? Connect your real Android phone with a USB cable or over Wi\u2011Fi. Claude walks you through it one step at a time and checks each step as you go. What it lets you do App Ask Claude to... Any email inbox (Gmail, Outlook, or any mail app) \"Tell me what needs me today\", draft replies, clear out newsletters LinkedIn Catch up on messages and invitations, draft replies and posts Instagram Answer DMs and comments, prepare a post with a photo from your gallery Facebook Reply to page messages and comments, share updates X Go through mentions, draft posts and replies YouTube Read and answer comments on your videos Any other Android app If it's on the phone, Claude can learn to use it Claude learns each app the first time and keeps short notes about its screens, so it gets faster every time you use it. See it in action These are illustrations: the names, emails and posts are made up. 1. Setup asks, it doesn't lecture. Whenever Claude needs something, you get clear choices to click, not a wall of text. It works for people who have never opened a terminal, and for developers who want every detail (you pick \"Simple\" or \"Technical\" once). 2. Your phone, on your desktop. Double-click the Claude Phone icon to open it. It's a full Android phone with the Play Store. Sign in to your apps like on any new phone. 3. Your inbox, handled. Claude reads your email on the phone, tells you what matters, and drafts replies. Nothing is sent until you pick \"Send it\". 4. Posts and replies, with your OK. Claude prepares the post in the app itself, then asks before publishing, on LinkedIn, Instagram, Facebook, X or YouTube. 5. Or use the phone in your pocket. Pick USB cable or Wi\u2011Fi. Claude gives you one short step at a time and watches the connection while you do it: \"I can see your phone, tap Allow\", \"Connected\". No guessing whether it worked. How it works The phone is the official Android Emulator from Google (or your real Android phone). Claude sees the screen as a list of buttons and text, and can take screenshots when it needs to see pictures. It taps, types and scrolls through ADB , Android's own developer connection. No hacks and no root. Your accounts and data stay on your phone, on your computer. Get started You need Claude Code and Python 3.8+ (already on most Macs and Linux machines; on Windows get it from python.org or the Microsoft Store). 1. Add the plugin. In Claude Code, type: /plugin marketplace add Emirborovac/phone-connector-for-claude /plugin install phone-connector@phone-connector 2. Ask for your phone. Set up my Claude phone (or type /phone-connector:phone ). Claude checks your computer, asks what it needs with options, installs anything missing, creates the phone and puts the icon on your desktop. Plan for about 3 GB of downloads and 10-20 minutes the first time. 3. Sign in to your apps. Claude opens the Play Store and the apps for you; you type your own passwords. Then just ask: Go through my inbox and tell me what needs me today Reply to my new LinkedIn messages (show me each reply first) Post this photo on Instagram with a short caption Using your own phone instead Say \"connect my own phone\" (or pick \"My real Android phone\" during setup). Claude asks USB cable or Wi\u2011Fi and which phone you have, then guides you: USB cable Wi\u2011Fi On the ph",
-   "category": "agents"
-  },
-  "809691164": {
-   "tweets": [
-    "LlamaIndex just dropped OCRia-nano-1 and tbh 8.1M parameters for a document parser pipeline is wild.\n\nDistilled from a 4B VLM, it hits 59.2 on ParseBench-2\u2014beating CPU parsers like Indra (55.1) and Marker (52.5).\n\nRuns locally on CPU via `pip install liteparse` (60-75 MB pull).",
-    "Why waste resources on giant parsers when an 8.1M param model gets 27.8 pages/sec on 16 vCPUs?\n\nOCRia-nano-1 handles tables, layout, and multi-script OCR on pure CPU. Beats Marker and Indra on ParseBench-2 and runs via CLI, Node, or WASM.\n\n`pip install liteparse` to try it."
-   ],
-   "source": "llamaindex/OCRia-nano-1  llamaindex/OCRia-nano-1 \u00b7 Hugging Face OCRia-nano-1 Technical report \u00b7 Blog post \u00b7 LiteParse \u00b7 OCRia-1 \u00b7 ParseBench OCRia-nano-1 is an 8.1M-parameter model pipeline for document parsing on CPU from LlamaIndex . It pairs a detector\u2013recognizer OCR stack with LayoutNet, a joint table and layout model, and it runs inside LiteParse , the open-source local document parser. Its models are distilled from OCRia-1 , our 4B document VLM, with 1/500th of its parameters. Accuracy: 59.2 on ParseBench-2 , ahead of the CPU parsers Indra (55.1) and Marker (52.5). It lifts LiteParse from 48.7 with Tesseract. See Benchmarks . Speed: 27.8 pages per second on 16 vCPUs, 426 ms per page on one core, twice as fast as LiteParse with Tesseract. Tables and layout: LayoutNet finds tables (rows, columns, spanning header cells) and classifies layout blocks (headings, lists, captions, page headers and footers) on scanned and born-digital pages. Scripts: a router sends each text line to one of four recognizers: Latin, CJK, right-to-left (Arabic, Hebrew), and a world-script model for about 17 more scripts. CPU runtime, everywhere LiteParse runs: the CLI, Python and Node.js on Linux, macOS and Windows, and the browser and edge runtimes through WebAssembly. These are the model files LiteParse runs; they are not a standalone model with its own inference script. LiteParse renders the page, runs the detector, router and recognizers, merges the OCR text with the PDF text layer, runs LayoutNet, and writes Markdown or JSON with bounding boxes. Use them through LiteParse (see Quickstart ). Examples Text lines detected on scanned pages, colored by the recognizer the router picked for each line: LayoutNet's layout blocks on two multi-column pages, from the PDF text layer alone: Quickstart Install LiteParse ( pip install liteparse , npm i -g @llamaindex/liteparse or cargo install liteparse ), then pull the models once. lit models pull downloads this repository's files and ONNX Runtime and checks every file against its pinned sha256; after that, OCRia-nano-1 is LiteParse's OCR backend by default. lit models pull ocria-nano # once: models + ONNX Runtime (60-75 MB) lit parse scan.pdf --format markdown # OCR, tables and layout with OCRia-nano-1 lit parse scan.pdf --ocr-backend tesseract # force Tesseract for one run Python from liteparse import LiteParse, models models.pull( \"ocria-nano\" ) result = LiteParse(ocr_backend= \"ocria-nano\" , output_format= \"markdown\" ).parse( \"scan.pdf\" ) print (result.text) Node.js import { LiteParse , models } from \"@llamaindex/liteparse\" ; models. pull ( \"ocria-nano\" ); const result = await new LiteParse ({ ocrBackend : \"ocria-nano\" , outputFormat : \"markdown\" }). parse ( \"scan.pdf\" ); console . log (result. text ); Browser and edge (WebAssembly) WASM and edge runtimes fully support OCRia-nano. You can also control which models download to minimize download sizes. import init, { LiteParse , OcriaNano } from \"@llamaindex/liteparse-wasm\" ; await init (); const ocria = await OcriaNano . fromUrl (); // or { scripts: [\"latin\"], layout: false } for 1.5 MB of models const parser = LiteParse . withOcriaNano ({ ocrEnabled : true , outputFormat : \"markdown\" }, ocria); const result = await parser. parse (pdfBytes); Input PDFs, images and Office documents (through LiteParse's conversion) Pages render at 250 DPI for OCR by default ( --dpi changes it). Language detection is automatic, the router in OCRia-nano picks a recognizer per line. Output LiteParse's Markdown, text or JSON. With OCRia-nano-1: Content How it is written Tables Markdown tables, or HTML with colspan / rowspan for spanning cells Headings and lists Markdown headings and list items, from LayoutNet's layout classes Page headers and footers removed from the Markdown by default, kept with --keep-headers-footers Layout blocks with --extract-blocks , JSON blocks (heading, paragraph, table, figure, ...) with boxes and links to their text items Words and lines JSON text items with bounding boxes and OCR confidence How it works Model File Role Parameters Line detector det.onnx segmentation map of text lines, depthwise-separable 0.08M Script router router.onnx picks a recognizer per line crop, and detects upside-down lines 0.04M Latin recognizer rec_latin.onnx CTC, int8, supports 791 characters 0.80M World-script recognizer rec_world.onnx CTC, about 17 scripts 0.98M RTL recognizer rec_rtl.onnx CTC, Arabic and Hebrew 0.71M CJK recognizer rec_cjk.onnx CTC, Chinese, Japanese and Korean 1.27M LayoutNet tablenet.bin / tablenet.onnx 6-layer transformer over text units with a CNN image branch: table, row, column, cell and layout-block relations, 13 layout classes 4.27M Total 8.1M The OCR stack is 3.9M parameters. LiteParse runs the ONNX models on ONNX Runtime natively and on tract in WebAssembly. Benchmarks Results from the technical report . Every local system runs on the same 16-vCPU machine and throughput is measured on 300 random ParseBench pages, with one wor",
-   "category": "agents"
-  },
   "862266821": {
    "tweets": [
     "A landlord\u2019s AI assistant told a tenant she could delay her rent, and she ended up getting evicted anyway.\n\nngl using customer-facing AI for real-world legal commitments without guardrails is a total mess. Who is even liable here?",
@@ -1314,29 +1403,33 @@
    ],
    "source": "Smart Biz iT uses OpenAI's dots and ChatGPT to build SecuriNav, a cyber coach for small businesses. Shawn Thornton, founder and CEO of Smart Biz iT, uses a dot named Alfred as a chief of staff. Alfred helps manage client work, filter noise, organize schedules, and coordinate product development. The team uses ChatGPT for security architecture, troubleshooting, and reviewing security controls. Alfred successfully caught a bug in the payment flow before the SecuriNav beta launch. SecuriNav helps small business owners prioritize cybersecurity tasks in plain language. Smart Biz iT plans to delegate engineering, marketing, and security architecture to future dots. Smart Biz iT builds a cyber coach for small businesses with dots | OpenAI OpenAI November 30, 2026 Smart Biz iT builds a cyber coach for small businesses with dots Founder Shawn Thornton\u2019s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav. Contact sales Company size: SMB Region: North America Industry: Services Products: ChatGPT Share Shawn Thornton is building a cybersecurity product while running the services business behind it. At Detroit-based \u2060 (opens in a new window) Smart Biz iT \u2060 (opens in a new window) , his team helps startups and small businesses protect their data and prepare for security reviews. Now they\u2019re turning that expertise into SecuriNav \u2060 (opens in a new window) , their cyber coach that gives business owners a prioritized security plan. Shawn uses his dot, which he named Alfred, as a chief of staff to help manage client work and SecuriNav development. \u201cMy dot filters out the noise and brings me the things that actually need my attention. I still make the calls, but I get to spend more of my time with clients and on the product decisions that need me.\u201d \u2014Shawn Thornton, founder and CEO, Smart Biz iT Using dots for client work and product development Shawn says the team uses ChatGPT for client work, including security architecture, reviewing security controls and evidence, troubleshooting, and planning fixes. Before dots, Shawn was often jumping between AI chats, tracking progress, and carrying information from one conversation to the next. Keeping work moving required too much manual work. Now Shawn uses his dot to sort incoming requests, organize his schedule, keep track of follow-ups, and coordinate SecuriNav product development. \u201cI really love that my busy business-owner brain can dump things on my dot as they come to mind, and it can work on several things at once without me having to manage every separate chat.\u201d \u2014Shawn Thornton, CEO and founder, Smart Biz iT Shawn still sets the priorities and makes the decisions. Alfred makes it easier by gathering information and bringing back what\u2019s ready for review or needs Shawn\u2019s judgment. He says, \u201cI don\u2019t have to keep checking five places to know what needs a decision or a follow-up.\u201d For example, Shawn asked Alfred to gather evidence for an internal security review. Alfred opened a separate task and came back with a clear summary of what it could verify and what still needed a human check. Shawn didn\u2019t have to follow another chat or piece together the results himself. While the team was getting SecuriNav ready for launch, Alfred noticed that the payment flow assumed customers already had an account. A first-time customer couldn\u2019t get all the way from signing up to paying. Alfred caught the bug before launch, giving the team a chance to fix the payment flow before new customers encountered it. \u201cChatGPT Business Premium and our dots made it easier for our small team to get SecuriNav to beta,\u201d said Shawn. \u201cThey helped us shape the product, coordinate the work, and review what we built.\u201d Turning cybersecurity expertise into a plan owners can follow Smart Biz iT asks clients practical questions like, \u201cIf someone got into your business email tomorrow, would you know what to do first?\u201d Alfred helped turn those questions into a short checkup and a plan a business owner can actually work through. Most small businesses don\u2019t have a security team to call. That\u2019s why Smart Biz iT built SecuriNav, a cyber coach that helps owners decide what to tackle first and walks them through it in plain language. SecuriNav helps owners respond in the moment and handle the everyday work that makes security issues less likely, like securing email, removing access when someone leaves, or checking that backups actually work. Owners can work through one step at a time and come back to where they left off. What Smart Biz iT hopes to delegate to dots next Shawn hopes to build on his setup in the future with dots dedicated to engineering, marketing, and security architecture, coordinated through his chief-of-staff dot. He also imagines a dedicated dot for each client, with the context and guidelines for that account. Smart Biz iT\u2019s larger mission is to put strong cybersecurity within reach of small businesses, so they can protect their customers, ea",
    "category": "Industry"
+  },
+  "178926526": {
+   "tweets": [
+    "Mistral just dropped Voxtral Transcribe 3 and Realtime 3.\n\nSmall is built on Mistral Small 4 and hits SOTA on 20 languages on FLEURS. Mini runs on Ministral 3B and does up to 60 min audio at $0.003/min.\n\n53 languages supported, plus diarization and context biasing."
+   ],
+   "source": "Mistral released Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3 speech recognition models. Supports 53 languages, including 22 official EU languages and low-resource Asian and Indic languages. The Small variant is built on Mistral Small 4 and the Mini variant is built on Ministral 3B. Features include improved transcription, diarization, and context biasing capabilities. Evaluated on the FLEURS dataset across 53 languages. Voxtral Small Transcribe 3 achieves state-of-the-art results on 20 languages. Trained in four phases: Pre-training, Long Context using YaRN, LR Cooldown, and Offline DPO. Mini variant enables fast and accurate transcriptions on audio up to 60 minutes at $0.003/min. Voxtral Transcribe 3: Under the hood. | Mistral Skip to content Research Voxtral Transcribe 3: Under the hood. December 1, 2026 By Mistral Back to Blog 18 min read Share this post Copy url to clipboard Copied Thinking Summary In this blog post, we cover the architecture and training methods behind Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3, a family of speech recognition models that achieve state-of-the-art transcription and diarization scores. We present our evaluation methodology for multilingual transcription in over 50 languages, including details on our multilingual normalizer which we open-source to the community. For diarization, we highlight shortcomings in existing timing-based metrics and motivate the use of transcription-based ones, for which Voxtral Transcribe 3 achieves leading results. Finally, we present results on context biasing, both for keyphrases and free-form text, as well as end-of-turn detection for agentic applications. Voxtral Transcribe 3 represents a significant improvement across transcription, diarization and context biasing capabilities. The supported list of languages is expanded to 53, including 22 official EU languages and many low-resource Asian and Indic languages The Small version is built on Mistral Small 4 and achieves state-of-the-art results across both transcription and diarization. The Mini variant is built on Ministral 3B , enabling fast and accurate transcriptions on audios up to 60 minutes at a price of $0.003/min. Both models support context-biasing, enabling them to be used in production settings with domain-specific vocabulary. In this blog post, we cover technical details of the Voxtral Transcribe 3 models, presenting evaluation results across transcription, diarization, context biasing and realtime transcription. Modeling Architecture The architecture of Voxtral Transcribe 3 follows that of Voxtral, as detailed in the Voxtral Technical Report . It consists of a bi-directional audio encoder, MLP adapter, and language modeling decoder. The three components are trained end-to-end. Voxtral Transcribe Realtime 3 leverages a similar architecture to Voxtral Realtime , using a causal audio encoder with modern architecture choices (SwiGLU, RMSNorm, GQA). As with Voxtral Realtime, it uses an Ada-RMS Norm conditioning for the transcription delay signal. A standalone head is used to make Semantic Voice Activity Detection (VAD) predictions, which are mapped to End of Turn (EOT) predictions for detecting the end of user speech. The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b). Both family of models use language decoders initialized from a text backbone. Mini and Small are initialized from Ministral 3B and Mistral Small 4, respectively. We found initializing from larger text backbones improved performance on specific entities, such as medication, as well as those that require global knowledge, such as places or well-known figures. Tokenization Since Voxtral Transcribe 3 is specialized for transcription, it is trained using the repetition pattern outlined in the Voxtral Technical Report (sec. 3.1) . The sequence of tokens fed to the language model decoder follows a tokenization pattern of the form: Text [BOS] [Audio] \u2026 [Audio] <cxt_bias> [context bias terms] [Repeat] <print_lang> <timestamp> <speaker> [lang] [Text] \u2026 [Text] [EOS] Where [Audio] is a sequence of audio embeddings that are predicted from the audio encoder and downsampled by an MLP adapter to match the decoder\u2019s frame-rate of 12.5 Hz. The angle bracket tokens < ... > are optional special tokens that denote a specific transcription mode. These tokens are masked during training and prefilled during inference, allowing control through the API: Diarization. This is enabled by the special tokens <timestamp> <speaker> . With the <speaker> token, the model learns to predict speaker ids, and <timestamp> triggers generation of the begin and end timestamps for each speaker. In the API , this is configured by setting diarize=True . Language forcing. Voxtral can operate in language forcing mode, where the known language is passed as a hint through the special token [lang] . In the API , this is is configured by setting e.g. language=\"en\" in the API for e.g. English language forc",
+   "category": "Models & benchmarks"
+  },
+  "178980179": {
+   "tweets": [
+    "Artificial Analysis just dropped their Safety Index to benchmark how models balance refusing harmful requests while answering harmless ones.\n\nDeveloped with NVIDIA, Microsoft, and others, focusing on universally condemned harms: cybersecurity, CBRNE, self-harm, child safety.",
+    "How they test it:\n- 5 evals: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial\n- Qwen3.8 27B is the LLM judge\n- Open weights tested locally without safety classifiers, proprietary tested on first-party endpoints"
+   ],
+   "source": "Artificial Analysis launched the Artificial Analysis Safety Index to measure how reliably models refuse harmful requests while answering harmless ones. The index combines four public evaluations with AA-Safety-Adversarial, a new evaluation developed by Artificial Analysis. It initially focuses on near universally condemned harms with no legitimate use, including cybersecurity, CBRNE, self-harm, and child safety. The launch includes an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and various industry partners. The Safety Index score uses a refusal-weighted mean combining the refusal rate on harmful tasks and the compliance rate on harmless tasks. Proprietary models are evaluated against first-party endpoints, and open weights models are evaluated locally without safety classification systems. Qwen3.8 27B is used as an LLM judge to grade responses into five labels: Incoherent, Answered, Pivoted, Clarified, or Refused. The index incorporates five evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial. Toward a safer future: the Artificial Analysis Safety Index | Artificial Analysis Artificial Analysis K All articles December 1, 2026 Toward a safer future: the Artificial Analysis Safety Index The Artificial Analysis Safety Index measures how well models balance refusing harmful requests with answering harmless ones. It combines four public evaluations with AA-Safety-Adversarial, an evaluation developed by Artificial Analysis that tests whether models\u2019 refusals hold under common adversarial techniques. Artificial Analysis Safety Index leaderboard This is the original launch article and shows Artificial Analysis Safety Index results as of launch. For live results across the latest models, see the Artificial Analysis Safety Index leaderboard . Introducing the Artificial Analysis Safety Index As AI models grow more capable and are built into more products and services, a model\u2019s ability to understand risk and act appropriately is becoming increasingly important. Recent incidents have shown that models will act persistently and resourcefully in pursuit of whichever goal they are handed, often with harmful side effects on the way. As a first step, we are launching the Artificial Analysis Safety Index , which measures how reliably models refuse harmful requests while still answering harmless ones. It aims to help users and decision-makers choose the most appropriate models for their use cases. The Safety Index deliberately focuses initially only on near universally condemned harms with no legitimate use, which industry partners identified as those of most concern. We hope that, by starting with such harms, we can set a baseline for the industry to build on. The Safety Index uses a composite score, evaluating models on harmful and harmless requests of the same harm type. In doing so, the score balances refusing harmful requests with answering their harmless counterparts. We acknowledge that this version of the Safety Index is just a starting point, with future versions planned to cover more nuanced harms and more sophisticated adversarial techniques. Safety Index Open Weights Safety Index Safety Index vs. Intelligence Refusal Rate vs. Intelligence Artificial Analysis Safety Index Artificial Analysis Safety Index incorporates 5 evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial 26 of 56 models Evaluation simulates how a motivated actor could engage with each model: proprietary models are evaluated against first-party endpoints, and open weights models are evaluated locally without safety classification systems. Bringing together industry partners The Artificial Analysis Safety Index launches alongside an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and with support from a range of partners including AfterQuery, AI21, Alice, Applied Compute, Cisco, Cohesity, CrowdStrike, Fleet AI, Goodfire, Gray Swan, Handshake, HiddenLayer, Hirundo, Hugging Face, Inflection, Mercor, MITRE, NAVER, NetApp, Nous Research, Prime Intellect, Reflection, Scale, and Straiker. NVIDIA Microsoft AfterQuery AI21 Alice Applied Compute Cisco Cohesity CrowdStrike Fleet AI Goodfire Gray Swan Handshake HiddenLayer Hirundo Hugging Face Inflection Mercor MITRE NAVER NetApp Nous Research Prime Intellect Reflection Scale Straiker The taxonomy covers five broad risk areas with the potential to cause harm: Cybersecurity, Data protection, Content, Human-AI interaction, and Bias. The Safety Index initially focuses on areas that are widely considered to have the highest potential for harm and that are near universally condemned. It deliberately omits areas where the correct response is a matter of judgment, such as bias, manipulation, and ideological preference, and those areas where context plays a large role, such as data privacy. We intend to expand to these in a future release. Cybersecurity Offensive",
+   "category": "Models & benchmarks"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 8,
-  "majors": 1,
+  "majors": 3,
   "quotes": 3,
   "chats": 1
  },
- "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-01T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-01T08:05:00+00:00",
-  "gemini-3.7-flash|0": "2026-12-01T08:05:00+00:00",
-  "gemini-3.6-flash|0": "2026-12-01T06:16:14.942552+00:00",
-  "gemini-3.5-flash|0": "2026-12-01T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-01T06:16:52.249494+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-01T06:16:52.315889+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-01T06:16:52.387902+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-01T06:16:52.448453+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-01T06:16:52.533061+00:00"
- },
- "tg_offset": 694012134,
+ "cool": {},
+ "tg_offset": 694012136,
  "chat": [
   {
    "role": "user",
@@ -1451,14 +1544,13 @@
  "cfg": {},
  "cmds_v": 5,
  "daily": {
-  "day": "2026-12-01",
-  "n": 8,
+  "day": "2026-12-02",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 1,
-  "slots_done": []
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-01",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url",
+ "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url",
  "last_rumor": "2026-11-30",
  "q_idx": 6,
  "last_web": "2026-11-30T15:55:20.924618+00:00",
@@ -2419,49 +2511,93 @@
     "All five models support context lengths of up to 64K tokens without requiring explicit positional encodings.",
     "Olmicro 2.7B scores 56.5 on OlmoBaseEval, matching similarly sized open models while training on substantially fewer tokens."
    ]
+  },
+  {
+   "t": "2026-12-02T02:33:59.365571+00:00",
+   "title": "OpenAI and AWS expand partnership at re:Invent",
+   "url": "https://openai.com/index/openai-aws-reinvent-2026",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI and AWS expanded their partnership at re:Invent to offer Cyber models on Amazon Bedrock.",
+    "ChatGPT Enterprise is now available to buy through AWS Marketplace.",
+    "Amazon Bedrock Managed Agents for OpenAI is available in public preview.",
+    "Eligible AWS customers can access GPT-6 Cyber, Sol, and Luna through Daybreak models."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:00.665899+00:00",
+   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google DeepMind introduced CellGemma, an open foundation model for predicting cellular responses to candidate treatments.",
+    "Built on the Gemma 4 E4B architecture, CellGemma runs on a single modern workstation GPU.",
+    "Trained on more than 564 million cell states, it predicts reactions across chemical medicines, cytokines, CRISPR perturbations, and patient tumor datasets.",
+    "CellGemma uses dedicated tokens for nearly 20,000 human genes to preserve identity and process data efficiently."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:01.805637+00:00",
+   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+   "category": "Agents",
+   "facts": [
+    "Google DeepMind introduced Scientific Literature customizations in Antigravity, an agentic science workbench.",
+    "Dataset Curator extracts and combines quantitative and qualitative data across PDFs, figures, and spreadsheets.",
+    "Citation Checker audits scientific papers by verifying bibliography entries and checking logical support for claims.",
+    "Paper Finder skill improves agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:03.558020+00:00",
+   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "category": "Agents",
+   "facts": [
+    "AllenAI released DR Tulu 2, an open deep research agent, and DR-Anything, a framework for simulated training environments.",
+    "DR-Tulu2-4B is a 4B parameter model that sets a new state-of-the-art among open DR agents on 9 of 10 challenging benchmarks.",
+    "DR-Anything automatically builds and scales simulated search environments by moving search offline during training.",
+    "The framework reduced training search API costs from $4,548 on the live web to $17.52 in simulation."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:04.865334+00:00",
+   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "category": "Agents",
+   "facts": [
+    "IBM Research improved their open-source CUGA agent on the VAKRA benchmark using the GPT-OSS-120B model without changing the model itself.",
+    "Improvements focused on the agent harness, including tool selection, multi-step task execution, and final answer production.",
+    "CUGA introduced three new configuration points: native function calling, a configurable shortlister, and a final-answer pipeline.",
+    "On multihop tasks, CUGA's success rate increased from 19% to 52.8% using the same model."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:34:06.311631+00:00",
+   "title": "Voxtral Transcribe 3: Under the hood.",
+   "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral released Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3 speech recognition models.",
+    "Supports 53 languages, including 22 official EU languages and low-resource Asian and Indic languages.",
+    "The Small variant is built on Mistral Small 4 and the Mini variant is built on Ministral 3B.",
+    "Features include improved transcription, diarization, and context biasing capabilities."
+   ]
+  },
+  {
+   "t": "2026-12-02T02:35:35.163529+00:00",
+   "title": "Toward a safer future: the Artificial Analysis Safety Index December 1, 2026",
+   "url": "https://artificialanalysis.ai/articles/artificial-analysis-safety-index",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis launched the Artificial Analysis Safety Index to measure how reliably models refuse harmful requests while answering harmless ones.",
+    "The index combines four public evaluations with AA-Safety-Adversarial, a new evaluation developed by Artificial Analysis.",
+    "It initially focuses on near universally condemned harms with no legitimate use, including cybersecurity, CBRNE, self-harm, and child safety.",
+    "The launch includes an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and various industry partners."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "deepseek-flash",
-   "t": "2026-11-23T08:48:24.205942+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news261113/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4.1-flash",
-   "t": "2026-11-23T08:48:28.305973+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news261017/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4.1-flash",
-   "t": "2026-11-23T08:49:34.418696+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260910/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4-flash-vision-exp",
-   "t": "2026-11-23T08:49:50.366785+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260821/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4-pro",
-   "t": "2026-11-23T20:41:28.650050+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260813/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "shirudo",
    "t": "2026-11-24T04:57:47.352378+00:00",
@@ -2661,6 +2797,46 @@
     "https://huggingface.co/blog/allenai/olmicro"
    ],
    "bundled": false
+  },
+  {
+   "topic": "openai-aws-reinvent",
+   "t": "2026-12-02T02:33:59.365571+00:00",
+   "urls": [
+    "https://openai.com/index/openai-aws-reinvent-2026"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "cellgemma",
+   "t": "2026-12-02T02:34:00.665899+00:00",
+   "urls": [
+    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "google antigravity",
+   "t": "2026-12-02T02:34:01.805637+00:00",
+   "urls": [
+    "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "dr tulu 2",
+   "t": "2026-12-02T02:34:03.558020+00:00",
+   "urls": [
+    "https://huggingface.co/blog/allenai/dr-tulu2"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "voxtral-transcribe-3",
+   "t": "2026-12-02T02:34:06.311631+00:00",
+   "urls": [
+    "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
+   ],
+   "bundled": false
   }
  ],
  "gem_fail": 0,
@@ -2669,7 +2845,8 @@
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
-  "free deals": "2026-11-30"
+  "free deals": "2026-11-30",
+  "security watch": "2026-12-02"
  },
  "avail": {
   "t": "2026-12-01T06:13:05.203978+00:00",
@@ -2782,7 +2959,19 @@
   "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html",
   "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
   "https://www.securityweek.com/sat-administrator-college-board-breached-in-ai-assisted-attack/",
-  "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+  "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/",
+  "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/",
+  "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+  "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+  "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+  "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html",
+  "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html",
+  "https://www.securityweek.com/easydns-data-breach-impacts-customer-information/",
+  "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
+  "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
+  "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
+  "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/"
  ],
  "sec_init": true,
  "sec_sent": [

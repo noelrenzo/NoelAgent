@@ -357,7 +357,14 @@
   "https://huggingface.co/blog/allenai/dr-tulu2",
   "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
   "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
-  "https://artificialanalysis.ai/articles/artificial-analysis-safety-index"
+  "https://artificialanalysis.ai/articles/artificial-analysis-safety-index",
+  "https://openai.com/index/the-demand-for-frontier-intelligence",
+  "https://openai.com/business/customer-stories/leave-a-nest",
+  "https://huggingface.co/blog/allenai/molmoweb2",
+  "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+  "https://huggingface.co/blog/voice-code-bench",
+  "https://mistral.ai/news/keyrings-textorca-watermark/",
+  "https://mistral.ai/news/content-authenticity/"
  ],
  "init": [
   "OpenAI",
@@ -456,341 +463,128 @@
    "category": "Agents",
    "topic": "cuga",
    "t": "2026-12-02T02:34:04.865334+00:00"
+  },
+  {
+   "title": "The demand for frontier intelligence",
+   "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+   "text": "The demand for frontier intelligence | OpenAI OpenAI December 2, 2026 Research The demand for frontier intelligence Business users now send three times as many requests to large reasoning models as they did seven months ago. By Elliott Mokski and Suproteem Sarkar Share Reasoning models, which are typically used to work on harder problems over longer time horizons, have been at the core of AI capability improvements for the last two years. A central question in the economics of model training is how people and organizations choose to use more capable models for their work. In a new report from OpenAI Economic Research, we analyze how businesses use OpenAI\u2019s frontier reasoning models. 1 By studying how people and organizations use frontier models, we can see both where demand for more capable AI is emerging and how that demand may change as capabilities improve. In our study, we looked at changes in business user 2 behavior around the release of three new AI model families this year: GPT\u20115.5 in April, GPT\u20115.6 in July, and GPT\u20116 in early September. The results of our study show that: Business users are making more requests to frontier models. Technical roles and departments use frontier models more often. Departments with larger gains in benchmark performance see faster growth in frontier-model usage. Business users are making more requests to frontier models The number of requests to large reasoning models has grown at a higher rate than the overall number of model requests in our sample. In the period between April 20 and November 22, pictured in the chart below, we found that weekly frontier-model requests per active business user increased 3.5x, while overall requests per active user increased 1.4x. Users in technical fields use frontier models more often Our study also analyzed how frontier-model usage varies across industries and departments. Users in technical fields, including engineering and IT, used large reasoning models more often than users in other fields such as administration and sales. The figure below compares frontier-model usage across subsets of firms and users that we matched to industries or departments. The horizontal axis shows the fraction of messages that users send to frontier models in a given industry or department relative to the average business user. For example, the share of messages sent to frontier models by the average user in a Research department is 1.18 times the share of messages sent to frontier models by the average business user. Share of weekly messages sent to frontier models (scaled) Larger gains in GDPval benchmark performance are associated with faster growth in frontier-model usage Finally, we studied how improvements in benchmark performance across departments related to changes in frontier-model usage. We used the GDPval benchmark 3 to analyze the task categories that improved the most on GPT\u20115.6. We grouped the GDPval tasks by department, such as engineering or marketing, and compared the improvements in benchmark scores with changes in each department\u2019s share of requests sent to frontier models. While GPT\u20115.6 outperformed GPT\u20115.5 overall, the capability improvement varied across work categories. Departments where GPT\u20115.6 improved more on GDPval tended to see faster proportional growth in frontier-model usage share. Across the 19 studied departments, the correlation between capability growth and usage growth was 0.34. This correlation suggests that benchmarks may be useful tools for forecasting usage, but also that benchmarks do not fully account for all of the factors that influence usage. Overall, our research shows that business users are increasingly turning to frontier models, and the pattern of that usage offers insight into where more capable AI is finding a role at work. Benchmark gains help explain some of these shifts, but do not capture the full picture. As models improve, studying new capabilities alongside how people use these capabilities will help us understand how demand for frontier intelligence evolves. 2026 Economic Research Authors Elliott Mokski, Suproteem Sarkar Footnotes 1 In our analysis, we use \u201cfrontier\u201d to refer to a large reasoning model. For instance, GPT-5.5-Thinking or GPT-6-Astra would count; GPT-5.5-Instant or GPT-6-Luna would not. We consider both Sol-class and Astra-class models to be \u201clarge.\u201d 2 Our sample consists of users of ChatGPT Business, a self-service plan, and ChatGPT Enterprise, a contract-based plan. Throughout this report, we refer to these users as business users. 3 GDPval is a benchmark that evaluates AI models on self-contained professional tasks. Although knowledge work in practice is often more open-ended, changes in performance across GDPval task categories may be informative of changes in model performance across corresponding categories of knowledge work. Citation 1 2 3 4 5 6 7 @misc{OpenAIFrontierIntelligence2026, author = {Mokski, Elliott and Sarkar, Suproteem}, title = {The demand for frontier intelligence}, year = {2026}, month = dec, url = {https://openai.com/index/the-demand-for-frontier-intelligence/} } Keep reading View all How workers are unlocking new ways of working Global Affairs Sep 16, 2026 Introducing GPT-6 Sol and Luna Product Sep 22, 2026 ChatGPT\u2019s expanding world of work Research Oct 26, 2026",
+   "facts": [
+    "Business users send three times as many requests to large reasoning models compared to seven months prior.",
+    "OpenAI Economic Research analyzed how businesses use frontier reasoning models.",
+    "The study examined user behavior around three model family releases: GPT-5.5, GPT-5.6, and GPT-6.",
+    "Weekly frontier-model requests per active business user increased 3.5x between April 20 and November 22.",
+    "Users in technical fields like engineering and IT used large reasoning models more frequently than other departments.",
+    "Departments with larger gains in GDPval benchmark performance saw faster growth in frontier-model usage.",
+    "The correlation between capability growth and usage growth across 19 studied departments was 0.34."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "gpt-6",
+   "t": "2026-12-03T01:01:34.007625+00:00"
+  },
+  {
+   "title": "How Leave a Nest\u2019s CIO caught an outdated slide with his dot",
+   "url": "https://openai.com/business/customer-stories/leave-a-nest",
+   "text": "How Leave a Nest\u2019s CIO caught an outdated slide with his dot | OpenAI OpenAI December 2, 2026 How Leave a Nest\u2019s CIO caught an outdated slide with his dot His dot flagged an outdated slide and changed an employee\u2019s usage limit at his direction. Contact sales Products: Codex Company size: Mid-market Region: Asia-Pacific & Oceania Industry: Services Results 44 active dots across Leave a Nest Results 1 Slack thread to request, review, and change an employee\u2019s ChatGPT usage limit Share The day before George Yoshida was due to lead a workshop at Salesforce World Tour Tokyo in November 2026, he got a note about slide 37. An explanation in his Google Slides deck was out of date. His dot, an AI agent from OpenAI, had spotted the problem. Yoshida, CIO of Leave a Nest, had confirmed that the Slack mobile app could open HTML files smaller than 1 MB. He\u2019d discussed it with colleagues in Slack, but the slide still said the file had to be at least 1 MB. Without being asked to check the deck, his dot flagged the discrepancy and suggested replacement text. \u201cI haven\u2019t changed the slides,\u201d the note said. The message from Yoshida\u2019s dot also suggested a way to correct the information aloud if it was too late to change the deck. Testing new ways to work, starting in-house Founded in Japan in 2002 by science and engineering graduate students, Leave a Nest describes its work as \u201cknowledge manufacturing.\u201d Its TECH PLANTER program, for example, connects researchers with business leaders and local machine shops that can help build prototypes. The program has expanded from Japan into Southeast Asia. In 2026, 341 teams took part. \u201cOur productivity depends on how much time people can spend creating new knowledge,\u201d says Yoshida, one of the company\u2019s founders. He also serves as president of Leave a Nest Knowledge, a subsidiary that helps customers put IT and AI practices tested within the group to work in their own organizations. Yoshida started using Codex in May 2025. He had it review the code for an internal tool, then checked potential bugs with the development team. Today, his team uses Codex in meetings with customers to build what they\u2019ve just agreed on while everyone is still in the room. What an experienced Codex user turned to dots for \u201cGetting started is the hardest part,\u201d says Yoshida. Even as he handed more work to Codex, he still had to decide what needed doing and give the first instruction. Between conversations with colleagues in Slack and emails from people outside the company, it was getting harder to keep track of everything. \u201cI wanted an AI agent I could trust at work,\u201d he says. He tried dots at launch and connected his dot to Slack, Gmail, Google Calendar, and Salesforce. Drawing on his conversations and calendar, his dot spots things that matter to his work and suggests what he might do next. Yoshida likes getting a single update that draws on several tools. \u201cAnd I get just the right amount of information,\u201d he says. From request to approval in one Slack thread Every day, Yoshida\u2019s dot automatically posts employees\u2019 ChatGPT usage in Slack. Anyone who reaches their individual usage limit can reply to request a change. Yoshida reviews each request and directs his dot to change the employee\u2019s individual usage limit. The request, review, and change can all happen in the same Slack thread. Employees describe IT issues in their own words. Yoshida\u2019s dot uses the Slack thread to clarify what\u2019s wrong. Yoshida reviews any proposed change to a setting before asking his dot to make it. Acting while there\u2019s still time Use of dots spread from Leave a Nest Knowledge to ChatGPT Enterprise users elsewhere in the group. By November 10, 2026, there were 44 active dots across the group. Here\u2019s what changed in Yoshida\u2019s work. The day before his workshop, Yoshida could see exactly where his slides were out of date and review a suggested correction. Staff can request more ChatGPT credits, get approval, and have their limit raised in a single Slack thread. Yoshida can resolve some IT questions with his dot without handing them off to another colleague. Yoshida remembers waking up one morning to a short note from his dot about a Slack post he might easily have missed. Someone outside Leave a Nest was worried about a possible data leak. \u201cI wasn\u2019t a member of that channel, and I\u2019d never met the person who posted,\u201d Yoshida says. As CIO, he\u2019d been busy addressing security vulnerabilities. He thinks that work prompted his dot to search Slack on its own and bring the post to his attention. The concern about a leak stemmed from a misunderstanding. \u201cWithout my dot, I couldn\u2019t have put their mind at ease that same morning,\u201d Yoshida says. Morning walks with his dot and Codex Early in the morning, Yoshida talks to his dot while he walks. He\u2019s also given his dot access to both of his work Macs, alongside the cloud services he connected. Together, they review what he\u2019s been working on and set priorities for the day. If there\u2019s something Codex can build, he gives the instruction while he\u2019s still out walking. At Leave a Nest Knowledge, the team calls this way of working \u201cAway from Keyboard,\u201d or AFK. They\u2019re exploring how dots and Codex can help them keep work moving wherever they are. Yoshida wants people to talk directly when they face a difficult problem for the first time. He sees dots taking on recurring questions so people with different areas of expertise can spend more time working out new answers together. \u201cI use Codex when I want to build something. I turn to dots to gather and organize information, flag things I might miss, or talk through an idea that\u2019s still taking shape.\u201d \u2014George Yoshida, CIO, Leave a Nest Co., Ltd., and President, Leave a Nest Knowledge Co., Ltd. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading At Holiday Extras, dots get to work before anyone asks Nov 16, 2026 How Amplitude ships product improvements in 1\u20132 days with OpenAI Nov 12, 2026 Holiday Extras is rethinking what it can build with Codex Nov 12, 2026",
+   "facts": [
+    "Leave a Nest CIO George Yoshida used an AI agent called dots to catch an outdated slide before a workshop.",
+    "Leave a Nest has 44 active dots across the company as of November 2026.",
+    "Employees use Slack threads to request ChatGPT usage limit increases, which Yoshida and his dot review and approve.",
+    "Yoshida uses Codex to review internal code and build tools during customer meetings.",
+    "The dot connects to Slack, Gmail, Google Calendar, and Salesforce to surface relevant information and tasks.",
+    "Yoshida interacts with his dot via voice during morning walks to set daily priorities."
+   ],
+   "category": "Agents",
+   "topic": "openai dots and codex",
+   "t": "2026-12-03T01:01:35.195441+00:00"
+  },
+  {
+   "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "text": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning Back to Articles Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning Enterprise Article Published December 2, 2026 Upvote 12 +6 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models and data | \ud83d\udcbb Code | \ud83c\udf10 Demo Today, we\u2019re introducing MolmoWeb 2 , a family of visual web agents that can handle long-horizon browsing tasks out of the box and give developers a starting point for building agents of their own. We\u2019re releasing model weights and training data for three sizes, from a compact 4B model to our most capable 27B model. Developers can start with the released agents and adapt them to the websites or workflows they care about. MolmoWeb 2 works with the same pages and controls people do. You could ask it to find two Capitol Hill restaurants in Seattle on Resy with a table for four on Saturday at 7 p.m. and compare their cuisines, price ranges, and ratings. Or you could ask it to find an open-source LLM's capabilities, locate its codebase, and identify how popular it is on GitHub. Handling requests like these takes more than knowing how to click, type, and scroll. Agents need to learn when to apply those skills, navigate unfamiliar websites, and recognize when not to act. With MolmoWeb 2, we show how reinforcement learning (RL), combined with more challenging training examples and safety training, can substantially improve agent performance. In our evaluations, MolmoWeb 2 27B outperforms prior web agents with open training recipes and scores higher than some proprietary models on individual benchmarks. It perfectly completes 46.0% of complex browsing tasks on Odysseys, ahead of Claude Opus 4.6\u2019s reported 44.5%. MolmoWeb 2 27B also refuses 95.5% of harmful requests on WebTailBench-Refusals, a measure of how well agents recognize requests they shouldn't carry out, such as facilitating fraud or spreading misinformation. Many of the most capable web agents remain proprietary, making it difficult for researchers and developers to understand how they learn or adapt them to new applications. With MolmoWeb , we set out to make the development of visual web agents more open, showing how they can learn from demonstrations. MolmoWeb 2 extends that work with an open recipe for how agents can continue to improve through their own experience. We\u2019re releasing the model weights, training data , and technical report , along with the data generation pipeline, training code, and evaluation harness for easy setup of MolmoWeb 2 on your own machine. Learning through RL Completing a task on the web can require dozens of actions. An agent might need to search for information, compare results, navigate to another website, and remember the original request throughout. Each additional step increases the chances of making a mistake. We wanted to understand how RL could help visual agents get better at these kinds of tasks. MolmoWeb 2 builds on Qwen3.5, a multimodal model that processes both images and text. Like our work on DR Tulu for deep research and SERA for coding, we explore how an open training recipe can turn a general-purpose model into a capable, specialized agent. Following two stages of supervised training (SFT), we used RL to help MolmoWeb 2 improve through experience on live websites. Rather than simply imitating demonstrations, the agent attempted tasks on its own and received feedback from a model judge on whether it completed them successfully. Training on live websites introduces some practical challenges. Pages take time to load, and some tasks take considerably longer than others to complete. To make training more efficient, we used an asynchronous RL setup that allows the model to learn from completed attempts while other browser sessions are still running. This made each training step approximately three times faster than a synchronous approach. We also developed a more efficient way to provide feedback: rather than making a separate LLM call for each screenshot, as many web-agent judges do, our judge evaluates an agent\u2019s entire browsing attempt in a single call. RL led to substantial improvements in MolmoWeb 2\u2019s ability to complete complex tasks. For the 27B model, task success on Online-Mind2Web, which evaluates agents on tasks across live websites, rose from 64.8% after supervised fine-tuning (SFT) to 75.3% after RL. On Odysseys, which tests longer, more complex browsing workflows, the share of tasks completed perfectly rose from 37.8% to 46.0%. Building the skills to benefit from RL RL helps an agent learn when and how to apply its existing skills. But to get the most out of RL, we first needed to expand the range of browsing tasks the model was capable of handling. To do this, we created MolmoWebMix 2, a dataset of browsing trajectories that record the sequence of actions an agent takes to complete a task. MolmoWebMix 2 expands on our original training dataset in four ways: More websites: We generated tasks across a wider range of publicly accessible websites to expose the model to unfamiliar interfaces. More challenging tasks: Using GLM-5.3-Flash, we revisited tasks that our original data generation agent struggled to complete. Multi-website workflows: We created tasks that require agents to gather and combine information from multiple websites while keeping track of the user\u2019s requirements. Safety examples: We introduced examples of harmful requests that teach the agent when to refuse to act. MolmoWebMix 2 contains about 34,000 browsing trajectories in total, broken down below. Across two stages of SFT, we taught MolmoWeb 2 fundamental browsing skills before introducing more challenging tasks, multi-website workflows, and refusal examples. This gave the model a broader set of capabilities to draw from during RL. Teaching agents when to refuse As web agents become capable of completing more complex tasks independently, knowing when not to act becomes increasingly important. One of our findings with MolmoWeb 2 is that a relatively small amount of safety training can make a substantial difference in how an agent responds to harmful requests. On WebTailBench-Refusals, MolmoWeb 2 27B\u2019s refusal rate increased from 61.9% to 95.5% after we added just 4K one-step refusal examples during supervised training. This improvement persisted through RL. Even though this stage rewarded successful completion of benign tasks without explicitly rewarding safe behavior, the final model refused 95.5% of harmful requests. MolmoWeb 2 27B\u2019s refusal rate on WebTailBench-Refusals rose from 61.9% after the first stage of SFT to 95.5% after the second and held at 95.5% after RL. These results suggest that a relatively small amount of refusal training can improve safety beyond the examples seen during training. They also illustrate why safety needs to be evaluated separately from task completion, using methods that others can study and reproduce. How MolmoWeb 2 performs Together, our improvements to supervised training and RL make MolmoWeb 2 competitive with some of the most capable web agents available today. MolmoWeb 2 27B outperforms prior web agents with open training recipes in our evaluations, and on several measures, it outperforms some proprietary models. Of the web agents with open training recipes in our evaluation, MolmoWeb 2 27B had the highest rate of perfect task completion on Odysseys. On Online-Mind2Web, the 27B model achieves 75.3% task success with a GPT-6 Luna judge, ahead of GLM-5.3-Flash (70.7%) and Claude Opus 4.6 (65.8%). The 4B model reaches 60.3% task success on Online-Mind2Web. On WebVoyager, which tests everyday tasks on live websites, the 27B model scores 94.2%, close behind GLM-5.3-Flash at 95.4%. Our technical report also details results on DeepShop, a benchmark of online shopping tasks. The three MolmoWeb 2 models form the Pareto frontier among the systems shown with disclosed model sizes: the dashed line connects models with the highest task success for their size. GLM-5.3-Flash is plotted at 320B total parameters. The separate column shows systems with undisclosed sizes, which are excluded from the frontier. Open squares indicate public o4-mini leaderboard results; evaluation setups differ across sources. The dashed line marks the Pareto frontier for perfectly solved Odysseys tasks among the systems shown with disclosed model sizes. Claude Opus 4.6 is shown separately because its size is undisclosed. Evaluating web agents also comes with challenges. Live websites change over time, and different methods of judging task completion can produce different results. We detail our evaluation methodology in our technical report to help researchers interpret and reproduce our findings. An open recipe for building your own agents With MolmoWeb 2, we hope to not only give users a strong agent that can help them with complex web browsing tasks out of the box, but also give researchers and developers a starting point f",
+   "facts": [
+    "AllenAI introduced MolmoWeb 2, a family of open visual web agents ranging from 4B to 27B parameters.",
+    "MolmoWeb 2 uses reinforcement learning (RL) combined with supervised fine-tuning to handle long-horizon browsing tasks.",
+    "The 27B model perfectly completes 46.0% of complex browsing tasks on Odysseys.",
+    "MolmoWeb 2 27B refuses 95.5% of harmful requests on WebTailBench-Refusals.",
+    "Training utilized an asynchronous RL setup to improve efficiency by making training steps three times faster.",
+    "The release includes model weights, training data, technical report, data generation pipeline, and training code."
+   ],
+   "category": "Agents",
+   "topic": "molmoweb 2",
+   "t": "2026-12-03T01:02:55.722855+00:00"
+  },
+  {
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "text": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You Back to Articles EVA-Bench Goes Multilingual: What English Scores Don't Tell You Enterprise Article Published December 2, 2026 Upvote 28 +22 Tara Bogavelli tarabogavelli Follow ServiceNow-AI Raghav Mehndiratta rmehndir Follow ServiceNow-AI Fanny Riols FannyRiols Follow ServiceNow-AI Katrina Stankiewicz kstankiewicz Follow ServiceNow-AI Gabrielle Gauthier Melancon gabegma Follow ServiceNow-AI Joseph Marinier Joseph-Marinier Follow ServiceNow-AI Lindsay Brin lindsaybrin Follow ServiceNow-AI Shama Gupta shamagupta Follow ServiceNow-AI Nifemi Bamgbose onifemibam Follow ServiceNow-AI Most existing voice agent benchmarks, including the original release of EVA-Bench [1], evaluate agents in English [2][3]. Enterprise voice agents, however, frequently serve callers in many languages, where they face challenges that never arise in English. An agent may confuse a letter with a digit that shares its pronunciation, use a verb form that does not match its configured gender, or alter an English product name that a caller spells out in Hindi. An English-only evaluation never presents an agent with these situations, so it cannot measure how well the voice agent handles them. Today we are releasing a multilingual extension of EVA-Bench, EVA-Multilingual, that covers all 213 enterprise scenarios in 9 languages , English and 8 others. This article describes language-specific challenges for voice agents, the changes we made to EVA\u2019s data and metrics to evaluate them, examples of the errors it surfaces, and results for six voice agent systems. Multilingual Challenges for Voice Agents Some voice agent challenges are language-agnostic, such as calling the correct tools and managing turn-taking. Others, however, depend on the language being spoken and do not come up in English-only evaluation. Our multilingual release targets three categories of these language-specific challenges: Entity recognition. Letters, digits, dates and phone numbers are pronounced differently in each language, and some pronunciations overlap. In Japanese, for example, the letter Q and the digit 9 can both be read as ky\u016b. Callers may spell names using their own language\u2019s letter names, but the name may be stored in romanized form. The agent must convert what it hears into the exact characters a tool expects. Grammatical agreement and formality. Many languages mark the speaker\u2019s gender in verb forms. An agent whose verb forms contradict its configured persona, or that switches between masculine and feminine forms mid-call, sounds unnatural to native speakers and can undermine callers\u2019 trust in the service. Where verbs also agree with the person being addressed, as they can in Hindi, the same kind of error can misgender the caller. Many languages also expect a level of formality that English does not express, such as the tu/vous distinction in French or keigo in Japanese. In both cases, an agent can complete a task correctly while using forms that a native speaker would recognize as incorrect or inappropriate. Cross-language boundaries. Callers often use English product names and loanwords in otherwise non-English speech. In Hindi, mixing English and Hindi within a single sentence (code-switching) is standard, not an error. Enterprise backends frequently store data in English or romanized form. The agent must carry identifiers between the spoken language and the backend without altering them, translate tool output before reading it to the caller, and distinguish accepted loanwords from responses in the wrong language. Extending EVA-Bench to Realistic Multilingual Settings EVA's scenarios span three enterprise domains (airline CSM, medical HR and IT service management, or ITSM), and each conversation is scored on two sets of metrics: accuracy (EVA-A) , which combines task completion, faithfulness and speech fidelity, and conversational experience (EVA-X) , which covers conversation progression, conciseness and turn taking. Full details on the benchmark are in the EVA-Bench paper and on the project website . This release covers English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean and Hindi , each across all three domains. To evaluate the language-specific challenges described above, we extended EVA in two ways: we localized the scenario data , and we added language-aware judge guidance to our metrics. Localized Data Each scenario keeps its original task and business policies, so results remain comparable with English. The caller-facing content is localized for each setting: caller names (in native script and, where relevant, romanized form), phone numbers, opening requests and greetings. Each localized value is applied consistently to the user simulator\u2019s instructions, the tool database and the expected outcomes, so every scenario can be solved the same way in every language. Here is an example of how an airline scenario is localized for French and Korean: Language-Aware Metrics We worked with trained native-speaker linguists to write language-specific guidance for EVA\u2019s LLM judges. With this guidance: Speech fidelity accepts valid local pronunciations and readings of letters, numbers and times. Faithfulness distinguishes established loanwords from content in the wrong language, checks that the agent refers to itself in that configured gender, and checks whether the agent resolved ambiguities that affect the outcome. Conciseness allows the politeness, honorifics and sentence length a language normally uses, while still penalizing unnecessary repetition. Conversation progression handles values that sound the same in some languages, such as a letter and a digit, or a name that can be written in different ways, and penalizes the agent when that ambiguity required asking for clarification and it didn't. The table below summarizes how each challenge category is covered. Language-Specific Failures in Practice The following excerpts come from our evaluation runs. Each transcript is shown in the original language with an English translation, and the tool calls show the arguments expected and what the agent actually submitted. Letter\u2013Digit Homophones In a Japanese IT support conversation, the caller corrects a diagnostic code and marks each ambiguous character as a letter or a digit, but the agent wrote the digit although the caller specified the letter, so the record was updated incorrectly. Speaker Gender Agreement In a French facilities conversation, the agent is configured with a female speaking persona, but the agent uses masculine form. Spelled Identifiers Across Scripts The caller spells the name of the application they want access to (Datadog) using Hindi letter names, but the agent appended an extra I while converting the Hindi letter names to a Latin-script field, so the lookup failed. The ordinary Hindi\u2013English mixing in this exchange, such as \u201cDatadog\u201d and \u201cmatch,\u201d is not penalized, as code-switching to English is common in Hindi. How We Characterize Multilingual Performance We ask three questions of each system, and each has its own measurement. How well does a system perform in a given language? We report pass@1 and each metric's score for every system and language, with the three domains weighted equally. Intervals are 95% bootstrap intervals from 10,000 resamples of scenarios within each domain. Does performance in a language differ significantly from English, and is it better or worse? We report the delta with English: for every system, language and metric, the localized score minus the English score on the same scenarios, averaged within each domain and weighted equally across domains, with 95% paired-bootstrap intervals. Significance is determined via paired permutation tests, with p-values corrected for multiple comparisons using Holm\u2013Bonferroni across the family of 384 tests (6 systems \u00d7 8 languages \u00d7 8 metrics). Deltas are in points on a 0\u2013100 scale. How does a system perform across many languages? We report two multilingual scores, computed on the scenarios scored in all nine languages (including English). Multilingual pass@1 averages each scenario's pass@1 over the nine languages. Multilingual pass^k counts a scenario as passing only if it passes in every language. Both are on a 0\u20131 scale. Results We evaluated six systems on all 213 scenarios in all nine languages: Speech-to-speech models: Grok Voice 3.0, Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking (Low), GPT Realtime 2.1 Cascaded systems: Cartesia Managed Agents (Ink-2 + GPT-5.5 + Sonic 3.6) and ElevenAgents (Scribe v2 Realtime + GPT-6.2-sol + Eleven Flash v2.5) Every system scores lower in the other eight languages than in English. Averaged across systems and languages, EVA-A pass@1 is 17 points below English and EVA-X pass@1 is 11 points below. Looking at average pair-wise deltas with English, 153 of the 384 paired gaps are significantly below zero. The decline is far from uniform, and four patterns stand out. Find",
+   "facts": [
+    "ServiceNow-AI released EVA-Multilingual, expanding EVA-Bench to 9 languages across 213 enterprise scenarios.",
+    "The multilingual benchmark covers English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean, and Hindi.",
+    "Targeted challenges include entity recognition (homophones, spelling), grammatical agreement and formality, and cross-language boundaries (code-switching).",
+    "Metrics are divided into EVA-A (accuracy, task completion, faithfulness, speech fidelity) and EVA-X (conversational experience, progression, conciseness, turn taking).",
+    "Language-aware LLM judge guidance was developed with trained native-speaker linguists.",
+    "Six voice agent systems were evaluated, including speech-to-speech models (Grok Voice 3.0, Gemini 3.8 Live, etc.) and cascaded systems.",
+    "Every evaluated system scored lower in the other eight languages compared to English.",
+    "Averaged across systems and languages, EVA-A pass@1 was 17 points below English and EVA-X pass@1 was 11 points below."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "eva-multilingual",
+   "t": "2026-12-03T01:02:56.950299+00:00"
+  },
+  {
+   "title": "Voice Code Bench joins the Open ASR Leaderboard",
+   "url": "https://huggingface.co/blog/voice-code-bench",
+   "text": "Voice Code Bench joins the Open ASR Leaderboard Back to Articles Voice Code Bench joins the Open ASR Leaderboard Published December 2, 2026 Update on GitHub Upvote 2 Yi Zhong yizz-z Follow besimple-ai Eric Bezzam bezzam Follow What happens when a voice agent gets your email or member ID wrong? Word Error Rate (WER) measures transcript similarity, treating every word as equal. However, not every word is equal. For critical entities like email addresses, commands, account identifiers, URLs, dates, file paths, dollar amounts, product codes, and measurements, downstream systems need the exact value to act on. Besimple built Voice Code Bench to measure these errors. It\u2019s now part of the English short-form results on Hugging Face\u2019s Open ASR Leaderboard . The benchmark contains 300 human-recorded English workplace clips with 1,482 annotated values, including command-line flags, file paths, and phone numbers. The leaderboard reports Critical Token Entity Match alongside word error rate (WER), so you can see how often a transcript preserves the exact values a workflow depends on. On Voice Code Bench, Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both landed near 10% WER. Their Entity Match scores were 87.31% and 78.81% , respectively. That\u2019s an 8.5 percentage-point gap between two models with nearly the same word error rate on the same recordings. To score an Entity Match, we use a pinned checkpoint of the open-weight Qwen3.8-27B as a judge. A value gets credit when it can be recovered from the transcript, whether it\u2019s written as --dry-run or spelled out unambiguously. The model weights, dataset revision, and scoring code are public , so anyone can inspect the rubric, rerun the evaluation, or suggest improvements. If your voice application acts on what people say, test the exact values it needs to get right. You can start by sorting the English short-form results by VoiceCodeBench Entity Match . Models mentioned in this article 3 Datasets mentioned in this article 1 Spaces mentioned in this article 1 More Articles from our Blog audio speech leaderboard Egyptian and Nigerian English join the Open ASR Leaderboard 12 November 6, 2026 audio speech leaderboard Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning 81 September 30, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 2 Models mentioned in this article 3 Datasets mentioned in this article 1 Spaces mentioned in this article 1",
+   "facts": [
+    "Voice Code Bench has joined the Open ASR Leaderboard on Hugging Face.",
+    "The benchmark measures critical entity errors in voice agents, such as emails, IDs, commands, and file paths.",
+    "It contains 300 human-recorded English workplace clips with 1,482 annotated values.",
+    "The leaderboard now reports Critical Token Entity Match alongside word error rate (WER).",
+    "Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both scored near 10% WER with Entity Match scores of 87.31% and 78.81% respectively.",
+    "An open-weight Qwen3.8-27B checkpoint is used as a judge to score Entity Match.",
+    "Model weights, dataset revision, and scoring code are publicly available."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "voice-code-bench",
+   "t": "2026-12-03T01:02:57.961457+00:00"
+  },
+  {
+   "title": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+   "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+   "text": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding | Mistral Skip to content Research Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding December 2, 2026 By Mistral Back to Blog 37 min read Share this post Copy url to clipboard Copied Thinking Summary Keyrings introduces a distortion-free LLM watermarking method using Gumbel-max sampling with secret PRF keys, ensuring undistorted token distributions while maintaining diversity through multiple hidden keyrings and optional Gaussian-copula mixing. Its detector, TextOrca, provides exact conservative p-values via probability-binned weighting, outperforming existing detectors (including TextSeal\u2019s) in detection power without calibration. The system supports speculative decoding, preserves output quality, and is validated with machine-checked proofs, achieving 91\u201395% detection rates at 0.1% FPR while maintaining near-native diversity and serving efficiency. Keyrings is a sampling-time watermark for LLM text, and TextOrca is its detector. Each token is drawn with the Gumbel-max trick , using Gumbel noise from a secret PRF keyed on the previous tokens, so every individual step is exactly distributed as the model's next-token law. There is no logit bias and no reweighting. Keyrings holds L keyrings of m keys and samples one hidden keyring per request, which restores diversity across repeated prompts. As an option, Keyrings can also mix the keyed Gaussian with private noise at correlation \u03c1 (the Gaussian copula of AutoMark, Gloaguen, Staab and Vechev, 2026), which trades a little detection power for more diversity. TextOrca returns a grounded conservative p-value : a weighted sum of exponentials with a closed-form tail. Nothing in it depends on our sampler, so it also scores TextSeal's per-token scores: on the same TextSeal outputs it detects more watermarked responses than TextSeal's official entropy-weighted detector. At matched diversity cost on 256-token ML4 outputs and 0.1% FPR target, Keyrings and Keyrings + Copula detect 91\u201395% of watermarked responses, ahead of comparable SynthID-Text, textGrain, and TextSeal-2 (both official and with TextOrca), and keep that lead on Qwen3.6-27B and Qwen3.5-9B. On served quality and agentic benchmarks we find no significant difference. The method's guarantees are machine-checked in Lean 4 + Mathlib . Detection vs. diversity cost (difference of Self-BLEU score compared to non watermarked generation) on ML4 at 256 tokens and FPR 0.1%: Autoregressive (left) and speculative decoding (right). Blue line: Keyrings at m = 8 with dedup on, as L goes 1 \u2192 4 \u2192 16 \u2192 64. Red line: the same sweep with Keyrings + Copula (\u03c10.95). Large markers: the three finalists, which sit on these two lines. Grey dots: the other Keyrings / Keyrings + Copula cells (m = 1 or 4, or dedup off). Solid green and olive lines: TextSeal scored with TextOrca; dashed lines with hollow markers: the same TextSeal text scored with TextSeal's official entropy-weighted detector; arrows: what TextOrca adds on the same text. Dotted line: the matched-distortion cut of \u00a77 (+3.3). The x axis is linear up to +3 and logarithmic beyond. Up and to the left is better. 1. What we wanted from a watermark How could you tell whether a text document is AI-generated, and by which model? Each model can have its own idiosyncratic writing style, but detecting it reliably is challenging. Instead, watermarking subtly embeds statistical signals in a text that are imperceptible to human readers yet detectable with a secret key. Early red-list/green-list watermarks (Kirchenbauer et al., 2023) partition the vocabulary at each step and steer the \"green\" tokens' logits upward. Watermarked text would then have higher proportions of \"green\" tokens, but would also bias the generations. A distortion-free watermark takes a different route: it leaves the probabilities p v p_v p v \u200b undistorted and instead replaces the sampler's uncontrolled randomness with pseudorandom numbers derived from a secret key and the preceding words. To anyone without the key, those pseudorandom numbers look like ordinary random draws. Coin-toss intuition. Imagine generating a sequence of fair coin flips, but instead of tossing a physical coin you use a pseudorandom function (PRF) seeded with a secret number k k k that you chose to generate random integers { x 1 , x 2 , \u2026 } \\{x_1, x_2, \u2026\\} { x 1 \u200b , x 2 \u200b , \u2026 } . We'll set head when x i \u2261 0 ( m o d 2 ) x_i \\equiv 0 \\pmod{2} x i \u200b \u2261 0 ( mod 2 ) and tail when x i \u2261 1 ( m o d 2 ) x_i \\equiv 1 \\pmod{2} x i \u200b \u2261 1 ( mod 2 ) . The resulting stream of Heads and Tails is statistically indistinguishable from real coin tosses: every flip is still an exact 50/50 draw on average. Yet because you know the seed, you can replay your PRF's stream and recall the sequence of generated flips. You can also compute the exact probability that an ordinary fair coin would produce that match by chance: for example, matching a 12-flip subsequence happens under a fair coin with probability 2 \u2212 12 \u2248 2.4 \u00d7 10 \u2212 4 2^{-12} \\approx 2.4 \\times 10^{-4} 2 \u2212 12 \u2248 2.4 \u00d7 1 0 \u2212 4 (whereas an unwatermarked coin matches only about half the flips at random). Seeded coin-toss intuition. Without secret seed k k k , Observed A and Observed B are both indistinguishable 50/50 sequences (8 H, 8 T). With k k k , the 12-flip seeded subsequence stands out with exact null probability 2 \u2212 12 \u2248 2.4 \u00d7 10 \u2212 4 2^{-12} \\approx 2.4 \\times 10^{-4} 2 \u2212 12 \u2248 2.4 \u00d7 1 0 \u2212 4 , whereas an ordinary fair coin matches only half the flips by chance ( p = 0.60 p = 0.60 p = 0.60 ). A production watermark has to satisfy three practical constraints at once: Preserve quality and diversity. We enforce distortion-free sampling, where every sampled token follows the model's trained distribution rather than a perturbed one to not risk degrading model\u2019s performance. At the same time, repeated responses to the same prompt should stay diverse rather than collapsing to a single completion. Conservative false-positive control. The detector's p-value must be valid by construction, guaranteeing that non watermarked text is falsely flagged at most at the chosen target rate. Compatibility with speculative decoding. Modern serving stacks speed up generation by drafting candidate tokens with a smaller/faster model and verifying them in parallel against the target model. A watermark scheme should adapt to speculative decoding without degrading the acceptance rate or the inference speed. Existing distortion-free watermarks struggle to satisfy all three at once: single-key Gumbel-max watermarks (Aaronson, 2023) collapse diversity across repeated prompts, entropy-weighted detectors (Lee et al., 2024; Lu et al., 2024; Sander et al., 2026) often rely on calibrated thresholds or approximations, and naive integration breaks speculative decoding (Hu and Huang, 2024). In the rest of this post we describe Keyrings , which restores diversity via banks of hidden keys (and optionally Gaussian-copula mixing); TextOrca , an exact closed-form probability-binned detector that avoids calibration and also boosts existing TextSeal outputs; and a shared-noise speculative decoding relay backed by machine-checked Lean 4 proofs. 2. Sampling with the Gumbel-max trick One clean way to sample from a token prediction distribution p p p (categorical over the token vocabulary set V \\mathcal{V} V ) using per-token noise is the Gumbel-max trick (Maddison, Tarlow and Minka, 2014): draw an independent uniform variable U v \u223c U n i f o r m ( 0 , 1 ) U_v \\sim \\mathrm{Uniform}(0, 1) U v \u200b \u223c Uniform ( 0 , 1 ) for every candidate token v \u2208 V v \\in \\mathcal{V} v \u2208 V , transform it into standard Gumbel noise G v = \u2212 log \u2061 \u2212 log \u2061 U v G_v = -\\log-\\log U_v G v \u200b = \u2212 lo g \u2212 lo g U v \u200b and pick v \u22c6 = arg \u2061 max \u2061 v ( log \u2061 p v + G v ) . v^\\star = \\arg\\max_v \\; \\bigl(\\log p_v + G_v\\bigr) . v \u22c6 = ar g v max \u200b ( lo g p v \u200b + G v \u200b ) . By the Gumbel-max identity, Pr \u2061 [ v \u22c6 = v ] = p v \\Pr[v^\\star = v] = p_v Pr [ v \u22c6 = v ] = p v \u200b exactly. Keyed Gumbel-max watermarking (Aaronson, 2023; Kuditipudi et al., 2024) generalizes the coin-toss intuition to an LLM's next-token distribution p p p . Instead of one random bit per flip, the uniform values U v \u2208 ( 0 , 1 ) U_v \\in (0, 1) U v \u200b \u2208 ( 0 , 1 ) (and therefore the Gumbel noises G v = \u2212 log \u2061 \u2212 log \u2061 U v G_v = -\\log -\\log U_v G v \u200b = \u2212 lo g \u2212 lo g U v \u200b ) come from a pseudorandom function P R F k ( c , v ) \\mathrm{PRF}{k}(c, v) PRF k ( c , v ) seeded with a secret key k k k and evaluated on a context window c c c of the preceding few tokens and each candidate token v v v . Because the pseudorandom draws follow the same marginal distribution as fresh noise, each step still samples from p p p without distortion (Aaronson, 2023; Kuditipudi et al., 2024), while a key holder can recompute U v \u22c6 U{v^\\star} U v \u22c6 for the chosen tokens and obse",
+   "facts": [
+    "Mistral released Keyrings and TextOrca, a distortion-free LLM watermarking method and detector.",
+    "Keyrings uses Gumbel-max sampling with secret PRF keys to ensure undistorted token distributions.",
+    "TextOrca provides exact conservative p-values via probability-binned weighting without calibration.",
+    "Keyrings holds L keyrings of m keys to restore diversity across repeated prompts.",
+    "The system supports speculative decoding and preserves output quality.",
+    "Keyrings and Keyrings + Copula achieve 91\u201395% detection rates at 0.1% FPR.",
+    "Method guarantees are machine-checked in Lean 4 + Mathlib."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "keyrings-textorca",
+   "t": "2026-12-03T01:02:59.211768+00:00"
+  },
+  {
+   "title": "Content authenticity and detection tools for generative AI transparency",
+   "url": "https://mistral.ai/news/content-authenticity/",
+   "text": "Content authenticity and detection tools for generative AI transparency | Mistral Skip to content Engineering Content authenticity and detection tools for generative AI transparency December 2, 2026 By Mistral Back to Blog 5 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral has introduced generative output marking and detection in its products, combining watermarking and metadata (following the C2PA standard) to identify AI-generated content efficiently. The feature is enabled by default in Vibe, while API and Studio users can opt in, supporting compliance with regulations like the EU AI Act. Detection tools, including an API and public verification page, help users verify content provenance, with watermarking embedded imperceptibly and metadata added to supported file types. What we are releasing today Today Mistral announces the availability of generative output marking and detection in its products and inference layer. Mistral relies on two complementary, but independent techniques to achieve this: metadata and watermarking. Earlier this summer, we open-sourced a watermarking solution in close partnership with the Open Source community. We designed the solution with these partners and frameworks to add minimal latency so that the watermarked output is still generated with high throughput through our serving engines. In addition, we developed a new watermarking scheme to further advance the frontier of watermarking and make it usable at scale. The marking feature we are releasing today builds on this, and relies on two complementary but independent techniques: watermarking and metadata. A watermark is an imperceptible, machine-detectable signal embedded directly in the output content itself. In addition to watermarking, we are also adding metadata to file outputs: the metadata includes a digital signature and timestamp, and follows the Coalition for Content Provenance and Authenticity (C2PA) specification, which is also an open technical standard. These two marks can be detected by detection tools, including an API and a detection UI that we created and are also making available today. Vibe users now also have output marking always on. The solution applies to all Mistral and Third Party models hosted in Vibe, except our OCR models and our Speech transcription models. Studio and API users also have access to marking capabilities, through an option to enable or disable marking at the inference level: this is because we recognise that some users or organisations using Studio or Mistral models to build their own AI systems may wish to deploy their own first-party or third-party marking solution downstream. Why we are doing this Knowing which content has been AI-generated, and which has not, is of critical importance to businesses, institutions, and individuals everywhere. Nearly every major generative AI provider has announced similar efforts to ensure provenance and to label generative outputs. With today\u2019s release, Mistral joins the digital ecosystem's effort to ensure that AI outputs are marked with detectable metadata and a watermark. This helps us build trust and accountability in the information we share. Today\u2019s output marking features help individuals and businesses detect generative AI content that comes from Mistral, in line with current regulations around the world, including but not limited to the EU AI Act, that aim to ensure the integrity of human-created content. How It works The marking features are available in the API, Studio, and Vibe. Marking is off by default on our API and in Studio. You can read our technical documentation to learn more about how to opt-in to use the features. Enterprise users can toggle the marking functionality in Studio to enable this capability for organizations. In the API, the marking is controlled through a request parameter, which works like any other request parameter and which is set on each call where you want it applied. Vibe users have output marking functionality built in. How exactly we are doing this Whenever technically possible, we combine both layers of marking: if one layer is not possible or fails for a given output, the output may still be marked with the other layer. Some categories of output are not marked at all, for legal or technical reasons. For files that can support metadata, we digitally sign the files (see the full list of supported file types in our technical documentation) using the C2PA standard metadata. You can inspect the files using Mistral's detection tools (our API detection tool or Mistral\u2019s public detection page, mistral.ai/verify ). You can also use third-party detection tools to detect content credentials, AI generation markers, and other metadata that helps establish provenance. We implement watermarking by embedding an imperceptible statistical signal into the tokens generated by a model, without affecting the quality of its outputs. To detect watermarks, we look at each individual token choice and calculate how much watermarking signal they contain: detection is more reliable on longer sequences of text where the model had more freedom in its generations. This detection is statistical by nature and there may be cases where watermarked text is not detected as such (a false negative) and unwatermarked text is flagged (a false positive). We do not distinguish between marked text, and marked text surrounded by unmarked text; if a portion of a document is AI-generated, the entire document may be flagged. Marking under different deployment modes How you use the marking and detection feature depends on where and how you deploy the Mistral products and models you are using. Our SaaS customers get the marking and detection solutions today, with nothing to configure. On Mistral Private Cloud, the rollout is in progress: please reach out to your Mistral account team to get specifics on deployment. Self-hosted customers can use the marking and detection tools too, but a limited number of configuration steps (such as populating your watermarking secret values; signing generated content with your own certificate; and storing and preserving your watermarking keys and root certificate to be able to recognise past marks) remain under your responsibility for security reasons. Learn more Read our FAQ Read our Output Marking technical documentation Read our technical blog post on watermarking Use the Mistral Verification tool 0%",
+   "facts": [
+    "Mistral introduced generative output marking and detection across its products and inference layer.",
+    "The solution combines watermarking and C2PA-compliant metadata for content provenance.",
+    "Output marking is enabled by default in Vibe for supported model outputs.",
+    "API and Studio users can opt in or out of marking capabilities via request parameters or settings.",
+    "Watermarking embeds an imperceptible statistical signal directly into generated tokens.",
+    "C2PA metadata includes a digital signature and timestamp for supported file types.",
+    "Detection tools include a public verification page and an API for identifying AI-generated content.",
+    "The features support compliance with regulations such as the EU AI Act."
+   ],
+   "category": "Industry",
+   "topic": "mistral-content-authenticity",
+   "t": "2026-12-03T01:03:00.398213+00:00"
   }
  ],
  "week_log": [
-  {
-   "t": "2026-11-24T04:57:47.352378+00:00",
-   "title": "OpenAI and Cisco introduce Shirudo",
-   "url": "https://openai.com/index/introducing-shirudo",
-   "category": "Industry",
-   "facts": [
-    "OpenAI and Cisco launched Shirudo, an open-source runtime for Linux security.",
-    "Shirudo uses eBPF technology to protect systems without requiring restarts.",
-    "The tool allows security teams to deploy temporary shields while waiting for permanent patches.",
-    "Shields are cryptographically signed and verified before being loaded.",
-    "Shirudo utilizes Trusted Platform Module (TPM) for hardware-backed verification.",
-    "OpenAI's Codex was used to generate a shield for the Java4Shell exploit.",
-    "The project is licensed under BSD 2-Clause and dual-licensed BPF programs.",
-    "Shirudo aims to enable AI agents to identify and protect systems against emerging threats."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:39.985452+00:00",
-   "title": "Richpanel helps companies automate 50% of support in 30 days",
-   "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
-   "category": "Agents",
-   "facts": [
-    "Richpanel automates 50% of customer support within 30 days",
-    "Uses GPT-6 Astra and GPT-6.1 Sol for AI agent setup and procedures",
-    "Uses GPT-6 Luna for handling customer conversations",
-    "Developed 'Boss AI' to act as an AI manager for agent deployment",
-    "Completed 300 AI customer-support deployments in six months",
-    "Claims AI agents currently outperform human agents in customer satisfaction",
-    "Focuses on balancing model intelligence and cost for high-volume support",
-    "Utilizes long-context capabilities for complex support tasks"
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:43.429429+00:00",
-   "title": "Finding faster quantum algorithms with agents and formal verification",
-   "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-   "category": "Agents",
-   "facts": [
-    "Google DeepMind used Gemini 4 agent teams to optimize quantum algorithms.",
-    "The agents used Lean, a formal theorem prover, to mathematically verify quantum circuits.",
-    "The team open-sourced a Lean library for quantum algorithms on GitHub.",
-    "Agent teams achieved an 11.8x reduction in computational cost for fusion energy simulations.",
-    "Quantum simulation costs for a light-sensitive molecule were reduced by 8x.",
-    "The research found a 290x speedup for the arcsin routine used in quantum algorithms.",
-    "The project involved collaboration between Google DeepMind and Google Quantum AI.",
-    "The approach aims to accelerate scientific discovery by automating complex algorithmic design."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:45.263492+00:00",
-   "title": "RoboTrack: Point tracking for real-world robotic manipulation",
-   "url": "https://huggingface.co/blog/allenai/robotrack",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Ai2 released RoboTrack, a benchmark and training suite for point tracking in robotic manipulation.",
-    "RoboTrack-Bench includes 307 human-annotated videos from DROID, Ego-Exo4D, MolmoAct 2, and EgoVerse.",
-    "RoboTrack-15M is a new synthetic training dataset containing 15 million point tracks generated via MolmoSpaces.",
-    "The suite includes two new models: RoboTracker and RoboTracker-Warp.",
-    "RoboTracker is a fine-tuned version of AllTracker, while RoboTracker-Warp is based on CoWTracker.",
-    "Evaluations show existing trackers perform significantly worse on real-world manipulation tasks than on previous benchmarks.",
-    "RoboTracker-Warp achieved state-of-the-art performance on four out of five evaluated benchmarks.",
-    "The research aims to improve robot perception for complex tasks like pipette handling in wet-lab environments."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:48.412990+00:00",
-   "title": "How to build and maintain an agentic evaluation",
-   "url": "https://huggingface.co/blog/agentic-evals",
-   "category": "Agents",
-   "facts": [
-    "Hugging Face published a guide on building and maintaining agentic evaluations.",
-    "The Hugging Face hub hosts approximately 3,500 evaluation leaderboards.",
-    "Evaluation datasets on the Hugging Face hub grew 16X in the past year to 17,000.",
-    "The guide defines three eras of evaluation: question-answer, agentic, and teams/swarms.",
-    "Agentic evaluations check what an agent changes in an environment rather than just a final answer.",
-    "98.2% of model-benchmark scores are currently reported by only one party.",
-    "The anatomy of an agentic evaluation includes tasks, agent harnesses, rollouts, verifiers, and traces.",
-    "The article provides an 8-step walkthrough for building an agentic evaluation using a physics lab use case."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:55.251686+00:00",
-   "title": "DeepSeek-V4 Preview Release 2026/04/24",
-   "url": "https://api-docs.deepseek.com/news/news260424/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4 released with Pro and Flash versions",
-    "DeepSeek-V4-Pro features 1.6T total parameters and 49B active parameters",
-    "DeepSeek-V4-Flash features 284B total parameters and 13B active parameters",
-    "Both models support 1M context length",
-    "Introduced novel attention mechanism with token-wise compression and DSA",
-    "Models integrated with agentic tools like Claude Code and OpenClaw",
-    "DeepSeek-V4-Pro leads all open models in world knowledge",
-    "Legacy deepseek-chat and deepseek-reasoner models to be retired July 24th, 2026"
-   ]
-  },
-  {
-   "t": "2026-11-24T04:59:20.652503+00:00",
-   "title": "DeepSeek-V3.2 Release 2025/12/01",
-   "url": "https://api-docs.deepseek.com/news/news251201/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.2 and DeepSeek-V3.2-Speciale released on 2025/12/01",
-    "V3.2 is the official successor to V3.2-Exp",
-    "V3.2-Speciale is an API-only model focused on reasoning",
-    "V3.2-Speciale achieved gold-level results in IMO, CMO, ICPC, and IOI 2025",
-    "DeepSeek-V3.2 integrates thinking directly into tool-use",
-    "New agent training data synthesis covers 1,800+ environments",
-    "V3.2-Speciale is available via a temporary endpoint until December 15, 2025",
-    "Both models are available on Hugging Face"
-   ]
-  },
-  {
-   "t": "2026-11-24T04:59:37.919370+00:00",
-   "title": "DeepSeek-V3.2-Exp Release 2025/09/29",
-   "url": "https://api-docs.deepseek.com/news/news250929/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.2-Exp released on 2025/09/29",
-    "Introduces DeepSeek Sparse Attention (DSA) for long-context efficiency",
-    "API prices reduced by 50% or more",
-    "V3.1-Terminus remains available for comparison until October 15, 2025",
-    "Model weights released on Hugging Face",
-    "Includes technical report and GPU kernels in TileLang and CUDA",
-    "Performs on par with V3.1-Terminus",
-    "Available via App, Web, and API"
-   ]
-  },
-  {
-   "t": "2026-11-24T05:00:00.213374+00:00",
-   "title": "DeepSeek V3.1 Update 2025/09/22",
-   "url": "https://api-docs.deepseek.com/news/news250922/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.1-Terminus released on 2025/09/22",
-    "Improved language consistency between Chinese and English",
-    "Upgraded performance for Code Agent and Search Agent",
-    "Full suite of APIs available including web search, file input, and URL reading",
-    "New capabilities include ASR and TTS",
-    "Open-source weights published on Hugging Face",
-    "Delivers more stable and reliable outputs across benchmarks"
-   ]
-  },
-  {
-   "t": "2026-11-24T05:00:12.285315+00:00",
-   "title": "DeepSeek V3.1 Release 2025/08/21",
-   "url": "https://api-docs.deepseek.com/news/news250821/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.1 released with hybrid inference (Think & Non-Think modes).",
-    "Introduces deepseek-chat for non-thinking and deepseek-reasoner for thinking mode.",
-    "Both modes support 128K context window.",
-    "Added support for Anthropic API format.",
-    "Beta API now supports Strict Function Calling.",
-    "V3.1 base model trained with 840B additional tokens for long context.",
-    "Improved performance on SWE and Terminal-Bench benchmarks.",
-    "New pricing structure takes effect September 5th, 2025."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:11.898064+00:00",
-   "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-   "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI announced GPT-6 models demonstrate intrinsic protein-design capabilities.",
-    "GPT-6 models can design protein shapes and sequences using reasoning and code.",
-    "The models do not require specialized biology models to generate designs.",
-    "GPT-6.2 designs showed evidence of binding across five targets in lab tests.",
-    "The models draw on math, physics, chemistry, and biology to reason about protein interactions.",
-    "GPT-6.2 outperformed or matched specialized models on many protein design tasks.",
-    "Researchers can guide designs by prompting the model on attachment sites and shapes.",
-    "The research was conducted in partnership with Onava."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:33.794230+00:00",
-   "title": "Searching for distant planets with Astra",
-   "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-   "category": "Industry",
-   "facts": [
-    "Amateur astronomers used OpenAI's Codex and Astra to analyze public telescope data.",
-    "The project identified potential exoplanet candidates from Kepler and TESS mission data.",
-    "Kevin Bond used Codex to scan 100,000 stars from the Kepler telescope.",
-    "Ethan Byrd used Astra to analyze telescope data from approximately 19 million stars.",
-    "The search identified 200+ signals, including 10 from previously confirmed planets.",
-    "Two specific candidates (KIC 5689121 and KIC 6691030) were independently verified by the SETI Institute.",
-    "Exoplanet discovery involves detecting dips in starlight caused by transiting planets.",
-    "The work demonstrates how AI tools can assist citizen scientists in astronomical research."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:35.209139+00:00",
-   "title": "How Intentful uses dots to make more time for growth",
-   "url": "https://openai.com/business/customer-stories/intentful-dots",
-   "category": "Agents",
-   "facts": [
-    "Intentful uses OpenAI 'dots' to automate research and proposal creation.",
-    "Aria, a custom dot, reduced proposal preparation time from days to hours.",
-    "Dots integrate with Gmail, Slack, Google Drive, and Asana.",
-    "Aria can analyze website sitemaps and extract pricing data from past agreements.",
-    "The agent can proactively flag discrepancies in dates and document content.",
-    "Marina Petrova uses voice commands to brief her agent while traveling.",
-    "Aria can perform tasks like updating speaker notes and managing file access permissions.",
-    "Intentful uses these AI agents to teach clients about delegating tasks to AI."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:36.613450+00:00",
-   "title": "How iFood scales coding agents across 15,000 repositories",
-   "url": "https://openai.com/business/customer-stories/ifood",
-   "category": "Agents",
-   "facts": [
-    "iFood built a Remote Agents Platform to manage tasks across 15,000 code repositories.",
-    "The platform uses GPT-5.6 Luna for agentic coding tasks.",
-    "The system uses a REST API to trigger tasks in isolated Ubuntu sandboxes.",
-    "iFood has completed over 25,000 runs on the platform.",
-    "The average inference cost per run is US$0.04.",
-    "The platform uses OpenAI's Structured Outputs to validate agent results.",
-    "Security vulnerability fixes more than doubled after migrating to the platform.",
-    "The architecture combines deterministic workflow steps with agentic execution."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:37.871103+00:00",
-   "title": "Clay helps sales teams win with Codex and ChatGPT",
-   "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
-   "category": "Industry",
-   "facts": [
-    "Clay uses GPT-6 Sol, Astra, and Luna models for sales workflows.",
-    "Clay integrates with Codex and ChatGPT to assist sales teams.",
-    "The Responses API allows Clay to balance intelligence and cost across models.",
-    "Clay uses agents for research, qualification, and signal detection.",
-    "GPT-6 Astra is used by Clay for automated software testing and engineering.",
-    "Clay is developing inbound sales features using GPT-Live-1.",
-    "Clay aims to automate end-to-end go-to-market workflows with self-improving agents."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:39.856179+00:00",
-   "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton",
-   "url": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
-   "category": "Creative AI (3D, animation, design)",
-   "facts": [
-    "NVIDIA released a Sim2Real workflow for Microduck obstacle avoidance using Isaac Lab and Newton.",
-    "The workflow trains a navigation policy that adjusts gamepad commands while keeping the walking policy fixed.",
-    "The environment utilizes SimReady assets like cardboard boxes and office bins for obstacle course generation.",
-    "The MicroDuckToFCamera models a VL53L5CX sensor with an 8x8 grid at 15Hz.",
-    "Training was performed using PPO across 16,384 parallel environments.",
-    "The system supports exporting policies to ONNX for deployment on physical robots.",
-    "The navigation policy processes ToF sensor data to adjust forward, lateral, and yaw commands at 50 Hz.",
-    "The tutorial provides instructions for both simulation training and real-robot deployment."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:03:26.319442+00:00",
-   "title": "DeepSeek-R1-0528 Release 2025/05/28",
-   "url": "https://api-docs.deepseek.com/news/news250528/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1-0528 released on 2025/05/28",
-    "Improved benchmark performance",
-    "Enhanced front-end capabilities",
-    "Reduced hallucinations",
-    "Supports JSON output and function calling",
-    "Open-source weights available on Hugging Face",
-    "Full suite of application APIs now available"
-   ]
-  },
-  {
-   "t": "2026-11-25T00:03:43.525620+00:00",
-   "title": "DeepSeek-V3-0324 Release 2025/03/25",
-   "url": "https://api-docs.deepseek.com/news/news250325/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3-0324 released on 2025/03/25",
-    "Major boost in reasoning performance",
-    "Improved front-end development skills",
-    "Enhanced tool-use capabilities",
-    "Models released under MIT License",
-    "Full suite of application APIs available",
-    "API usage remains unchanged",
-    "Open-source weights available on Hugging Face"
-   ]
-  },
-  {
-   "t": "2026-11-25T00:03:54.232682+00:00",
-   "title": "DeepSeek APP 2025/01/15",
-   "url": "https://api-docs.deepseek.com/news/news250115/",
-   "category": "Industry",
-   "facts": [
-    "DeepSeek App officially released on App Store and Google Play",
-    "Powered by DeepSeek-V3 model",
-    "Features web search and Deep-Think mode",
-    "Supports file upload and text extraction",
-    "Includes cross-platform chat history sync",
-    "Login supports E-mail, Google Account, and Apple ID",
-    "Service is 100% free with no ads or in-app purchases",
-    "Application supports ASR and TTS capabilities"
-   ]
-  },
-  {
-   "t": "2026-11-25T00:04:07.673531+00:00",
-   "title": "Introducing DeepSeek-V3 2024/12/26",
-   "url": "https://api-docs.deepseek.com/news/news1226/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3 is a 671B parameter MoE model with 37B activated parameters.",
-    "The model was trained on 14.8 trillion high-quality tokens.",
-    "Inference speed is 60 tokens/second, 3x faster than V2.",
-    "DeepSeek-V3 is fully open-source with accompanying research papers.",
-    "API pricing remains the same as V2 until February 8, 2025.",
-    "New pricing starting February 8: $0.27/M input (cache miss) and $1.10/M output.",
-    "The model supports web search, file input, URL reading, ASR, and TTS.",
-    "Future updates will include multimodal support."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:04:17.887092+00:00",
-   "title": "DeepSeek-V2.5-1210 Release 2024/12/10",
-   "url": "https://api-docs.deepseek.com/news/news1210/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V2.5-1210 released on 2024/12/10",
-    "Features improved performance in math, coding, writing, and roleplay",
-    "Internet search functionality is now live on the DeepSeek web platform",
-    "Full suite of application APIs now includes web search, file input, and URL reading",
-    "DeepSeek-V2.5-1210 is the final update in the V2.5 series",
-    "Model is available as open-source on Hugging Face",
-    "DeepSeek is currently developing next-generation foundation models"
-   ]
-  },
   {
    "t": "2026-11-25T08:15:24.921457+00:00",
    "title": "DeepSeek-R1-Lite Release 2024/11/20",
@@ -1239,6 +1033,157 @@
     "Qwen3.8 27B is used as an LLM judge to grade responses into five labels: Incoherent, Answered, Pivoted, Clarified, or Refused.",
     "The index incorporates five evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial."
    ]
+  },
+  {
+   "t": "2026-12-03T01:01:34.007625+00:00",
+   "title": "The demand for frontier intelligence",
+   "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Business users send three times as many requests to large reasoning models compared to seven months prior.",
+    "OpenAI Economic Research analyzed how businesses use frontier reasoning models.",
+    "The study examined user behavior around three model family releases: GPT-5.5, GPT-5.6, and GPT-6.",
+    "Weekly frontier-model requests per active business user increased 3.5x between April 20 and November 22.",
+    "Users in technical fields like engineering and IT used large reasoning models more frequently than other departments.",
+    "Departments with larger gains in GDPval benchmark performance saw faster growth in frontier-model usage.",
+    "The correlation between capability growth and usage growth across 19 studied departments was 0.34."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:01:35.195441+00:00",
+   "title": "How Leave a Nest\u2019s CIO caught an outdated slide with his dot",
+   "url": "https://openai.com/business/customer-stories/leave-a-nest",
+   "category": "Agents",
+   "facts": [
+    "Leave a Nest CIO George Yoshida used an AI agent called dots to catch an outdated slide before a workshop.",
+    "Leave a Nest has 44 active dots across the company as of November 2026.",
+    "Employees use Slack threads to request ChatGPT usage limit increases, which Yoshida and his dot review and approve.",
+    "Yoshida uses Codex to review internal code and build tools during customer meetings.",
+    "The dot connects to Slack, Gmail, Google Calendar, and Salesforce to surface relevant information and tasks.",
+    "Yoshida interacts with his dot via voice during morning walks to set daily priorities."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:01:38.264856+00:00",
+   "title": "Bringing dots to more people in ChatGPT",
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "category": "Agents",
+   "facts": [
+    "OpenAI is bringing ChatGPT dots worldwide and expanding availability to the EEA, UK, and Switzerland.",
+    "Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and enabled by default on Enterprise.",
+    "Dots are proactive personal assistants capable of ongoing responsibilities like finding deals, tracking bills, and managing schedules.",
+    "An updated mobile experience is rolling out for Plus, Pro, and Business users with customizable tab bars.",
+    "OpenAI expanded the model family powering dots, making them faster, more reliable, and better at following instructions.",
+    "ChatGPT Wallet was introduced in partnership with American Express, Chase, Mastercard, and Visa for secure checkouts.",
+    "Dots can now be accessed via ChatGPT, Slack, Apple CarPlay, iMessage, and RCS text.",
+    "Upcoming features include dot email addresses and meeting assistance capabilities."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:13.410024+00:00",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google introduced Gemini 4 Live and Gemini 4 Live Translate.",
+    "Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds.",
+    "Gemini 4 Live features adjustable thinking levels for complex multi-step reasoning.",
+    "Gemini 4 Live Translate supports live speech translation across over 70 languages.",
+    "Developers gain access to over 2,000 preset voices and custom voice replication in Google AI Studio.",
+    "Proactive video allows Gemini 4 Live to analyze live camera or screen feeds and speak up when the scene changes.",
+    "Both models are rolling out to the Gemini app, Google AI Studio, Google Translate, Google Meet, and intelligent eyewear."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:55.722855+00:00",
+   "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "category": "Agents",
+   "facts": [
+    "AllenAI introduced MolmoWeb 2, a family of open visual web agents ranging from 4B to 27B parameters.",
+    "MolmoWeb 2 uses reinforcement learning (RL) combined with supervised fine-tuning to handle long-horizon browsing tasks.",
+    "The 27B model perfectly completes 46.0% of complex browsing tasks on Odysseys.",
+    "MolmoWeb 2 27B refuses 95.5% of harmful requests on WebTailBench-Refusals.",
+    "Training utilized an asynchronous RL setup to improve efficiency by making training steps three times faster.",
+    "The release includes model weights, training data, technical report, data generation pipeline, and training code."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:56.950299+00:00",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "category": "Models & benchmarks",
+   "facts": [
+    "ServiceNow-AI released EVA-Multilingual, expanding EVA-Bench to 9 languages across 213 enterprise scenarios.",
+    "The multilingual benchmark covers English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean, and Hindi.",
+    "Targeted challenges include entity recognition (homophones, spelling), grammatical agreement and formality, and cross-language boundaries (code-switching).",
+    "Metrics are divided into EVA-A (accuracy, task completion, faithfulness, speech fidelity) and EVA-X (conversational experience, progression, conciseness, turn taking).",
+    "Language-aware LLM judge guidance was developed with trained native-speaker linguists.",
+    "Six voice agent systems were evaluated, including speech-to-speech models (Grok Voice 3.0, Gemini 3.8 Live, etc.) and cascaded systems.",
+    "Every evaluated system scored lower in the other eight languages compared to English.",
+    "Averaged across systems and languages, EVA-A pass@1 was 17 points below English and EVA-X pass@1 was 11 points below."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:57.961457+00:00",
+   "title": "Voice Code Bench joins the Open ASR Leaderboard",
+   "url": "https://huggingface.co/blog/voice-code-bench",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Voice Code Bench has joined the Open ASR Leaderboard on Hugging Face.",
+    "The benchmark measures critical entity errors in voice agents, such as emails, IDs, commands, and file paths.",
+    "It contains 300 human-recorded English workplace clips with 1,482 annotated values.",
+    "The leaderboard now reports Critical Token Entity Match alongside word error rate (WER).",
+    "Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both scored near 10% WER with Entity Match scores of 87.31% and 78.81% respectively.",
+    "An open-weight Qwen3.8-27B checkpoint is used as a judge to score Entity Match.",
+    "Model weights, dataset revision, and scoring code are publicly available."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:59.211768+00:00",
+   "title": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+   "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral released Keyrings and TextOrca, a distortion-free LLM watermarking method and detector.",
+    "Keyrings uses Gumbel-max sampling with secret PRF keys to ensure undistorted token distributions.",
+    "TextOrca provides exact conservative p-values via probability-binned weighting without calibration.",
+    "Keyrings holds L keyrings of m keys to restore diversity across repeated prompts.",
+    "The system supports speculative decoding and preserves output quality.",
+    "Keyrings and Keyrings + Copula achieve 91\u201395% detection rates at 0.1% FPR.",
+    "Method guarantees are machine-checked in Lean 4 + Mathlib."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:03:00.398213+00:00",
+   "title": "Content authenticity and detection tools for generative AI transparency",
+   "url": "https://mistral.ai/news/content-authenticity/",
+   "category": "Industry",
+   "facts": [
+    "Mistral introduced generative output marking and detection across its products and inference layer.",
+    "The solution combines watermarking and C2PA-compliant metadata for content provenance.",
+    "Output marking is enabled by default in Vibe for supported model outputs.",
+    "API and Studio users can opt in or out of marking capabilities via request parameters or settings.",
+    "Watermarking embeds an imperceptible statistical signal directly into generated tokens.",
+    "C2PA metadata includes a digital signature and timestamp for supported file types.",
+    "Detection tools include a public verification page and an API for identifying AI-generated content.",
+    "The features support compliance with regulations such as the EU AI Act."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:03:01.490473+00:00",
+   "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+   "url": "https://mistral.ai/news/glm-5-4/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "GLM-5.4 is now available on Mistral Cloud on day zero.",
+    "It is Z.ai\u2019s latest flagship coding and agentic model.",
+    "Built on Z.ai\u2019s Loop Transformer architecture for deeper reasoning without added parameters.",
+    "Supports a 1M-token context window and up to 128K output tokens.",
+    "Features image input support for UI screenshots and architecture diagrams.",
+    "Supports thinking mode, function calling, context caching, and structured output.",
+    "Served via Mistral\u2019s European infrastructure with zero data retention."
+   ]
   }
  ],
  "fail": {
@@ -1251,7 +1196,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 33,
+  "Z.ai": 34,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1544,13 +1489,13 @@
  "cfg": {},
  "cmds_v": 5,
  "daily": {
-  "day": "2026-12-02",
+  "day": "2026-12-03",
   "n": 0,
   "min_done": false,
   "sec_calls": 1
  },
  "last_release_watch": "2026-12-01",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url",
+ "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url",
  "last_rumor": "2026-11-30",
  "q_idx": 6,
  "last_web": "2026-11-30T15:55:20.924618+00:00",
@@ -2595,49 +2540,129 @@
     "It initially focuses on near universally condemned harms with no legitimate use, including cybersecurity, CBRNE, self-harm, and child safety.",
     "The launch includes an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and various industry partners."
    ]
+  },
+  {
+   "t": "2026-12-03T01:01:34.007625+00:00",
+   "title": "The demand for frontier intelligence",
+   "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Business users send three times as many requests to large reasoning models compared to seven months prior.",
+    "OpenAI Economic Research analyzed how businesses use frontier reasoning models.",
+    "The study examined user behavior around three model family releases: GPT-5.5, GPT-5.6, and GPT-6.",
+    "Weekly frontier-model requests per active business user increased 3.5x between April 20 and November 22."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:01:35.195441+00:00",
+   "title": "How Leave a Nest\u2019s CIO caught an outdated slide with his dot",
+   "url": "https://openai.com/business/customer-stories/leave-a-nest",
+   "category": "Agents",
+   "facts": [
+    "Leave a Nest CIO George Yoshida used an AI agent called dots to catch an outdated slide before a workshop.",
+    "Leave a Nest has 44 active dots across the company as of November 2026.",
+    "Employees use Slack threads to request ChatGPT usage limit increases, which Yoshida and his dot review and approve.",
+    "Yoshida uses Codex to review internal code and build tools during customer meetings."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:01:38.264856+00:00",
+   "title": "Bringing dots to more people in ChatGPT",
+   "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+   "category": "Agents",
+   "facts": [
+    "OpenAI is bringing ChatGPT dots worldwide and expanding availability to the EEA, UK, and Switzerland.",
+    "Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and enabled by default on Enterprise.",
+    "Dots are proactive personal assistants capable of ongoing responsibilities like finding deals, tracking bills, and managing schedules.",
+    "An updated mobile experience is rolling out for Plus, Pro, and Business users with customizable tab bars."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:13.410024+00:00",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google introduced Gemini 4 Live and Gemini 4 Live Translate.",
+    "Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds.",
+    "Gemini 4 Live features adjustable thinking levels for complex multi-step reasoning.",
+    "Gemini 4 Live Translate supports live speech translation across over 70 languages."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:55.722855+00:00",
+   "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "category": "Agents",
+   "facts": [
+    "AllenAI introduced MolmoWeb 2, a family of open visual web agents ranging from 4B to 27B parameters.",
+    "MolmoWeb 2 uses reinforcement learning (RL) combined with supervised fine-tuning to handle long-horizon browsing tasks.",
+    "The 27B model perfectly completes 46.0% of complex browsing tasks on Odysseys.",
+    "MolmoWeb 2 27B refuses 95.5% of harmful requests on WebTailBench-Refusals."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:56.950299+00:00",
+   "title": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+   "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+   "category": "Models & benchmarks",
+   "facts": [
+    "ServiceNow-AI released EVA-Multilingual, expanding EVA-Bench to 9 languages across 213 enterprise scenarios.",
+    "The multilingual benchmark covers English, European French, European Spanish, Italian, German, Dutch, Japanese, Korean, and Hindi.",
+    "Targeted challenges include entity recognition (homophones, spelling), grammatical agreement and formality, and cross-language boundaries (code-switching).",
+    "Metrics are divided into EVA-A (accuracy, task completion, faithfulness, speech fidelity) and EVA-X (conversational experience, progression, conciseness, turn taking)."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:57.961457+00:00",
+   "title": "Voice Code Bench joins the Open ASR Leaderboard",
+   "url": "https://huggingface.co/blog/voice-code-bench",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Voice Code Bench has joined the Open ASR Leaderboard on Hugging Face.",
+    "The benchmark measures critical entity errors in voice agents, such as emails, IDs, commands, and file paths.",
+    "It contains 300 human-recorded English workplace clips with 1,482 annotated values.",
+    "The leaderboard now reports Critical Token Entity Match alongside word error rate (WER)."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:02:59.211768+00:00",
+   "title": "Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector, served under speculative decoding",
+   "url": "https://mistral.ai/news/keyrings-textorca-watermark/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral released Keyrings and TextOrca, a distortion-free LLM watermarking method and detector.",
+    "Keyrings uses Gumbel-max sampling with secret PRF keys to ensure undistorted token distributions.",
+    "TextOrca provides exact conservative p-values via probability-binned weighting without calibration.",
+    "Keyrings holds L keyrings of m keys to restore diversity across repeated prompts."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:03:00.398213+00:00",
+   "title": "Content authenticity and detection tools for generative AI transparency",
+   "url": "https://mistral.ai/news/content-authenticity/",
+   "category": "Industry",
+   "facts": [
+    "Mistral introduced generative output marking and detection across its products and inference layer.",
+    "The solution combines watermarking and C2PA-compliant metadata for content provenance.",
+    "Output marking is enabled by default in Vibe for supported model outputs.",
+    "API and Studio users can opt in or out of marking capabilities via request parameters or settings."
+   ]
+  },
+  {
+   "t": "2026-12-03T01:03:01.490473+00:00",
+   "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+   "url": "https://mistral.ai/news/glm-5-4/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "GLM-5.4 is now available on Mistral Cloud on day zero.",
+    "It is Z.ai\u2019s latest flagship coding and agentic model.",
+    "Built on Z.ai\u2019s Loop Transformer architecture for deeper reasoning without added parameters.",
+    "Supports a 1M-token context window and up to 128K output tokens."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "shirudo",
-   "t": "2026-11-24T04:57:47.352378+00:00",
-   "urls": [
-    "https://openai.com/index/introducing-shirudo"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "robotrack",
-   "t": "2026-11-24T04:58:45.263492+00:00",
-   "urls": [
-    "https://huggingface.co/blog/allenai/robotrack"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v4",
-   "t": "2026-11-24T04:58:55.251686+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news260424/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v3.2",
-   "t": "2026-11-24T04:59:20.652503+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news251201/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v3.2-exp",
-   "t": "2026-11-24T04:59:37.919370+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250929/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "deepseek-v3.1-terminus",
    "t": "2026-11-24T05:00:00.213374+00:00",
@@ -2837,22 +2862,60 @@
     "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/"
    ],
    "bundled": false
+  },
+  {
+   "topic": "chatgpt dots",
+   "t": "2026-12-03T01:01:38.264856+00:00",
+   "urls": [
+    "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "gemini-4-live",
+   "t": "2026-12-03T01:02:13.410024+00:00",
+   "urls": [
+    "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "molmoweb 2",
+   "t": "2026-12-03T01:02:55.722855+00:00",
+   "urls": [
+    "https://huggingface.co/blog/allenai/molmoweb2"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "eva-multilingual",
+   "t": "2026-12-03T01:02:56.950299+00:00",
+   "urls": [
+    "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "glm-5.4",
+   "t": "2026-12-03T01:03:01.490473+00:00",
+   "urls": [
+    "https://mistral.ai/news/glm-5-4/"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 0,
+ "gem_fail": 1,
  "last_weekly": "2026-11-29T17:57:24.768091+00:00",
  "last_bundle": "2026-11-29",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
   "free deals": "2026-11-30",
-  "security watch": "2026-12-02"
+  "security watch": "2026-12-03"
  },
  "avail": {
-  "t": "2026-12-01T06:13:05.203978+00:00",
+  "t": "2026-12-03T01:01:32.115975+00:00",
   "names": [
-   "gemini-2.5-flash",
-   "gemini-2.5-pro",
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
    "gemma-4-26b-a4b-it",
@@ -2860,6 +2923,8 @@
    "gemini-flash-latest",
    "gemini-flash-lite-latest",
    "gemini-pro-latest",
+   "gemini-2.5-pro",
+   "gemini-2.5-flash",
    "gemini-2.5-flash-lite",
    "gemini-2.5-flash-image",
    "gemini-3-flash-preview",
@@ -2971,7 +3036,14 @@
   "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
   "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
   "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/",
-  "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/"
+  "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+  "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+  "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/",
+  "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+  "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+  "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
+  "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
+  "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/"
  ],
  "sec_init": true,
  "sec_sent": [

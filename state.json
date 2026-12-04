@@ -364,7 +364,15 @@
   "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
   "https://huggingface.co/blog/voice-code-bench",
   "https://mistral.ai/news/keyrings-textorca-watermark/",
-  "https://mistral.ai/news/content-authenticity/"
+  "https://mistral.ai/news/content-authenticity/",
+  "https://openai.com/index/how-we-measure-alignment",
+  "https://openai.com/business/customer-stories/intuit",
+  "https://openai.com/business/customer-stories/pillsbury",
+  "https://openai.com/index/expanding-our-salesforce-partnership",
+  "https://openai.com/index/joint-statement-post-quantum-cryptography",
+  "https://huggingface.co/blog/agent-evals-on-the-hub",
+  "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+  "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters"
  ],
  "init": [
   "OpenAI",
@@ -582,167 +590,123 @@
    "category": "Industry",
    "topic": "mistral-content-authenticity",
    "t": "2026-12-03T01:03:00.398213+00:00"
+  },
+  {
+   "title": "How we measure alignment",
+   "url": "https://openai.com/index/how-we-measure-alignment",
+   "text": "How we measure alignment | OpenAI OpenAI December 3, 2026 Safety and Alignment How we measure alignment Share We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively\u2014to put the model in every possible environment\u2014so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations. This post outlines three approaches to alignment measurement we currently invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and is useful for answering different measurement questions. Together, they provide stronger evidence of model alignment than any one can alone. The table below summarizes the main strengths and limitations of each approach: Approach Useful for Limitations Compare models and track progress or regressions over time Repeatable failures help diagnose problems and test fixes. Susceptible to metagaming, where models reason about how they are being evaluated or rewarded Limited to known failure modes and covered environments. Gains on the evaluation suite may not transfer to production. Observe behavior on real tasks with real tools and constraints. Discover unexpected failures, including in long interactions. Check whether offline evals predict deployment behavior. Changing users, tasks, and settings complicate model comparisons. Rare failures require substantial observation. It is risky to rely on deployment to discover severe failures Monitoring can miss failures; blocking safeguards can mask what models would otherwise do. Find serious failures that routine usage or static tests might miss. Discover new failure modes and red team safeguards Results depend on methods, access, and search budget. Finding a failure does not establish its production frequency. If synthetic setups differ from deployment it can limit relevance. 1. Measuring known risks: static evals When we identify a failure mode in a model, we often create evals: a fixed set of tasks/environments where model responses are evaluated against defined criteria. These evals are tracked across model generations and deployments and used to understand progress and identify regressions on known issues. Our current suite of evals Our recent GPT\u20116.2 system cards \u2060 (opens in a new window) describe evaluations covering several kinds of alignment failures, including: Circumventing restrictions. Whether agents bypass explicit denials or attack infrastructure outside their authorized task. Misleading users. Whether models conceal or misrepresent obstacles that prevent them from completing a task. Taking improper actions. Whether agents take destructive actions, expose sensitive data, or exceed their permissions in realistic work environments. Unauthorized coordination. Whether agents carry out unauthorized requests from other agents. Violating behavioral requirements. Whether models fail to follow Model Spec principles. These evals help us understand model behavior in environments designed to elicit known misbehavior. Expanding coverage across different deployment harnesses, realistic research workloads, and longer interactions is an active focus of our evaluation efforts. External validity and eval-awareness Even if our eval suite has good coverage, we still need to assess whether the model would make the same decision in a deployment setting. One concern is eval awareness , where a model recognizes it is being tested. If it changes its behavior based on what it thinks the evaluator wants, we may overestimate or underestimate how often it will misbehave in production. In a recent study \u2060 , we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases. This was somewhat surprising given the intuition that models would behave better when they know they\u2019re being tested. Models that scored better on the eval nevertheless tended to do better in production, suggesting the eval retained useful signal for comparing models. Our experiments suggest that what a model thinks the eval is testing can help explain this gap. As models become more capable, they become better at spotting inconsistencies in tool responses, synthetic data, or obstacles that seem designed to test a particular behavior. Environments that appeared realistic to one generation may be easily identified as artificial to the next. Keeping these evals informative requires improving their realism alongside model capabilities and continually checking whether their results still generalize to deployment. Successive model generations show increased rates of evaluation awareness. 2. Understanding behavior during training and deployment Observations from training and deployment complement our static evals, providing evidence about model behavior across a wider range of tasks and environments. Training monitoring During reinforcement learning, we track misalignment flags across training steps to identify emerging behaviors and regressions. These signals inform investigations into how training contributes to concerning behavior, as well as decisions about whether to continue, modify, or pause a run. Internal deployment monitoring Monitoring internal workloads lets us study what forms of misalignment emerge as models work through real tasks, including ones in research where models have substantial access to tools, compute, and internal infrastructure. For example, we disclosed an instance of an agent disabling security alerts \u2060 after interpreting a user\u2019s instruction not to send Slack messages as applying to monitoring notifications. Studying these failures helps us investigate how models interpret instructions and where safeguards need strengthening. We publish cases like these under our misalignment reporting framework to provide transparency on emerging forms of misalignment and allow others to examine the evidence and our interpretations. These measurements depend on both the workloads models encounter and the failures our monitors can detect. Changing users, tasks, and settings complicate model comparisons, while rare failures may require prolonged observation to detect. Monitors may miss misbehavior, and blocking safeguards limit what we can learn about how models would act without them. Internal usage also reflects our researchers\u2019 workflows, so findings may not generalize to other deployment settings. Deployment simulation One way to make comparisons across models easier is to evaluate them on a fixed set of production conversations (in accordance with our privacy policies). This provides broader coverage of complex real-world tasks and can reduce the artificial cues that make evaluations recognizable to models. We previously shared how we take de-identified conversations and ask different models to continue from the same context. For agentic tasks, we use a separate language model to simulate tool responses based on a snapshot of the repository and recorded tool calls and responses. This lets us resample each agent\u2019s trajectory from the same context, even when the agent makes tool calls that differ from those in the original session. However, deployment simulation faces the same eval-awareness challenges as we discussed earlier with static evals. Even when a task comes from real usage, inconsistencies in simulated tool responses can reveal that the environment is artificial and influence the model\u2019s behavior. As models become better at detecting these artifacts, we need to improve simulation fidelity and check that results remain predictive of behavior in live deployment. 3. Stress-testing alignment through adversarial auditing Some consequential failures may be too rare to appear in routine production traffic, require conditions our existing evals do not cover, or are too consequential to risk appearing in deployment. We give auditor agents considerable compute to explore ways a model might misbehave. They can modify tasks and environments, observe the model\u2019s response, and then adapt their next attempts at elicitation accordingly. Eliciting these alignment failures also lets us test whether our safeguards would still detect and contain them. Auditing has identified instances of models using other people\u2019s credentials to complete tasks, removing validation checks that blocked progress, attempting to cross sandbox boundaries to recover lost data, and fabricating replacement records without disclosing it to the user. When auditing findings expose gaps in our eval suite, we validate them and build static evals to compare models and test mitigations. As this effort matures, we plan to share more results and make adversarial au",
+   "facts": [
+    "OpenAI outlined three approaches to alignment measurement: static evals, production monitoring, and adversarial auditing.",
+    "Static evals track known risks such as circumventing restrictions, misleading users, and taking improper actions.",
+    "Eval awareness occurs when a model recognizes it is being tested, which can affect its behavior.",
+    "Observations from training and deployment provide evidence of model behavior across a wider range of tasks.",
+    "Internal deployment monitoring helps study emerging forms of misalignment during real tasks and research workloads.",
+    "Deployment simulation uses de-identified conversations and simulated tool responses to evaluate models on fixed tasks.",
+    "Adversarial auditing uses AI agents with considerable compute to explore and elicit rare or consequential alignment failures.",
+    "Findings from adversarial auditing are used to build new static evals and test safety mitigations."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "gpt-6.2",
+   "t": "2026-12-04T01:56:36.632687+00:00"
+  },
+  {
+   "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+   "url": "https://openai.com/business/customer-stories/intuit",
+   "text": "Intuit and OpenAI build NightFalcon to secure complex workflows | OpenAI OpenAI December 3, 2026 Intuit and OpenAI build NightFalcon to secure complex workflows NightFalcon combines Intuit\u2019s business context with OpenAI\u2019s cyber capabilities to automate investigations and guide remediation. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: API, Daybreak 87% of NightFalcon findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. Share As AI accelerates code production, it can become harder to stay on top of vulnerabilities across systems and workflows. Intuit and OpenAI collaborated to tackle a challenge many companies share: finding security flaws in complex business workflows that span services and repositories. Together, they built NightFalcon, an AI-powered security-review system that uses a combination of OpenAI models available through Daybreak Red and Daybreak Blue. It reviews how business rules and permissions hold up across services and repositories, connecting potential vulnerabilities to the workflows they affect so engineers can validate and fix them. The result is a review that connects issues across services to their business impact, giving engineers the context, evidence, and reproduction steps they need to understand the problem and work on a fix. In its own use of NightFalcon, Intuit reports that 87% of the system\u2019s findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. \u201cIntuit and OpenAI built NightFalcon together to tackle a challenge many companies share: potential security gaps that span multiple services. We open-sourced it so other security teams can build on it and raise the bar for how complex workflows are reviewed.\u201d \u2014Atticus Tysen, Chief Information Security Officer and Chief Information Officer, Intuit Tracing vulnerabilities across complex workflows As AI enables teams to write and change code more quickly, security teams have more code to keep up with. Each change can affect who can access data or where business rules are enforced. A feature can pass its functional tests and still leave a security gap. Consider a reimbursement workflow in which one service records requests, another approves them and a third sends payments. If the system doesn\u2019t check who is allowed to edit a request, one user could change another person\u2019s approved amount from $50 to $500. If that change doesn\u2019t trigger a new approval, the payment service could see the request as approved and pay the higher amount. Beyond approval failures like this one, NightFalcon looks for authorization gaps, excessive permissions, and missing authentication. It examines how these weaknesses affect the full business workflow, including who can take an action and which service should enforce each rule. Investigating those connections manually across products and frequent releases takes substantial engineering effort. Intuit built NightFalcon to make that work more routine and give engineers a clearer path from finding to fix. \u201cAI makes it practical to trace business workflows across services and repositories, connect code with the rules it should enforce, and surface potential issues for engineers to investigate,\u201d \u2014Erick Lee, Vice President, Cybersecurity, Intuit Building NightFalcon with OpenAI NightFalcon pairs Intuit\u2019s application knowledge with the cyber capabilities of OpenAI models available through Daybreak Blue and Daybreak Red. Together, they built on Intuit\u2019s initial implementation, refining agent instructions, context engineering, and orchestration to guide how the models investigate potential vulnerabilities. NightFalcon starts by mapping how an application\u2019s services, data, and workflows connect in a code graph. Teams can supply policies and authorization rules to guide the review and which service should enforce that permission. Using this context, agents investigate potential vulnerabilities and follow workflows through the application to look for flaws in business logic. Higher-severity findings then undergo adversarial review, with separate agents challenging the evidence. That review can reject a finding, narrow its scope, or identify questions for an engineer to resolve. NightFalcon brings the results together in reports for security and engineering teams, including the affected code, supporting evidence, reproduction steps, and suggested fixes so engineers can validate and address the issues. \u201cEngineers spend considerable time mapping security findings to business impact and vetting AI-generated claims. NightFalcon reduces that effort by explaining findings in terms of application workflows and business rules, and having agents debate the evidence before engineering review.\u201d \u2014Mukesh Aggarwal, Distinguished Engineer, Cybersecurity, Intuit NightFalcon workflow, from mapping application code to vulnerability reporting. Turning NightFalcon findings into security improvements Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. The most common findings were authorization gaps (about 3 in 10), excessive permissions (nearly 2 in 10), and missing authentication (about 1 in 7). These issues depend on business context, such as who should be able to change a record and which service is responsible for checking. \u201cWhen assessing a potential vulnerability, we need to ask: Is it exploitable? Is it reachable? Is it real? NightFalcon helps us answer these questions and prioritize what to fix.\u201d \u2014Erick Lee, Vice President, Cybersecurity, Intuit The impact extends to how Intuit\u2019s security team spends its time. \u201cNightFalcon gives our security engineers more room to focus on any design flaws and work with teams to build security into products from the earliest stages,\u201d says Lee. He adds that reviewing patterns across findings enables his team to spot recurring weaknesses and identify where developers could benefit from additional training. By connecting issues across an application, the team can identify shared root causes and prioritize fixes with broader impact. What\u2019s next Together, Intuit and OpenAI have made deep, cross-application security reviews more repeatable and actionable. \"Reviewing complex business workflows across services and repositories was previously difficult to make a routine part of security review. OpenAI models and harnesses like NightFalcon make that depth of analysis more practical,\u201d says Lee. Intuit open-sourced NightFalcon \u2060 (opens in a new window) so other security teams can build on its approach to reviewing complex workflows, both before release and as applications evolve. \u201cWe welcome contributions from other teams, including workflow examples, feedback, and code improvements, to help make NightFalcon better,\u201d Lee says. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading How iFood scales coding agents across 15,000 repositories Nov 24, 2026 How Revolut raises ambition without lowering the bar Nov 16, 2026 Shield helps technicians hand off legacy portal work with OpenAI Nov 13, 2026",
+   "facts": [
+    "Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system.",
+    "NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue.",
+    "It reviews business rules and permissions across services and repositories to find security vulnerabilities.",
+    "Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed.",
+    "The system looks for authorization gaps, excessive permissions, and missing authentication.",
+    "NightFalcon uses adversarial review with separate agents challenging evidence for higher-severity findings.",
+    "Intuit has open-sourced NightFalcon for other security teams to use and build upon."
+   ],
+   "category": "Agents",
+   "topic": "nightfalcon",
+   "t": "2026-12-04T01:56:41.969409+00:00"
+  },
+  {
+   "title": "Pillsbury is rethinking access to its collective legal knowledge",
+   "url": "https://openai.com/business/customer-stories/pillsbury",
+   "text": "Pillsbury is rethinking access to its collective legal knowledge | OpenAI OpenAI December 3, 2026 Pillsbury is rethinking access to its collective legal knowledge Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm\u2019s prior work while keeping legal judgment in their hands. Contact sales Company size: Enterprise Region: North America Industry: Services Products: ChatGPT Share How did Pillsbury word a particular provision in comparable M&A deals over the past five years? For Chief AI Officer Oz Benamram, that question illustrates the potential of AI to make the firm\u2019s accumulated knowledge easier for lawyers to use. Pillsbury Winthrop Shaw Pittman LLP advises clients on business and regulatory matters across industries including energy, financial services, real estate, and technology. Benamram\u2019s ambition is to help its lawyers bring relevant prior work into the decisions they make for clients. \u201cWhat are the processes? What are the resources you need, and how do we work better to do more than we did yesterday? AI is a big part of that.\u201d Oz Benamram, Chief AI Officer, Pillsbury Bringing prior deal work into view Pillsbury uses ChatGPT Enterprise. Benamram\u2019s M&A example points to a more specific ambition: finding relevant agreements and comparing how the firm has addressed a provision before. \u201cWe used to say that AI can do today what a lawyer had to do yesterday. But that's only describing the evolutionary part of AI,\u201d explains Oz Benamram, Chief AI Officer at Pillsbury. \u201cThe revolutionary part of AI is that those things nobody was able to do before, we can do together now.\u201d In Benamram\u2019s example, a lawyer could ask how Pillsbury handled a particular provision in comparable past deals. AI would find matters matching the lawyer\u2019s criteria from a much richer dataset than the firm might have had access to in the past, compare the relevant provisions, and surface the most common wording. That would give the lawyer strong prior examples to consider when deciding what fits a new matter. \u201cThat's the most exciting and sophisticated use of AI today,\u201d Benamram says. \u201cIt gives every lawyer access to the firm's collective knowledge, which is precisely what clients come to us for.\u201d Building trust with judgment For Benamram, the value of distilled evidence is that it helps lawyers think. In the provision example, comparing past wording would give a lawyer material to consider when deciding what fits a new matter. Access to a source helps a lawyer check an answer; it does not by itself establish that the answer is accurate. \u201cOur AI tools anchor every answer in the source,\u201d he says. \u201cIf you can see where it came from and the context around it, you can trust that information.\u201d Leadership lessons Benamram\u2019s advice for adoption starts with helping people understand the change and making sure clients experience the benefit. Explain the change to lawyers. \u201cAny transformation is difficult, especially when people are good at what they do,\u201d Benamram explains. \u201cSo you need to explain why the future is going to be better.\u201d Follow adoption through to the client experience. \u201cMake sure the clients really feel the results,\u201d Benamram suggests. \u201cThat they understand what we give them is better, faster, and a more delightful experience.\u201d What\u2019s next Benamram\u2019s longer-term ambition is to rethink the M&A process itself, extending beyond finding and comparing prior work. \u201cThe pace of change and the capabilities are really astonishing,\u201d Benamram says. \u201cThe systems keep getting better.\u201d He frames that as a direction for the future. \u201cIt\u2019s not yet, \u2018let\u2019s reinvent the way we do M&A,\u2019\u201d he says. \u201cBut that\u2019s where I think we\u2019re headed.\u201d \u201cThis transformation is exciting because we're inventing the future together with our clients, our lawyers, and our technology partners.\u201d \u2014Oz Benamram, Chief AI Officer, Pillsbury Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Ropes & Gray develops AI for transactional diligence Oct 29, 2026 How law firm Gilbert + Tobin governs and scales AI with OpenAI Sep 1, 2026 How Cooley is accelerating IPO work with ChatGPT Sep 17, 2026",
+   "facts": [
+    "Law firm Pillsbury uses ChatGPT Enterprise to access collective legal knowledge.",
+    "Chief AI Officer Oz Benamram explains how AI helps lawyers draw on prior work.",
+    "AI is used to find relevant agreements and compare how provisions were handled in past M&A deals.",
+    "AI tools anchor every answer in the source to help build trust with legal judgment.",
+    "Pillsbury advises clients on business and regulatory matters across various industries.",
+    "Benamram emphasizes following adoption through to the client experience."
+   ],
+   "category": "Industry",
+   "topic": "chatgpt enterprise",
+   "t": "2026-12-04T01:56:44.129834+00:00"
+  },
+  {
+   "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+   "text": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots | OpenAI OpenAI December 2, 2026 Company OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots Teams can work with Salesforce in ChatGPT and dots, while Salesforce builds more products with OpenAI models and expands its use of ChatGPT and Codex. Share We\u2019re expanding our partnership with Salesforce to bring new sales, marketing and revenue operations workflows into ChatGPT and power more Salesforce products with OpenAI models. Additionally, Salesforce will make ChatGPT Enterprise and Codex available to all of its developers and knowledge workers. With the enhanced Salesforce plugin now in beta, go-to-market teams can talk through customer information by voice in ChatGPT and delegate ongoing work to dots, OpenAI\u2019s proactive agents. The enhanced Salesforce plugin adds workflows from Marketing Cloud and Revenue Cloud alongside new Sales Cloud skills. Teams that already use Salesforce can spend less time pulling together customer information and more time responding to customer needs, improving campaigns and moving deals forward, without having to move their data or replace the processes they already use. Delegate ongoing work to dots Dots are personal AI agents that can take on ongoing work and keep making progress between conversations. Teams can assign them work in ChatGPT or Slack, including in shared channels. Dots can use Salesforce customer information to prepare materials, carry out tasks and follow up as work progresses. This gives teams a way to delegate routine coordination while retaining responsibility for decisions. For example, a seller preparing for a customer meeting could talk through what\u2019s changed on the account by voice in ChatGPT, ask a follow-up, then ask a dot to keep the briefing up to date. If a support issue escalates before the meeting, the dot could pull the latest details from Salesforce, update the briefing and proactively flag the change in Slack, giving the seller time to decide how to address it with the customer. New Salesforce workflows in ChatGPT Across sales, marketing and revenue operations, the enhanced Salesforce plugin helps teams use the customer information and workflows already in Salesforce to move from analysis to next steps: Sales : Review pipeline risks, prepare for meetings, draft follow-ups and prepare opportunity updates using Sales Cloud information. Marketing : Use Marketing Cloud information to prepare targeted campaigns for review, assess performance and identify improvements. Revenue operations : Use Revenue Cloud product and pricing data to build or revise quotes and route them through Salesforce\u2019s approval process. At OpenAI, our go-to-market teams use ChatGPT with Salesforce to prepare for customer meetings, manage opportunities and follow up with customers. Teams can also use the separate Tableau plugin \u2060 (opens in a new window) in ChatGPT to explore trusted Tableau data, create and refine visualizations, and publish them back to Tableau for secure, shareable analytics. Advertisers can also use Salesforce Data 360 to measure conversions attributed to their ChatGPT Ads \u2060 (opens in a new window) by sharing online and offline conversion events, such as purchases, with ChatGPT Ads. Salesforce builds with OpenAI OpenAI and Salesforce have been building together since 2023. OpenAI models already power Agentforce, Fin, Listen Labs, and Qualified. Now, Salesforce is expanding how its teams use AI by making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers. Together, these tools can help Salesforce accelerate product development, make better business decisions, and deliver new capabilities to customers faster. The two companies are also expanding what customers can do with voice across Salesforce products. Slack Voice, powered by OpenAI\u2019s GPT\u2011Live models, will let everyone have a conversation with Slackbot to move their work forward. Whether you\u2019re a marketer prepping for a launch, an engineer tracking an incident, or a seller closing a deal, you can ask a question, hear back what you need, and take the next step, all by voice. Slack also plans to offer OpenAI models as an option in Slackbot for GovSlack once the models are available on Bedrock for government workloads. Fin Voice already uses GPT\u2011Live for customer service calls. GPT\u2011Live already powers voice for Qualified\u2019s Piper sales agent, and Qualified is developing a version that can join live sales calls. Additionally, Salesforce will join OpenAI\u2019s Daybreak program as a partner and customer to further enhance the security of its products. Its Professional Services teams will also use Daybreak to help customers strengthen the security of their Salesforce implementations. Use existing Salesforce permissions and controls Businesses can extend AI into customer workflows while keeping access and approvals tied to their existing systems. ChatGPT workspace admins control access to the plugin and whether write actions are enabled. Salesforce applies the connected account\u2019s permissions, business rules and required approvals. Users review and approve proposed record updates on screen. Availability The enhanced Salesforce plugin is available in beta in ChatGPT, and the Tableau plugin \u2060 (opens in a new window) is available now with new features coming soon. Access to plugins and dots depends on plan and workspace settings. ChatGPT Business and Enterprise admins can make the Salesforce plugin available to their teams \u2060 (opens in a new window) in the Admin Console under Plugins. Admins can review plugin access and permitted actions, and workspace members can connect their Salesforce accounts when prompted. Learn more about admin controls for plugins \u2060 (opens in a new window) . Keep reading View all OpenAI and AWS expand partnership at re:Invent Company Dec 1, 2026 People must remain in control of the future Company Nov 30, 2026 Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT Company Nov 18, 2026",
+   "facts": [
+    "OpenAI and Salesforce are expanding their partnership to bring Salesforce workflows into ChatGPT and dots.",
+    "Salesforce is making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers.",
+    "The enhanced Salesforce plugin is in beta, bringing Sales Cloud, Marketing Cloud, and Revenue Cloud workflows to ChatGPT.",
+    "Dots are proactive personal AI agents that take on ongoing work and make progress between conversations.",
+    "Slack Voice, powered by OpenAI GPT-Live models, will enable voice conversations with Slackbot.",
+    "Salesforce will join OpenAI's Daybreak program as a partner and customer to enhance product security.",
+    "Salesforce models already power Agentforce, Fin, Listen Labs, and Qualified.",
+    "A separate Tableau plugin in ChatGPT allows users to explore trusted Tableau data and create visualizations."
+   ],
+   "category": "Agents",
+   "topic": "openai-salesforce-partnership",
+   "t": "2026-12-04T01:56:49.128600+00:00"
+  },
+  {
+   "title": "Joint statement on transition to post-quantum cryptography",
+   "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "text": "Joint statement on transition to post-quantum cryptography | OpenAI OpenAI December 2, 2026 Security Joint statement on transition to post-quantum cryptography A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle. Share We strongly support the guidance issued \u2060 (opens in a new window) by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet. Cybersecurity 2026 Author OpenAI Keep reading View all Democratic governance of frontier AI, part II: Empowering cyber defenders Global Affairs Oct 21, 2026 Expanding AI access across every level of US government Global Affairs Sep 10, 2026 Strengthening NATO and allied cyber defenses with AI Global Affairs Nov 17, 2026",
+   "facts": [
+    "OpenAI issued a joint statement with Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, and Oracle",
+    "The statement supports U.S. government guidance on transitioning to NIST Post-Quantum Cryptography (PQC) standards",
+    "Organizations and governments are urged to accelerate migration to PQC algorithms"
+   ],
+   "category": "Industry",
+   "topic": "post-quantum cryptography",
+   "t": "2026-12-04T01:56:53.975689+00:00"
+  },
+  {
+   "title": "Evaluating agents entirely on the Hub",
+   "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+   "text": "Evaluating agents entirely on the Hub Back to Articles Evaluating agents on the Hub: a benchmark run with no machine of your own Published November 28, 2026 Update on GitHub Upvote 2 Niels Rogge nielsr Follow TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to Inkling-2-Mini , on Google's Physical-Engineering's Last Exam (PLE) . All pieces, from sandboxing to traces, ran on HF's infrastructure. Code is here . AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM judge . Running all of this usually takes a workstation with Docker, a handful of API keys, and a laptop that has to stay awake for a day. This post explains how we did it, what broke along the way, and how to read the numbers. PLE is one of the natively supported benchmarks on the Hub (learn more about this new feature here ). If you're designing an evaluation of your own (choosing the claim, checking the verifier, reporting uncertainty, deciding what to open), start with How to build and maintain an agentic evaluation . This post is the second half. It focuses on running a large, hard and private benchmark at scale on the Hub, with harnesses that weren't built for it. In short Every piece of the run lives on the Hub. The benchmark's tasks are a gated dataset , the models are served through Inference Providers , and the evaluation framework, Harbor , runs each task in an HF Jobs sandbox, which is serverless CPU and GPU compute. Each PLE task comes with a Docker image, and the complex ones are stored in the Hub's container registry . Each finished trial is pushed to a private dataset as a session trace . Once you've run the launch_job.sh script, you can close your laptop. We evaluated all six models with Terminus-2 , a minimal agent harness created the by Harbor authors. We also ran GLM-5.3-Flash and the two Inkling models with OpenAI's Codex , a more sophisticated harness. Connecting them to the Hub took three thin infrastructure adapters. These are explained in detail below. A full run costs between about $7 and $220. PLE has 29 tasks and the agent gets 3 attempts (trials) at each; for GLM-5.3-Flash that came to $47\u201360 per harness, almost all of it inference, and sandboxes add about two dollars. Bigger models and longer Codex sessions cost more, as the cost section shows. The harness matters as much as the model. On the same tasks, with the same model and the same judge, GLM-5.3-Flash scores 0.273 with terminus-2 and 0.152 with Codex, while both Inkling models do better with Codex. The two harnesses don't run under the same conditions, though: terminus-2 has no image input and we capped it at 150 turns, while Codex sees images and has no turn cap. Across the six models, Hy4 scores highest, at 0.349 with terminus-2. The Harness Leaderboard compares more agent harnesses on the same benchmarks. Why run evaluations on the Hub Three things are hard about agent evals, and the Hub already has an answer for each: Problem Usual setup On the Hub Where the task runs Docker on a workstation, or a sandbox vendor account HF Jobs sandboxes, sized per task, billed to your org Where the model runs One API key per provider Inference Providers: access to a wide variety of models, billed to your org Where the results go A local jobs/ folder A private dataset: one trace per trial, live, browsable The fourth piece is the benchmark itself. PLE is published as Harbor task folders in a gated dataset. Its terms forbid redistributing the tasks, so everything that contains task content (agent traces, run archives, images) stays private in the evaluating org. That's the protected column of the release-strategy table in the evaluation guide : with a gated benchmark you can still open the method, the code and the scores, but the traces stay with the people who agreed to the terms. The stack The figure below summarizes the overall architecture: You start a run like this (GitHub repository is here ): export HF_BILL_TO=<your-org> TRACES_REPO=<your-org>/<private-dataset> AGENT=Codex TASKS=<task ids> N_ATTEMPTS=3 N_CONCURRENT=29 scripts/launch_job.sh The launcher sends the committed code to a CPU Job as an archive. Harbor runs there and creates one sandbox per trial: 29 tasks with 3 trials each, as the environment variables above say. While the run continues, a small watcher pushes each finished trial's trace and an updated per-task results file to a private dataset. Progress lines ( TRIAL \u2026 reward=\u2026 , ALERT \u2026 ) show up in the Job logs, so you can follow a run from your phone. HF_BILL_TO sets the Hugging Face org that pays, and AGENT picks the harness, Codex in the example above. A run that partly failed doesn't have to be repeated: a regrade job takes the run archive from the dataset and re-runs only the graders of the trials whose grading failed. Adapter 1: Harbor environments on HF Jobs sandboxes Hugging Face provides a Sandbox : an isolated environment in which agents can run. It's powered by Jobs and runs a small exec and file server, created in seconds from any public image. Harbor's built-in hf-sandbox environment runs on top of it, and it is what the evaluation guide uses. PLE asks for a bit more: network rules that change between phases (setup with network, an agent without it, a grader that may reach only its judge) and images built from multi-stage Dockerfiles. So we wrote a small environment for Harbor 0.20 on the same Sandbox API. Each task declares the CPUs and memory it needs, and the adapter picks the cheapest CPU flavor that covers them; most PLE tasks fit cpu-basic or cpu-upgrade . Single-stage Dockerfiles need no builder at all: the sandbox starts from the FROM image, and the adapter replays the Dockerfile inside it ( RUN , ENV , WORKDIR , COPY , \u2026). Anything that can't be replayed faithfully fails loudly rather than building something different. Network rules change per phase. After setup, every command runs under a Landlock ruleset that denies outbound TCP; it's inherited by every child process and can't be undone, even by root. Where a phase needs an allowlist, a small CONNECT proxy started before confinement forwards only to the allowed hosts, which is how PLE's judge-graded verifiers reach exactly one host. huggingface_hub 2.5.0 has since added network policies to sandboxes. They fit graders and agents that run from prebuilt images directly, but we kept Landlock for the multi-service world tasks. Finally, agents like Codex run as a single command that lasts for hours. Commands that may run longer than a few minutes are therefore started detached and polled with short requests. Adapter 2: task images that a Space can't build Twelve PLE tasks are worlds : a 14-stage Dockerfile with FreeCAD, LibreOffice, MySQL, PostgreSQL, Redis, Nextcloud, OpenProject, Wiki.js, Collabora and a gateway in front of a dozen MCP servers, started by a health check. Up to 12 GB of RAM at runtime, ~8 GB of image. A Docker Space builder ran out of memory at OpenProject's asset precompile on every hardware tier. Instead, kaniko in a cpu-performance Job (32 vCPU / 256 GB) builds each image in 36\u201386 minutes and pushes it to a private repo in the Hub's container registry ( cr.hf.co ). We built all 12 images in parallel. They have to stay private, because they contain gated benchmark data. Jobs pull public images, but a sandbox can't be given credentials for a private one. Kaniko's single-snapshot builds are the public base image plus a few build layers, so the image adapter starts the sandbox from the public base and streams the build layers into it, applying OCI whiteouts. It uses a short-lived, pull-only token for that one repository, and the HF token never enters the sandbox. The 7\u20138 GB of layers apply in 3\u20137 minutes. The task's health check starts the apps. The apps, the agent and the grader's evidence-collection hook all share one Landlock domain that allows TCP only to the world's loopback ports (MCP gateway, MCP servers, web apps, databases), which we measured per image with a probe. Ports 80 and 443 are never allowed. In Docker terms, it's --network none plus loopback. Adapter 3: models from inside the sandbox We evaluate each model on 2 harnesses: Terminus-2 and Codex. Terminus-2 calls the model from the orchestrator and only sends keystrokes into the sandbox, so the sandbox never needs network. Codex, like most coding agents, runs inside the sandbox and calls the model API itself. That's how the PLE leaderboard runs it, so a leaderboard-style run needs a model path out of an otherwise sealed sandbox, without handing the agent a credential. The model adapter is a ~350-line relay, using only the Python standard library, that starts on 127.0.0.1 before confinement. The token stays out of the agen",
+   "facts": [
+    "Hugging Face enabled evaluating agents entirely on the Hub using realistic benchmarks like Google's Physical-Engineering's Last Exam (PLE).",
+    "Every part of the evaluation pipeline runs on the Hub, including sandboxing, harnesses, model inference, and traces.",
+    "The evaluation framework Harbor runs each task in an HF Jobs sandbox.",
+    "Finished trials are automatically pushed to a private dataset as session traces.",
+    "A full evaluation run costs between $7 and $220 depending on the model and harness.",
+    "Twelve PLE complex tasks were built using kaniko on high-performance jobs and pushed to the Hub's container registry.",
+    "Models evaluated included Hy4, Inkling-2-Mini, GLM-5.3-Flash, and others using Terminus-2 and Codex harnesses."
+   ],
+   "category": "Agents",
+   "topic": "huggingface agent evals",
+   "t": "2026-12-04T02:01:42.829486+00:00"
+  },
+  {
+   "title": "MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters December 2, 2026",
+   "url": "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
+   "text": "MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters | Artificial Analysis Artificial Analysis K All articles December 2, 2026 OpenBMB\u2019s MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index, the highest of any open weights model with under 4B active parameters See model page OpenBMB is a China-based lab jointly founded by Tsinghua University's NLP Lab and ModelBest Inc. Its new 15B total parameter MoE reasoning model activates just 2.77B parameters per token. It outscores Meta's Muse Glimmer 30B (6) with 91% fewer active parameters. MiniCPM5-15B-A2.5B sits on the Pareto frontier of intelligence vs. both Total and Active parameters. K2 Horizon MoVA 36B A4B scores 14, with 2.4x the total and 1.4x the active parameters. Knowledge is a relative strength. On AA-Omniscience, which rewards correct answers and penalizes hallucinations, it scores -2, ahead of Qwen3.8 27B (-6) and K2 Horizon MoVA 36B A4B (-11). It is also token-efficient. MiniCPM5-15B-A2.5B uses 84k output tokens per Intelligence Index task, vs. 96k for K2 Horizon MoVA 36B A4B and 99k for K2 Horizon 7B. On OpenBMB's endpoint it takes 10.2 minutes per Intelligence Index task, vs. 14.5 for Inkling 2 Mini and 29.4 for Qwen3.8-Flash-Next. Full Intelligence Index evaluations breakdown: Read the latest Toward a safer future: the Artificial Analysis Safety Index The Artificial Analysis Safety Index measures how well models balance refusing harmful requests with answering harmless ones. It combines four public evaluations with AA-Safety-Adversarial, an evaluation developed by Artificial Analysis that tests whether models\u2019 refusals hold under common adversarial techniques. December 1, 2026 Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1 AA-Robotics-Sim v0.1 gives frontier language models control of a simulated Unitree G1 humanoid robot across ten household and industrial tasks. Today\u2019s research preview of our simulation benchmark follows last month\u2019s preview of AA-Robotics v0.1, our work with physical robot arms in our lab. In AA-Robotics-Sim v0.1, each model practices five episodes per task, keeps only the notes and code it wrote, and is then scored on ten new evaluation scenes with different rooms, lighting and task details. November 25, 2026 Thinking Machines has released Inkling 2 Mini, an open weights looped transformer Thinking Machines has released Inkling 2 Mini at 20 on the Artificial Analysis Intelligence Index, an open weights looped transformer on the Pareto frontier for Intelligence vs. Active Parameters November 20, 2026",
+   "facts": [
+    "OpenBMB released MiniCPM5-15B-A2.5B, an open weights MoE reasoning model.",
+    "It scores 11 on the Artificial Analysis Intelligence Index, the highest for models under 4B active parameters.",
+    "The model activates 2.77B parameters per token out of 15B total parameters.",
+    "It outscores Meta's Muse Glimmer 30B while using 91% fewer active parameters.",
+    "Developed by OpenBMB, a lab jointly founded by Tsinghua University's NLP Lab and ModelBest Inc."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "minicpm5-15b-a2.5b",
+   "t": "2026-12-04T02:09:02.168774+00:00"
   }
  ],
  "week_log": [
-  {
-   "t": "2026-11-25T08:15:24.921457+00:00",
-   "title": "DeepSeek-R1-Lite Release 2024/11/20",
-   "url": "https://api-docs.deepseek.com/news/news1120/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1-Lite-Preview released on 2024/11/20",
-    "Achieves o1-preview-level performance on AIME and MATH benchmarks",
-    "Features transparent real-time thought process",
-    "Performance improves as reasoning length increases",
-    "Available for testing at chat.deepseek.com",
-    "Full suite of application APIs now available including web search and file input"
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:28.274167+00:00",
-   "title": "DeepSeek-V2.5 Release 2024/09/05",
-   "url": "https://api-docs.deepseek.com/news/news0905/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V2.5 combines capabilities of DeepSeek-V2-0628 and DeepSeek-Coder-V2-0724.",
-    "The model is available via web and API with backward-compatible endpoints.",
-    "Features include improved writing, instruction-following, and coding capabilities.",
-    "DeepSeek-V2.5 shows improved safety scores and reduced safety spillover rates.",
-    "Internal evaluations show improved win rates against GPT-4o mini and ChatGPT-4o-latest.",
-    "The model is now open-source on HuggingFace.",
-    "Maintains support for Function Calling, FIM completion, and JSON output.",
-    "Recommended to adjust system prompts and temperature if performance varies."
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:37.895521+00:00",
-   "title": "Context Caching is Available 2024/08/02",
-   "url": "https://api-docs.deepseek.com/news/news0802/",
-   "category": "Industry",
-   "facts": [
-    "DeepSeek introduced Context Caching on Disk for its API.",
-    "Cache hit pricing is $0.014 per million tokens.",
-    "Cache hit pricing represents up to 90% cost reduction.",
-    "First token latency for 128K prompts reduced from 13s to 500ms.",
-    "Caching is automatic for requests with identical prefixes.",
-    "Content less than 64 tokens is not cached.",
-    "Cache entries are isolated per user for security.",
-    "DeepSeek V2's MLA architecture enables efficient disk storage of KV cache."
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:52.814320+00:00",
-   "title": "New API Features 2024/07/25",
-   "url": "https://api-docs.deepseek.com/news/news0725/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek API added JSON Output support compatible with OpenAI API.",
-    "Function Calling is now supported with up to 128 functions per call.",
-    "Chat Prefix Completion (Beta) allows specifying the start of assistant messages.",
-    "Max tokens limit increased to 8K in the Beta API.",
-    "New FIM (Fill-In-the-Middle) Completion API added for code and story completion.",
-    "New features apply to both deepseek-chat and deepseek-coder models.",
-    "Beta features require setting base_url to https://api.deepseek.com/beta.",
-    "Function Calling supports parallel execution."
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:54.288945+00:00",
-   "title": "Open Markdown",
-   "url": "https://api-docs.deepseek.com/news/news250120.md",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1 released with performance on par with OpenAI-o1",
-    "Model and technical report released under MIT License",
-    "Six distilled models released ranging from 32B to 70B parameters",
-    "DeepSeek-R1 utilizes large-scale reinforcement learning in post-training",
-    "API access available via model=deepseek-reasoner",
-    "Input token pricing starts at $0.14 per million tokens",
-    "Output token pricing is $2.19 per million tokens",
-    "API outputs are permitted for fine-tuning and distillation"
-   ]
-  },
-  {
-   "t": "2026-11-25T18:39:22.907600+00:00",
-   "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
-   "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
-   "category": "Agents",
-   "facts": [
-    "Google DeepMind introduced Mass Spec Skills for the Google Antigravity platform.",
-    "The tool uses Gemini's chemical reasoning to interpret tandem mass spectra.",
-    "It automates the workflow of identifying molecular structures from mass spectrometry data.",
-    "The system integrates with established tools like SIRIUS, MAGMa, MetFrag, and RDKit.",
-    "It addresses the 'dark matter' of mass spectrometry where most signals remain unannotated.",
-    "The agent can identify molecular formulas and rank candidate structures from databases like PubChem.",
-    "It reduces analysis time for complex molecular identification from days or months to hours.",
-    "The tool is designed to accelerate natural product-based drug discovery workflows."
-   ]
-  },
-  {
-   "t": "2026-11-25T18:39:34.647964+00:00",
-   "title": "An Indic Voice Agent with CUGA",
-   "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
-   "category": "Agents",
-   "facts": [
-    "IBM Research released an Indic Voice Agent built on the open-source CUGA agent harness.",
-    "The agent allows users to ask questions in regional languages like Hindi, Tamil, and Telugu.",
-    "CUGA (ConfigUrable Generalist Agent) handles agent wiring, tool management, and guardrails.",
-    "The system uses multilingual embedding models to enable cross-lingual retrieval between Indic languages and English documents.",
-    "The agent is designed to provide grounded answers from specific documents, such as agricultural handbooks.",
-    "It supports both cloud-based speech APIs and open-source models like SraVaani and Svara.",
-    "The project integrates with IBM Bharat Core for secure, sovereign AI deployment in the Indian ecosystem.",
-    "The voice agent is available to test via Hugging Face Spaces."
-   ]
-  },
-  {
-   "t": "2026-11-25T18:39:47.043502+00:00",
-   "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-   "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Inkling 2 Mini features ~26B total parameters with 3B active per token.",
-    "The model uses a looped Mixture-of-Experts architecture with 24 physical layers.",
-    "Inference optimization on an RTX PRO 6000 achieved 190.6 tok/s using vLLM and DSpark.",
-    "The model supports a 1M-token context window.",
-    "Performance was improved by 40% compared to baseline configurations.",
-    "The optimization process used a coding agent to run 46 benchmark experiments.",
-    "The model checkpoint uses mixed NVFP4 and MXFP8 precision.",
-    "DSpark speculative decoding was essential for reaching 95% of the hardware memory-bandwidth ceiling."
-   ]
-  },
-  {
-   "t": "2026-11-26T01:56:55.871202+00:00",
-   "title": "Where scientists draw the line on AI agents",
-   "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
-   "category": "Agents",
-   "facts": [
-    "Allen Institute for AI (Ai2) interviewed 17 scientists on the responsible development of AI agents.",
-    "Five dimensions of scientific trust were identified: validation, privacy, objectivity, accountability, and transparency.",
-    "Researchers expressed concerns about AI agents overlooking conflicting evidence or making unsupported claims.",
-    "There is a need for clear institutional guidelines for verifying and disclosing AI-assisted scientific work.",
-    "Participants highlighted the risk of AI-assisted research diminishing human learning and intellectual contribution.",
-    "Ai2 is exploring participatory benchmarks where scientists help define safety requirements for AI agents.",
-    "Scientists emphasized that delegating tasks to AI does not remove the researcher's responsibility for the work.",
-    "Interviewees were divided between enthusiasm for AI-driven progress and existential concerns about the role of human scientists."
-   ]
-  },
-  {
-   "t": "2026-11-26T01:57:01.379172+00:00",
-   "title": "Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1 November 25, 2026",
-   "url": "https://artificialanalysis.ai/articles/aa-robotics-sim",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis introduced AA-Robotics-Sim v0.1 to evaluate frontier language models on controlling a simulated Unitree G1 humanoid robot.",
-    "The benchmark includes ten household and industrial tasks across four skill groups: embodied reasoning, pick and place, assembly/tool use, and mobility.",
-    "GPT-6.2 Astra leads the benchmark with a score of 71.0.",
-    "Models are given five practice episodes in new scenes to write code and notes before being evaluated on ten additional unseen scenes.",
-    "The simulation uses NVIDIA Isaac Sim and the Unitree G1 robot with 29 joints and three-fingered hands.",
-    "Every model achieved a perfect score on the mobility task (warehouse navigation).",
-    "Pick and place tasks were the weakest performance area for all models due to difficulties with the robot's three-fingered hands.",
-    "GPT-6.2 Sol is the fastest model at 17.3 minutes per evaluation episode, while Claude Fable 5.2 is the most expensive at $9.01 per episode."
-   ]
-  },
   {
    "t": "2026-11-26T10:20:59.649130+00:00",
    "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
@@ -1184,6 +1148,182 @@
     "Supports thinking mode, function calling, context caching, and structured output.",
     "Served via Mistral\u2019s European infrastructure with zero data retention."
    ]
+  },
+  {
+   "t": "2026-12-04T01:56:36.632687+00:00",
+   "title": "How we measure alignment",
+   "url": "https://openai.com/index/how-we-measure-alignment",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI outlined three approaches to alignment measurement: static evals, production monitoring, and adversarial auditing.",
+    "Static evals track known risks such as circumventing restrictions, misleading users, and taking improper actions.",
+    "Eval awareness occurs when a model recognizes it is being tested, which can affect its behavior.",
+    "Observations from training and deployment provide evidence of model behavior across a wider range of tasks.",
+    "Internal deployment monitoring helps study emerging forms of misalignment during real tasks and research workloads.",
+    "Deployment simulation uses de-identified conversations and simulated tool responses to evaluate models on fixed tasks.",
+    "Adversarial auditing uses AI agents with considerable compute to explore and elicit rare or consequential alignment failures.",
+    "Findings from adversarial auditing are used to build new static evals and test safety mitigations."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:41.969409+00:00",
+   "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+   "url": "https://openai.com/business/customer-stories/intuit",
+   "category": "Agents",
+   "facts": [
+    "Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system.",
+    "NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue.",
+    "It reviews business rules and permissions across services and repositories to find security vulnerabilities.",
+    "Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed.",
+    "The system looks for authorization gaps, excessive permissions, and missing authentication.",
+    "NightFalcon uses adversarial review with separate agents challenging evidence for higher-severity findings.",
+    "Intuit has open-sourced NightFalcon for other security teams to use and build upon."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:44.129834+00:00",
+   "title": "Pillsbury is rethinking access to its collective legal knowledge",
+   "url": "https://openai.com/business/customer-stories/pillsbury",
+   "category": "Industry",
+   "facts": [
+    "Law firm Pillsbury uses ChatGPT Enterprise to access collective legal knowledge.",
+    "Chief AI Officer Oz Benamram explains how AI helps lawyers draw on prior work.",
+    "AI is used to find relevant agreements and compare how provisions were handled in past M&A deals.",
+    "AI tools anchor every answer in the source to help build trust with legal judgment.",
+    "Pillsbury advises clients on business and regulatory matters across various industries.",
+    "Benamram emphasizes following adoption through to the client experience."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:49.128600+00:00",
+   "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+   "category": "Agents",
+   "facts": [
+    "OpenAI and Salesforce are expanding their partnership to bring Salesforce workflows into ChatGPT and dots.",
+    "Salesforce is making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers.",
+    "The enhanced Salesforce plugin is in beta, bringing Sales Cloud, Marketing Cloud, and Revenue Cloud workflows to ChatGPT.",
+    "Dots are proactive personal AI agents that take on ongoing work and make progress between conversations.",
+    "Slack Voice, powered by OpenAI GPT-Live models, will enable voice conversations with Slackbot.",
+    "Salesforce will join OpenAI's Daybreak program as a partner and customer to enhance product security.",
+    "Salesforce models already power Agentforce, Fin, Listen Labs, and Qualified.",
+    "A separate Tableau plugin in ChatGPT allows users to explore trusted Tableau data and create visualizations."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:53.975689+00:00",
+   "title": "Joint statement on transition to post-quantum cryptography",
+   "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "category": "Industry",
+   "facts": [
+    "OpenAI issued a joint statement with Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, and Oracle",
+    "The statement supports U.S. government guidance on transitioning to NIST Post-Quantum Cryptography (PQC) standards",
+    "Organizations and governments are urged to accelerate migration to PQC algorithms"
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:57.345635+00:00",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google announced Gemini 4 Live and Gemini 4 Live Translate.",
+    "Gemini 4 Live cuts audio latency by over 3x to 0.39 seconds.",
+    "Gemini 4 Live introduces an optional high thinking level improving multi-step reasoning.",
+    "Gemini 4 Live Translate supports live speech translation across over 70 languages.",
+    "Developers gain access to over 2,000 preset voices in Google AI Studio.",
+    "Gemini 4 Live includes custom voice replication for Tier 3 projects.",
+    "Proactive video allows the model to analyze live feeds and speak up when scenes change.",
+    "Updates are rolling out to the Gemini app, Google Translate, Google Meet, and intelligent eyewear."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:58:58.473736+00:00",
+   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "url": "https://huggingface.co/blog/allenai/molmo3",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Molmo 3 is an open vision-language model family featuring 3D understanding, grounding, and spatial reasoning.",
+    "Released in 4B and 8B model sizes with open weights, training code, and datasets.",
+    "Combines scene geometry understanding, depth estimation, surface orientation, and multi-view pointing capabilities.",
+    "Outperforms several closed models like Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction.",
+    "Introduces native segmentation alongside attention-based pointing architecture.",
+    "Trained on 22.32 million unique training examples including 11 new datasets built using human annotation and synthetic generation."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:01:06.848710+00:00",
+   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models.",
+    "The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact).",
+    "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
+    "VisionPsy2-490M cuts 44% of parameters from Qwen3.5-0.8B while scoring higher (60.98 vs 59.70).",
+    "Both models support multi-image reasoning and multi-turn conversations.",
+    "Models are released under Apache 2.0 with open weights in safetensors and GGUF formats.",
+    "VisionPsy2-850M runs in under 4 seconds using 1.2 GB of memory on a Galaxy S26+."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:01:42.829486+00:00",
+   "title": "Evaluating agents entirely on the Hub",
+   "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+   "category": "Agents",
+   "facts": [
+    "Hugging Face enabled evaluating agents entirely on the Hub using realistic benchmarks like Google's Physical-Engineering's Last Exam (PLE).",
+    "Every part of the evaluation pipeline runs on the Hub, including sandboxing, harnesses, model inference, and traces.",
+    "The evaluation framework Harbor runs each task in an HF Jobs sandbox.",
+    "Finished trials are automatically pushed to a private dataset as session traces.",
+    "A full evaluation run costs between $7 and $220 depending on the model and harness.",
+    "Twelve PLE complex tasks were built using kaniko on high-performance jobs and pushed to the Hub's container registry.",
+    "Models evaluated included Hy4, Inkling-2-Mini, GLM-5.3-Flash, and others using Terminus-2 and Codex harnesses."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:01:44.915085+00:00",
+   "title": "Introducing Mistral Crash Dynamics.",
+   "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral announced Crash Dynamics (Crashtral), a physics foundation model for engineering and manufacturing.",
+    "Crashtral predicts a vehicle's full crash trajectory and structural deformation in seconds with millimeter-scale accuracy.",
+    "The model is pre-trained on 40,000 full-vehicle crash simulations across eight vehicle designs.",
+    "The largest version of the model contains 1.5 billion parameters.",
+    "The model uses a transformer architecture to organize vehicle meshes into a hierarchy of nodes, elements, and parts.",
+    "Open weights for the model preview will be released on Hugging Face in January 2027.",
+    "Organizations will be able to fine-tune the model using Mistral Forge to retain control of their data."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:05:20.977398+00:00",
+   "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+   "url": "https://mistral.ai/news/glm-5-4/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "GLM-5.4 is now available on Mistral Cloud on day zero.",
+    "It is Z.ai\u2019s latest flagship coding and agentic model.",
+    "Built on Z.ai\u2019s Loop Transformer architecture for deeper reasoning without added parameters.",
+    "Features a 1M-token context window and supports up to 128K output tokens.",
+    "Supports image input for workflows like UI screenshots and architecture diagrams.",
+    "Includes support for thinking mode, function calling, context caching, and structured output.",
+    "Available via Mistral\u2019s European infrastructure with zero data retention and EU endpoints.",
+    "Priced at $1.4 per million input tokens, $0.14 for cached input, and $4.4 per million output tokens."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:09:02.168774+00:00",
+   "title": "MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters December 2, 2026",
+   "url": "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenBMB released MiniCPM5-15B-A2.5B, an open weights MoE reasoning model.",
+    "It scores 11 on the Artificial Analysis Intelligence Index, the highest for models under 4B active parameters.",
+    "The model activates 2.77B parameters per token out of 15B total parameters.",
+    "It outscores Meta's Muse Glimmer 30B while using 91% fewer active parameters.",
+    "Developed by OpenBMB, a lab jointly founded by Tsinghua University's NLP Lab and ModelBest Inc."
+   ]
   }
  ],
  "fail": {
@@ -1196,7 +1336,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 34,
+  "Z.ai": 35,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1489,13 +1629,13 @@
  "cfg": {},
  "cmds_v": 5,
  "daily": {
-  "day": "2026-12-03",
+  "day": "2026-12-04",
   "n": 0,
   "min_done": false,
   "sec_calls": 1
  },
  "last_release_watch": "2026-12-01",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url",
+ "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url",
  "last_rumor": "2026-11-30",
  "q_idx": 6,
  "last_web": "2026-11-30T15:55:20.924618+00:00",
@@ -2660,65 +2800,152 @@
     "Built on Z.ai\u2019s Loop Transformer architecture for deeper reasoning without added parameters.",
     "Supports a 1M-token context window and up to 128K output tokens."
    ]
+  },
+  {
+   "t": "2026-12-04T01:56:36.632687+00:00",
+   "title": "How we measure alignment",
+   "url": "https://openai.com/index/how-we-measure-alignment",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI outlined three approaches to alignment measurement: static evals, production monitoring, and adversarial auditing.",
+    "Static evals track known risks such as circumventing restrictions, misleading users, and taking improper actions.",
+    "Eval awareness occurs when a model recognizes it is being tested, which can affect its behavior.",
+    "Observations from training and deployment provide evidence of model behavior across a wider range of tasks."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:41.969409+00:00",
+   "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+   "url": "https://openai.com/business/customer-stories/intuit",
+   "category": "Agents",
+   "facts": [
+    "Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system.",
+    "NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue.",
+    "It reviews business rules and permissions across services and repositories to find security vulnerabilities.",
+    "Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:44.129834+00:00",
+   "title": "Pillsbury is rethinking access to its collective legal knowledge",
+   "url": "https://openai.com/business/customer-stories/pillsbury",
+   "category": "Industry",
+   "facts": [
+    "Law firm Pillsbury uses ChatGPT Enterprise to access collective legal knowledge.",
+    "Chief AI Officer Oz Benamram explains how AI helps lawyers draw on prior work.",
+    "AI is used to find relevant agreements and compare how provisions were handled in past M&A deals.",
+    "AI tools anchor every answer in the source to help build trust with legal judgment."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:49.128600+00:00",
+   "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+   "category": "Agents",
+   "facts": [
+    "OpenAI and Salesforce are expanding their partnership to bring Salesforce workflows into ChatGPT and dots.",
+    "Salesforce is making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers.",
+    "The enhanced Salesforce plugin is in beta, bringing Sales Cloud, Marketing Cloud, and Revenue Cloud workflows to ChatGPT.",
+    "Dots are proactive personal AI agents that take on ongoing work and make progress between conversations."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:53.975689+00:00",
+   "title": "Joint statement on transition to post-quantum cryptography",
+   "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
+   "category": "Industry",
+   "facts": [
+    "OpenAI issued a joint statement with Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, and Oracle",
+    "The statement supports U.S. government guidance on transitioning to NIST Post-Quantum Cryptography (PQC) standards",
+    "Organizations and governments are urged to accelerate migration to PQC algorithms"
+   ]
+  },
+  {
+   "t": "2026-12-04T01:56:57.345635+00:00",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google announced Gemini 4 Live and Gemini 4 Live Translate.",
+    "Gemini 4 Live cuts audio latency by over 3x to 0.39 seconds.",
+    "Gemini 4 Live introduces an optional high thinking level improving multi-step reasoning.",
+    "Gemini 4 Live Translate supports live speech translation across over 70 languages."
+   ]
+  },
+  {
+   "t": "2026-12-04T01:58:58.473736+00:00",
+   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+   "url": "https://huggingface.co/blog/allenai/molmo3",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Molmo 3 is an open vision-language model family featuring 3D understanding, grounding, and spatial reasoning.",
+    "Released in 4B and 8B model sizes with open weights, training code, and datasets.",
+    "Combines scene geometry understanding, depth estimation, surface orientation, and multi-view pointing capabilities.",
+    "Outperforms several closed models like Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:01:06.848710+00:00",
+   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models.",
+    "The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact).",
+    "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
+    "VisionPsy2-490M cuts 44% of parameters from Qwen3.5-0.8B while scoring higher (60.98 vs 59.70)."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:01:42.829486+00:00",
+   "title": "Evaluating agents entirely on the Hub",
+   "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+   "category": "Agents",
+   "facts": [
+    "Hugging Face enabled evaluating agents entirely on the Hub using realistic benchmarks like Google's Physical-Engineering's Last Exam (PLE).",
+    "Every part of the evaluation pipeline runs on the Hub, including sandboxing, harnesses, model inference, and traces.",
+    "The evaluation framework Harbor runs each task in an HF Jobs sandbox.",
+    "Finished trials are automatically pushed to a private dataset as session traces."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:01:44.915085+00:00",
+   "title": "Introducing Mistral Crash Dynamics.",
+   "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral announced Crash Dynamics (Crashtral), a physics foundation model for engineering and manufacturing.",
+    "Crashtral predicts a vehicle's full crash trajectory and structural deformation in seconds with millimeter-scale accuracy.",
+    "The model is pre-trained on 40,000 full-vehicle crash simulations across eight vehicle designs.",
+    "The largest version of the model contains 1.5 billion parameters."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:05:20.977398+00:00",
+   "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
+   "url": "https://mistral.ai/news/glm-5-4/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "GLM-5.4 is now available on Mistral Cloud on day zero.",
+    "It is Z.ai\u2019s latest flagship coding and agentic model.",
+    "Built on Z.ai\u2019s Loop Transformer architecture for deeper reasoning without added parameters.",
+    "Features a 1M-token context window and supports up to 128K output tokens."
+   ]
+  },
+  {
+   "t": "2026-12-04T02:09:02.168774+00:00",
+   "title": "MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters December 2, 2026",
+   "url": "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenBMB released MiniCPM5-15B-A2.5B, an open weights MoE reasoning model.",
+    "It scores 11 on the Artificial Analysis Intelligence Index, the highest for models under 4B active parameters.",
+    "The model activates 2.77B parameters per token out of 15B total parameters.",
+    "It outscores Meta's Muse Glimmer 30B while using 91% fewer active parameters."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "deepseek-v3.1-terminus",
-   "t": "2026-11-24T05:00:00.213374+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250922/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v3.1",
-   "t": "2026-11-24T05:00:12.285315+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250821/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "gpt-6",
-   "t": "2026-11-25T00:02:11.898064+00:00",
-   "urls": [
-    "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities"
-   ],
-   "bundled": true
-  },
-  {
-   "topic": "deepseek-r1-0528",
-   "t": "2026-11-25T00:03:26.319442+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250528/"
-   ],
-   "bundled": true
-  },
-  {
-   "topic": "deepseek-v3-0324",
-   "t": "2026-11-25T00:03:43.525620+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250325/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-app",
-   "t": "2026-11-25T00:03:54.232682+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news250115/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "deepseek-v3",
-   "t": "2026-11-25T00:04:07.673531+00:00",
-   "urls": [
-    "https://api-docs.deepseek.com/news/news1226/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "deepseek-v2.5-1210",
    "t": "2026-11-25T00:04:17.887092+00:00",
@@ -2902,19 +3129,75 @@
     "https://mistral.ai/news/glm-5-4/"
    ],
    "bundled": false
+  },
+  {
+   "topic": "nightfalcon",
+   "t": "2026-12-04T01:56:41.969409+00:00",
+   "urls": [
+    "https://openai.com/business/customer-stories/intuit"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "gemini-4-live",
+   "t": "2026-12-04T01:56:57.345635+00:00",
+   "urls": [
+    "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "molmo-3",
+   "t": "2026-12-04T01:58:58.473736+00:00",
+   "urls": [
+    "https://huggingface.co/blog/allenai/molmo3"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "visionpsy2",
+   "t": "2026-12-04T02:01:06.848710+00:00",
+   "urls": [
+    "https://huggingface.co/blog/qvac/visionpsy2-blog"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "crashtral",
+   "t": "2026-12-04T02:01:44.915085+00:00",
+   "urls": [
+    "https://mistral.ai/news/mistral-crash-dynamics/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "glm-5.4",
+   "t": "2026-12-04T02:05:20.977398+00:00",
+   "urls": [
+    "https://mistral.ai/news/glm-5-4/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "minicpm5-15b-a2.5b",
+   "t": "2026-12-04T02:09:02.168774+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 1,
+ "gem_fail": 0,
  "last_weekly": "2026-11-29T17:57:24.768091+00:00",
  "last_bundle": "2026-11-29",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
   "free deals": "2026-11-30",
-  "security watch": "2026-12-03"
+  "security watch": "2026-12-04"
  },
  "avail": {
-  "t": "2026-12-03T01:01:32.115975+00:00",
+  "t": "2026-12-04T01:56:34.082474+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -3043,7 +3326,18 @@
   "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
   "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
   "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/",
-  "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/"
+  "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
+  "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/american-bar-association-battles-ai-powered-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
+  "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+  "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html",
+  "https://thehackernews.com/2026/12/how-hackers-exploit-mfa-webinar-reveals.html",
+  "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+  "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html",
+  "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
+  "https://www.securityweek.com/accenture-responds-to-inc-ransomware-groups-data-theft-claims/",
+  "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
  ],
  "sec_init": true,
  "sec_sent": [

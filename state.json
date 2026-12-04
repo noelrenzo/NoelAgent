@@ -377,7 +377,13 @@
   "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
   "https://huggingface.co/blog/allenai/molmo3",
   "https://mistral.ai/news/mistral-crash-dynamics/",
-  "https://mistral.ai/news/glm-5-4/"
+  "https://mistral.ai/news/glm-5-4/",
+  "https://openai.com/index/expanding-ai-access-california-government",
+  "https://openai.com/business/customer-stories/godaddy",
+  "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+  "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+  "https://huggingface.co/blog/qwen4",
+  "https://huggingface.co/blog/qvac/visionpsy2-blog"
  ],
  "init": [
   "OpenAI",
@@ -393,6 +399,24 @@
  ],
  "buffer": [
   {
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "text": "Ash: a leading Physical AI model built for the edge Back to Articles Ash: a leading Physical AI model built for the edge Team Article Published December 4, 2026 Upvote 8 +2 Antonio Tiene AntonioTN Follow MultiverseComputingCAI Ander Alvarez Sanz ander-alvarez Follow MultiverseComputingCAI Alessandro Genuardi AlexDGenu Follow MultiverseComputingCAI Oliver Wirjadi oliverwirjadi Follow MultiverseComputingCAI Bakbergen Ryskulov bryskulov-mc Follow MultiverseComputingCAI While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this kind of task, effectively being the \"brain\" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to \u03c00.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory. Models: Ash-Droid and Ash-Libero . At a glance \u03c00.5, original Ash-Droid Ash-Libero Role Generalist, real-robot data Specialist, simulated tabletop Parameters 3.62B 1.51B (58.3% fewer) 1.46B (59.7% fewer) Weights file 7.47 GB 3.02 GB 2.92 GB MolmoSpaces 20.5% 30.8% RoboLab 30.6% 41.8% LIBERO-PRO 53.7% 58.1% Latency, NVIDIA H200 30.2 ms and 26.1 ms 17.1 ms 15.6 ms Latency, NVIDIA RTX 5080 53.6 ms and 50.7 ms 25.7 ms 24.2 ms Latency, Jetson Orin Nano Super, 8 GB Did not fit* 230 ms 221 ms Latency, Raspberry Pi 5, 8 GB, INT8 16.9 s 7.1 s (2.4\u00d7 faster) Peak memory, NVIDIA H200 7.3 GB 3.6 GB 3.7 GB Peak memory, NVIDIA RTX 5080 7.0 GB 3.3 GB 3.4 GB * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. Benchmark scores are from our own runs of both models. The parameter count of \u03c00.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions. A robot carries its model with it A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors. The best open robot models were built on large GPUs. \u03c00.5, released by Physical Intelligence, has 3.62 billion parameters in its released checkpoint. That is a lot to fit on embedded hardware, and every parameter costs memory and time in the control loop. Making the model smaller is the obvious answer. So we set ourselves three questions. Can the model lose more than half its size and keep its behaviour? Once it is small, can it still be trained to do better? And what does the smaller model buy on real hardware? Terms used in this post. A vision-language-action model (VLA) takes camera images and a written instruction and outputs robot movements. Task success is the share of attempts in which the robot completes the task. A decision is one run of the model, which produces a short sequence of movements. The frontier in our charts is the best score available at each model size. What we did We used CompactifAI, the technology behind our compact language models, and applied it to a robot model for the first time in public. The work has four steps: Analyse. A tensor-network analysis of the original model shows which parts of the network carry its behaviour and how far each part can be reduced. Compress. The model is compressed using CompactifAI by Multiverse Computing with a combination of techniques chosen per component. Heal. The compressed model is retrained with the full-size model as its teacher, until it reproduces the teacher's behaviour. Fine-tune. This is what makes Ash more than a smaller copy. A compact model is cheap to train, so we fine-tuned it on data chosen for the weaknesses the original shows. We did this twice, starting from two versions of \u03c00.5 published by Physical Intelligence. The DROID version is a generalist, trained on real-robot data from many labs, scenes and objects. The LIBERO version is a specialist: it was fine-tuned on 40 tasks set on one simulated tabletop. Ash-Droid and Ash-Libero inherit those roles, and each is tested where its role is put under pressure. Ash-Droid: the generalist that outperforms much larger competitors on MolmoSpaces MolmoSpaces, a public benchmark from the Allen Institute for AI, puts a robot arm in simulated houses with objects and camera views the model was not built for, and asks it to pick, place, open and close. Its leaderboard separates models that trained on MolmoSpaces data from models that did not. Ash-Droid never saw MolmoSpaces data, so it competes in the second group, with the original \u03c00.5 ( pi05_droid_jointpos ). We compressed that checkpoint, then fine-tuned the compact model on DROID real-robot data and on open simulation data outside both test benchmarks. MolmoSpaces, mean of 9 tasks: 30.8% for Ash-Droid (1.51B parameters), 20.5% for the original \u03c00.5 DROID (3.62B). That is 10 points above the original, at 42% of the size (95% interval +9.1 to +11.4), and ahead on every one of the nine tasks. Most of the gain over the original comes from training data rather than from compression. For reference, pi05_droid_jointpos_polaris , PI's full-size \u03c00.5 DROID further trained on simulated PolaRiS data, which we used as a teacher for Ash-Droid, scores 29.9% in our harness. Ash-Droid matches it at 42% of the size. Figure 1. Model size against mean success on the 9 MolmoSpaces tasks, for models that do not use MolmoSpaces data and state their size. Other models are from the MolmoSpaces leaderboard. Three entries that pair a Gemini planner with a policy do not state a size and are not shown, and entries scoring below the original \u03c00.5 are not all shown. Among models that did not train on MolmoSpaces data, nothing smaller than 4 billion parameters scores higher. Ash-Droid is also ahead of three models of about 5 billion parameters, more than three times its size. Figure 2. Success rate per task against the original \u03c00.5 DROID, both models run by us with the official benchmark code. Ash-Droid is ahead on all nine, most of all on picking in standard scenes, where it more than doubles the original. We also tested Ash-Droid on RoboLab , NVIDIA's public Isaac Sim benchmark of 120 tabletop manipulation tasks across more than 300 objects (10 episodes per task, 1,200 in total), covering visual, spatial and multi-step skills on the DROID robot arm without training in RoboLab. RoboLab, 120 tasks: 41.8% success rate for Ash-Droid (1.51B parameters), 30.6% for the original \u03c00.5 DROID (3.62B). That is 11.2 points above the original, at 42% of the size (95% interval +7.6 to +15.1), and ahead across simple (43.6% vs 33.6%), moderate (43.1% vs 30.8%) and complex tasks (32.4% vs 18.9%). On the public RoboLab leaderboard, which ranks policies by success rate (the share of the 1,200 episodes completed, with a 95% Clopper-Pearson interval), the original \u03c00.5 is listed at 28.0% (25.5\u201330.6%). Ash-Droid's 41.8% (39.0\u201344.7%), measured the same way, would place it eighth of 21 entries. Among vision-language-action models, only BiMind v0.5 (8B, 49.2%) scores higher; Ash-Droid is ahead of every other VLA, including HiDream-O1-Embodied (6B, 39.9%) and BiMind v0.1 (7B, 33.3%), at a quarter of their size. It is also ahead of larger world-model policies such as NVIDIA's Cosmos3-Nano-Policy (16B, 36.8%) and DreamZero (14B, 25.7%). Ash-Libero: the specialist holds up better when the scene changes LIBERO-PRO takes the standard LIBERO tasks and changes one thing at a time: the objects, where they are, the instruction, what is asked, or the environment. It was designed to show how much a model has memorised its training scenes. Most models, \u03c00.5 included, lose a lot when objects are simply moved. We ran the original and Ash-Libero ourselves, with the official code and identical settings, on 10,000 episodes each. LIBERO-PRO, mean of 20 suites: 58.1% for Ash-Libero (1.46B parameters), 53.7% for the original (3.62B). That is 4.4 points above the original, at 40% of the size. The difference is outside the noise of the evaluation: its 95% interval runs from +3.4 to +5.4 points. Figure 3. Success rate by kind of change, each bar the mean of four LIBERO suites. The two columns marked * are run with the original instruction, as the official protocol does, so they do not measure rewording or new tasks. * The task column uses the original instruction while the goal changes, so near-zero scores are expected for any model. Compression and healing a",
+   "facts": [
+    "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge.",
+    "Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist).",
+    "Ash models are about 60% smaller than the original pi0.5 model.",
+    "Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters.",
+    "Ash-Libero features 1.46B parameters.",
+    "Ash models were created using CompactifAI technology applied to pi0.5.",
+    "Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab.",
+    "Ash-Libero scores 58.1% on the LIBERO-PRO benchmark."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "ash",
+   "t": "2026-12-04T21:39:31.000905+00:00"
+  },
+  {
    "title": "Joint statement on transition to post-quantum cryptography",
    "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
    "text": "Joint statement on transition to post-quantum cryptography | OpenAI OpenAI December 2, 2026 Security Joint statement on transition to post-quantum cryptography A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle. Share We strongly support the guidance issued \u2060 (opens in a new window) by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet. Cybersecurity 2026 Author OpenAI Keep reading View all Democratic governance of frontier AI, part II: Empowering cyber defenders Global Affairs Oct 21, 2026 Expanding AI access across every level of US government Global Affairs Sep 10, 2026 Strengthening NATO and allied cyber defenses with AI Global Affairs Nov 17, 2026",
@@ -404,41 +428,39 @@
    "category": "Industry",
    "topic": "post-quantum cryptography",
    "t": "2026-12-04T01:56:53.975689+00:00"
+  },
+  {
+   "title": "Expanding AI access for California\u2019s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government",
+   "text": "Expanding AI access for California\u2019s public servants | OpenAI OpenAI December 4, 2026 Global Affairs Expanding AI access for California\u2019s public servants A new statewide agreement makes OpenAI\u2019s technology available to state and local government employees to support their work on behalf of Californians. Share Today, OpenAI for Government is announcing a new partnership with the State of California to make our AI tools available to California\u2019s state and local government workforce. This statewide agreement will equip California\u2019s public servants with innovative AI tools to help them spend less time on administrative tasks and more time delivering improved services to the nearly 40 million people who call California home. California is where OpenAI was founded and where we\u2019re headquartered today. We\u2019re proud to support the public servants who serve our neighbors in city halls, county offices, and state agencies across California. For Californians, this could mean faster processing of government applications, easier access to information about public programs, and more responsive government services. For public servants, it means having tools to help review complex documents, manage budgets, and reduce time spent on routine administrative work. Public servants in other states are already showing what this kind of access could mean for Californians. In Minnesota , linguists use ChatGPT to draft translations that they review themselves. Work that once took weeks can now be done in under 48 hours, so that residents can get important information sooner in a language they understand. In North Carolina \u2060 (opens in a new window) , the state treasurer\u2019s staff used ChatGPT to find businesses that might be holding money owed to residents. Under this new agreement, California\u2019s state and local agencies can start with the needs of their own communities. \u201c California has long been at the forefront of American innovation, and its public servants should have access to the same powerful technology that is transforming industries across the state. By making advanced AI more accessible and affordable, we can help California deliver better, more efficient services, make taxpayer dollars go further, and improve the everyday lives of its residents. \u201d \u2014Felipe Millon, Head of Federal Civilian and State and Local Government We believe public servants should have access to the very best technology and have a role in shaping how AI is used to meet the needs of the communities they serve. This partnership builds on our broader efforts to expand access to AI across federal, state, local, and tribal governments through the OneGov 2.0 initiative. Eligible California state and local government agencies can use ChatGPT Enterprise with no monthly platform fee per user and receive a 50% discount on usage, with no minimum seat count or spending commitment. That flexibility gives a rural county, a small city, or a state agency room to start with a local priority and decide what works for the people it serves. California state and local government agencies interested in learning more can access the statewide agreement and purchasing instructions through California\u2019s OpenAI listing \u2060 (opens in a new window) . To get started, request a quote from sites-contract@openai.com \u2060 and submit Form 20A. Agencies can also register for an informational webinar \u2060 (opens in a new window) on December 10th. Global Affairs 2026 Author OpenAI Keep reading View all Expanding AI access across every level of US government Global Affairs Sep 10, 2026 New usage analytics and updated spend controls for enterprises Product Jun 18, 2026 How enterprises put AI to work Company Aug 12, 2026",
+   "facts": [
+    "OpenAI announced a partnership with the State of California to make AI tools available to state and local government employees.",
+    "The statewide agreement aims to reduce administrative tasks and improve government services for Californians.",
+    "Eligible California agencies can use ChatGPT Enterprise with no monthly platform fee per user.",
+    "Agencies receive a 50% discount on usage with no minimum seat count or spending commitment.",
+    "The initiative is part of OpenAI's broader OneGov 2.0 effort to expand AI access across various levels of government."
+   ],
+   "category": "Industry",
+   "topic": "openai for government",
+   "t": "2026-12-04T21:38:54.830454+00:00"
+  },
+  {
+   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+   "url": "https://openai.com/business/customer-stories/godaddy",
+   "text": "How GoDaddy brings OpenAI Daybreak into everyday security work | OpenAI OpenAI December 2, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak Share GoDaddy helps millions of entrepreneurs build and grow their businesses, from securing a domain and establishing a web presence to accepting payments. To protect those businesses, GoDaddy has built an AI-assisted penetration-testing platform powered by OpenAI Daybreak. The platform automates security testing for every new product or major enhancement, making testing part of product delivery. GoDaddy relies on Daybreak Blue and Red for different parts of its security workflow. Daybreak Blue assists developers with code review and vulnerability triage, identifying potential security issues and assessing which need attention. Daybreak Red enables security teams to test for weaknesses from an attacker\u2019s perspective. Together, they give GoDaddy a fuller view of security risks, from weaknesses in its code to the ways attackers could exploit them. \u201cOpenAI\u2019s Daybreak Blue model is extremely powerful, and our developers rely on it for code reviews and triage, whereas Daybreak Red plays a critical role for red teaming.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy Pairing product development with security testing GoDaddy engineers are producing code and releasing products at a pace that security teams cannot match through manual effort alone. In response, the company is using AI to assess security from the earliest stages of product development. Reviewing designs and potential threats as systems take shape allows engineering teams to address risks while they build. For GoDaddy, the goal is to sustain delivery speed without allowing security risks to grow alongside it. \u201cAI has helped us sustain the pace of product development while ensuring we are not introducing new security risks.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy GoDaddy puts this approach into practice through its penetration-testing platform, which automates security checks as its teams introduce new products and major enhancements. It sits within a broader AI-assisted security workflow that spans system design, threat modeling, and code review. GoDaddy\u2019s teams determine where automation can act and which decisions require human judgment. Geethakumar says teams must weigh the consequences of an action, whether it can be reversed, and its potential impact on customers. Expanding cyber defense to legacy systems GoDaddy is also working to extend its AI-assisted security capabilities to legacy systems. These older systems remain critical to the business, but unresolved vulnerabilities can build up over time. Identifying and addressing those weaknesses is essential to protecting the infrastructure GoDaddy and its customers rely on. \u201cWe are taking the same capabilities that we have built with Daybreak and are trying to apply them to our legacy systems, so we can address security issues before they can be weaponized.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy For GoDaddy, this also means extending the work beyond code to the networks, systems, and products that make up the business. These systems depend on one another, so a compromise in one can affect others connected to it. Understanding those dependencies gives GoDaddy\u2019s security teams a clearer view of how an attack could spread and which systems and customers could be affected. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Sophos cuts threat investigation time by 96% with OpenAI Daybreak Oct 9, 2026 How Check Point accelerates vulnerability research with Daybreak Oct 27, 2026 How Cisco defends at machine speed with OpenAI Nov 3, 2026",
+   "facts": [
+    "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage.",
+    "GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak.",
+    "Daybreak Blue assists developers with code review and vulnerability triage.",
+    "Daybreak Red enables security teams to test for weaknesses from an attacker's perspective.",
+    "GoDaddy is extending its AI-assisted security capabilities to legacy systems."
+   ],
+   "category": "Industry",
+   "topic": "openai daybreak",
+   "t": "2026-12-04T21:39:03.259527+00:00"
   }
  ],
  "week_log": [
-  {
-   "t": "2026-11-26T19:42:53.972152+00:00",
-   "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
-   "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Hugging Face launched a benchmark dashboard for llama.cpp on AMD Ryzen and Radeon hardware.",
-    "The dashboard tracks prompt processing (PP512) and text generation (TG128) performance.",
-    "Supported hardware includes Radeon 8060S (gfx1151) and Radeon AI Pro R9700S (gfx1201).",
-    "Benchmarks are scheduled weekly using the llama-bench tool.",
-    "The dashboard includes metrics for various quantizations including Q4_K_M, Q8_0, BF16, and F16.",
-    "Benchmark results are stored in a public Hugging Face storage bucket.",
-    "The project aims to help developers track performance changes across model and kernel updates.",
-    "The dashboard supports various model architectures including dense and mixture-of-experts."
-   ]
-  },
-  {
-   "t": "2026-11-26T19:44:29.242871+00:00",
-   "title": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
-   "url": "https://huggingface.co/blog/training-swarms",
-   "category": "Agents",
-   "facts": [
-    "Hugging Face published a guide on building and training multi-agent systems.",
-    "The series focuses on training agents to communicate using small, affordable models.",
-    "Multi-agent systems face challenges like credit assignment and changing teammate policies.",
-    "Centralized training with decentralized execution is a common approach for multi-agent RL.",
-    "The authors use a shared Qwen3-0.6B policy for their four-agent experiments.",
-    "The experiment uses a team reward structure that penalizes high token usage.",
-    "The study aims to determine if communication provides a performance boost over independent agents at matched budgets.",
-    "Initial experiments involve agents learning to share private integers to sort a list."
-   ]
-  },
   {
    "t": "2026-11-27T19:54:17.688266+00:00",
    "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
@@ -1132,6 +1154,93 @@
     "Available via Mistral\u2019s European infrastructure with zero data retention.",
     "Priced at $1.4 per million input tokens and $4.4 per million output tokens."
    ]
+  },
+  {
+   "t": "2026-12-04T21:38:54.830454+00:00",
+   "title": "Expanding AI access for California\u2019s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government",
+   "category": "Industry",
+   "facts": [
+    "OpenAI announced a partnership with the State of California to make AI tools available to state and local government employees.",
+    "The statewide agreement aims to reduce administrative tasks and improve government services for Californians.",
+    "Eligible California agencies can use ChatGPT Enterprise with no monthly platform fee per user.",
+    "Agencies receive a 50% discount on usage with no minimum seat count or spending commitment.",
+    "The initiative is part of OpenAI's broader OneGov 2.0 effort to expand AI access across various levels of government."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:03.259527+00:00",
+   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+   "url": "https://openai.com/business/customer-stories/godaddy",
+   "category": "Industry",
+   "facts": [
+    "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage.",
+    "GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak.",
+    "Daybreak Blue assists developers with code review and vulnerability triage.",
+    "Daybreak Red enables security teams to test for weaknesses from an attacker's perspective.",
+    "GoDaddy is extending its AI-assisted security capabilities to legacy systems."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:13.124847+00:00",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Introduced Gemini 4 Live and Gemini 4 Live Translate for real-time audio and speech translation.",
+    "Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds compared to Gemini 3.8 Live.",
+    "Gemini 4 Live Translate reduces initial translation latency nearly in half across more than 70 languages.",
+    "Added more than 2,000 preset voices and custom voice replication for developers in Google AI Studio and the Gemini Live API.",
+    "Gemini 4 Live features adjustable thinking levels for complex multi-step reasoning tasks, achieving a 79.6% Tau Voice v2 score.",
+    "Introduced proactive video support allowing Gemini 4 Live to analyze live camera or screen feeds and speak up when scenes change.",
+    "Both models are rolling out across the Gemini app, Google Translate, Google Meet, Search, and upcoming intelligent eyewear."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:31.000905+00:00",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge.",
+    "Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist).",
+    "Ash models are about 60% smaller than the original pi0.5 model.",
+    "Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters.",
+    "Ash-Libero features 1.46B parameters.",
+    "Ash models were created using CompactifAI technology applied to pi0.5.",
+    "Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab.",
+    "Ash-Libero scores 58.1% on the LIBERO-PRO benchmark."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:40.749755+00:00",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "url": "https://huggingface.co/blog/qwen4",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Qwen4-35B-A3B is a natively multimodal Mixture-of-Experts model with ~35B total parameters and ~3.8B active parameters per token.",
+    "It features ~20.5B Per-Layer N-gram Embedding (PLE) parameters, bringing the total to ~56B.",
+    "Supports native text, image, and video inputs with a 1M token context window.",
+    "Uses a hybrid text decoder architecture combining Gated DeltaNet and Qwen Sparse Attention (QSA).",
+    "Employs a vision transformer to encode images and video, sampling video at 2 frames per second.",
+    "Licensed under Apache-2.0.",
+    "Ships with day-0 ecosystem support across transformers, llama.cpp, vLLM, SGLang, MLX, and Inference Endpoints.",
+    "Includes adjustable reasoning_effort levels ('xhigh', 'high', 'low', 'off')."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:40:15.662655+00:00",
+   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models.",
+    "The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact).",
+    "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
+    "VisionPsy2-490M cuts 44% of parameters from the base model while scoring higher than the original.",
+    "Both models support multi-image reasoning and multi-turn conversations.",
+    "Models are released under Apache 2.0 with open weights in safetensors and GGUF formats."
+   ]
   }
  ],
  "fail": {
@@ -1144,7 +1253,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 36,
+  "Z.ai": 37,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1156,54 +1265,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "105624874": {
-   "tweets": [
-    "NVIDIA just open-sourced AutoFA, a new toolkit for AI model failure analysis.\n\nEval scores tell you THAT a model failed, but not why. AutoFA breaks down how and why models break instead of just giving aggregate benchmark scores.",
-    "It combines top-down taxonomy with bottom-up failure discovery\u2014using an auto research loop to find unknown failure modes and turn them into Python detectors.",
-    "Found stuff like models assuming benchmark answer conventions or agents inventing rules not in the task. Tested on visual evals like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro."
-   ],
-   "source": "NVIDIA announced AutoFA, a new open-source toolkit for failure analysis in AI models. AutoFA moves beyond aggregate scores and static taxonomies to understand how and why models fail. The toolkit combines top-down taxonomy classification with bottom-up failure discovery. Bottom-up failure discovery uses an auto research loop to find unknown failure modes and implement them as Python detectors. Examples of failure modes include models assuming benchmark answer conventions and agents inventing rules not stated in tasks. AutoFA was tested on visual benchmarks like BabyVision, ChartMuseum, CharXiv, and ChartQA Pro. AutoFA: Towards Targeted AI Improvement Back to Articles AutoFA: Towards Targeted AI Improvement Enterprise + Article Published November 30, 2026 Upvote 3 Andrea Santilli andsantilli Follow nvidia Meriem Boubdir meribou Follow nvidia Alexey Gronskiy agronskiy-nvidia Follow nvidia Martina G. Vilas mgonzalezvil Follow nvidia Ferenc Galko fgalko Follow nvidia Jakub S\u0142owikowski kslowik Follow nvidia Alice Gatti aligatti Follow nvidia Michal Zawalski mzawalski Follow nvidia Dongyang Fan dyfan Follow nvidia Seph Mard sephmard1 Follow nvidia Pablo Ribalta pribalta Follow nvidia Besmira Nushi bnushi Follow nvidia A score tells you that a model failed, not why An evaluation score tells us how often a model fails, but not how or why . A failed task looks the same in aggregate metrics whether the model misinterpreted an image, exploited a shortcut in the evaluation, or was penalized by an incorrect reference answer. Yet, each failure calls for a different intervention: better training data, a revised reward signal, a change to the evaluation harness, or a correction to the benchmark itself. Failure taxonomies help bridge this gap by organizing failures into a shared set of error categories. However, predefined categories often obscure distinct underlying mechanisms that require different fixes. Furthermore, as models evolve, taxonomies struggle to capture unknown novel failure modes, making it difficult to maintain a comprehensive and actionable taxonomy without continuous human oversight. In this short blog post, we show how we are approaching this challenge at NVIDIA with AutoFA: a new open-source toolkit for failure analysis , designed to move beyond aggregate scores and static taxonomies toward a more systematic understanding of how and why models fail. What is a failure mode? A failure mode is a recurring pattern in how an evaluated system fails across trajectories and, sometimes, across benchmarks. It captures a shared behavior, symptom, or mechanism, not a single bad answer or benchmark category. Two examples here make this concrete: a model answering chart questions, and a coding agent. Example 1: answering what the benchmark \"usually wants\" What happened? CharXiv asks questions about charts from scientific papers. Here, the model under inspection must name the line that stays above the others. It reads the chart correctly: blue overtakes yellow, so no line stays on top, and it says so in the trace. Then, it reasons that benchmark questions usually expect a line , and names the yellow one, in all three attempts, demonstrating inability to abstain when there is truly no correct answer to the problem. Figure 1. CharXiv, Nemotron 3.5 Super VL. Quotes are from the model's reasoning. The failure mode. When the evidence gives no clean answer, the model substitutes an assumed bias from answer conventions in benchmarks : e.g. every question should have an answer among the labels that is correct, the first option is usually the right answer. Its impact. It explains 26% of BabyVision failures, 21% on CharXiv and 12% on ChartQA Pro. What can be improved? The model \u201csees\u201d fine, but it has learned that chart questions always have an answer. We suspect because chart-QA training data rarely says \"none\" or \"cannot tell\". Data whose answers include \"none\", \"cannot tell\" teaching the model how to abstain can target the habit more directly. More chart data of the usual kind would not. Example 2: inventing a rule the task never stated What happened? DeepSWE gives coding agents feature requests in real repositories. Here, GLM-5.3 is instructed to let a scripting language change one character of a string. Reading s[-1] returns the last character. However, the agent makes an assumption that negative positions are forbidden for assignment/writing, copying this rule from arrays (Step 1). Based on this assumption, it then deletes its own test (Step 3), and fails the hidden test on exactly that test case. Figure 2. DeepSWE v1.1, GLM-5.3. Quotes are from the agent's reasoning. The failure mode. When the specification is not present, the agent fills the gap with a stricter rule of its own, often borrowed from nearby code or knowledge, and defends it against contrary evidence, even its own tests. Its impact. It is the first or second most common cause of failure on DeepSWE for GLM-5.3 (9 of 35 failures), Kimi K3 (10 of 47) and Qwen ",
-   "category": "Models & benchmarks"
-  },
-  "105634095": {
-   "tweets": [
-    "On-device edge AI is getting crazy. Arm showcased local live translation running entirely offline on smartphones and Raspberry Pi 5.",
-    "Some notable specs from the stack:\n- Hy-MT2 1.8B: 2-bit quantized to ~600 MB (supports 33 languages)\n- Phonon-31M by Gradium: compact 31M param TTS built for low latency\n- Qwen3-TTS 0.6B: multi-language speech gen on-device",
-    "The full pipeline pairs Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis.\n\nZero cloud dependency, ngl this is what mobile AI should look like."
-   ],
-   "source": "Arm showcased edge AI capabilities running locally on Arm-based devices like smartphones and Raspberry Pi 5. Qwen3-TTS 0.6B Base and Custom Voice models generate natural speech in multiple languages entirely on-device. Phonon-31M is an extremely compact 31-million-parameter TTS model by Gradium that achieves low latency on resource-constrained devices. The on-device live translation pipeline combines Silero VAD, Parakeet TDT 0.6B for STT, Hy-MT2 1.8B for translation, and Qwen3-TTS or Phonon-31M for speech synthesis. Hy-MT2 1.8B utilizes 2-bit quantization to achieve a size of about 600 MB while supporting 33 languages. Edge AI in wonderland Back to Articles Edge AI in wonderland Enterprise Article Published November 30, 2026 Upvote 8 +2 Gian Marco Iodice gimmy87 Follow Arm If you know me, you probably already know how passionate I am about edge AI (and, of course, tinyML!). And if you ask me why, the answer is simple: Edge AI means carrying intelligence with me wherever I go. Imagine sitting at an airport, on a plane, on a train, or traveling somewhere where connectivity is unreliable, slow, or simply non-existent. Your device doesn\u2019t suddenly become useless. It still carries intelligence with it, ready to help whenever you need it. And that, for me, is what makes edge AI so exciting. At Arm Create in Shenzhen, I had the pleasure of exploring exactly this topic, showcasing the remarkable progress of edge AI and highlighting how the Arm AI Portal makes pre-optimized AI models more accessible for Arm-based devices. And what better way to demonstrate it than by starting my talk in Mandarin with my own voice? Thanks to the Qwen3-TTS 0.6B Base text-to-speech (TTS) model running directly on a vivo X300 Android phone, I could do exactly that. Pretty cool, isn\u2019t it? TTS models have come a long way in recent years. They are becoming smaller, faster, and increasingly capable of generating remarkably natural, human-like speech across multiple languages. For example, take the Qwen3-TTS 0.6B Base TTS model. This model can generate speech using your own voice in 10 different languages, including English, Chinese, Japanese, and Italian. Original Voice Qwen3-TTS Generated Voice But what if you want an out-of-the-box experience with control over intonation and expressiveness based on context? That's where Qwen3-TTS 0.6B Custom Voice comes in. From tone and rhythm to emotional expression, you can choose the voice and speaking style that best suit your application. And Qwen3-TTS is just one example of the incredibly expressive TTS models emerging from the open-source community. Another TTS model that recently caught my attention is Phonon-31M from Gradium. This remarkably compact 31-million-parameter model can generate impressively natural-sounding speech. Phonon-31M-en Generated Voice Of course, natural-sounding speech is only part of the story. What makes these models particularly exciting is that they can run in real time, entirely on-device, on Arm CPUs, as shown in the following table: Qwen3-TTS 0.6B Custom Voice demonstrates just how far on-device speech synthesis has come, generating expressive speech in real time on premium smartphones like the Samsung Galaxy S26, with a latency of around 240 ms using just a single Arm CPU core with Arm Scalable Matrix Extension 2 (SME2) acceleration. But if you want to bring TTS to an even wider range of devices, Phonon-31M is a great alternative. With just 31 million parameters, this incredibly compact, single-language model brings natural speech synthesis to even more resource-constrained devices. For example, on a Raspberry Pi 5, it achieves a latency of approximately 128 ms using a single Arm CPU core, generating speech 2.5\u00d7 faster than real time. Think about that for a moment. Here, we are talking about generating expressive, human-like speech on devices that fit in your pocket. And this brings me to something I believe AI is getting closer to becoming: a truly pervasive technology . A pervasive technology A pervasive technology becomes so deeply integrated into our everyday lives that we barely notice it. It does not mean that it is any less important. It means that it becomes such a natural part of what we do that using it feels completely ordinary. In many ways, I believe AI could eventually become like one of my favorite technologies of all time: the pen. A pen is an incredibly versatile tool. We use it to take notes, sketch ideas, solve problems, express our creativity, and communicate with others. We simply pick it up and use it, without giving it a second thought or asking ourselves, \"Do I have an internet connection?\" And to me, that is what makes a technology truly pervasive: when it becomes so useful and naturally integrated into our lives that we stop thinking about the technology itself , or the conditions required for it to work. Cloud AI is greatly helping bring intelligence to a wide range of applications, making it accessible to people of all ages and backgrounds",
-   "category": "Models & benchmarks"
-  },
-  "105644738": {
-   "tweets": [
-    "Mistral just dropped Clipstral (Mistral Multimodal Embed) and it\u2019s solid ngl.\n\n1.2B params open-weight on Hugging Face (Apache 2.0) for native-res images, video & multilingual text.\n\n- No 32-77 token caps\n- 409M vision, 50M video, 783M text\n- 59.7 R@1 on XM3600 across 36 languages"
-   ],
-   "source": "Mistral Multimodal Embed, also known as Clipstral, is a 1.2B-parameter open-weight multimodal model. It unifies images, videos, and multilingual text into a shared embedding space. It processes images and video clips at their native resolution and aspect ratio. The model features a 409M vision transformer, a 50M spatio-temporal encoder for video, and a 783M text encoder. It supports arbitrarily long text without fixed token limits like standard 32-77 token caps. Weights and inference code are available on Hugging Face under the Apache 2.0 license. It achieves strong zero-shot performance across 37 benchmarks covering image and video retrieval and classification. It reaches 59.7 R@1 on the XM3600 benchmark spanning captions in 36 languages. Mistral Multimodal Embed, aka Clipstral | Mistral Skip to content Research Introducing Mistral Multimodal Embed November 30, 2026 By Mistral Back to Blog 6 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral Multimodal Embed, aka Clipstral, is a powerful 1.2B-parameter open-weight multimodal model that unifies images, videos, and multilingual text into a shared embedding space, outperforming larger models in zero-shot image and video retrieval and classification. It handles native-resolution inputs and arbitrarily long text in multiple languages, while optimizing for accuracy, latency, and efficiency, with weights and code available on Hugging Face. Ideal for search, classification, and dataset curation, it offers fast inference and flexible deployment for real-world applications. Today, we're releasing Mistral Multimodal Embed, aka Clipstral, an open-weight model that embeds images, videos and multilingual text into one shared embedding space. At 1.2B parameters, it delivers the strongest image and video retrieval performance among open-weight multimodal models with up to 4B parameters for image and video retrieval. Clipstral processes images and video clips at their native resolution and aspect ratio, as well as multilingual text of any length. It pushes the Pareto frontier of accuracy versus model size and latency. The weights and the inference code are available on Hugging Face under the Apache 2.0 licence, together with the technical report . Multimodal embeddings Embedding images, videos and text in a shared space makes large media collections searchable. A search query can be an image or video similar to the desired items, or a sentence. Search, classification and deduplication all reduce to a fast nearest-neighbour lookup in the shared embedding space. Real-world collections are messy, and Clipstral handles with high precision. Images and videos come in a wide range of resolutions, and their descriptions can be a single word or a paragraph, in any language. Existing open encoders have partial support for this: some lose accuracy at high resolution, most cap text at 32\u201377 tokens and support only English, and many do not handle video at all. Clipstral is built to handle it all in one compact model. Multimodal embedding capabilities Download CSV Download PNG Download SVG Model Clipstral 1.24B PE-Core L 0.67B \u00b7 G 2.42B MetaCLIP 2 H 1.86B \u00b7 bigG 3.63B SigLIP2 So400m 1.14B \u00b7 g 1.87B TIPSv2 L 0.49B \u00b7 g 1.53B VideoPrism LvT-L 0.58B EmbeddingGemma 2 0.44B C-RADIOv4 So400m 1.15B \u00b7 H 1.37B Qwen3-VL-Embedding 2.13B \u00b7 8.14B Images, low- to high-res. Videos, low- to high-res. Arbitrary-length text Native multilingual Small (\u22641B params), scalable Low-res only Low-res only Low-res only Low-res only Retrieval only Retrieval only Retrieval only 1\u20135 / 5 Benchmark results We compare Clipstral with 14 open-weight encoders under a unified protocol: 37 benchmarks covering image retrieval, image classification, video retrieval and video classification, each model evaluated at its best input resolution and transform. Clipstral has 1.24B parameters: a 409M vision transformer, a 50M spatio-temporal encoder for video and a 783M text encoder. No smaller open model scores higher on both image and video retrieval and classification. Among larger models, only Qwen3-VL-Embedding (8B in retrieval, 2B and 8B in video classification) and PE-Core-G (image classification) score higher. The plot below compares Clipstral to the four other best-performing models with up to 4B parameters on image and video retrieval and classification. Image Retrieval Image classification Video Retrieval Video classification Image retrieval Best models with up to 4B parameters \u00b7 mean R@1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG General-purpose instructions Task-tuned instructions Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean of both directions. Classification: top-1 accuracy. Image classification Best models up to 4B parameters \u00b7 mean top-1 (%) \u00b7 higher is better \u2191 Download PNG Download SVG Mean over the benchmarks of each task group, each model at its best tested resolution and transform. Retrieval: R@1, mean ",
-   "category": "Models & benchmarks"
-  },
-  "105653867": {
-   "tweets": [
-    "Hugging Face released their Fall 2026 report and open source AI is moving crazy fast.\n\nThe Hub now hosts over 3M public models, 1M datasets, and 1.5M spaces. Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost.",
-    "Quick breakdown of the HF report stats:\n- Qwen3.8-27B got 13k+ likes in month 1 and 18k+ in 3 months\n- Qwen leads derivatives with over 170k created\n- Geospatial datasets grew almost 19-fold YoY\n- More papers at NeurIPS, ICLR, ICML cited open models over closed ones"
-   ],
-   "source": "The Hub hosts over three million public models, one million datasets, and 1.5 million spaces. Qwen's Qwen3.8-27B earned over 13,000 likes in its first month and over 18,000 within three months. Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost. Robotics datasets on Hugging Face grew fifteen-fold in a year, moving to 2nd place in task categories. Geospatial datasets are the fastest growing modality, increasing almost 19-fold year over year. Qwen remains the most popular model for builders to create derivatives, with over 170k derivatives. At recent top conferences like NeurIPS, ICLR, and ICML, more published papers named open weight models than closed ones. Agents, tools, and Model Context Protocol infrastructure accounted for ~20% of new Spaces in Jan-Sep 2026. State of Open Source on Hugging Face: Fall 2026 Back to Articles State of Open Source on Hugging Face: Fall 2026 Team Article Published November 30, 2026 Upvote 19 +13 Ian Reynolds IJ-Reynolds Follow huggingface Avijit Ghosh evijit Follow huggingface Brigitte Tousignant BrigitteTousi Follow huggingface Adina Yakefu AdinaY Follow huggingface Irene Solaiman irenesolaiman Follow huggingface This post examines the open source AI landscape overall and highlights changes since Summer 2026. Our regular State of Open Source required increased frequency; this post builds on earlier analyses conducted in Summer 2026 , Spring 2026 , and in 2025 . We share our analysis of the overarching open source ecosystem: both community activity on Hugging Face across metrics as well as adjacent topics, such as publications, off of the Hugging Face platform. Open models are now being embraced at record speed: Qwen's Qwen3.8-27B earned more than 13,000 Hugging Face likes in its first month \u2014 the fastest uptake of any model release ever \u2014 passing 18,000 within three months. The majority of the most-liked open models now come from labs based in China: Qwen, Kimi, DeepSeek. Open models overall now trail the proprietary frontier by only a few months at roughly a tenth of the cost. The Western open frontier launched a slew of community favorites this fall: Thinking Machines, Mistral, Meta, NVIDIA, and Reflection accumulated likes quickly. Sovereignty and open source became default partners, with flagship releases from Mistral in France, Apertus in Switzerland, and South Korea\u2019s champions. And the open wave is spreading beyond chatbots: both robotics datasets and evaluations datasets on Hugging Face grew fifteen-fold in a year. Open Source Growth The community and repositories are growing faster than ever. The Hub now hosts over three million public models, one million datasets, and one and half million spaces, with estimated repository growth this year being approximately two million repositories in ten months. How Close Are Open Models to the Frontier? Open models are competing with leading proprietary systems across coding and tool use, while putting substantial pressure on the price of capable AI. AI World's Composite Leaderboard places leading open releases roughly two to five months behind proprietary models reaching comparable scores, depending on the benchmark. Meanwhile, open models offer competitive capabilities at substantially lower token prices. GLM-5.2 , for example, overtook Claude Fable 5 on Design Arena\u2019s single-turn HTML web design evaluation , with listed output-token prices of $4.40 per million versus $50, essentially being a tenth in terms of the cost. The frontier is advancing in affordability as well as capability, making more applications viable within the same budget. Open models have firmly established themselves at or near-frontier in coding and agentic evaluations. In Moonshot\u2019s published evaluation of Kimi K3 , the model scores 93.5% on GPQA Diamond, matching GPT-5.5 and approaching GPT-5.6 Sol\u2019s 94.1%. On Terminal-Bench 2.1, it reaches 88.3%, alongside Claude Fable 5 at 88.0% and GPT-5.6 Sol at 88.8%, although these developer-reported terminal results use different harnesses. Independent software engineering evaluations show similar competitiveness: on DeepSWE\u2019s September leaderboard , which uses the same mini-swe-agent harness across models, GLM-5.3 and Kimi K3 both resolve 69% of tasks, compared with Fable 5\u2019s 70% and the leaders\u2019 74%. Here, the cost advantage also holds at the task level: GLM-5.3 averages $3.99 per task against Fable 5\u2019s $13.41, roughly 70% less for a one-percentage-point difference in completion rate. Catch-up remains uneven, particularly in scientific research. The October release of Artificial Analysis\u2019s Intelligence Index v5 introduced Terminal-Bench-Science and a harder subset of the CritPt physics benchmark, together accounting for a quarter of the index. At launch, the strongest models with released weights, DeepSeek V4.1 Flash 1017 and GLM-5.3 , scored 32 overall against Claude Opus 5.5\u2019s 58. On Terminal-Bench-Science, which tests agents on 70 scientific research workflows, DeepS",
-   "category": "Models & benchmarks"
-  },
-  "105664327": {
-   "tweets": [
-    "AllenAI just dropped Olmicro, 5 fully open hybrid models from 275M to 2.7B params.\n\nUses 80% recurrent Gated DeltaNet + 20% full attention, scaling up to 64K context with no positional encodings.\n\nOlmicro 2.7B hits 56.5 on OlmoBaseEval, matching open peers on fewer tokens.",
-    "At 64k tokens, the 2.7B model takes just 1.55 GiB context memory, about a fifth of an all-attention model.\n\nThey released the whole recipe: data, code, evals, and checkpoints every 1,000 steps.\n\nFirst of 4 releases in AllenAI's 'Beyond the Model' series."
-   ],
-   "source": "AllenAI released Olmicro, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Olmicro models feature a hybrid architecture combining 80% recurrent Gated DeltaNet layers and 20% full-attention layers. All five models support context lengths of up to 64K tokens without requiring explicit positional encodings. Olmicro 2.7B scores 56.5 on OlmoBaseEval, matching similarly sized open models while training on substantially fewer tokens. The 2.7B model requires just 1.55 GiB of context memory at 65,536 tokens, about a fifth of an equivalent all-attention model. The release includes the entire training process, intermediate checkpoints every 1,000 steps, training data, code, and evaluation results. Olmicro is the first of four releases in AllenAI's 'Beyond the Model' series. Introducing Olmicro: Small, efficient hybrid models built in the open Back to Articles Introducing Olmicro: Small, efficient hybrid models built in the open Enterprise Article Published November 30, 2026 Upvote 15 +9 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models | \ud83d\udcbb Code Today we\u2019re releasing Olmicro , a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters. Built for research and experimentation, Olmicro gives researchers and developers a way to study and adapt modern language models with modest compute resources. Model suites, or families of models trained with a consistent recipe across several sizes, give researchers a controlled way to study how language models learn. Pythia, released in 2023, became one of the most widely used suites of its kind. Researchers have relied on its shared training recipe and intermediate checkpoints to investigate how models memorize information and develop new capabilities. But language models have advanced considerably since then. Pythia\u2019s largest model scores around chance on MMLU and supports a context length of just 2,048 tokens. Researchers have asked us for small, open models they can study on modest hardware. With Olmicro, we\u2019re bringing Pythia\u2019s approach to a newer generation of language models. Our largest model, Olmicro 2.7B, matches strong open base models of similar size while training on substantially fewer tokens than most of its peers. All five models support context lengths of up to 64K tokens, and their hybrid architecture reduces the memory required to work with long inputs. We also demonstrate that even the smallest Olmicro models can be post-trained to substantially improve their mathematical reasoning capabilities with relatively little compute. We\u2019re opening the entire training process, including all five models, intermediate checkpoints, training data and code, and evaluation results. We hope these resources make it easier for academic labs and independent developers to study how language models learn, test new training techniques, and build models for their own applications without access to frontier-scale compute. Olmicro is the first of four releases in our Beyond the Model series , a week of fully open research releases designed to enable greater transparency and accountability in AI. Five sizes, one open recipe All Olmicro models share a hybrid architecture that combines 80% recurrent Gated DeltaNet layers with 20% full-attention layers, building on our Olmo Hybrid architecture. Olmicro also dispenses with positional encodings, a design choice we explain below. We train all five sizes (275M, 450M, 810M, 1.4B and 2.7B parameters) with the same three-stage recipe. Pretraining covers 423 billion to 5.07 trillion tokens, depending on size. Mid-training adds 100 billion curated tokens, and long-context extension adds another 100 billion, which extends the context length to 64k tokens. Pretraining our smallest model, Olmicro 275M, takes about a day on a single eight-GPU NVIDIA B300 node. Training Olmicro 2.7B takes about a week on 16 such nodes. The architecture of each Olmicro model. Dark teal represents recurrent Gated DeltaNet layers, and pink represents full-attention layers. Training token counts include pretraining, mid-training, and long-context extension. Across all three training stages and five model sizes, we\u2019re releasing 1,707 intermediate checkpoints, saved every 1,000 training steps (every 5,000 steps during long-context extension for models smaller than 2.7B). Researchers can use these checkpoints to investigate when particular capabilities emerge, resume training runs, or compare training methods from the same starting point. How Olmicro performs We evaluated Olmicro alongside 37 other open base models on OlmoBaseEval , the benchmark suite we introduced with Olmo 3 that covers multiple-choice questions, reading comprehension, math, and coding. Olmicro is competitive with similarly sized models despite training on fewer tokens in many cases. For example, Olmicro 2.7B averages 56.5 across OlmoBaseEval\u2019s five task clusters, roughly matching SmolLM3 3B at 56.7 while using",
-   "category": "Models & benchmarks"
-  },
-  "105671930": {
-   "tweets": [
-    "Netomi launched ADX Studio built on OpenAI models and ngl this is a huge shift for web tech.\n\nInstead of prebuilt static pages, it shapes a brand's digital experience in real time as you explore. Combines stream-based AI, graph world models, and even uses GPT-Live for voice."
-   ],
-   "source": "Netomi launched its Agentic Digital Experience (ADX) Studio using OpenAI models. The system uses OpenAI's frontier intelligence to shape a brand's digital world in real time as customers explore it. ADX Studio combines stream-based agentic systems, graph-structured digital world models, and primed reasoning. The platform allows enterprises to operate their entire digital presence as one intelligent system adapting to each customer. Netomi's stream-based AI architecture responds to a continuous flow of interaction and situational events. Graph-structured digital world models represent a brand's presence with products, content assets, policies, and actions as distinct nodes. ADX Studio uses GPT-Live to support spoken exchanges directly within a brand's digital experience. The architecture allows enterprises to bring OpenAI's intelligence to entire digital experiences within web latency and cost constraints. Netomi unlocks the agentic web for the enterprise | OpenAI OpenAI November 30, 2026 Startup Netomi unlocks the agentic web for the enterprise Netomi\u2019s Agentic Digital Experience Studio uses OpenAI\u2019s frontier intelligence to shape a brand\u2019s digital world as each customer explores it. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Share For global enterprises, serving millions of customers has required a division of labor. Marketing, commerce, and service each own part of the relationship and measure success against their goals. When enterprises first used AI to interact with customers, they gave it a familiar role in that structure: the chatbot became a support agent. An enterprise can convene specialists across the business to recognize when pursuing one team\u2019s goals for a customer could harm the broader relationship. However, exercising that collective judgment for millions of customers exceeds the capacity of human teams. Building on its work to scale agentic systems for global enterprises , Netomi set out to bring that judgment to every customer relationship, using frontier reasoning to weigh trade-offs and act in real time. Netomi \u2060 (opens in a new window) saw websites and apps as the most consequential place to apply that judgment. Yet existing tools required digital teams to design customer journeys in advance: the paths customers could take, how products and services appeared, and where basic personalization rules could be applied. Those decisions multiply with every customer circumstance teams must anticipate. Attempting to leverage frontier intelligence to shape digital experiences posed technical challenges. Netomi needed to develop a system for reasoning across the whole experience as customers explored, quickly enough to shape what appears in real time and at a cost enterprises could sustain across billions of visits. This work led Netomi to build its Agentic Digital Experience (ADX) Studio using OpenAI models. \u201cNetomi\u2019s ambition with OpenAI is to enable enterprise superintelligence, where the collective judgment of a business shapes the entire customer relationship.\u201d \u2014Puneet Mehta, Founder and CEO, Netomi Bringing OpenAI\u2019s frontier intelligence to a brand\u2019s digital world Netomi\u2019s vision is for a brand\u2019s prebuilt pages to become a digital world that takes shape as visitors navigate. Netomi developed ADX Studio to bring that vision to global enterprises\u2019 digital experiences. It combines three technical breakthroughs developed by Netomi: stream-based agentic systems, graph-structured digital world models, and primed reasoning. \u201cFrontier AI opens the possibility of transforming the entire relationship between a company and its customers. Intelligence that once responded at isolated moments can now shape the experience continuously,\u201d said Nikunj Handa, Head of Product, OpenAI API. He adds, \u201cNetomi\u2019s technical breakthroughs now make it possible for enterprises to bring OpenAI\u2019s frontier intelligence to their whole digital experience within the constraints of the web.\u201d Giving enterprises control over their customers\u2019 digital experience ADX Studio lets enterprises operate their entire digital presence as one intelligent system, continuously adapting to each customer under the brand\u2019s direction. During a visit, Netomi ingests signals from customer data, in-session behavior, and real-world conditions. These can include purchase history, dwell time, and changes in product availability. In moments of ambiguity, Netomi can surface inline conversational elements called \u201cmicro-elicits\u201d for explicit feedback. Netomi reasons across those signals in light of enterprise objectives, drawing on approved assets to render the best experience within the brand\u2019s policies. As customers weigh products, Netomi can assemble a side-by-side comparison, give greater prominence to the attributes they keep exploring, and de-emphasize information they repeatedly pass over. Multi-objective optimization weighs each decision\u2019s expected impact across business functions. To ",
-   "category": "Agents"
-  },
   "105676728": {
    "tweets": [
     "Smart Biz iT used OpenAI dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.\n\nFounder Shawn Thornton uses a dot named Alfred as a chief of staff to filter noise and organize schedules. It even caught a payment flow bug right before their beta launch."
@@ -1311,25 +1372,76 @@
    ],
    "source": "Law firm Pillsbury uses ChatGPT Enterprise to access collective legal knowledge. Chief AI Officer Oz Benamram explains how AI helps lawyers draw on prior work. AI is used to find relevant agreements and compare how provisions were handled in past M&A deals. AI tools anchor every answer in the source to help build trust with legal judgment. Pillsbury advises clients on business and regulatory matters across various industries. Benamram emphasizes following adoption through to the client experience. Pillsbury is rethinking access to its collective legal knowledge | OpenAI OpenAI December 3, 2026 Pillsbury is rethinking access to its collective legal knowledge Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm\u2019s prior work while keeping legal judgment in their hands. Contact sales Company size: Enterprise Region: North America Industry: Services Products: ChatGPT Share How did Pillsbury word a particular provision in comparable M&A deals over the past five years? For Chief AI Officer Oz Benamram, that question illustrates the potential of AI to make the firm\u2019s accumulated knowledge easier for lawyers to use. Pillsbury Winthrop Shaw Pittman LLP advises clients on business and regulatory matters across industries including energy, financial services, real estate, and technology. Benamram\u2019s ambition is to help its lawyers bring relevant prior work into the decisions they make for clients. \u201cWhat are the processes? What are the resources you need, and how do we work better to do more than we did yesterday? AI is a big part of that.\u201d Oz Benamram, Chief AI Officer, Pillsbury Bringing prior deal work into view Pillsbury uses ChatGPT Enterprise. Benamram\u2019s M&A example points to a more specific ambition: finding relevant agreements and comparing how the firm has addressed a provision before. \u201cWe used to say that AI can do today what a lawyer had to do yesterday. But that's only describing the evolutionary part of AI,\u201d explains Oz Benamram, Chief AI Officer at Pillsbury. \u201cThe revolutionary part of AI is that those things nobody was able to do before, we can do together now.\u201d In Benamram\u2019s example, a lawyer could ask how Pillsbury handled a particular provision in comparable past deals. AI would find matters matching the lawyer\u2019s criteria from a much richer dataset than the firm might have had access to in the past, compare the relevant provisions, and surface the most common wording. That would give the lawyer strong prior examples to consider when deciding what fits a new matter. \u201cThat's the most exciting and sophisticated use of AI today,\u201d Benamram says. \u201cIt gives every lawyer access to the firm's collective knowledge, which is precisely what clients come to us for.\u201d Building trust with judgment For Benamram, the value of distilled evidence is that it helps lawyers think. In the provision example, comparing past wording would give a lawyer material to consider when deciding what fits a new matter. Access to a source helps a lawyer check an answer; it does not by itself establish that the answer is accurate. \u201cOur AI tools anchor every answer in the source,\u201d he says. \u201cIf you can see where it came from and the context around it, you can trust that information.\u201d Leadership lessons Benamram\u2019s advice for adoption starts with helping people understand the change and making sure clients experience the benefit. Explain the change to lawyers. \u201cAny transformation is difficult, especially when people are good at what they do,\u201d Benamram explains. \u201cSo you need to explain why the future is going to be better.\u201d Follow adoption through to the client experience. \u201cMake sure the clients really feel the results,\u201d Benamram suggests. \u201cThat they understand what we give them is better, faster, and a more delightful experience.\u201d What\u2019s next Benamram\u2019s longer-term ambition is to rethink the M&A process itself, extending beyond finding and comparing prior work. \u201cThe pace of change and the capabilities are really astonishing,\u201d Benamram says. \u201cThe systems keep getting better.\u201d He frames that as a direction for the future. \u201cIt\u2019s not yet, \u2018let\u2019s reinvent the way we do M&A,\u2019\u201d he says. \u201cBut that\u2019s where I think we\u2019re headed.\u201d \u201cThis transformation is exciting because we're inventing the future together with our clients, our lawyers, and our technology partners.\u201d \u2014Oz Benamram, Chief AI Officer, Pillsbury Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Ropes & Gray develops AI for transactional diligence Oct 29, 2026 How law firm Gilbert + Tobin governs and scales AI with OpenAI Sep 1, 2026 How Cooley is accelerating IPO work with ChatGPT Sep 17, 2026",
    "category": "Industry"
+  },
+  "420361314": {
+   "tweets": [
+    "Google just announced Gemini 4 Live and Gemini 4 Live Translate. Audio latency is down to 0.39 seconds\u2014over 3x faster than 3.8 Live. Live translation start time is also cut nearly in half across 70+ languages.",
+    "Major technical updates in this release:\n- Adjustable thinking levels for complex reasoning (79.6% Tau Voice v2 score)\n- Proactive video that analyzes live camera feeds and speaks up when scenes change\n- 2,000+ preset voices + custom voice replication",
+    "Available today in the Gemini app, Google Translate, and Google AI Studio / Gemini Live API. Rolling out to Search, Google Meet, and intelligent eyewear launching Dec 10."
+   ],
+   "source": "Introduced Gemini 4 Live and Gemini 4 Live Translate for real-time audio and speech translation. Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds compared to Gemini 3.8 Live. Gemini 4 Live Translate reduces initial translation latency nearly in half across more than 70 languages. Added more than 2,000 preset voices and custom voice replication for developers in Google AI Studio and the Gemini Live API. Gemini 4 Live features adjustable thinking levels for complex multi-step reasoning tasks, achieving a 79.6% Tau Voice v2 score. Introduced proactive video support allowing Gemini 4 Live to analyze live camera or screen feeds and speak up when scenes change. Both models are rolling out across the Gemini app, Google Translate, Google Meet, Search, and upcoming intelligent eyewear. Gemini 4 Live & Gemini 4 Live Translate: Real-time AI Introducing Gemini 4 Live and Gemini 4 Live Translate Dec 02, 2026 | x.com Facebook LinkedIn Mail Copy link Gemini 4 Live and Gemini 4 Live Translate deliver faster, higher-quality, real-time audio experiences with proactive video and live translation across 70+ languages and over 2,000 expressive voices. Bo Li Principal Research Scientist Evan Crew Member of Technical Staff, On behalf of the Gemini Audio Team Share x.com Facebook LinkedIn Mail Copy link Read AI-generated summary We\u2019re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural voice interactions. Gemini 4 Live cuts audio latency by over 3x and offers adjustable thinking levels for complex tasks. Gemini 4 Live Translate reduces wait times for live speech translation across more than 70 languages. Developers can access over 2,000 preset voices, custom voice replication, and proactive video in Google AI Studio. These models are rolling out to the Gemini app, Search, Google Translate, Google Meet, and intelligent eyewear. Summaries were generated by Google AI. Generative AI is experimental. We\u2019re introducing Gemini 4 Live and Gemini 4 Live Translate to make your voice conversations and language translations faster and more natural. These models significantly reduce wait times, allowing you to chat or translate speech in over 70 languages with better accuracy and rhythm. You\u2019ll find these updates in the Gemini app, Google Translate, Google Meet, and our new intelligent eyewear, helping you communicate, learn, and work more effectively in your daily life. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: General summary Bullet points Basic explainer Today we're announcing Gemini 4 Live and Gemini 4 Live Translate. Building on the capabilities of Gemini 3.8 Live and Gemini 3.5 Live Translate , these new models deliver even faster and more natural real-time interactions. This generation cuts latency sharply, making real-time conversations and live speech translation feel more immediate. We\u2019ve also added more than 2,000 preset voices for developers in Google AI Studio and the Gemini Live API. Each model is tailored to a different real-time need: Gemini 4 Live: Cuts time to first audio by over 3x compared to Gemini 3.8 Live, with an optional high thinking level that improves multi-step reasoning for more reliable task completion. It also adds custom voice replication and proactive video for developers, and real-time visual responses. Gemini 4 Live Translate: Cuts initial live translation start time nearly in half across more than 70 languages, with higher overall translation accuracy, and automatic echo reduction for clearer playback on speakers and wearables. Both models are rolling out in Google AI Studio and the Gemini Live API . They are coming soon to Gemini for business and our newly announced intelligent eyewear with Gemini built-in . Gemini 4 Live is already available in Antigravity and the Gemini app, and is rolling out in Search. Gemini 4 Live Translate is rolling out in Google Translate and Google Meet. Faster, higher-quality conversations Voice agents usually force a tradeoff. Fast models struggle with complex requests, while smarter models leave callers waiting in awkward silence \u2014 or listening to repetitive fillers \u2014 while they look up an order, check a policy, or coordinate a booking. Gemini 4 Live bridges this gap by pairing speed with strong reasoning and task competition. It is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds (from over a second in our previous generatio",
+   "category": "Models & benchmarks"
+  },
+  "420408541": {
+   "tweets": [
+    "Alibaba just dropped Qwen4-35B-A3B and the architecture is wild. It's a natively multimodal MoE with ~35B main params, but only ~3.8B active per token (~56B total including PLE). Supports text, image, and video with a 1M context window under Apache-2.0.",
+    "Under the hood, it runs a hybrid text decoder combining Gated DeltaNet with Qwen Sparse Attention, sampling video at 2 fps. Ngl having built-in adjustable reasoning_effort levels ('xhigh', 'high', 'low', 'off') is super slick.",
+    "Day-0 support is already live across transformers, llama.cpp, vLLM, SGLang, MLX, and Inference Endpoints."
+   ],
+   "source": "Qwen4-35B-A3B is a natively multimodal Mixture-of-Experts model with ~35B total parameters and ~3.8B active parameters per token. It features ~20.5B Per-Layer N-gram Embedding (PLE) parameters, bringing the total to ~56B. Supports native text, image, and video inputs with a 1M token context window. Uses a hybrid text decoder architecture combining Gated DeltaNet and Qwen Sparse Attention (QSA). Employs a vision transformer to encode images and video, sampling video at 2 frames per second. Licensed under Apache-2.0. Ships with day-0 ecosystem support across transformers, llama.cpp, vLLM, SGLang, MLX, and Inference Endpoints. Includes adjustable reasoning_effort levels ('xhigh', 'high', 'low', 'off'). Welcome Qwen 4: Cutting-edge intelligence on-device Back to Articles Welcome Qwen 4: Cutting-edge intelligence on-device Published December 4, 2026 Update on GitHub Upvote 179 +173 merve merve Follow Adina Yakefu AdinaY Follow Pedro Cuenca pcuenq Follow Albert Villanova del Moral albertvillanova Follow Jun Kim Jundot Follow Anton Vlasjuk AntonV Follow Xuan-Son Nguyen ngxson Follow ben burtenshaw burtenshaw Follow Aritra Roy Gosthipaty ariG23498 Follow Alvaro Bartolome alvarobartt Follow Qwen4-35B-A3B by the Alibaba Qwen Team is out on Hugging Face! Following the architectural preview in Qwen3.8-Flash-Next, Qwen4-35B-A3B brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with ~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total). It supports native text, image, and video inputs, a 1M token context window , and is licensed under Apache-2.0 . We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks. TL;DR Architecture: Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings. Modalities & Context: Native text, image, and video inputs \u2192 text output, with a 1M token native context window. Checkpoints: BF16, FP8, OMLX, GGUF quantized versions Inference: Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels (\"xhigh\", \"high\", \"low\", \"off\"). Day-0 Ecosystem support: transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints. What is new with Qwen4? Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end. Qwen4-35B-A3B also changes how information moves between layers. Each token starts with four copies of its 2,048-dimensional embedding. These become four residual streams. Before each attention or MoE block, learned gates mix the streams into a single input. The eight selected experts and the shared expert process that input and produce one combined output. Each stream then adds a scaled copy of that same output to its own state. A learned gate sets the scale separately for each stream. One of the biggest pieces of the model sits in the second decoder layer. This layer has a per-layer embedding table (PLE), which consists of 20.5B parameters. Each token reads just 16 rows of the PLE table. Eight lookups encode the last two tokens and the other eight lookups encode the last three tokens (the current token and two tokens immediately before that). The layer joins those 16 embeddings into one, gates their contribution to each residual stream, and uses a short convolution to mix in nearby patterns. The model employs a vision transformer to encode images and video. The ViT reads images into 16 \u00d7 16 patches and merges each 2 \u00d7 2 group of spatial patches into one visual token, which is passed to the text decoder. For video, the processor samples 2 frames per second and groups consecutive sampled frames into pairs. The vision transformer then lets every patch attend to every other patch within that frame pair. Benchmark Results Qwen team has published the model benchmarks in the model card, we have picked community favorites across different tasks below. Qwen4-35B-A3B punches way above its size and class across various benchmarks. For example, it is comparable to the ",
+   "category": "Models & benchmarks"
+  },
+  "420454870": {
+   "tweets": [
+    "BREAKING: Tether AI just dropped VisionPsy2, and sub-1B open-weights VLMs are officially insane.\n\nVisionPsy2-850M scores 69.30 avg across 26 multimodal benchmarks, beating models up to 5.3x its size (Gemma4-E4B, Ministral-3-3B) on-device in under 4s.",
+    "Even the ultra-compact VisionPsy2-490M pruned 44% of parameters from Qwen3.5-0.8B and still scores higher than the original (60.98 vs 59.70).\n\nBoth do multi-image reasoning + multi-turn chat. Released under Apache 2.0 with safetensors and GGUF weights."
+   ],
+   "source": "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models. The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact). VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size. VisionPsy2-490M cuts 44% of parameters from the base model while scoring higher than the original. Both models support multi-image reasoning and multi-turn conversations. Models are released under Apache 2.0 with open weights in safetensors and GGUF formats. VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs Back to Articles VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs Team Article Published December 3, 2026 Upvote 23 +17 Khurram Azeem Hashmi Khashmi Follow qvac Rishabh Jain rishabhja Follow qvac Nicholas Moratelli NicholasMoratelli Follow qvac Changdae Park cdpark Follow qvac Louis Louis1239 Follow qvac pengfei pfwei Follow qvac Tianchi Liu liu-tianchi Follow qvac Amril Nurman Nurman Follow qvac Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family. Until now, running vision-language models on edge devices meant choosing between poor quality or poor performance. Small models struggle with basic tasks and even 2B\u20134B parameter models overheat mobile chips, drain battery life, and introduce unacceptable multi-second response delays. VisionPsy2 solves these problems. VisionPsy2 introduces two state-of-the-art models engineered specifically for edge execution: our flagship VisionPsy2-850M and our newly compressed, ultra-compact VisionPsy2-490M . Built upon an extensively enhanced post-training and failure-analysis pipeline, coupled with principled geometric depth and vocabulary pruning, these models set a new standard for intelligence per parameter. Resource What it is Link \ud83c\udfc6 VisionPsy2-850M Quality-focused ~850M flagship model. #1 rank overall across all evaluated VLMs below 4B Open the model card \u26a1 VisionPsy2-490M Ultra-compact ~490M model created via 2-Sign Test depth pruning, MLP width pruning, and vocab surgery. #1 in sub-0.5B cohort. Open the model card \ud83d\udce6 GGUF weights Quantized (Q4, Q8) builds for on-device deployment in llama.cpp and the QVAC SDK. VisionPsy2-850M-GGUF \u00b7 VisionPsy2-490M-GGUF \ud83d\udc19 GitHub Repository Deployment scripts and runtimes across Transformers, vLLM, llama.cpp, and QVAC sdk. tether-ai-research/qvac-visionpsy2 Key Highlights VisionPsy2-850M punches far above its weight: Our flagship model VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks\u00b9, the highest score of any VLM below 4B parameters we evaluated. It outperforms models up to 5.3\u00d7 its size, including Qwen3.5-2B (2.4x), LFM3-VL-2B (2.3x), LFM2.5-VL-3B (3.7x), Ministral-3-3B (4.5x) and Gemma4-E4B (5.3\u00d7), and performs on par with InternVL3.5-4B at 5.6\u00d7 fewer parameters. The most capable VLM you can run on a phone: VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+\u00b2, while every model of comparable accuracy is 1.8\u20133.9x slower and needs 1.5\u20133.9x more memory. VisionPsy2-490M keeps 88% of its performance while answering 23% faster (2.9 s) with 36% less memory (0.8 GB). Pruned to 490M, still ahead of its 0.8B source: Using depth, MLP width and vocabulary pruning, followed by distillation-based recovery, we cut 44% of Qwen3.5-0.8B 's parameters, and the resulting VisionPsy2-490M still scores higher than the original (60.98 vs 59.70). It outperforms every competing VLM up to 1.1B we evaluated, as well as models up to 7x its size. Both models lead their weight class by a significant margin: VisionPsy2-850M and VisionPsy2-490M each score more than 9 points above the next-best VLM of similar size. A generational leap, now multi-image and multi-turn: At a similar size as our previous VisionPsy-Nano-460M, VisionPsy2-490M scores 9 points higher on average, and VisionPsy2-850M extends the gain to more than 17 points. Both models are new to the VisionPsy family in reasoning across multiple images and holding aligned, multi-turn conversations, with VisionPsy2-850M scoring higher on alignment than Qwen3.5-4B, a model 5.5x its size\u00b3. Built for real on-device tasks: VisionPsy2-850M reads documents, charts and text in images on par with 2B models (95.6 on DocVQA, 81.2 on ChartQA), follows detailed instructions better than most models up to 4B (58.4 on MM-IFEval), and rarely makes up objects that aren\u2019t there (88.1 on POPE). Open and runs everywhere, from phone to server: Both models are released under Apache 2.0 with open weights in safetensors and GGUF for research and educational purposes. They run out of the box in Transformers and vLLM on servers, and in llama.cpp and the QVAC SDK on device. Copyright Complaints We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@te",
+   "category": "Models & benchmarks"
+  },
+  "420481157": {
+   "tweets": [
+    "Hackers are reportedly targeting JetBrains TeamCity On-Premises to hijack build agents via CVE-2026-136858. Situation is developing. JetBrains released fixes in versions 2026.1.7, 2026.2.3, and 2026.3, plus a patch plugin for 2021.2+. TeamCity Cloud is already safe."
+   ],
+   "source": "Critical JetBrains TeamCity flaw exploited to hijack build agents Home News Security Critical JetBrains TeamCity flaw exploited to hijack build agents Critical JetBrains TeamCity flaw exploited to hijack build agents By Bill Toulas December 4, 2026 02:18 PM 0 Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. The activity was observed just one day after the public disclosure, according to data from offensive security company watchTowr. \u201cThe watchTowr team is rapidly reacting to CVE-2026-136858 across our client base, a recently disclosed Authentication Bypass vulnerability affecting JetBrains TeamCity,\u201d the security company warned . \u201cOnly one day after initial disclosure, watchTowr Intel is already observing attempted in-the-wild exploitation, trying to take over build agents.\u201d The researchers explained that exploitation requires guessing a build agent ID, although this is not a real obstacle because these IDs typically start at \"1\" and are relatively easy to predict. TeamCity On-Premises is the self-hosted edition of JetBrains\u2019 platform for software build and release automation, used by developers to compile code, run tests, and automatically deploy software. A build agent is the worker software that runs the job the TeamCity server assigns it. CVE-2026-136858 allows an attacker to impersonate a worker the server already trusts and receive jobs intended for it. This could expose credentials passed to those jobs or let an attacker report false build results or return modified output files that could execute attacker-supplied code when used in later builds. Fixes available JetBrains published a bulletin on December 2, \u201cstrongly recommending\u201d that all users update to versions 2026.1.7, 2026.2.3, and 2026.3, which address the issue. The flaw affects all TeamCity On-Premises versions before those versions. JetBrains also offers a security patch plugin for 2021.2 and later that can be installed without restarting the server. On 2026.2.2 and later, TeamCity can install the patch unattended if automatic security patch installation is enabled. TeamCity Cloud has already received the fix, so cloud customers need to take no action. The vendor\u2019s bulletin notes that they have observed no active exploitation of the flaw, but shares two signs of suspicious activity administrators should check for. Users should check teamcity-server.log entries for the line \u2018of the existing agent, but different authorization token <token>.\u2019 The second signal is the presence of a non-empty token, which may indicate a takeover attempt. If such a token is found, it is recommended to check the agent\u2019s connection history, source IP, and builds around the timestamp to determine whether the attempt succeeded. If exploitation is suspected, JetBrains advises preserving logs and build results, patching the server, rotating credentials passed to potentially affected builds, and treating their artifacts as untrusted until verified. An additional mitigation provided in the bulletin is to restrict \u2018/app/agents\u2019 and its subpaths to the expected source IPs of legitimate build agents. In September 2026, CISA warned federal agencies that ransomware operators were targeting another JetBrains TeamCity On-Premises vulnerability, CVE-2026-63077, to execute arbitrary OS commands on targets. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: OpenEMR healthcare software bugs exploited for credential theft Hackers exploit new Acronis Backup vulnerability in the wild Acronis warns of actively exploited flaw in its cPanel backup plugin Hackers exploit critical WordPress WP Rocket flaw to breach sites Drupal warns of new site takeover flaw exploited in attacks Actively Exploited JetBrains TeamCity Vulnerability Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules Microsoft rolls out Entra ID MFA checks to block automated fraud CISA orders federal agencies to patch HFS servers by Thursday S ponsor Posts Check your company's dark web exposure with five Webz.io APIs and $5 in free credits every month. Overdue a password health-check? Audit your Active Directory for free Do you know how your teams use AI agents? Gain visibility with NordLayer AI Scout Breaking CVEs, attack",
+   "category": "Security"
+  },
+  "420536311": {
+   "tweets": [
+    "Intuit and OpenAI collaborated on NightFalcon, a new AI security-review system. It uses OpenAI models via Daybreak Red and Daybreak Blue to scan business rules and permissions across services and repos for vulnerabilities.",
+    "Initial results look strong: Intuit reported that 87% of NightFalcon's findings were confirmed vulnerabilities that were fixed.",
+    "No public pricing or broad availability info was provided, and benchmark numbers aren't on the leaderboard yet, so we can't compare its performance directly to top models."
+   ],
+   "source": "[{\"t\": \"2026-12-04T01:56:41.969409+00:00\", \"title\": \"Intuit and OpenAI build NightFalcon to secure complex workflows\", \"url\": \"https://openai.com/business/customer-stories/intuit\", \"category\": \"Agents\", \"facts\": [\"Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system.\", \"NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue.\", \"It reviews business rules and permissions across services and repositories to find security vulnerabilities.\", \"Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high). Time per Task GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Beam 1.0 and Gemini 4 Hydrogen (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Celeris-1 and Nemotron 3 Nano (non-reasoning). Cost per Task K2 Horizon 375B A23B and MiniCPM5-15B-A2.5B have the lowest cost per task, followed by Command A+ and North Mini Code. Context Window Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 42.1 202.42 1M Model Providers GPT-6.2 Astra Max 62 $4.00 18.3 192.92 1M Model Providers Gemini 4 Neon Xhigh 62 $6.44 26.3 60.79 1M Model Providers Gemini 4 Carbon High 60 $7.76 38.3 86.61 1M Model Providers Claude Opus 5.5 Max, Default Fallback 59 $10.04 25.5 320.33 1M Model Providers GPT-6.2 Sol Max 57 $1.01 12.6 124.89 1M Model Providers Claude Sonnet 5.5 Max, Default Fallback 55 $10.02 31.8 223.12 1M Model Providers Gemini 4 Hydrogen Xhigh 54 $3.16 15.6 44.56 1M Model Providers GPT-6.1 Terra Max 51 $0.96 19.5 232.52 1M Model Providers Gemini 4 Argon High 51 $7.06 24.9 33.11 1M Model Providers Muse Wonder Full Max 50 -- -- -- 1M Model Providers MiniMax-M4 47 $1.74 -- -- 1M Model Providers Kimi K3.1 Pro 47 $3.68 38.6 162.17 1M Model Providers Muse Wonder Max 44 $6.95 17.9 28.12 1M Model Providers Qwen4 Max 43 $3.27 19.4 54.77 984k Model Providers GLM-5.4 Max 42 $5.08 15.9 29.82 1M Model Providers Step 5 40 $1.48 8.0 26.36 1M Model Providers Amazon Ergo 38 $1.67 7.8 16.26 1M Model Providers Claude Haiku 5.5 Max 37 $0.41 15.2 176.40 1M Model Providers Muse Ember Max 36 $0.14 4.3 6.45 1M Model Providers Grok 4.7 Xhigh 35 $7.77 20.7 44.07 500k Model Providers Tencent Hy4 35 $1.03 13.6 81.08 1M Model Providers DeepSeek V4.1 Flash 1017 Max 32 $0.60 14.5 41.08 1M Model Providers ERNIE 5.5 Flash Preview 31 $1.14 15.3 12.55 1M Model Providers Inkling 2 Small 31 $1.18 23.6 34.46 1M Model Providers MiMo-V2.6-Pro 30 $0.26 42.5 42.89 1M Model Providers Ling 3.1 Flash 1019 30 $3.19 -- -- 1M Model Providers MiniMax-M3.1-Flash 29 $0.49 19.4 57.27 1M Model Providers Qwen3.8-Flash-Next 28 $0.57 29.1 66.27 256k Model Providers JoyAI-VL-Preview 28 -- -- -- 1M Model Providers GPT-6 Luna Max 28 $0.15 8.9 51.60 1M Model Providers GLM-5.3-Flash Max 28 $0.58 42.4 94.69 1M Model Providers MiMo-V2.6-Flash 27 $0.13 66.9 26.14 1M Model Providers Mistral Large 4 High 26 $2.06 15.4 64.33 1M Model Providers Muse Spark Open Xhigh 25 $1.77 5.7 10.17 1M Model Providers Qwen4 35B A3B Xhigh 25 $0.55 15.6 17.75 984k Model Providers Tencent Hy4 Flash 24 $0.0562 4.5 22.10 1M Model Providers Agnes 2.5 Pro Theta 24 $0.45 32.8 10.60 1M Model Providers Ling-3.2-air 23 -- -- -- 1M Model Providers Quasar 1.2 358B Max, Based on GLM-5.3 23 $0.13 18.1 43.96 1M Model Providers DeepSeek V4 Pro 0813 Max 23 $1.77 22.2 64.37 1M Model Providers Nanbeige4.3-33B 20 -- -- -- 524k Model Providers Inkling 2 Mini 20 $0.59 16.7 26.08 1M Model Providers MiniMax-M3 19 $1.29 16.7 65.14 1M Model Providers JT-4.1 Flash 236B A21B 19 -- -- -- 262k Model Providers K2 Horizon 375B A23B 18 $0.00 4.0 13.91 524k Model Providers Beam 1.0 18 $0.28 1.6 5.42 1M Model Providers Solar Pro 4 14 $1.33 69.9 41.17 512k Model Providers K2 Horizon 32B 14 -- -- -- 524k Model Providers K2 Horizon MoVA 36B A4B 14 -- -- -- 524k Model Providers A",
+   "category": "Release roundup"
+  },
+  "420568208": {
+   "tweets": [
+    "Looking through the latest Artificial Analysis leaderboard for a Gemini 4 Live release, but there are actually zero benchmark numbers, pricing, or access details listed for gemini-4-live in the data yet.",
+    "We do have stats for other Gemini 4 models though. Gemini 4 Neon Xhigh sits at a 62 intelligence index ($6.44 cost per task), matching GPT-6.2 Astra Max (62 intel, $4.00).",
+    "Gemini 4 Carbon High hits 60 intel ($7.76), Hydrogen Xhigh gets 54 ($3.16), and Argon High is at 51 ($7.06). Claude Fable 5.2 Max leads the top spot overall at 65 ($26.54). Ngl need to see actual Live numbers whenever they drop."
+   ],
+   "source": "[] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high). Time per Task GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Beam 1.0 and Gemini 4 Hydrogen (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Celeris-1 and Nemotron 3 Nano (non-reasoning). Cost per Task K2 Horizon 375B A23B and MiniCPM5-15B-A2.5B have the lowest cost per task, followed by Command A+ and North Mini Code. Context Window Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 42.1 202.42 1M Model Providers GPT-6.2 Astra Max 62 $4.00 18.3 192.92 1M Model Providers Gemini 4 Neon Xhigh 62 $6.44 26.3 60.79 1M Model Providers Gemini 4 Carbon High 60 $7.76 38.3 86.61 1M Model Providers Claude Opus 5.5 Max, Default Fallback 59 $10.04 25.5 320.33 1M Model Providers GPT-6.2 Sol Max 57 $1.01 12.6 124.89 1M Model Providers Claude Sonnet 5.5 Max, Default Fallback 55 $10.02 31.8 223.12 1M Model Providers Gemini 4 Hydrogen Xhigh 54 $3.16 15.6 44.56 1M Model Providers GPT-6.1 Terra Max 51 $0.96 19.5 232.52 1M Model Providers Gemini 4 Argon High 51 $7.06 24.9 33.11 1M Model Providers Muse Wonder Full Max 50 -- -- -- 1M Model Providers MiniMax-M4 47 $1.74 -- -- 1M Model Providers Kimi K3.1 Pro 47 $3.68 38.6 162.17 1M Model Providers Muse Wonder Max 44 $6.95 17.9 28.12 1M Model Providers Qwen4 Max 43 $3.27 19.4 54.77 984k Model Providers GLM-5.4 Max 42 $5.08 15.9 29.82 1M Model Providers Step 5 40 $1.48 8.0 26.36 1M Model Providers Amazon Ergo 38 $1.67 7.8 16.26 1M Model Providers Claude Haiku 5.5 Max 37 $0.41 15.2 176.40 1M Model Providers Muse Ember Max 36 $0.14 4.3 6.45 1M Model Providers Grok 4.7 Xhigh 35 $7.77 20.7 44.07 500k Model Providers Tencent Hy4 35 $1.03 13.6 81.08 1M Model Providers DeepSeek V4.1 Flash 1017 Max 32 $0.60 14.5 41.08 1M Model Providers ERNIE 5.5 Flash Preview 31 $1.14 15.3 12.55 1M Model Providers Inkling 2 Small 31 $1.18 23.6 34.46 1M Model Providers MiMo-V2.6-Pro 30 $0.26 42.5 42.89 1M Model Providers Ling 3.1 Flash 1019 30 $3.19 -- -- 1M Model Providers MiniMax-M3.1-Flash 29 $0.49 19.4 57.27 1M Model Providers Qwen3.8-Flash-Next 28 $0.57 29.1 66.27 256k Model Providers JoyAI-VL-Preview 28 -- -- -- 1M Model Providers GPT-6 Luna Max 28 $0.15 8.9 51.60 1M Model Providers GLM-5.3-Flash Max 28 $0.58 42.4 94.69 1M Model Providers MiMo-V2.6-Flash 27 $0.13 66.9 26.14 1M Model Providers Mistral Large 4 High 26 $2.06 15.4 64.33 1M Model Providers Muse Spark Open Xhigh 25 $1.77 5.7 10.17 1M Model Providers Qwen4 35B A3B Xhigh 25 $0.55 15.6 17.75 984k Model Providers Tencent Hy4 Flash 24 $0.0562 4.5 22.10 1M Model Providers Agnes 2.5 Pro Theta 24 $0.45 32.8 10.60 1M Model Providers Ling-3.2-air 23 -- -- -- 1M Model Providers Quasar 1.2 358B Max, Based on GLM-5.3 23 $0.13 18.1 43.96 1M Model Providers DeepSeek V4 Pro 0813 Max 23 $1.77 22.2 64.37 1M Model Providers Nanbeige4.3-33B 20 -- -- -- 524k Model Providers Inkling 2 Mini 20 $0.59 16.7 26.08 1M Model Providers MiniMax-M3 19 $1.29 16.7 65.14 1M Model Providers JT-4.1 Flash 236B A21B 19 -- -- -- 262k Model Providers K2 Horizon 375B A23B 18 $0.00 4.0 13.91 524k Model Providers Beam 1.0 18 $0.28 1.6 5.42 1M Model Providers Solar Pro 4 14 $1.33 69.9 41.17 512k Model Providers K2 Horizon 32B 14 -- -- -- 524k Model Providers K2 Horizon MoVA 36B A4B 14 -- -- -- 524k Model Providers Apodex 1.1 14 $0.76 14.6 16.91 256k Model Providers Nemotron 3.5 Super VL 14 $0.51 4.2 9.43 1M Model Providers Inkling Xhigh 13 $1.35 8.2 13.06 1M Model Providers Nemotron 3 Ultra 550B A55B Reasoning 12 $2.50 4.8 3.42 262k Model Providers Gemini 3.5 Flash-Lite 12 $0.69 1.6 4.57 1M Model Providers MiniCPM5-15B-A2.5B 11 $0.00 11.3 29.82 524k Model Providers Mi:dm K 3.0 Pro 11 -- -- -- 262k Model Providers K2 Horizon 7B 11 -- -- -- 524k Model Providers A.X-K2 9 -- -- -- 262k Model Providers K2 Horizon 3.7B 8 -- -- -- 524k Model Providers K-EXAONE 2.0 8 -- -- -- 262k Model Providers Mu",
+   "category": "Release roundup"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 16,
-  "majors": 6,
-  "quotes": 5,
+  "majors": 10,
+  "quotes": 8,
   "chats": 2
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-04T14:01:17.225713+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-04T14:01:17.291432+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-04T14:01:17.364113+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-04T14:01:17.445157+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-04T14:01:17.535446+00:00",
   "search|gemini-2.5-flash|0": "2026-12-05T08:05:00+00:00",
   "gemini-3.8-flash|0": "2026-12-05T08:05:00+00:00",
-  "gemini-3.7-flash|0": "2026-12-05T08:05:00+00:00"
+  "gemini-3.7-flash|0": "2026-12-05T08:05:00+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-04T21:43:37.681778+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-04T21:43:37.776403+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-04T21:43:37.875092+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-04T21:43:37.964220+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-04T21:43:38.057813+00:00"
  },
  "tg_offset": 694012138,
  "chat": [
@@ -1382,12 +1494,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-04T13:55:58.374825+00:00",
- "last_scan": "2026-12-04T13:59:05.028998+00:00",
+ "last_digest": "2026-12-04T21:41:21.655000+00:00",
+ "last_scan": "2026-12-04T21:41:21.655141+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   73
+   100
   ],
   "alerted": []
  },
@@ -1437,7 +1549,10 @@
   "2127484666404032833",
   "2127487956827131922",
   "2128796425622552680",
-  "2128739624462012520"
+  "2128739624462012520",
+  "2128925339179221033",
+  "2128949346867843393",
+  "2128932614069444731"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1449,18 +1564,21 @@
  "cmds_v": 5,
  "daily": {
   "day": "2026-12-04",
-  "n": 8,
+  "n": 10,
   "min_done": false,
-  "sec_calls": 2,
+  "sec_calls": 3,
   "slots_done": [
    7,
-   11
+   11,
+   14,
+   17,
+   20
   ]
  },
  "last_release_watch": "2026-12-04",
  "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | style @e1genqq failed: no posts found for @e1genqq",
  "last_rumor": "2026-11-30",
- "q_idx": 1,
+ "q_idx": 3,
  "last_web": "2026-11-30T15:55:20.924618+00:00",
  "web": {
   "subreddits": [
@@ -2866,41 +2984,81 @@
     "Built on Z.ai\u2019s Loop Transformer architecture, it adds reasoning depth without adding parameters.",
     "Supports a 1M-token context window and up to 128K output tokens."
    ]
+  },
+  {
+   "t": "2026-12-04T21:38:54.830454+00:00",
+   "title": "Expanding AI access for California\u2019s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government",
+   "category": "Industry",
+   "facts": [
+    "OpenAI announced a partnership with the State of California to make AI tools available to state and local government employees.",
+    "The statewide agreement aims to reduce administrative tasks and improve government services for Californians.",
+    "Eligible California agencies can use ChatGPT Enterprise with no monthly platform fee per user.",
+    "Agencies receive a 50% discount on usage with no minimum seat count or spending commitment."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:03.259527+00:00",
+   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
+   "url": "https://openai.com/business/customer-stories/godaddy",
+   "category": "Industry",
+   "facts": [
+    "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage.",
+    "GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak.",
+    "Daybreak Blue assists developers with code review and vulnerability triage.",
+    "Daybreak Red enables security teams to test for weaknesses from an attacker's perspective."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:13.124847+00:00",
+   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Introduced Gemini 4 Live and Gemini 4 Live Translate for real-time audio and speech translation.",
+    "Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds compared to Gemini 3.8 Live.",
+    "Gemini 4 Live Translate reduces initial translation latency nearly in half across more than 70 languages.",
+    "Added more than 2,000 preset voices and custom voice replication for developers in Google AI Studio and the Gemini Live API."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:31.000905+00:00",
+   "title": "Ash: a leading Physical AI model built for the edge",
+   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge.",
+    "Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist).",
+    "Ash models are about 60% smaller than the original pi0.5 model.",
+    "Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:39:40.749755+00:00",
+   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+   "url": "https://huggingface.co/blog/qwen4",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Qwen4-35B-A3B is a natively multimodal Mixture-of-Experts model with ~35B total parameters and ~3.8B active parameters per token.",
+    "It features ~20.5B Per-Layer N-gram Embedding (PLE) parameters, bringing the total to ~56B.",
+    "Supports native text, image, and video inputs with a 1M token context window.",
+    "Uses a hybrid text decoder architecture combining Gated DeltaNet and Qwen Sparse Attention (QSA)."
+   ]
+  },
+  {
+   "t": "2026-12-04T21:40:15.662655+00:00",
+   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models.",
+    "The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact).",
+    "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
+    "VisionPsy2-490M cuts 44% of parameters from the base model while scoring higher than the original."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "aa-robotics-sim",
-   "t": "2026-11-26T01:57:01.379172+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/aa-robotics-sim"
-   ],
-   "bundled": true
-  },
-  {
-   "topic": "nemotron 3.5 parse",
-   "t": "2026-11-26T10:20:59.649130+00:00",
-   "urls": [
-    "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin"
-   ],
-   "bundled": true
-  },
-  {
-   "topic": "granite-docling-v2",
-   "t": "2026-11-30T15:48:34.741185+00:00",
-   "urls": [
-    "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "edge-ai-tts-models",
-   "t": "2026-11-30T15:48:37.123089+00:00",
-   "urls": [
-    "https://huggingface.co/blog/Arm/edge-ai-in-wonderland"
-   ],
-   "bundled": false
-  },
   {
    "topic": "mistral multimodal embed",
    "t": "2026-11-30T15:48:38.524670+00:00",
@@ -3003,7 +3161,7 @@
    "urls": [
     "https://openai.com/business/customer-stories/intuit"
    ],
-   "bundled": false
+   "bundled": true
   },
   {
    "topic": "gemini-4-live",
@@ -3011,7 +3169,7 @@
    "urls": [
     "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
    ],
-   "bundled": false
+   "bundled": true
   },
   {
    "topic": "molmo-3",
@@ -3108,11 +3266,43 @@
     "https://mistral.ai/news/glm-5-4/"
    ],
    "bundled": false
+  },
+  {
+   "topic": "gemini 4 live",
+   "t": "2026-12-04T21:39:13.124847+00:00",
+   "urls": [
+    "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "ash",
+   "t": "2026-12-04T21:39:31.000905+00:00",
+   "urls": [
+    "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "qwen4-35b-a3b",
+   "t": "2026-12-04T21:39:40.749755+00:00",
+   "urls": [
+    "https://huggingface.co/blog/qwen4"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "visionpsy2",
+   "t": "2026-12-04T21:40:15.662655+00:00",
+   "urls": [
+    "https://huggingface.co/blog/qvac/visionpsy2-blog"
+   ],
+   "bundled": false
   }
  ],
  "gem_fail": 0,
  "last_weekly": "2026-11-29T17:57:24.768091+00:00",
- "last_bundle": "2026-11-29",
+ "last_bundle": "2026-12-04",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
@@ -3271,13 +3461,18 @@
   "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
   "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
   "https://www.securityweek.com/uk-advances-targeted-ransomware-payment-ban/",
-  "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/"
+  "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/",
+  "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
+  "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
+  "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
+  "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
  ],
  "sec_init": true,
  "sec_sent": [
-  "check point / rejettohackers exploit rej"
+  "check point / rejettohackers exploit rej",
+  "jetbrainscritical jetbrains teamcity fla"
  ],
- "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update': 3 found, 0 fresh | 'new AI model release': 8 found, 1 fresh | watchlist: 8 found, 8 fresh",
+ "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 0 fresh | 'same prompt two AI models side by side': 8 found, 0 fresh | watchlist: 8 found, 8 fresh",
  "repo_pool": [
   {
    "name": "alesha-pro/llm.asm",
@@ -3396,64 +3591,6 @@
   ]
  },
  "outbox": [
-  {
-   "t": "2026-12-04T13:58:20.709071+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7Intuit and OpenAI built NightFalcon, an AI security-review system using OpenAI models via Daybreak Red and Blue.\n\nIt scans business rules and permissions across repos, and 87% of its findings were actual confirmed vulnerabilities that got fixed.\u27e6/T\u27e7\n\n\u27e6T\u27e7It catches authorization gaps, excessive permissions, and missing auth using an adversarial setup\u2014separate agents challenge evidence for higher-severity findings.\n\nIntuit open-sourced it for other security teams to build on.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/intuit\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:392700709"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:392700709"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:392700709"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:392700709"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-04T13:58:28.352868+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7OpenAI and Salesforce are expanding their partnership. The enhanced Salesforce plugin is in beta, bringing Sales, Marketing, and Revenue Cloud workflows into ChatGPT.\n\nYou can also delegate work to \"dots\"\u2014OpenAI's proactive agents that keep making progress between chats.\u27e6/T\u27e7\n\n\u27e6T\u27e7Salesforce is giving ChatGPT Enterprise and Codex to all its developers and knowledge workers.\n\nSlack Voice (powered by GPT-Live) will enable voice chats with Slackbot, and a separate Tableau plugin is available for data visuals.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/expanding-our-salesforce-partnership\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:392708352"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:392708352"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:392708352"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:392708352"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
   {
    "t": "2026-12-04T13:58:38.191053+00:00",
    "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\n\u27e6T\u27e7You can now run full agent evals entirely on the Hugging Face Hub using benchmarks like Google's PLE. Harbor runs tasks in HF Jobs sandboxes, handling inference and session traces right on HF infra.\n\nFull eval runs cost between $7 and $220 depending on the model and harness.\u27e6/T\u27e7\n\n\u27e6T\u27e7Harness choice changes things massively on the same benchmark. GLM-5.3-Flash scored 0.273 with terminus-2, but dropped to 0.152 with Codex. Meanwhile Hy4 hit the highest score overall at 0.349 on terminus-2.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/agent-evals-on-the-hub\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
@@ -3593,6 +3730,10 @@
  ],
  "ft_i": 1,
  "chart_sigs": [
-  "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None"
- ]
+  "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None",
+  "dot|#def9da|#54ad47|DejaVu Sans|-|xx"
+ ],
+ "img_reason": "off",
+ "img_off_until": "2026-12-05T09:40:57.094714+00:00",
+ "img_warned": "2026-12-04"
 }

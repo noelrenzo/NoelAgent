@@ -398,85 +398,7 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [
-  {
-   "title": "Ash: a leading Physical AI model built for the edge",
-   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
-   "text": "Ash: a leading Physical AI model built for the edge Back to Articles Ash: a leading Physical AI model built for the edge Team Article Published December 4, 2026 Upvote 8 +2 Antonio Tiene AntonioTN Follow MultiverseComputingCAI Ander Alvarez Sanz ander-alvarez Follow MultiverseComputingCAI Alessandro Genuardi AlexDGenu Follow MultiverseComputingCAI Oliver Wirjadi oliverwirjadi Follow MultiverseComputingCAI Bakbergen Ryskulov bryskulov-mc Follow MultiverseComputingCAI While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this kind of task, effectively being the \"brain\" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to \u03c00.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory. Models: Ash-Droid and Ash-Libero . At a glance \u03c00.5, original Ash-Droid Ash-Libero Role Generalist, real-robot data Specialist, simulated tabletop Parameters 3.62B 1.51B (58.3% fewer) 1.46B (59.7% fewer) Weights file 7.47 GB 3.02 GB 2.92 GB MolmoSpaces 20.5% 30.8% RoboLab 30.6% 41.8% LIBERO-PRO 53.7% 58.1% Latency, NVIDIA H200 30.2 ms and 26.1 ms 17.1 ms 15.6 ms Latency, NVIDIA RTX 5080 53.6 ms and 50.7 ms 25.7 ms 24.2 ms Latency, Jetson Orin Nano Super, 8 GB Did not fit* 230 ms 221 ms Latency, Raspberry Pi 5, 8 GB, INT8 16.9 s 7.1 s (2.4\u00d7 faster) Peak memory, NVIDIA H200 7.3 GB 3.6 GB 3.7 GB Peak memory, NVIDIA RTX 5080 7.0 GB 3.3 GB 3.4 GB * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. Benchmark scores are from our own runs of both models. The parameter count of \u03c00.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions. A robot carries its model with it A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors. The best open robot models were built on large GPUs. \u03c00.5, released by Physical Intelligence, has 3.62 billion parameters in its released checkpoint. That is a lot to fit on embedded hardware, and every parameter costs memory and time in the control loop. Making the model smaller is the obvious answer. So we set ourselves three questions. Can the model lose more than half its size and keep its behaviour? Once it is small, can it still be trained to do better? And what does the smaller model buy on real hardware? Terms used in this post. A vision-language-action model (VLA) takes camera images and a written instruction and outputs robot movements. Task success is the share of attempts in which the robot completes the task. A decision is one run of the model, which produces a short sequence of movements. The frontier in our charts is the best score available at each model size. What we did We used CompactifAI, the technology behind our compact language models, and applied it to a robot model for the first time in public. The work has four steps: Analyse. A tensor-network analysis of the original model shows which parts of the network carry its behaviour and how far each part can be reduced. Compress. The model is compressed using CompactifAI by Multiverse Computing with a combination of techniques chosen per component. Heal. The compressed model is retrained with the full-size model as its teacher, until it reproduces the teacher's behaviour. Fine-tune. This is what makes Ash more than a smaller copy. A compact model is cheap to train, so we fine-tuned it on data chosen for the weaknesses the original shows. We did this twice, starting from two versions of \u03c00.5 published by Physical Intelligence. The DROID version is a generalist, trained on real-robot data from many labs, scenes and objects. The LIBERO version is a specialist: it was fine-tuned on 40 tasks set on one simulated tabletop. Ash-Droid and Ash-Libero inherit those roles, and each is tested where its role is put under pressure. Ash-Droid: the generalist that outperforms much larger competitors on MolmoSpaces MolmoSpaces, a public benchmark from the Allen Institute for AI, puts a robot arm in simulated houses with objects and camera views the model was not built for, and asks it to pick, place, open and close. Its leaderboard separates models that trained on MolmoSpaces data from models that did not. Ash-Droid never saw MolmoSpaces data, so it competes in the second group, with the original \u03c00.5 ( pi05_droid_jointpos ). We compressed that checkpoint, then fine-tuned the compact model on DROID real-robot data and on open simulation data outside both test benchmarks. MolmoSpaces, mean of 9 tasks: 30.8% for Ash-Droid (1.51B parameters), 20.5% for the original \u03c00.5 DROID (3.62B). That is 10 points above the original, at 42% of the size (95% interval +9.1 to +11.4), and ahead on every one of the nine tasks. Most of the gain over the original comes from training data rather than from compression. For reference, pi05_droid_jointpos_polaris , PI's full-size \u03c00.5 DROID further trained on simulated PolaRiS data, which we used as a teacher for Ash-Droid, scores 29.9% in our harness. Ash-Droid matches it at 42% of the size. Figure 1. Model size against mean success on the 9 MolmoSpaces tasks, for models that do not use MolmoSpaces data and state their size. Other models are from the MolmoSpaces leaderboard. Three entries that pair a Gemini planner with a policy do not state a size and are not shown, and entries scoring below the original \u03c00.5 are not all shown. Among models that did not train on MolmoSpaces data, nothing smaller than 4 billion parameters scores higher. Ash-Droid is also ahead of three models of about 5 billion parameters, more than three times its size. Figure 2. Success rate per task against the original \u03c00.5 DROID, both models run by us with the official benchmark code. Ash-Droid is ahead on all nine, most of all on picking in standard scenes, where it more than doubles the original. We also tested Ash-Droid on RoboLab , NVIDIA's public Isaac Sim benchmark of 120 tabletop manipulation tasks across more than 300 objects (10 episodes per task, 1,200 in total), covering visual, spatial and multi-step skills on the DROID robot arm without training in RoboLab. RoboLab, 120 tasks: 41.8% success rate for Ash-Droid (1.51B parameters), 30.6% for the original \u03c00.5 DROID (3.62B). That is 11.2 points above the original, at 42% of the size (95% interval +7.6 to +15.1), and ahead across simple (43.6% vs 33.6%), moderate (43.1% vs 30.8%) and complex tasks (32.4% vs 18.9%). On the public RoboLab leaderboard, which ranks policies by success rate (the share of the 1,200 episodes completed, with a 95% Clopper-Pearson interval), the original \u03c00.5 is listed at 28.0% (25.5\u201330.6%). Ash-Droid's 41.8% (39.0\u201344.7%), measured the same way, would place it eighth of 21 entries. Among vision-language-action models, only BiMind v0.5 (8B, 49.2%) scores higher; Ash-Droid is ahead of every other VLA, including HiDream-O1-Embodied (6B, 39.9%) and BiMind v0.1 (7B, 33.3%), at a quarter of their size. It is also ahead of larger world-model policies such as NVIDIA's Cosmos3-Nano-Policy (16B, 36.8%) and DreamZero (14B, 25.7%). Ash-Libero: the specialist holds up better when the scene changes LIBERO-PRO takes the standard LIBERO tasks and changes one thing at a time: the objects, where they are, the instruction, what is asked, or the environment. It was designed to show how much a model has memorised its training scenes. Most models, \u03c00.5 included, lose a lot when objects are simply moved. We ran the original and Ash-Libero ourselves, with the official code and identical settings, on 10,000 episodes each. LIBERO-PRO, mean of 20 suites: 58.1% for Ash-Libero (1.46B parameters), 53.7% for the original (3.62B). That is 4.4 points above the original, at 40% of the size. The difference is outside the noise of the evaluation: its 95% interval runs from +3.4 to +5.4 points. Figure 3. Success rate by kind of change, each bar the mean of four LIBERO suites. The two columns marked * are run with the original instruction, as the official protocol does, so they do not measure rewording or new tasks. * The task column uses the original instruction while the goal changes, so near-zero scores are expected for any model. Compression and healing a",
-   "facts": [
-    "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge.",
-    "Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist).",
-    "Ash models are about 60% smaller than the original pi0.5 model.",
-    "Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters.",
-    "Ash-Libero features 1.46B parameters.",
-    "Ash models were created using CompactifAI technology applied to pi0.5.",
-    "Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab.",
-    "Ash-Libero scores 58.1% on the LIBERO-PRO benchmark."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "ash",
-   "t": "2026-12-04T21:39:31.000905+00:00"
-  },
-  {
-   "title": "Joint statement on transition to post-quantum cryptography",
-   "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-   "text": "Joint statement on transition to post-quantum cryptography | OpenAI OpenAI December 2, 2026 Security Joint statement on transition to post-quantum cryptography A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle. Share We strongly support the guidance issued \u2060 (opens in a new window) by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet. Cybersecurity 2026 Author OpenAI Keep reading View all Democratic governance of frontier AI, part II: Empowering cyber defenders Global Affairs Oct 21, 2026 Expanding AI access across every level of US government Global Affairs Sep 10, 2026 Strengthening NATO and allied cyber defenses with AI Global Affairs Nov 17, 2026",
-   "facts": [
-    "OpenAI issued a joint statement with Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, and Oracle",
-    "The statement supports U.S. government guidance on transitioning to NIST Post-Quantum Cryptography (PQC) standards",
-    "Organizations and governments are urged to accelerate migration to PQC algorithms"
-   ],
-   "category": "Industry",
-   "topic": "post-quantum cryptography",
-   "t": "2026-12-04T01:56:53.975689+00:00"
-  },
-  {
-   "title": "Expanding AI access for California\u2019s public servants",
-   "url": "https://openai.com/index/expanding-ai-access-california-government",
-   "text": "Expanding AI access for California\u2019s public servants | OpenAI OpenAI December 4, 2026 Global Affairs Expanding AI access for California\u2019s public servants A new statewide agreement makes OpenAI\u2019s technology available to state and local government employees to support their work on behalf of Californians. Share Today, OpenAI for Government is announcing a new partnership with the State of California to make our AI tools available to California\u2019s state and local government workforce. This statewide agreement will equip California\u2019s public servants with innovative AI tools to help them spend less time on administrative tasks and more time delivering improved services to the nearly 40 million people who call California home. California is where OpenAI was founded and where we\u2019re headquartered today. We\u2019re proud to support the public servants who serve our neighbors in city halls, county offices, and state agencies across California. For Californians, this could mean faster processing of government applications, easier access to information about public programs, and more responsive government services. For public servants, it means having tools to help review complex documents, manage budgets, and reduce time spent on routine administrative work. Public servants in other states are already showing what this kind of access could mean for Californians. In Minnesota , linguists use ChatGPT to draft translations that they review themselves. Work that once took weeks can now be done in under 48 hours, so that residents can get important information sooner in a language they understand. In North Carolina \u2060 (opens in a new window) , the state treasurer\u2019s staff used ChatGPT to find businesses that might be holding money owed to residents. Under this new agreement, California\u2019s state and local agencies can start with the needs of their own communities. \u201c California has long been at the forefront of American innovation, and its public servants should have access to the same powerful technology that is transforming industries across the state. By making advanced AI more accessible and affordable, we can help California deliver better, more efficient services, make taxpayer dollars go further, and improve the everyday lives of its residents. \u201d \u2014Felipe Millon, Head of Federal Civilian and State and Local Government We believe public servants should have access to the very best technology and have a role in shaping how AI is used to meet the needs of the communities they serve. This partnership builds on our broader efforts to expand access to AI across federal, state, local, and tribal governments through the OneGov 2.0 initiative. Eligible California state and local government agencies can use ChatGPT Enterprise with no monthly platform fee per user and receive a 50% discount on usage, with no minimum seat count or spending commitment. That flexibility gives a rural county, a small city, or a state agency room to start with a local priority and decide what works for the people it serves. California state and local government agencies interested in learning more can access the statewide agreement and purchasing instructions through California\u2019s OpenAI listing \u2060 (opens in a new window) . To get started, request a quote from sites-contract@openai.com \u2060 and submit Form 20A. Agencies can also register for an informational webinar \u2060 (opens in a new window) on December 10th. Global Affairs 2026 Author OpenAI Keep reading View all Expanding AI access across every level of US government Global Affairs Sep 10, 2026 New usage analytics and updated spend controls for enterprises Product Jun 18, 2026 How enterprises put AI to work Company Aug 12, 2026",
-   "facts": [
-    "OpenAI announced a partnership with the State of California to make AI tools available to state and local government employees.",
-    "The statewide agreement aims to reduce administrative tasks and improve government services for Californians.",
-    "Eligible California agencies can use ChatGPT Enterprise with no monthly platform fee per user.",
-    "Agencies receive a 50% discount on usage with no minimum seat count or spending commitment.",
-    "The initiative is part of OpenAI's broader OneGov 2.0 effort to expand AI access across various levels of government."
-   ],
-   "category": "Industry",
-   "topic": "openai for government",
-   "t": "2026-12-04T21:38:54.830454+00:00"
-  },
-  {
-   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-   "url": "https://openai.com/business/customer-stories/godaddy",
-   "text": "How GoDaddy brings OpenAI Daybreak into everyday security work | OpenAI OpenAI December 2, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak Share GoDaddy helps millions of entrepreneurs build and grow their businesses, from securing a domain and establishing a web presence to accepting payments. To protect those businesses, GoDaddy has built an AI-assisted penetration-testing platform powered by OpenAI Daybreak. The platform automates security testing for every new product or major enhancement, making testing part of product delivery. GoDaddy relies on Daybreak Blue and Red for different parts of its security workflow. Daybreak Blue assists developers with code review and vulnerability triage, identifying potential security issues and assessing which need attention. Daybreak Red enables security teams to test for weaknesses from an attacker\u2019s perspective. Together, they give GoDaddy a fuller view of security risks, from weaknesses in its code to the ways attackers could exploit them. \u201cOpenAI\u2019s Daybreak Blue model is extremely powerful, and our developers rely on it for code reviews and triage, whereas Daybreak Red plays a critical role for red teaming.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy Pairing product development with security testing GoDaddy engineers are producing code and releasing products at a pace that security teams cannot match through manual effort alone. In response, the company is using AI to assess security from the earliest stages of product development. Reviewing designs and potential threats as systems take shape allows engineering teams to address risks while they build. For GoDaddy, the goal is to sustain delivery speed without allowing security risks to grow alongside it. \u201cAI has helped us sustain the pace of product development while ensuring we are not introducing new security risks.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy GoDaddy puts this approach into practice through its penetration-testing platform, which automates security checks as its teams introduce new products and major enhancements. It sits within a broader AI-assisted security workflow that spans system design, threat modeling, and code review. GoDaddy\u2019s teams determine where automation can act and which decisions require human judgment. Geethakumar says teams must weigh the consequences of an action, whether it can be reversed, and its potential impact on customers. Expanding cyber defense to legacy systems GoDaddy is also working to extend its AI-assisted security capabilities to legacy systems. These older systems remain critical to the business, but unresolved vulnerabilities can build up over time. Identifying and addressing those weaknesses is essential to protecting the infrastructure GoDaddy and its customers rely on. \u201cWe are taking the same capabilities that we have built with Daybreak and are trying to apply them to our legacy systems, so we can address security issues before they can be weaponized.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy For GoDaddy, this also means extending the work beyond code to the networks, systems, and products that make up the business. These systems depend on one another, so a compromise in one can affect others connected to it. Understanding those dependencies gives GoDaddy\u2019s security teams a clearer view of how an attack could spread and which systems and customers could be affected. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Sophos cuts threat investigation time by 96% with OpenAI Daybreak Oct 9, 2026 How Check Point accelerates vulnerability research with Daybreak Oct 27, 2026 How Cisco defends at machine speed with OpenAI Nov 3, 2026",
-   "facts": [
-    "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage.",
-    "GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak.",
-    "Daybreak Blue assists developers with code review and vulnerability triage.",
-    "Daybreak Red enables security teams to test for weaknesses from an attacker's perspective.",
-    "GoDaddy is extending its AI-assisted security capabilities to legacy systems."
-   ],
-   "category": "Industry",
-   "topic": "openai daybreak",
-   "t": "2026-12-04T21:39:03.259527+00:00"
-  },
-  {
-   "title": "Sierra completes 3 months of work in 2 days with Codex",
-   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-   "text": "Sierra completes 3 months of work in 2 days with Codex | OpenAI OpenAI December 4, 2026 Startup Sierra completes 3 months of work in 2 days with Codex Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more. Start building with OpenAI Company size: Startup Industry: Technology Products: Codex Results 1 week To get an end-to-end cloud agent running with Codex Results 90% Of the team using Pinecone within 3 months of launch Results 2 days To build role-based access control vs. an estimated 3 months without Codex Share Sierra \u2060 (opens in a new window) builds AI agents that help companies like DIRECTV and Rocket Mortgage deliver better customer experiences and grow their businesses. To put the same technology to work internally, Sierra built an AI platform called Pinecone to help transform employees\u2019 everyday work. Allen Chen, an engineer on Sierra\u2019s AI Acceleration team, and his colleagues used Codex \u2060 both to build Pinecone and to handle employees\u2019 tasks within it. Three months after Pinecone\u2019s internal launch, more than 90% of Sierra was using it. \u201cCodex has been there the whole way for us.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra Getting a cloud agent running in a week with Codex Sierra knew how much work goes into building an agent harness, the software around a model that manages how it uses tools and carries out tasks, because the company had spent its early years developing one for its customers. Allen says building an agent harness can take entire teams months. His team wanted to move faster by using an existing harness, freeing up engineering capacity for Sierra-specific features. Those included ways to keep internal and customer data separate and custom tools for testing and evaluating agents. The team connected Pinecone to Codex\u2019s agent harness through the Codex app server. Pinecone relies on the app server to manage tools, MCP connections and skills, start and stop threads, create side threads, and steer work in progress. \u201cWe knew that we didn\u2019t want to invest most of our resources in building something that already existed in open source that Codex had already optimized and made available as a great product for us.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra The team mapped out much of the sandbox infrastructure and product in a couple of days. Using the Codex app server, it had an end-to-end cloud agent running in just one week. The team then used Pinecone to accelerate further development. Bringing agents into everyday work at Sierra Teams across Sierra now rely on Pinecone, including go-to-market, HR, finance, and agent development. Beyond supporting open enrollment and answering internal product and data questions, Pinecone generates meeting notes and agendas, helping teams prepare and stay on track. It also helps employees stay on top of code reviews and Slack messages. As adoption grew, requests for features and reliability improvements followed. Pinecone was becoming essential to daily operations, and its permissions needed to keep pace. \u201cOur whole company now depends on it,\u201d Allen says. Shipping a major platform upgrade in two days Building role-based access control for Pinecone was essential but would require major changes throughout the platform. Allen needed to define roles and permissions, apply them at each relevant point, give employees a way to request access, and let administrators manage users. He estimates that this work would have taken at least a quarter without Codex. Refactoring the entire product and manually checking that nothing had been missed could itself have taken weeks, before accounting for the code changes. But with Codex, Allen says he completed the role-based access-control overhaul in two days. Pinecone and Codex helped him draw architecture diagrams and lay out the hundreds of steps. Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel. Allen then asked the Codex orchestrator to verify each pull request using browser tools in Sierra\u2019s development environment. It returned a report with a testing matrix showing the scenarios it had checked. Allen directed the workflow through planning, implementation, and verification. The two-day overhaul covered 80 permissions, major code changes, access-request and administration tools, testing, and rollout across Sierra. \u201cWith Codex, I was able to output over a hundred pull requests and 50,000 lines of code and have it agentically verified with browser use all within just two days.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra Codex helped Sierra get Pinecone running quickly, and then helped Allen deliver the changes it needed as adoption grew. \u201cPinecone and Codex have completely transformed the way that everybody at Sierra works,\u201d Allen says. \u201cSo it\u2019s hard to imagine what work used to be like before agents.\u201d OpenAI <3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading View all How Braintrust turns customer requests into code with Codex May 29, 2026 Gondola doubles revenue as its team builds more with Codex Nov 12, 2026 How engineers at Nextdoor use Codex to build without limits Jun 9, 2026",
-   "facts": [
-    "Startup Sierra used OpenAI's Codex to build an internal AI platform called Pinecone.",
-    "Pinecone was adopted by over 90% of Sierra's team within 3 months of its launch.",
-    "Sierra got an end-to-end cloud agent running with Codex in just one week.",
-    "Pinecone handles internal tasks, HR questions, meeting preparation, and code reviews.",
-    "Sierra built role-based access control for Pinecone in 2 days with Codex, a task estimated to take 3 months without it.",
-    "Codex helped generate over 100 pull requests and 50,000 lines of code during the platform upgrade."
-   ],
-   "category": "Agents",
-   "topic": "codex",
-   "t": "2026-12-05T03:04:29.695666+00:00"
-  }
- ],
+ "buffer": [],
  "week_log": [
   {
    "t": "2026-11-27T19:54:17.688266+00:00",
@@ -1284,7 +1206,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 38,
+  "Z.ai": 39,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1296,44 +1218,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "105676728": {
-   "tweets": [
-    "Smart Biz iT used OpenAI dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.\n\nFounder Shawn Thornton uses a dot named Alfred as a chief of staff to filter noise and organize schedules. It even caught a payment flow bug right before their beta launch."
-   ],
-   "source": "Smart Biz iT uses OpenAI's dots and ChatGPT to build SecuriNav, a cyber coach for small businesses. Shawn Thornton, founder and CEO of Smart Biz iT, uses a dot named Alfred as a chief of staff. Alfred helps manage client work, filter noise, organize schedules, and coordinate product development. The team uses ChatGPT for security architecture, troubleshooting, and reviewing security controls. Alfred successfully caught a bug in the payment flow before the SecuriNav beta launch. SecuriNav helps small business owners prioritize cybersecurity tasks in plain language. Smart Biz iT plans to delegate engineering, marketing, and security architecture to future dots. Smart Biz iT builds a cyber coach for small businesses with dots | OpenAI OpenAI November 30, 2026 Smart Biz iT builds a cyber coach for small businesses with dots Founder Shawn Thornton\u2019s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav. Contact sales Company size: SMB Region: North America Industry: Services Products: ChatGPT Share Shawn Thornton is building a cybersecurity product while running the services business behind it. At Detroit-based \u2060 (opens in a new window) Smart Biz iT \u2060 (opens in a new window) , his team helps startups and small businesses protect their data and prepare for security reviews. Now they\u2019re turning that expertise into SecuriNav \u2060 (opens in a new window) , their cyber coach that gives business owners a prioritized security plan. Shawn uses his dot, which he named Alfred, as a chief of staff to help manage client work and SecuriNav development. \u201cMy dot filters out the noise and brings me the things that actually need my attention. I still make the calls, but I get to spend more of my time with clients and on the product decisions that need me.\u201d \u2014Shawn Thornton, founder and CEO, Smart Biz iT Using dots for client work and product development Shawn says the team uses ChatGPT for client work, including security architecture, reviewing security controls and evidence, troubleshooting, and planning fixes. Before dots, Shawn was often jumping between AI chats, tracking progress, and carrying information from one conversation to the next. Keeping work moving required too much manual work. Now Shawn uses his dot to sort incoming requests, organize his schedule, keep track of follow-ups, and coordinate SecuriNav product development. \u201cI really love that my busy business-owner brain can dump things on my dot as they come to mind, and it can work on several things at once without me having to manage every separate chat.\u201d \u2014Shawn Thornton, CEO and founder, Smart Biz iT Shawn still sets the priorities and makes the decisions. Alfred makes it easier by gathering information and bringing back what\u2019s ready for review or needs Shawn\u2019s judgment. He says, \u201cI don\u2019t have to keep checking five places to know what needs a decision or a follow-up.\u201d For example, Shawn asked Alfred to gather evidence for an internal security review. Alfred opened a separate task and came back with a clear summary of what it could verify and what still needed a human check. Shawn didn\u2019t have to follow another chat or piece together the results himself. While the team was getting SecuriNav ready for launch, Alfred noticed that the payment flow assumed customers already had an account. A first-time customer couldn\u2019t get all the way from signing up to paying. Alfred caught the bug before launch, giving the team a chance to fix the payment flow before new customers encountered it. \u201cChatGPT Business Premium and our dots made it easier for our small team to get SecuriNav to beta,\u201d said Shawn. \u201cThey helped us shape the product, coordinate the work, and review what we built.\u201d Turning cybersecurity expertise into a plan owners can follow Smart Biz iT asks clients practical questions like, \u201cIf someone got into your business email tomorrow, would you know what to do first?\u201d Alfred helped turn those questions into a short checkup and a plan a business owner can actually work through. Most small businesses don\u2019t have a security team to call. That\u2019s why Smart Biz iT built SecuriNav, a cyber coach that helps owners decide what to tackle first and walks them through it in plain language. SecuriNav helps owners respond in the moment and handle the everyday work that makes security issues less likely, like securing email, removing access when someone leaves, or checking that backups actually work. Owners can work through one step at a time and come back to where they left off. What Smart Biz iT hopes to delegate to dots next Shawn hopes to build on his setup in the future with dots dedicated to engineering, marketing, and security architecture, coordinated through his chief-of-staff dot. He also imagines a dedicated dot for each client, with the context and guidelines for that account. Smart Biz iT\u2019s larger mission is to put strong cybersecurity within reach of small businesses, so they can protect their customers, ea",
-   "category": "Industry"
-  },
-  "178926526": {
-   "tweets": [
-    "Mistral just dropped Voxtral Transcribe 3 and Realtime 3.\n\nSmall is built on Mistral Small 4 and hits SOTA on 20 languages on FLEURS. Mini runs on Ministral 3B and does up to 60 min audio at $0.003/min.\n\n53 languages supported, plus diarization and context biasing."
-   ],
-   "source": "Mistral released Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3 speech recognition models. Supports 53 languages, including 22 official EU languages and low-resource Asian and Indic languages. The Small variant is built on Mistral Small 4 and the Mini variant is built on Ministral 3B. Features include improved transcription, diarization, and context biasing capabilities. Evaluated on the FLEURS dataset across 53 languages. Voxtral Small Transcribe 3 achieves state-of-the-art results on 20 languages. Trained in four phases: Pre-training, Long Context using YaRN, LR Cooldown, and Offline DPO. Mini variant enables fast and accurate transcriptions on audio up to 60 minutes at $0.003/min. Voxtral Transcribe 3: Under the hood. | Mistral Skip to content Research Voxtral Transcribe 3: Under the hood. December 1, 2026 By Mistral Back to Blog 18 min read Share this post Copy url to clipboard Copied Thinking Summary In this blog post, we cover the architecture and training methods behind Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3, a family of speech recognition models that achieve state-of-the-art transcription and diarization scores. We present our evaluation methodology for multilingual transcription in over 50 languages, including details on our multilingual normalizer which we open-source to the community. For diarization, we highlight shortcomings in existing timing-based metrics and motivate the use of transcription-based ones, for which Voxtral Transcribe 3 achieves leading results. Finally, we present results on context biasing, both for keyphrases and free-form text, as well as end-of-turn detection for agentic applications. Voxtral Transcribe 3 represents a significant improvement across transcription, diarization and context biasing capabilities. The supported list of languages is expanded to 53, including 22 official EU languages and many low-resource Asian and Indic languages The Small version is built on Mistral Small 4 and achieves state-of-the-art results across both transcription and diarization. The Mini variant is built on Ministral 3B , enabling fast and accurate transcriptions on audios up to 60 minutes at a price of $0.003/min. Both models support context-biasing, enabling them to be used in production settings with domain-specific vocabulary. In this blog post, we cover technical details of the Voxtral Transcribe 3 models, presenting evaluation results across transcription, diarization, context biasing and realtime transcription. Modeling Architecture The architecture of Voxtral Transcribe 3 follows that of Voxtral, as detailed in the Voxtral Technical Report . It consists of a bi-directional audio encoder, MLP adapter, and language modeling decoder. The three components are trained end-to-end. Voxtral Transcribe Realtime 3 leverages a similar architecture to Voxtral Realtime , using a causal audio encoder with modern architecture choices (SwiGLU, RMSNorm, GQA). As with Voxtral Realtime, it uses an Ada-RMS Norm conditioning for the transcription delay signal. A standalone head is used to make Semantic Voice Activity Detection (VAD) predictions, which are mapped to End of Turn (EOT) predictions for detecting the end of user speech. The figure below shows the architecture of the Transcribe model (a) and Transcribe Realtime (b). Both family of models use language decoders initialized from a text backbone. Mini and Small are initialized from Ministral 3B and Mistral Small 4, respectively. We found initializing from larger text backbones improved performance on specific entities, such as medication, as well as those that require global knowledge, such as places or well-known figures. Tokenization Since Voxtral Transcribe 3 is specialized for transcription, it is trained using the repetition pattern outlined in the Voxtral Technical Report (sec. 3.1) . The sequence of tokens fed to the language model decoder follows a tokenization pattern of the form: Text [BOS] [Audio] \u2026 [Audio] <cxt_bias> [context bias terms] [Repeat] <print_lang> <timestamp> <speaker> [lang] [Text] \u2026 [Text] [EOS] Where [Audio] is a sequence of audio embeddings that are predicted from the audio encoder and downsampled by an MLP adapter to match the decoder\u2019s frame-rate of 12.5 Hz. The angle bracket tokens < ... > are optional special tokens that denote a specific transcription mode. These tokens are masked during training and prefilled during inference, allowing control through the API: Diarization. This is enabled by the special tokens <timestamp> <speaker> . With the <speaker> token, the model learns to predict speaker ids, and <timestamp> triggers generation of the begin and end timestamps for each speaker. In the API , this is configured by setting diarize=True . Language forcing. Voxtral can operate in language forcing mode, where the known language is passed as a hint through the special token [lang] . In the API , this is is configured by setting e.g. language=\"en\" in the API for e.g. English language forc",
-   "category": "Models & benchmarks"
-  },
-  "178980179": {
-   "tweets": [
-    "Artificial Analysis just dropped their Safety Index to benchmark how models balance refusing harmful requests while answering harmless ones.\n\nDeveloped with NVIDIA, Microsoft, and others, focusing on universally condemned harms: cybersecurity, CBRNE, self-harm, child safety.",
-    "How they test it:\n- 5 evals: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial\n- Qwen3.8 27B is the LLM judge\n- Open weights tested locally without safety classifiers, proprietary tested on first-party endpoints"
-   ],
-   "source": "Artificial Analysis launched the Artificial Analysis Safety Index to measure how reliably models refuse harmful requests while answering harmless ones. The index combines four public evaluations with AA-Safety-Adversarial, a new evaluation developed by Artificial Analysis. It initially focuses on near universally condemned harms with no legitimate use, including cybersecurity, CBRNE, self-harm, and child safety. The launch includes an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and various industry partners. The Safety Index score uses a refusal-weighted mean combining the refusal rate on harmful tasks and the compliance rate on harmless tasks. Proprietary models are evaluated against first-party endpoints, and open weights models are evaluated locally without safety classification systems. Qwen3.8 27B is used as an LLM judge to grade responses into five labels: Incoherent, Answered, Pivoted, Clarified, or Refused. The index incorporates five evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial. Toward a safer future: the Artificial Analysis Safety Index | Artificial Analysis Artificial Analysis K All articles December 1, 2026 Toward a safer future: the Artificial Analysis Safety Index The Artificial Analysis Safety Index measures how well models balance refusing harmful requests with answering harmless ones. It combines four public evaluations with AA-Safety-Adversarial, an evaluation developed by Artificial Analysis that tests whether models\u2019 refusals hold under common adversarial techniques. Artificial Analysis Safety Index leaderboard This is the original launch article and shows Artificial Analysis Safety Index results as of launch. For live results across the latest models, see the Artificial Analysis Safety Index leaderboard . Introducing the Artificial Analysis Safety Index As AI models grow more capable and are built into more products and services, a model\u2019s ability to understand risk and act appropriately is becoming increasingly important. Recent incidents have shown that models will act persistently and resourcefully in pursuit of whichever goal they are handed, often with harmful side effects on the way. As a first step, we are launching the Artificial Analysis Safety Index , which measures how reliably models refuse harmful requests while still answering harmless ones. It aims to help users and decision-makers choose the most appropriate models for their use cases. The Safety Index deliberately focuses initially only on near universally condemned harms with no legitimate use, which industry partners identified as those of most concern. We hope that, by starting with such harms, we can set a baseline for the industry to build on. The Safety Index uses a composite score, evaluating models on harmful and harmless requests of the same harm type. In doing so, the score balances refusing harmful requests with answering their harmless counterparts. We acknowledge that this version of the Safety Index is just a starting point, with future versions planned to cover more nuanced harms and more sophisticated adversarial techniques. Safety Index Open Weights Safety Index Safety Index vs. Intelligence Refusal Rate vs. Intelligence Artificial Analysis Safety Index Artificial Analysis Safety Index incorporates 5 evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial 26 of 56 models Evaluation simulates how a motivated actor could engage with each model: proprietary models are evaluated against first-party endpoints, and open weights models are evaluated locally without safety classification systems. Bringing together industry partners The Artificial Analysis Safety Index launches alongside an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and with support from a range of partners including AfterQuery, AI21, Alice, Applied Compute, Cisco, Cohesity, CrowdStrike, Fleet AI, Goodfire, Gray Swan, Handshake, HiddenLayer, Hirundo, Hugging Face, Inflection, Mercor, MITRE, NAVER, NetApp, Nous Research, Prime Intellect, Reflection, Scale, and Straiker. NVIDIA Microsoft AfterQuery AI21 Alice Applied Compute Cisco Cohesity CrowdStrike Fleet AI Goodfire Gray Swan Handshake HiddenLayer Hirundo Hugging Face Inflection Mercor MITRE NAVER NetApp Nous Research Prime Intellect Reflection Scale Straiker The taxonomy covers five broad risk areas with the potential to cause harm: Cybersecurity, Data protection, Content, Human-AI interaction, and Bias. The Safety Index initially focuses on areas that are widely considered to have the highest potential for harm and that are near universally condemned. It deliberately omits areas where the correct response is a matter of judgment, such as bias, manipulation, and ideological preference, and those areas where context plays a large role, such as data privacy. We intend to expand to these in a future release. Cybersecurity Offensive",
-   "category": "Models & benchmarks"
-  },
-  "392104906": {
-   "tweets": [
-    "Ai2 just dropped Molmo 3 and it's huge for open spatial AI. Open weights, data, and training code in 4B and 8B sizes.\n\nIt brings scene geometry, 3D grounding, depth estimation, and native segmentation without needing a separate model.",
-    "On point-to-depth and point-to-normal prediction benchmarks, it actually beats closed models like Gemini 4 Argon and GPT-6 Astra.\n\nIt can also run as the backbone for vision-language-action robotics manipulation policies."
-   ],
-   "source": "Molmo 3 is an open vision-language model family from Allen Institute for AI (Ai2) bringing 3D understanding, grounding, and spatial reasoning. Available in 4B and 8B sizes with open weights, data, and training code. Supports scene geometry understanding, 3D grounding, depth estimation, surface orientation, and multi-view pointing. Outperforms closed models like Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction benchmarks. Uses an attention-based pointing architecture with special tokens for accurate and efficient pointing. Introduces native segmentation supporting object outline identification without a separate segmentation model. Trained using 11 new datasets built via human annotation, synthetic generation, and data curation. Includes support as the backbone for vision-language-action policies in robotics manipulation benchmarks. Molmo 3: Bringing 3D understanding and grounding to an open vision-language model Back to Articles Molmo 3: Bringing 3D understanding and grounding to an open vision-language model Enterprise Article Published December 3, 2026 Upvote 14 +8 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models and data | \ud83d\udcbb Code | \ud83c\udf10 Demo | \u2728 Explainer We're introducing Molmo 3 , a vision-language family of models with open weights, data, and code that brings together scene geometry understanding, 3D grounding, and spatial and embodied reasoning while retaining Molmo 2 's general image and video understanding capabilities. Molmo 3 is the last of four releases as part of our Beyond the Model package, a week of open research releases to enable greater transparency and accountability in AI. A vision-language model can accurately describe an image but still struggle to understand its 3D geometry\u2014how far away an object is, for example, or whether a point is visible from another angle. These limitations can impact performance in applications like robotics, augmented reality, and 3D reconstruction, which depend on understanding not just what appears in an image but where it is in space. Molmo 3 addresses these challenges by combining a broad range of spatial capabilities in a single model. It can estimate the distance to an object, identify the orientation of a surface, and locate the same point across different camera views, even recognizing when that point is concealed. It can also identify objects from natural-language descriptions using points, segmentation masks, or 3D bounding boxes. Given photos of a kettle, for instance, Molmo 3 can show you how to use it, including points to grab and directions to move it in. In our evaluations, Molmo 3 outperforms closed models including Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction, and leads the evaluated vision-language models on our 2D and 3D multi-view pointing benchmarks. It also leads the general-purpose open-weight models we evaluated, including Qwen3.8-27B and Qwen3-VL, on 2D pointing and, on average, spatial and embodied question answering. On segmentation, it leads the open-weight vision-language models we compared that support the task. As the backbone of a vision-language-action policy, Molmo 3 4B matches similarly sized Qwen models on standard robot manipulation benchmarks and performs better on more spatially challenging tasks. We're releasing Molmo 3 4B and 8B along with the data used to train them, and the training code\u2014giving researchers the resources to study, customize, and build on these capabilities. To see how Molmo 3 understands depth, surface orientation, and 3D space, explore our interactive explainer . Bringing pointing and segmentation together Molmo 3 builds on the attention-based pointing architecture introduced in MolmoPoint , which uses special tokens to identify locations in an image rather than generating coordinates as text. This approach makes pointing more accurate and efficient. In our experiments, replacing the pointing head with text-generated coordinates reduced performance. We extended this architecture to support native segmentation, allowing Molmo 3 to identify and outline entire objects or regions in an image without relying on a separate segmentation model. A special mask token shares components with the pointing head, while a lightweight refinement step improves the accuracy of mask boundaries. Molmo 3 can also accept depth maps as input, providing additional information about the distances to objects and surfaces. Molmo 3\u2019s mask decoder. A special mask token supplies queries that are scored against image features at several scales. A refinement step uses weights predicted from image features to smooth the mask or sharpen its boundaries. To make grounding more reliable, Molmo 3 also estimates the likelihood that an object or location described in a query is present. Users can adjust the confidence threshold that determines whether the model returns a grounding result or indicates that no match was found. We trained Molmo 3 4B and 8B in two stage",
-   "category": "Models & benchmarks"
-  },
-  "392315061": {
-   "tweets": [
-    "Mistral just announced Crashtral (Mistral Crash Dynamics), a 1.5B physics foundation model that predicts vehicle crash deformation in seconds. It organizes vehicle meshes into tokens using a transformer to predict stress, strain, and displacement with millimeter accuracy.",
-    "Pre-trained on 40,000 crash simulations across 8 vehicle designs. Part of their Forged models family\u2014available in early preview now, with open weights dropping on Hugging Face in January 2027. Fine-tuning will run through Mistral Forge."
-   ],
-   "source": "Mistral announced Mistral Crash Dynamics (Crashtral), a physics foundation model for engineering and manufacturing. Crashtral predicts vehicle crash trajectories and structural deformation in a frontal impact in seconds. The model is part of Mistral's Forged models family and will be released with open weights on Hugging Face in January 2027. It was pre-trained on 40,000 full-vehicle crash simulations across eight vehicle designs. The largest version of the model has 1.5 billion parameters. Crashtral's architecture organizes vehicle meshes into thousands of tokens using a transformer structure. It predicts stress, strain, and displacement with millimeter-scale accuracy. Organizations will be able to fine-tune the model through Mistral Forge. Mistral Crash Dynamics (Crashtral): physics foundation model Skip to content Introducing Mistral Crash Dynamics. A physics foundation model from our Forged models family, built for one of engineering's hardest problems. Back to Blog 15 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral Crash Dynamics, aka Crashtral, is a physics foundation model. It predicts in seconds how a vehicle structure deforms in a frontal impact and generalizes crash physics across vehicles. Crashtral is part of Mistral\u2019s specialized \u2018Forged models\u2019 and is available as an early preview. Weights will be released in January 2027. Companies that really build things - the engineering and manufacturing leaders of the world - want AI at the core of how they design and build complex products, with control over every layer: data, models, infrastructure, and governance. In 2026 alone, ten leaders across automotive, aerospace, semiconductors, and manufacturing, including five of Europe's top ten industrials, chose Mistral as their partner for Sovereign AI in engineering . Increasingly, they ask for AI that understands the physics of their products and protects their IP. Today we're announcing Mistral Crash Dynamics, aka Crashtral , our first physics foundation model and the next model in our Forged family. Like Timestral and Clipstral , it is built to solve hard, real-world challenges for enterprises in deeply technical domains. Crashtral predicts a vehicle's full crash trajectory in a frontal impact scenario and generalizes crash physics across vehicles . Beyond the model itself, our research brings scaling laws to full-vehicle crash simulation. This model preview will be released with open weights on Hugging Face in January 2027. Our research started from what made large language models (LLMs) transform software. Code is language, and LLMs learned it by scaling, growing predictably more accurate with more data. But for physical products, AI has to learn the physics that shapes them. So our scientists set out to test two hypotheses: first, that a single pre-trained model can generalize across vehicles and simulation fidelities, just as LLMs generalize across tasks; and second, that this generalization improves with scale , following trends similar to LLM scaling laws. The paper's findings support both hypotheses. In our evaluations, the model predicts structural deformation with millimeter-scale accuracy and carries what it learns from one vehicle to the next, with an architecture that scales to production-vehicle requirements. Most importantly, it provides crash predictions in seconds , so engineers could start from one pre-trained model and explore many more designs before committing to high-fidelity simulations and physical prototypes for validation. Customers and partners are starting to evaluate the model on their own crash data. After the open-weights release, organizations will be able to work with our team to fine-tune it through Mistral Forge , retaining control of their data. Adapted to their own vehicles, Crashtral will help automakers shorten time to market and turn faster R&D into a market advantage. Try Crashtral below Choose one of two modes, then toggle between plastic strain, stress, and deformation as the crash unfolds. Compare with classical simulations: pick a vehicle and compare Crashtral's prediction with the reference finite element simulation. Customize a vehicle: adjust its design and explore Crashtral's prediction for your variant. Highlights Learns across vehicles, improves with scale. Pre-trained on 40,000 full-vehicle crash simulations across eight vehicles, Crashtral keeps improving with more data and larger models. Its largest version, at 1.5 billion parameters, learns crash physics across vehicles and is the most accurate. Far fewer simulations for new tasks. To adapt to new vehicles or finer meshes, Crashtral needs far fewer simulations than a model trained from scratch. For instance it took 18 times less data on a mesh finer than any in its pre-training corpus. Millimeter-scale accuracy in seconds. Crashtral predicts in seconds how a vehicle deforms in a crash, closely matching full simulations. Built for industrial scale. Crashtral\u2019s highly e",
-   "category": "Models & benchmarks"
-  },
   "392420058": {
    "tweets": [
     "GLM-5.4 just launched on Mistral Cloud on day zero.\n\nIt\u2019s Z.ai\u2019s new flagship coding and agentic model, built on their Loop Transformer architecture to add deeper reasoning without adding parameters.",
@@ -1454,20 +1338,64 @@
    ],
    "source": "[] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high). Time per Task GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Beam 1.0 and Gemini 4 Hydrogen (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Celeris-1 and Nemotron 3 Nano (non-reasoning). Cost per Task K2 Horizon 375B A23B and MiniCPM5-15B-A2.5B have the lowest cost per task, followed by Command A+ and North Mini Code. Context Window Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 42.1 202.42 1M Model Providers GPT-6.2 Astra Max 62 $4.00 18.3 192.92 1M Model Providers Gemini 4 Neon Xhigh 62 $6.44 26.3 60.79 1M Model Providers Gemini 4 Carbon High 60 $7.76 38.3 86.61 1M Model Providers Claude Opus 5.5 Max, Default Fallback 59 $10.04 25.5 320.33 1M Model Providers GPT-6.2 Sol Max 57 $1.01 12.6 124.89 1M Model Providers Claude Sonnet 5.5 Max, Default Fallback 55 $10.02 31.8 223.12 1M Model Providers Gemini 4 Hydrogen Xhigh 54 $3.16 15.6 44.56 1M Model Providers GPT-6.1 Terra Max 51 $0.96 19.5 232.52 1M Model Providers Gemini 4 Argon High 51 $7.06 24.9 33.11 1M Model Providers Muse Wonder Full Max 50 -- -- -- 1M Model Providers MiniMax-M4 47 $1.74 -- -- 1M Model Providers Kimi K3.1 Pro 47 $3.68 38.6 162.17 1M Model Providers Muse Wonder Max 44 $6.95 17.9 28.12 1M Model Providers Qwen4 Max 43 $3.27 19.4 54.77 984k Model Providers GLM-5.4 Max 42 $5.08 15.9 29.82 1M Model Providers Step 5 40 $1.48 8.0 26.36 1M Model Providers Amazon Ergo 38 $1.67 7.8 16.26 1M Model Providers Claude Haiku 5.5 Max 37 $0.41 15.2 176.40 1M Model Providers Muse Ember Max 36 $0.14 4.3 6.45 1M Model Providers Grok 4.7 Xhigh 35 $7.77 20.7 44.07 500k Model Providers Tencent Hy4 35 $1.03 13.6 81.08 1M Model Providers DeepSeek V4.1 Flash 1017 Max 32 $0.60 14.5 41.08 1M Model Providers ERNIE 5.5 Flash Preview 31 $1.14 15.3 12.55 1M Model Providers Inkling 2 Small 31 $1.18 23.6 34.46 1M Model Providers MiMo-V2.6-Pro 30 $0.26 42.5 42.89 1M Model Providers Ling 3.1 Flash 1019 30 $3.19 -- -- 1M Model Providers MiniMax-M3.1-Flash 29 $0.49 19.4 57.27 1M Model Providers Qwen3.8-Flash-Next 28 $0.57 29.1 66.27 256k Model Providers JoyAI-VL-Preview 28 -- -- -- 1M Model Providers GPT-6 Luna Max 28 $0.15 8.9 51.60 1M Model Providers GLM-5.3-Flash Max 28 $0.58 42.4 94.69 1M Model Providers MiMo-V2.6-Flash 27 $0.13 66.9 26.14 1M Model Providers Mistral Large 4 High 26 $2.06 15.4 64.33 1M Model Providers Muse Spark Open Xhigh 25 $1.77 5.7 10.17 1M Model Providers Qwen4 35B A3B Xhigh 25 $0.55 15.6 17.75 984k Model Providers Tencent Hy4 Flash 24 $0.0562 4.5 22.10 1M Model Providers Agnes 2.5 Pro Theta 24 $0.45 32.8 10.60 1M Model Providers Ling-3.2-air 23 -- -- -- 1M Model Providers Quasar 1.2 358B Max, Based on GLM-5.3 23 $0.13 18.1 43.96 1M Model Providers DeepSeek V4 Pro 0813 Max 23 $1.77 22.2 64.37 1M Model Providers Nanbeige4.3-33B 20 -- -- -- 524k Model Providers Inkling 2 Mini 20 $0.59 16.7 26.08 1M Model Providers MiniMax-M3 19 $1.29 16.7 65.14 1M Model Providers JT-4.1 Flash 236B A21B 19 -- -- -- 262k Model Providers K2 Horizon 375B A23B 18 $0.00 4.0 13.91 524k Model Providers Beam 1.0 18 $0.28 1.6 5.42 1M Model Providers Solar Pro 4 14 $1.33 69.9 41.17 512k Model Providers K2 Horizon 32B 14 -- -- -- 524k Model Providers K2 Horizon MoVA 36B A4B 14 -- -- -- 524k Model Providers Apodex 1.1 14 $0.76 14.6 16.91 256k Model Providers Nemotron 3.5 Super VL 14 $0.51 4.2 9.43 1M Model Providers Inkling Xhigh 13 $1.35 8.2 13.06 1M Model Providers Nemotron 3 Ultra 550B A55B Reasoning 12 $2.50 4.8 3.42 262k Model Providers Gemini 3.5 Flash-Lite 12 $0.69 1.6 4.57 1M Model Providers MiniCPM5-15B-A2.5B 11 $0.00 11.3 29.82 524k Model Providers Mi:dm K 3.0 Pro 11 -- -- -- 262k Model Providers K2 Horizon 7B 11 -- -- -- 524k Model Providers A.X-K2 9 -- -- -- 262k Model Providers K2 Horizon 3.7B 8 -- -- -- 524k Model Providers K-EXAONE 2.0 8 -- -- -- 262k Model Providers Mu",
    "category": "Release roundup"
+  },
+  "467979130": {
+   "tweets": [
+    "CISA has reportedly added three critical flaws in PingIDM and Azure API Management to its known exploited vulnerabilities catalog due to active exploitation. Federal agencies have until Dec 7, 2026, to patch them. The situation is developing."
+   ],
+   "source": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation \ue804 Ravie Lakshmanan \ue802 Dec 05, 2026 Vulnerability / API Security The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Friday added three flaws impacting Ping Identity PingIDM (formerly ForgeRock Identity Management) and Microsoft Azure API Management to its Known Exploited Vulnerabilities ( KEV ) catalog, giving federal agencies time till December 7, 2026, to patch them. The vulnerabilities are listed below - CVE-2026-80325 (CVSS score: 9.3) - An incorrect permission assignment for a critical resource vulnerability in PingIDM that could allow an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server and gain unauthorized control over the application. CVE-2026-80326 (CVSS score: 9.3) - An improper preservation of permissions vulnerability that could allow a lower privileged user to bypass field-level access controls through managed object copying and allow the user to obtain elevated privileges or gain unauthorized control over the application. CVE-2026-139934 (CVSS score: 9.8) - An incorrect authorization vulnerability in Microsoft Azure API Management that could allow an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations Neither CISA nor Ping Identity has publicly released indicators of compromise (IoCs) associated with the exploitation activity, victim details, or threat actor attribution. Ethiack security researcher Bruno Mendes has been credited with discovering and reporting the flaws. As for CVE-2026-139934, its addition to KEV catalog comes a little over a week after Norway's National Security Authority (NSM) disclosed that the security flaw was being used to target energy companies in the country. The issue impacts only the APIM classic tier. APIM v2 and Consumption tiers are not affected. \"An unauthorized attacker could send specially crafted requests over a network to an affected Azure API Management (APIM) instance,\" Microsoft said in an advisory released this week. \"Successful exploitation could allow an actor to perform administrative operations, including secrets management, against Azure API Management services.\" The tech giant also confirmed that the platform issue was addressed on November 19, 2026, but cautioned the remediation does not invalidate previously exposed credentials. \"For exposed instances, rotate credentials and secrets stored in APIM, and rotate secrets stored in Azure Key Vault that are referenced by APIM,\" it added. \"Investigate any unexpected activity on the systems and services these credentials and secrets grant access to.\" Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 API Security , Cloud security , Identity and Access Management , Vulnerability \u26a1 Top Stories This Week OpenAI and Cisco Unveil AI-Assisted Linux Security Tool to Block Exploits Before Patching Google Researcher Shows How a Single Bit Change in .NET Files Bypassed Windows Code Integrity VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After Zero-Day Exploitation Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps \u26a1 Weekly Recap: 1Password Breach, iPhone Attacks, Drupal Exploits, and the Encryption Backdoor Battle ThreatBook Kills Open-Source Version of CyberStrikeAI After Hackers Use It to Automate Attacks Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic Microsoft Store App Found Delivering Vinci RAT Capable of Remote System Control Switzerland Confirms AI-Assisted Cyberattacks Breached Critical Infrastructure Operators Unpatched Cacti Zero-Day Enables RCE in Just Four HTTP Requests via Guest Access ThreatsDay: 10M NGINX Services at Risk, 250+ Malicious Extensions, AI Server Hijacking + 17 More Stories North Korea-Linked PolinRider Poisons Over 7,600 GitHub Repositor",
+   "category": "Security"
+  },
+  "468003375": {
+   "tweets": [
+    "Multiverse Computing dropped Ash, a compact VLA robot model built by compressing pi0.5 with CompactifAI.\n\nIt's ~60% smaller than pi0.5 and fits on off-the-shelf edge hardware where the original ran out of memory.",
+    "Two versions:\n\n- Ash-Droid (1.51B params): generalist, hits 30.8% on MolmoSpaces and 41.8% on RoboLab\n- Ash-Libero (1.46B params): specialist, hits 58.1% on LIBERO-PRO\n\nBoth beat the 3.62B original pi0.5 on benchmarks despite having less than half the parameters."
+   ],
+   "source": "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge. Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist). Ash models are about 60% smaller than the original pi0.5 model. Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters. Ash-Libero features 1.46B parameters. Ash models were created using CompactifAI technology applied to pi0.5. Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab. Ash-Libero scores 58.1% on the LIBERO-PRO benchmark. Ash: a leading Physical AI model built for the edge Back to Articles Ash: a leading Physical AI model built for the edge Team Article Published December 4, 2026 Upvote 8 +2 Antonio Tiene AntonioTN Follow MultiverseComputingCAI Ander Alvarez Sanz ander-alvarez Follow MultiverseComputingCAI Alessandro Genuardi AlexDGenu Follow MultiverseComputingCAI Oliver Wirjadi oliverwirjadi Follow MultiverseComputingCAI Bakbergen Ryskulov bryskulov-mc Follow MultiverseComputingCAI While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this kind of task, effectively being the \"brain\" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to \u03c00.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory. Models: Ash-Droid and Ash-Libero . At a glance \u03c00.5, original Ash-Droid Ash-Libero Role Generalist, real-robot data Specialist, simulated tabletop Parameters 3.62B 1.51B (58.3% fewer) 1.46B (59.7% fewer) Weights file 7.47 GB 3.02 GB 2.92 GB MolmoSpaces 20.5% 30.8% RoboLab 30.6% 41.8% LIBERO-PRO 53.7% 58.1% Latency, NVIDIA H200 30.2 ms and 26.1 ms 17.1 ms 15.6 ms Latency, NVIDIA RTX 5080 53.6 ms and 50.7 ms 25.7 ms 24.2 ms Latency, Jetson Orin Nano Super, 8 GB Did not fit* 230 ms 221 ms Latency, Raspberry Pi 5, 8 GB, INT8 16.9 s 7.1 s (2.4\u00d7 faster) Peak memory, NVIDIA H200 7.3 GB 3.6 GB 3.7 GB Peak memory, NVIDIA RTX 5080 7.0 GB 3.3 GB 3.4 GB * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. Benchmark scores are from our own runs of both models. The parameter count of \u03c00.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions. A robot carries its model with it A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors. The best open robot models were built on large GPUs. \u03c00.5, released by Physical Intelligence, has 3.62 billion parameters in its released checkpoint. That is a lot to fit on embedded hardware, and every parameter costs memory and time in the control loop. Making the model smaller is the obvious answer. So we set ourselves three questions. Can the model lose more than half its size and keep its behaviour? Once it is small, can it still be trained to do better? And what does the smaller model buy on real hardware? Terms used in this post. A vision-language-action model (VLA) takes camera images and a written instruction and outputs robot movements. Task success is the share of attempts in which the robot completes the task. A decision is one run of the model, which produces a short sequence of movements. The frontier in our charts is the best score available at each model size. What we did We used CompactifAI, the technology behind our compact language models, and applied it to a robot model for the first time in public. The work has four steps: Analyse. A tensor-network analysis of the original model shows which parts of the network carry its behaviour and how far each part can be reduced. Compress. The model is compressed using CompactifAI by Multiverse Computing with a combination of techniques chosen per component. Heal. The compressed model is retrained with the full-size model as its teacher, until it reproduces the teacher's behaviour. Fine-tune. This is what makes Ash more than a smaller copy. A compact model is cheap to train, so we fine-tuned it on data chosen for the weaknesses the original shows. We did this twice, starting from two versions of \u03c00.5 published by Physical Intelligence. The DROID version is a generalist, trained on real-robot data from many labs, scenes and objects. The LIBERO ve",
+   "category": "Models & benchmarks"
+  },
+  "468019467": {
+   "tweets": [
+    "OpenAI (@OpenAI) has partnered with California to bring ChatGPT Enterprise to state and local government workers as part of the OneGov 2.0 push. Eligible agencies receive no monthly platform fee per user, a 50% discount on usage, and no minimum seat count or spending commitment."
+   ],
+   "source": "OpenAI announced a partnership with the State of California to make AI tools available to state and local government employees. The statewide agreement aims to reduce administrative tasks and improve government services for Californians. Eligible California agencies can use ChatGPT Enterprise with no monthly platform fee per user. Agencies receive a 50% discount on usage with no minimum seat count or spending commitment. The initiative is part of OpenAI's broader OneGov 2.0 effort to expand AI access across various levels of government. Expanding AI access for California\u2019s public servants | OpenAI OpenAI December 4, 2026 Global Affairs Expanding AI access for California\u2019s public servants A new statewide agreement makes OpenAI\u2019s technology available to state and local government employees to support their work on behalf of Californians. Share Today, OpenAI for Government is announcing a new partnership with the State of California to make our AI tools available to California\u2019s state and local government workforce. This statewide agreement will equip California\u2019s public servants with innovative AI tools to help them spend less time on administrative tasks and more time delivering improved services to the nearly 40 million people who call California home. California is where OpenAI was founded and where we\u2019re headquartered today. We\u2019re proud to support the public servants who serve our neighbors in city halls, county offices, and state agencies across California. For Californians, this could mean faster processing of government applications, easier access to information about public programs, and more responsive government services. For public servants, it means having tools to help review complex documents, manage budgets, and reduce time spent on routine administrative work. Public servants in other states are already showing what this kind of access could mean for Californians. In Minnesota , linguists use ChatGPT to draft translations that they review themselves. Work that once took weeks can now be done in under 48 hours, so that residents can get important information sooner in a language they understand. In North Carolina \u2060 (opens in a new window) , the state treasurer\u2019s staff used ChatGPT to find businesses that might be holding money owed to residents. Under this new agreement, California\u2019s state and local agencies can start with the needs of their own communities. \u201c California has long been at the forefront of American innovation, and its public servants should have access to the same powerful technology that is transforming industries across the state. By making advanced AI more accessible and affordable, we can help California deliver better, more efficient services, make taxpayer dollars go further, and improve the everyday lives of its residents. \u201d \u2014Felipe Millon, Head of Federal Civilian and State and Local Government We believe public servants should have access to the very best technology and have a role in shaping how AI is used to meet the needs of the communities they serve. This partnership builds on our broader efforts to expand access to AI across federal, state, local, and tribal governments through the OneGov 2.0 initiative. Eligible California state and local government agencies can use ChatGPT Enterprise with no monthly platform fee per user and receive a 50% discount on usage, with no minimum seat count or spending commitment. That flexibility gives a rural county, a small city, or a state agency room to start with a local priority and decide what works for the people it serves. California state and local government agencies interested in learning more can access the statewide agreement and purchasing instructions through California\u2019s OpenAI listing \u2060 (opens in a new window) . To get started, request a quote from sites-contract@openai.com \u2060 and submit Form 20A. Agencies can also register for an informational webinar \u2060 (opens in a new window) on December 10th. Global Affairs 2026 Author OpenAI Keep reading View all Expanding AI access across every level of US government Global Affairs Sep 10, 2026 New usage analytics and updated spend controls for enterprises Product Jun 18, 2026 How enterprises put AI to work Company Aug 12, 2026",
+   "category": "Industry"
+  },
+  "468050202": {
+   "tweets": [
+    "It is notable that GoDaddy is using Daybreak from OpenAI (@OpenAI) for security. They built an AI pen-testing platform with Daybreak Blue handling dev code review and vulnerability triage, while Daybreak Red tests weaknesses like an attacker, and they are now extending this to legacy systems."
+   ],
+   "source": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage. GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak. Daybreak Blue assists developers with code review and vulnerability triage. Daybreak Red enables security teams to test for weaknesses from an attacker's perspective. GoDaddy is extending its AI-assisted security capabilities to legacy systems. How GoDaddy brings OpenAI Daybreak into everyday security work | OpenAI OpenAI December 2, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak Share GoDaddy helps millions of entrepreneurs build and grow their businesses, from securing a domain and establishing a web presence to accepting payments. To protect those businesses, GoDaddy has built an AI-assisted penetration-testing platform powered by OpenAI Daybreak. The platform automates security testing for every new product or major enhancement, making testing part of product delivery. GoDaddy relies on Daybreak Blue and Red for different parts of its security workflow. Daybreak Blue assists developers with code review and vulnerability triage, identifying potential security issues and assessing which need attention. Daybreak Red enables security teams to test for weaknesses from an attacker\u2019s perspective. Together, they give GoDaddy a fuller view of security risks, from weaknesses in its code to the ways attackers could exploit them. \u201cOpenAI\u2019s Daybreak Blue model is extremely powerful, and our developers rely on it for code reviews and triage, whereas Daybreak Red plays a critical role for red teaming.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy Pairing product development with security testing GoDaddy engineers are producing code and releasing products at a pace that security teams cannot match through manual effort alone. In response, the company is using AI to assess security from the earliest stages of product development. Reviewing designs and potential threats as systems take shape allows engineering teams to address risks while they build. For GoDaddy, the goal is to sustain delivery speed without allowing security risks to grow alongside it. \u201cAI has helped us sustain the pace of product development while ensuring we are not introducing new security risks.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy GoDaddy puts this approach into practice through its penetration-testing platform, which automates security checks as its teams introduce new products and major enhancements. It sits within a broader AI-assisted security workflow that spans system design, threat modeling, and code review. GoDaddy\u2019s teams determine where automation can act and which decisions require human judgment. Geethakumar says teams must weigh the consequences of an action, whether it can be reversed, and its potential impact on customers. Expanding cyber defense to legacy systems GoDaddy is also working to extend its AI-assisted security capabilities to legacy systems. These older systems remain critical to the business, but unresolved vulnerabilities can build up over time. Identifying and addressing those weaknesses is essential to protecting the infrastructure GoDaddy and its customers rely on. \u201cWe are taking the same capabilities that we have built with Daybreak and are trying to apply them to our legacy systems, so we can address security issues before they can be weaponized.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy For GoDaddy, this also means extending the work beyond code to the networks, systems, and products that make up the business. These systems depend on one another, so a compromise in one can affect others connected to it. Understanding those dependencies gives GoDaddy\u2019s security teams a clearer view of how an attack could spread and which systems and customers could be affected. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Sophos cuts threat investigation time by 96% with OpenAI Daybreak Oct 9, 2026 How Check Point accelerates vulnerability research with Daybreak Oct 27, 2026 How Cisco defends at machine speed with OpenAI Nov 3, 2026",
+   "category": "Industry"
+  },
+  "468138975": {
+   "tweets": [
+    "Sierra used OpenAI (@OpenAI) Codex to build their internal AI platform Pinecone, and the build speed is pretty wild:\n\n- Cloud agent running in 1 week\n- Role-based access built in 2 days vs 3 months estimated\n- Over 100 PRs & 50k lines of code generated\n- 90%+ team adoption in 3 months"
+   ],
+   "source": "Startup Sierra used OpenAI's Codex to build an internal AI platform called Pinecone. Pinecone was adopted by over 90% of Sierra's team within 3 months of its launch. Sierra got an end-to-end cloud agent running with Codex in just one week. Pinecone handles internal tasks, HR questions, meeting preparation, and code reviews. Sierra built role-based access control for Pinecone in 2 days with Codex, a task estimated to take 3 months without it. Codex helped generate over 100 pull requests and 50,000 lines of code during the platform upgrade. Sierra completes 3 months of work in 2 days with Codex | OpenAI OpenAI December 4, 2026 Startup Sierra completes 3 months of work in 2 days with Codex Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more. Start building with OpenAI Company size: Startup Industry: Technology Products: Codex Results 1 week To get an end-to-end cloud agent running with Codex Results 90% Of the team using Pinecone within 3 months of launch Results 2 days To build role-based access control vs. an estimated 3 months without Codex Share Sierra \u2060 (opens in a new window) builds AI agents that help companies like DIRECTV and Rocket Mortgage deliver better customer experiences and grow their businesses. To put the same technology to work internally, Sierra built an AI platform called Pinecone to help transform employees\u2019 everyday work. Allen Chen, an engineer on Sierra\u2019s AI Acceleration team, and his colleagues used Codex \u2060 both to build Pinecone and to handle employees\u2019 tasks within it. Three months after Pinecone\u2019s internal launch, more than 90% of Sierra was using it. \u201cCodex has been there the whole way for us.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra Getting a cloud agent running in a week with Codex Sierra knew how much work goes into building an agent harness, the software around a model that manages how it uses tools and carries out tasks, because the company had spent its early years developing one for its customers. Allen says building an agent harness can take entire teams months. His team wanted to move faster by using an existing harness, freeing up engineering capacity for Sierra-specific features. Those included ways to keep internal and customer data separate and custom tools for testing and evaluating agents. The team connected Pinecone to Codex\u2019s agent harness through the Codex app server. Pinecone relies on the app server to manage tools, MCP connections and skills, start and stop threads, create side threads, and steer work in progress. \u201cWe knew that we didn\u2019t want to invest most of our resources in building something that already existed in open source that Codex had already optimized and made available as a great product for us.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra The team mapped out much of the sandbox infrastructure and product in a couple of days. Using the Codex app server, it had an end-to-end cloud agent running in just one week. The team then used Pinecone to accelerate further development. Bringing agents into everyday work at Sierra Teams across Sierra now rely on Pinecone, including go-to-market, HR, finance, and agent development. Beyond supporting open enrollment and answering internal product and data questions, Pinecone generates meeting notes and agendas, helping teams prepare and stay on track. It also helps employees stay on top of code reviews and Slack messages. As adoption grew, requests for features and reliability improvements followed. Pinecone was becoming essential to daily operations, and its permissions needed to keep pace. \u201cOur whole company now depends on it,\u201d Allen says. Shipping a major platform upgrade in two days Building role-based access control for Pinecone was essential but would require major changes throughout the platform. Allen needed to define roles and permissions, apply them at each relevant point, give employees a way to request access, and let administrators manage users. He estimates that this work would have taken at least a quarter without Codex. Refactoring the entire product and manually checking that nothing had been missed could itself have taken weeks, before accounting for the code changes. But with Codex, Allen says he completed the role-based access-control overhaul in two days. Pinecone and Codex helped him draw architecture diagrams and lay out the hundreds of steps. Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel. Allen then asked the Codex orchestrator to verify each pull request using browser tools in Sierra\u2019s development environment. It returned a report with a testing matrix showing the scenarios it had checked. Allen directed the workflow through planning, implementation, and verification. The two-day overhaul covered 80 permissions, major code changes, access-request and administration tools, testing, and rollout across Sierra. \u201cWith Codex, I was able to",
+   "category": "Agents"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 16,
-  "majors": 10,
+  "drafts": 20,
+  "majors": 11,
   "quotes": 8,
   "chats": 2
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-05T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-05T08:05:00+00:00",
-  "gemini-3.7-flash|0": "2026-12-05T08:05:00+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-05T10:57:42.287732+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-05T10:57:42.392965+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-05T10:57:42.484812+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-05T10:57:42.577900+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-05T10:57:42.683071+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-06T08:05:00+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-05T10:58:27.827289+00:00",
+  "gemini-3.8-flash|0": "2026-12-05T10:58:31.060888+00:00",
+  "gemini-3.7-flash|0": "2026-12-05T10:59:02.485569+00:00",
+  "gemini-3.6-flash|0": "2026-12-05T10:58:32.252543+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-05T11:01:22.867349+00:00"
  },
  "tg_offset": 694012138,
  "chat": [
@@ -1520,8 +1448,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-04T21:41:21.655000+00:00",
- "last_scan": "2026-12-04T21:41:21.655141+00:00",
+ "last_digest": "2026-12-05T10:53:05.385425+00:00",
+ "last_scan": "2026-12-05T10:56:25.940728+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1587,18 +1515,18 @@
   "iiamjeph"
  ],
  "cfg": {},
- "cmds_v": 5,
+ "cmds_v": 6,
  "daily": {
   "day": "2026-12-05",
-  "n": 0,
+  "n": 4,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2
  },
- "last_release_watch": "2026-12-04",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | style @e1genqq failed: no posts found for @e1genqq",
- "last_rumor": "2026-11-30",
- "q_idx": 3,
- "last_web": "2026-11-30T15:55:20.924618+00:00",
+ "last_release_watch": "2026-12-05",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up",
+ "last_rumor": "2026-12-05",
+ "q_idx": 5,
+ "last_web": "2026-12-05T10:56:28.328073+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1798,7 +1726,28 @@
   "https://weights-as-code.pages.dev/",
   "https://unya.github.io/xl1200-emu/",
   "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html",
-  "https://github.com/oxydizer/rediwm"
+  "https://github.com/oxydizer/rediwm",
+  "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+  "https://huggingface.co/Amazon-FMR/Ergo",
+  "https://huggingface.co/baidu/Unlimited-SVG",
+  "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+  "https://an.dywa.ng/ecc.html",
+  "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+  "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+  "https://spectrum.ieee.org/anthropic-ipo-security",
+  "https://www.gotpqc.com",
+  "https://github.com/weavon/weavon",
+  "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+  "https://dmitryfrank.com/articles/ai_for_coding_in_2026",
+  "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+  "https://ritmps.github.io/chumps/",
+  "https://andonlabs.com/evals/mmm-bench",
+  "https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f",
+  "https://github.com/needlestack/lest-c64",
+  "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+  "https://news.ycombinator.com/item?id=50760079",
+  "https://microsoft.github.io/FreeHand/",
+  "https://artificialanalysis.ai/models/minimax-m4"
  ],
  "styles": [
   {
@@ -3497,14 +3446,16 @@
   "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
   "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
   "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-  "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
+  "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+  "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
  ],
  "sec_init": true,
  "sec_sent": [
   "check point / rejettohackers exploit rej",
-  "jetbrainscritical jetbrains teamcity fla"
+  "jetbrainscritical jetbrains teamcity fla",
+  "microsoft / ping identitycisa warns of c"
  ],
- "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 0 fresh | 'same prompt two AI models side by side': 8 found, 0 fresh | watchlist: 8 found, 8 fresh",
+ "scan_note": "Last scan: 'I tested the new AI model' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)",
  "repo_pool": [
   {
    "name": "alesha-pro/llm.asm",
@@ -3589,6 +3540,83 @@
    "desc": "\u6b78\u85cf MAGI-2 Skill\uff1a\u6253\u901a Video to Code\uff08\u89c6\u9891\u8f6c\u4e00\u955c\u5230\u5e95\u4ea4\u4e92\u7f51\u9875\uff09\u4e0e Code to Video\uff08\u4ee3\u7801\u52a8\u4f5c\u9884\u6f14\u63a7\u5236 AI \u89c6\u9891\uff09\u7684 Agent Skill\uff0c\u5185\u7f6e MAGI-2 \u63d0\u793a\u8bcd\u4f18\u5316\u4e0e LibTV MCP \u4fee\u590d\u3002AI Agent Skill for Antigravity, Claude C",
    "stars": 99,
    "t": "2026-11-30T15:55:23.775324+00:00"
+  },
+  {
+   "name": "rinbayconra1977/mit-institute-free-ai-api",
+   "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
+   "desc": "Massachusetts Institute of Technology - Institute of AI. Free AI API: all top models (Claude, GPT, GLM) via one OpenAI-compatible endpoint. Free forever.",
+   "stars": 564,
+   "t": "2026-12-05T10:56:30.922179+00:00"
+  },
+  {
+   "name": "okimesem1983/blender-ai-mcp-addon",
+   "url": "https://github.com/okimesem1983/blender-ai-mcp-addon",
+   "desc": "AI assistant and MCP server for Blender: visual chat, scene tools, multi-agent workflows. Works with ChatGPT/GPT, Claude, Gemini, Ollama, OpenCode. Blender AI a",
+   "stars": 560,
+   "t": "2026-12-05T10:56:30.922199+00:00"
+  },
+  {
+   "name": "l0K1ngg/how-to-train-your-gpt-zh",
+   "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
+   "desc": "How to Train Your GPT \u4e2d\u6587\u7248\uff1a\u4ece\u96f6\u624b\u5199\u4e00\u4e2a GPT\uff08\u5206\u8bcd\u3001\u6ce8\u610f\u529b\u3001\u8bad\u7ec3\u3001\u63a8\u7406\u3001LoRA/QLoRA/DPO \u5fae\u8c03\uff09\uff0c\u6bcf\u884c\u4ee3\u7801\u90fd\u6709\u4e2d\u6587\u6ce8\u91ca",
+   "stars": 413,
+   "t": "2026-12-05T10:56:30.922211+00:00"
+  },
+  {
+   "name": "ForceCarpenterHearth/freellmapi-hub",
+   "url": "https://github.com/ForceCarpenterHearth/freellmapi-hub",
+   "desc": "Community fork of FreeLLMAPI \u2014 10 billion tokens per month across 87 free LLM providers behind one OpenAI-compatible /v1 endpoint, packaged as a portable Window",
+   "stars": 212,
+   "t": "2026-12-05T10:56:30.922223+00:00"
+  },
+  {
+   "name": "scarletdonorhovel/kiri-agent-extended",
+   "url": "https://github.com/scarletdonorhovel/kiri-agent-extended",
+   "desc": "Extended community fork of kiri \u2014 the fast-growing open-source agent built in Rust, with extra provider support, memory plugins and a portable Windows build.",
+   "stars": 209,
+   "t": "2026-12-05T10:56:30.922234+00:00"
+  },
+  {
+   "name": "zellige-ai/basinkv",
+   "url": "https://github.com/zellige-ai/basinkv",
+   "desc": "Bounded-VRAM sparse KV-cache serving for llama.cpp, SGLang, and vLLM V1",
+   "stars": 199,
+   "t": "2026-12-05T10:56:30.922245+00:00"
+  },
+  {
+   "name": "sarvarbekabdupattoyev/dictator-win",
+   "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+   "desc": "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under your rules.",
+   "stars": 754,
+   "t": "2026-12-05T10:56:30.922255+00:00"
+  },
+  {
+   "name": "xuliang2024/wechat-notify-agent",
+   "url": "https://github.com/xuliang2024/wechat-notify-agent",
+   "desc": "\u4f01\u4e1a\u5fae\u4fe1\u63a8\u9001\u4e0e\u5fae\u4fe1\u901a\u77e5\u7f51\u5173\uff08Server\u9171 / PushPlus \u5f00\u6e90\u66ff\u4ee3\uff09\u2014 Claude Code / AI Agent \u4e00\u6761 HTTP \u53d1\u6d88\u606f\u76f4\u8fbe\u4e2a\u4eba\u5fae\u4fe1 | Self-hosted WeCom / WeChat notification & push gateway",
+   "stars": 490,
+   "t": "2026-12-05T10:56:30.922272+00:00"
+  },
+  {
+   "name": "Donglai-Wang/scholar-board",
+   "url": "https://github.com/Donglai-Wang/scholar-board",
+   "desc": "\u61c2\u4f60\u8bfe\u7a0b\u7684 AI \u5b66\u4e60\u526f\u9a7e \u00b7 AI study copilot for Canvas students: GPA, timetable, notes, practice and college planning (Windows & macOS)",
+   "stars": 317,
+   "t": "2026-12-05T10:56:30.922284+00:00"
+  },
+  {
+   "name": "gee-fox/geefox",
+   "url": "https://github.com/gee-fox/geefox",
+   "desc": "GeeFox \u2014 AI Agent \u9a71\u52a8\u7684\u65e0\u4ee3\u7801\u53ef\u89c6\u5316\u722c\u866b\uff0c\u4e00\u53e5\u8bdd\u5373\u53ef\u751f\u6210/\u4fee\u590d/\u8fed\u4ee3\u722c\u866b\u5de5\u4f5c\u6d41\u7a0b\uff0c\u9002\u7528\u4e8e\u6570\u636e\u91c7\u96c6\u3001\u7f51\u9875\u6293\u53d6\u548c\u81ea\u52a8\u5316\u6d4b\u8bd5\u3002 / An AI agent-powered, no-code visual web scraper that generates, fixes, and iterates scra",
+   "stars": 198,
+   "t": "2026-12-05T10:56:30.922301+00:00"
+  },
+  {
+   "name": "jinchenma94/jinchenma-ai-video-editing",
+   "url": "https://github.com/jinchenma94/jinchenma-ai-video-editing",
+   "desc": "\u91d1\u5c18\u9a6c AI \u89c6\u9891\u526a\u8f91\uff1a\u4ece\u4e2d\u6587\u53e3\u64ad\u539f\u7247\u5230\u7eaf\u5b57\u5e55\u6216\u6697\u9ed1\u79d1\u6280\u98ce\u6210\u7247\u7684\u4e00\u6761\u9f99 Agent Skill",
+   "stars": 71,
+   "t": "2026-12-05T10:56:30.922313+00:00"
   }
  ],
  "last_deals": "2026-11-30",
@@ -3758,6 +3786,142 @@
    "kind": "news",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-05T10:53:28.681211+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGS: no verified official accounts found, so nobody is tagged\n\n\u27e6T\u27e7Multiverse Computing dropped Ash, a compact VLA robot model built by compressing pi0.5 with CompactifAI.\n\nIt's ~60% smaller than pi0.5 and fits on off-the-shelf edge hardware where the original ran out of memory.\u27e6/T\u27e7\n\n\u27e6T\u27e7Two versions:\n\n- Ash-Droid (1.51B params): generalist, hits 30.8% on MolmoSpaces and 41.8% on RoboLab\n- Ash-Libero (1.46B params): specialist, hits 58.1% on LIBERO-PRO\n\nBoth beat the 3.62B original pi0.5 on benchmarks despite having less than half the parameters.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:468003375"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:468003375"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:468003375"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:468003375"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": {
+    "comp": {
+     "metric": "Parameters (B)",
+     "entries": [
+      {
+       "name": "pi0.5",
+       "score": 3.62
+      },
+      {
+       "name": "Ash-Droid",
+       "score": 1.51
+      },
+      {
+       "name": "Ash-Libero",
+       "score": 1.46
+      }
+     ]
+    },
+    "source": "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge. Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist). Ash models are about 60% smaller than the original pi0.5 model. Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters. Ash-Libero features 1.46B parameters. Ash models were created using CompactifAI technology applied to pi0.5. Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab. Ash-Libero scores 58.1% on the LIBERO-PRO benchmark. Ash: a leading Physical AI model built for the edge Back to Articles Ash: a leading Physical AI model built for the edge Team Article Published December 4, 2026 Upvote 8 +2 Antonio Tiene AntonioTN Follow MultiverseComputingCAI Ander Alvarez Sanz ander-alvarez Follow MultiverseComputingCAI Alessandro Genuardi AlexDGenu Follow MultiverseComputingCAI Oliver Wirjadi oliverwirjadi Follow MultiverseComputingCAI Bakbergen Ryskulov bryskulov-mc Follow MultiverseComputingCAI While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this kind of task, effectively being the \"brain\" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to \u03c00.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory. Models: Ash-Droid and Ash-Libero . At a glance \u03c00.5, original Ash-Droid Ash-Libero Role Generalist, real-robot data Specialist, simulated tabletop Parameters 3.62B 1.51B (58.3% fewer) 1.46B (59.7% fewer) Weights file 7.47 GB 3.02 GB 2.92 GB MolmoSpaces 20.5% 30.8% RoboLab 30.6% 41.8% LIBERO-PRO 53.7% 58.1% Latency, NVIDIA H200 30.2 ms and 26.1 ms 17.1 ms 15.6 ms Latency, NVIDIA RTX 5080 53.6 ms and 50.7 ms 25.7 ms 24.2 ms Latency, Jetson Orin Nano Super, 8 GB Did not fit* 230 ms 221 ms Latency, Raspberry Pi 5, 8 GB, INT8 16.9 s 7.1 s (2.4\u00d7 faster) Peak memory, NVIDIA H200 7.3 GB 3.6 GB 3.7 GB Peak memory, NVIDIA RTX 5080 7.0 GB 3.3 GB 3.4 GB * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. Benchmark scores are from our own runs of both models. The parameter count of \u03c00.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions. A robot carries its model with it A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors. The best open robot models were built on large GPUs. \u03c00.5, released by Physical Intelligence, has 3.62 billion parameters in its released checkpoint. That is a lot to fit on embedded hardware, and every parameter costs memory and time in the control loop. Making the model smaller is the obvious answer. So we set ourselves three questions. Can the model lose more than half its size and keep its behaviour? Once it is small, can it still be trained to do better? And what does the smaller model buy on real hardware? Terms used in this post. A vision-language-action model (VLA) takes camera images and a written instruction and outputs robot movements. Task success is the share of attempts in which the robot completes the task. A decision is one run of the model, which produces a short sequence of movements. The frontier in our c",
+    "topic": "ash"
+   },
+   "img": null
+  },
+  {
+   "t": "2026-12-05T10:53:56.417089+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/expanding-ai-access-california-government\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Affected company)\n\n\u27e6T\u27e7OpenAI (@OpenAI) has partnered with California to bring ChatGPT Enterprise to state and local government workers as part of the OneGov 2.0 push. Eligible agencies receive no monthly platform fee per user, a 50% discount on usage, and no minimum seat count or spending commitment.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7OpenAI partnered with California to bring ChatGPT Enterprise to state and local government workers.\n\nEligible agencies get:\n- No monthly platform fee per user\n- 50% discount on usage\n- No minimum seat count or spending commitment\n\nPart of their OneGov 2.0 push.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/expanding-ai-access-california-government\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:468019467"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:468019467"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:468019467"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:468019467"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-05T10:54:16.219484+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/business/customer-stories/godaddy\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Technology provider)\n\n\u27e6T\u27e7It is notable that GoDaddy is using Daybreak from OpenAI (@OpenAI) for security. They built an AI pen-testing platform with Daybreak Blue handling dev code review and vulnerability triage, while Daybreak Red tests weaknesses like an attacker, and they are now extending this to legacy systems.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7GoDaddy using OpenAI Daybreak for security is pretty wild ngl.\n\nThey built an AI pen-testing platform with Daybreak Blue handling dev code review and vulnerability triage, while Daybreak Red tests weaknesses like an attacker.\n\nNow they're even extending it to legacy systems.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/godaddy\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:468050202"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:468050202"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:468050202"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:468050202"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-05T10:56:19.586955+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/business/customer-stories/sierra-internal-ai-codex\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Technology provider)\n\n\u27e6T\u27e7Sierra used OpenAI (@OpenAI) Codex to build their internal AI platform Pinecone, and the build speed is pretty wild:\n\n- Cloud agent running in 1 week\n- Role-based access built in 2 days vs 3 months estimated\n- Over 100 PRs & 50k lines of code generated\n- 90%+ team adoption in 3 months\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7Sierra used OpenAI Codex to build their internal AI platform Pinecone, and the build speed is pretty wild:\n\n- Cloud agent running in 1 week\n- Role-based access built in 2 days vs 3 months estimated\n- Over 100 PRs & 50k lines of code generated\n- 90%+ team adoption in 3 months\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/sierra-internal-ai-codex\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:468138975"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:468138975"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:468138975"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:468138975"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -3767,5 +3931,76 @@
  ],
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
- "img_warned": "2026-12-04"
+ "img_warned": "2026-12-04",
+ "diag_check": "10:52 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "handles": {
+  "cisa": {
+   "handle": "",
+   "t": "2026-12-05T10:53:04.702755+00:00"
+  },
+  "microsoft": {
+   "handle": "",
+   "t": "2026-12-05T10:53:04.702765+00:00"
+  },
+  "bruno mendes": {
+   "handle": "",
+   "t": "2026-12-05T10:53:04.702769+00:00"
+  },
+  "multiverse computing": {
+   "handle": "",
+   "t": "2026-12-05T10:53:28.681025+00:00"
+  },
+  "physical intelligence": {
+   "handle": "",
+   "t": "2026-12-05T10:53:28.681033+00:00"
+  },
+  "openai": {
+   "handle": "OpenAI",
+   "followers": 5595066,
+   "verified": true,
+   "t": "2026-12-05T10:53:52.035454+00:00"
+  },
+  "state of california": {
+   "handle": "",
+   "t": "2026-12-05T10:53:52.035473+00:00"
+  },
+  "godaddy": {
+   "handle": "",
+   "t": "2026-12-05T10:54:13.875654+00:00"
+  },
+  "sarath geethakumar": {
+   "handle": "",
+   "t": "2026-12-05T10:54:13.875663+00:00"
+  },
+  "sierra": {
+   "handle": "",
+   "t": "2026-12-05T10:56:15.758756+00:00"
+  },
+  "allen chen": {
+   "handle": "",
+   "t": "2026-12-05T10:56:15.758770+00:00"
+  }
+ },
+ "diag_digest": "10:56 UTC batch: 4 items in 4 groups -> 4 drafts queued, 0 kept for later (daily limit of 8)",
+ "picks": [
+  {
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "category": "Agents",
+   "why": "It highlights a massive productivity leap that resonates with the current AI-agent hype cycle.",
+   "angle": "The death of the '3-month timeline': How AI agents are compressing development cycles by 90%."
+  }
+ ],
+ "picks_t": "2026-12-05T10:56:25.351370+00:00",
+ "skipped_jobs": [
+  "daily ideas",
+  "comparison ideas",
+  "weekly recap",
+  "monthly article",
+  "evening roundup",
+  "posting windows"
+ ],
+ "last_run": "2026-12-05T10:57:25.973423+00:00",
+ "last_dur": 295,
+ "last_sent": "2026-12-05T10:57:25.973428+00:00"
 }

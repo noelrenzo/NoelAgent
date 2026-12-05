@@ -1381,23 +1381,20 @@
  "stats": {
   "drafts": 20,
   "majors": 11,
-  "quotes": 8,
+  "quotes": 11,
   "chats": 2
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-05T10:57:42.287732+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-05T10:57:42.392965+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-05T10:57:42.484812+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-05T10:57:42.577900+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-05T10:57:42.683071+00:00",
   "search|gemini-2.5-flash|0": "2026-12-06T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-05T10:58:27.827289+00:00",
-  "gemini-3.8-flash|0": "2026-12-05T10:58:31.060888+00:00",
-  "gemini-3.7-flash|0": "2026-12-05T10:59:02.485569+00:00",
-  "gemini-3.6-flash|0": "2026-12-05T10:58:32.252543+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-05T11:01:22.867349+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-05T19:09:45.342270+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-05T19:09:45.431650+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-05T19:09:45.599389+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-05T19:09:45.687163+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-05T19:09:45.780957+00:00",
+  "gemini-3.8-flash|0": "2026-12-05T19:12:00.882745+00:00",
+  "gemini-3.7-flash|0": "2026-12-05T19:14:04.330833+00:00"
  },
- "tg_offset": 694012138,
+ "tg_offset": 694012140,
  "chat": [
   {
    "role": "user",
@@ -1449,11 +1446,11 @@
   }
  ],
  "last_digest": "2026-12-05T10:53:05.385425+00:00",
- "last_scan": "2026-12-05T10:56:25.940728+00:00",
+ "last_scan": "2026-12-05T19:07:36.789341+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   100
+   122
   ],
   "alerted": []
  },
@@ -1506,7 +1503,10 @@
   "2128739624462012520",
   "2128925339179221033",
   "2128949346867843393",
-  "2128932614069444731"
+  "2128932614069444731",
+  "2129264898932899987",
+  "2129174100577063003",
+  "2129078536250024196"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1525,7 +1525,7 @@
  "last_release_watch": "2026-12-05",
  "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-05",
- "q_idx": 5,
+ "q_idx": 0,
  "last_web": "2026-12-05T10:56:28.328073+00:00",
  "web": {
   "subreddits": [
@@ -3455,7 +3455,7 @@
   "jetbrainscritical jetbrains teamcity fla",
   "microsoft / ping identitycisa warns of c"
  ],
- "scan_note": "Last scan: 'I tested the new AI model' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "scan_note": "Last scan: 'AI video model new': 8 found, 8 fresh | 'Claude Gemini GPT Grok DeepSeek update': 3 found, 0 fresh | watchlist: 8 found, 8 fresh",
  "repo_pool": [
   {
    "name": "alesha-pro/llm.asm",
@@ -4000,7 +4000,8 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-05T10:57:25.973423+00:00",
- "last_dur": 295,
- "last_sent": "2026-12-05T10:57:25.973428+00:00"
+ "last_run": "2026-12-05T19:09:25.308251+00:00",
+ "last_dur": 109,
+ "last_sent": "2026-12-05T19:09:25.308259+00:00",
+ "paused": false
 }

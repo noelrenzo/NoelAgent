@@ -383,7 +383,8 @@
   "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
   "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
   "https://huggingface.co/blog/qwen4",
-  "https://huggingface.co/blog/qvac/visionpsy2-blog"
+  "https://huggingface.co/blog/qvac/visionpsy2-blog",
+  "https://openai.com/business/customer-stories/sierra-internal-ai-codex"
  ],
  "init": [
   "OpenAI",
@@ -458,6 +459,22 @@
    "category": "Industry",
    "topic": "openai daybreak",
    "t": "2026-12-04T21:39:03.259527+00:00"
+  },
+  {
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "text": "Sierra completes 3 months of work in 2 days with Codex | OpenAI OpenAI December 4, 2026 Startup Sierra completes 3 months of work in 2 days with Codex Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more. Start building with OpenAI Company size: Startup Industry: Technology Products: Codex Results 1 week To get an end-to-end cloud agent running with Codex Results 90% Of the team using Pinecone within 3 months of launch Results 2 days To build role-based access control vs. an estimated 3 months without Codex Share Sierra \u2060 (opens in a new window) builds AI agents that help companies like DIRECTV and Rocket Mortgage deliver better customer experiences and grow their businesses. To put the same technology to work internally, Sierra built an AI platform called Pinecone to help transform employees\u2019 everyday work. Allen Chen, an engineer on Sierra\u2019s AI Acceleration team, and his colleagues used Codex \u2060 both to build Pinecone and to handle employees\u2019 tasks within it. Three months after Pinecone\u2019s internal launch, more than 90% of Sierra was using it. \u201cCodex has been there the whole way for us.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra Getting a cloud agent running in a week with Codex Sierra knew how much work goes into building an agent harness, the software around a model that manages how it uses tools and carries out tasks, because the company had spent its early years developing one for its customers. Allen says building an agent harness can take entire teams months. His team wanted to move faster by using an existing harness, freeing up engineering capacity for Sierra-specific features. Those included ways to keep internal and customer data separate and custom tools for testing and evaluating agents. The team connected Pinecone to Codex\u2019s agent harness through the Codex app server. Pinecone relies on the app server to manage tools, MCP connections and skills, start and stop threads, create side threads, and steer work in progress. \u201cWe knew that we didn\u2019t want to invest most of our resources in building something that already existed in open source that Codex had already optimized and made available as a great product for us.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra The team mapped out much of the sandbox infrastructure and product in a couple of days. Using the Codex app server, it had an end-to-end cloud agent running in just one week. The team then used Pinecone to accelerate further development. Bringing agents into everyday work at Sierra Teams across Sierra now rely on Pinecone, including go-to-market, HR, finance, and agent development. Beyond supporting open enrollment and answering internal product and data questions, Pinecone generates meeting notes and agendas, helping teams prepare and stay on track. It also helps employees stay on top of code reviews and Slack messages. As adoption grew, requests for features and reliability improvements followed. Pinecone was becoming essential to daily operations, and its permissions needed to keep pace. \u201cOur whole company now depends on it,\u201d Allen says. Shipping a major platform upgrade in two days Building role-based access control for Pinecone was essential but would require major changes throughout the platform. Allen needed to define roles and permissions, apply them at each relevant point, give employees a way to request access, and let administrators manage users. He estimates that this work would have taken at least a quarter without Codex. Refactoring the entire product and manually checking that nothing had been missed could itself have taken weeks, before accounting for the code changes. But with Codex, Allen says he completed the role-based access-control overhaul in two days. Pinecone and Codex helped him draw architecture diagrams and lay out the hundreds of steps. Once he approved the plan, Codex delegated work to sub-agents that produced the pull requests in parallel. Allen then asked the Codex orchestrator to verify each pull request using browser tools in Sierra\u2019s development environment. It returned a report with a testing matrix showing the scenarios it had checked. Allen directed the workflow through planning, implementation, and verification. The two-day overhaul covered 80 permissions, major code changes, access-request and administration tools, testing, and rollout across Sierra. \u201cWith Codex, I was able to output over a hundred pull requests and 50,000 lines of code and have it agentically verified with browser use all within just two days.\u201d \u2014 Allen Chen, Engineer, AI Acceleration, Sierra Codex helped Sierra get Pinecone running quickly, and then helped Allen deliver the changes it needed as adoption grew. \u201cPinecone and Codex have completely transformed the way that everybody at Sierra works,\u201d Allen says. \u201cSo it\u2019s hard to imagine what work used to be like before agents.\u201d OpenAI <3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading View all How Braintrust turns customer requests into code with Codex May 29, 2026 Gondola doubles revenue as its team builds more with Codex Nov 12, 2026 How engineers at Nextdoor use Codex to build without limits Jun 9, 2026",
+   "facts": [
+    "Startup Sierra used OpenAI's Codex to build an internal AI platform called Pinecone.",
+    "Pinecone was adopted by over 90% of Sierra's team within 3 months of its launch.",
+    "Sierra got an end-to-end cloud agent running with Codex in just one week.",
+    "Pinecone handles internal tasks, HR questions, meeting preparation, and code reviews.",
+    "Sierra built role-based access control for Pinecone in 2 days with Codex, a task estimated to take 3 months without it.",
+    "Codex helped generate over 100 pull requests and 50,000 lines of code during the platform upgrade."
+   ],
+   "category": "Agents",
+   "topic": "codex",
+   "t": "2026-12-05T03:04:29.695666+00:00"
   }
  ],
  "week_log": [
@@ -1241,6 +1258,20 @@
     "Both models support multi-image reasoning and multi-turn conversations.",
     "Models are released under Apache 2.0 with open weights in safetensors and GGUF formats."
    ]
+  },
+  {
+   "t": "2026-12-05T03:04:29.695666+00:00",
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "category": "Agents",
+   "facts": [
+    "Startup Sierra used OpenAI's Codex to build an internal AI platform called Pinecone.",
+    "Pinecone was adopted by over 90% of Sierra's team within 3 months of its launch.",
+    "Sierra got an end-to-end cloud agent running with Codex in just one week.",
+    "Pinecone handles internal tasks, HR questions, meeting preparation, and code reviews.",
+    "Sierra built role-based access control for Pinecone in 2 days with Codex, a task estimated to take 3 months without it.",
+    "Codex helped generate over 100 pull requests and 50,000 lines of code during the platform upgrade."
+   ]
   }
  ],
  "fail": {
@@ -1253,7 +1284,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 37,
+  "Z.ai": 38,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1436,12 +1467,7 @@
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-05T08:05:00+00:00",
   "gemini-3.8-flash|0": "2026-12-05T08:05:00+00:00",
-  "gemini-3.7-flash|0": "2026-12-05T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-04T21:43:37.681778+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-04T21:43:37.776403+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-04T21:43:37.875092+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-04T21:43:37.964220+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-04T21:43:38.057813+00:00"
+  "gemini-3.7-flash|0": "2026-12-05T08:05:00+00:00"
  },
  "tg_offset": 694012138,
  "chat": [
@@ -1563,17 +1589,10 @@
  "cfg": {},
  "cmds_v": 5,
  "daily": {
-  "day": "2026-12-04",
-  "n": 10,
+  "day": "2026-12-05",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 3,
-  "slots_done": [
-   7,
-   11,
-   14,
-   17,
-   20
-  ]
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-04",
  "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 12 | draft failed: Gemini failed: HTTPSConnectionPool(host='generativ | draft failed: Gemini failed: 503 Server Error: Service Unavailab | draft failed: Gemini failed: 503 Server Error: Service Unavailab | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: Gemini failed: 503 Server Error: Service Unavailab | comparison ideas failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | style @e1genqq failed: no posts found for @e1genqq",
@@ -3056,6 +3075,18 @@
     "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
     "VisionPsy2-490M cuts 44% of parameters from the base model while scoring higher than the original."
    ]
+  },
+  {
+   "t": "2026-12-05T03:04:29.695666+00:00",
+   "title": "Sierra completes 3 months of work in 2 days with Codex",
+   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+   "category": "Agents",
+   "facts": [
+    "Startup Sierra used OpenAI's Codex to build an internal AI platform called Pinecone.",
+    "Pinecone was adopted by over 90% of Sierra's team within 3 months of its launch.",
+    "Sierra got an end-to-end cloud agent running with Codex in just one week.",
+    "Pinecone handles internal tasks, HR questions, meeting preparation, and code reviews."
+   ]
   }
  ],
  "releases": [
@@ -3310,7 +3341,7 @@
   "security watch": "2026-12-04"
  },
  "avail": {
-  "t": "2026-12-04T01:56:34.082474+00:00",
+  "t": "2026-12-05T03:04:20.495252+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -3465,7 +3496,8 @@
   "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/",
   "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html",
   "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/",
-  "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+  "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
  ],
  "sec_init": true,
  "sec_sent": [

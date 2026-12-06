@@ -1219,7 +1219,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 42,
+  "Z.ai": 43,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1231,20 +1231,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "392732331": {
-   "tweets": [
-    "OpenAI just launched \"dots\" (proactive AI assistants) globally for ChatGPT Plus, Pro, and Business users, plus default on Enterprise.\n\nThey can track price drops, checkout via ChatGPT Wallet, and work in Slack, iMessage, & CarPlay. Dedicated dot email coming soon ngl."
-   ],
-   "source": "OpenAI is bringing 'dots' (proactive personal assistants) to ChatGPT Plus worldwide. Availability is expanding to the EEA, the UK, and Switzerland. Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans, and enabled by default on Enterprise. Features include managing bills, tracking price drops, catching scheduling conflicts, and assisting with work workflows. An updated mobile experience allows pinning favorite features to the tab bar. Dots can securely log in using saved credentials and complete checkouts via ChatGPT Wallet. Users can reach dots in ChatGPT, Slack, Apple CarPlay, iMessage, and RCS. Upcoming features include a dedicated email address for dots and meeting assistance capabilities. Bringing dots to more people in ChatGPT | OpenAI OpenAI December 2, 2026 Product Bringing dots to more people in ChatGPT Now with ChatGPT Plus, you get a remarkably capable, proactive assistant. Meet your dot (opens in a new window) Share We\u2019re bringing dots to ChatGPT Plus worldwide and expanding availability across plans to the European Economic Area (EEA), the UK, and Switzerland. Dots are now available globally on Plus, Pro, Business Standard, and Business Premium plans and are enabled by default on ChatGPT Enterprise. Dots are remarkably capable, proactive personal assistants that can take on ongoing responsibilities. They learn what matters to you, get things done your way, and find ways to help before you ask. In everyday life, your dot will: Save you money by catching an unexpected increase in your internet bill and look for a better deal. Notice that a TV you bought a few weeks ago is on sale for $300 cheaper, check the store\u2019s price-match policy, and start a refund request once you approve. Keep an eye out for apartments across websites that match your budget and preferences. Spot a scheduling conflict at the volunteer event you\u2019re organizing and help rearrange shifts. Help you build a website and create a launch video to get your side hustle off the ground, then keep looking for leads as your business grows. At work, that same proactive help means your dot can: Find a promising lead overnight and help you tailor your pitch, update your deck, edit a short demo, and identify a partner who could help you win the deal. Flag a bug that could disrupt your launch and help fix it before your announcement goes out. Keep your sales pipeline moving by tracking what you\u2019ve promised each prospect, flagging deals that go quiet, and drafting follow-ups that pick up where you left off. Your dot spots what needs to be done and helps take care of it, so you can focus on what matters to you. Find ways to save on my bills Keep an eye on my recurring bills and flag any unexpected increases. When you spot one, look into what changed and find ways I could pay less for the same service. Get money back on recent purchases Check receipts in my inbox for things I\u2019ve bought recently that have since dropped in price. See if I\u2019m eligible for a refund or price match, and ask me before starting a request. Keep an eye out for something I\u2019m looking for Ask me what I\u2019m looking for right now, my budget, and what matters most to me. Keep checking across websites and let me know when you find a great match. Help me stay ahead of scheduling conflicts Ask me about an upcoming event or project I\u2019m coordinating. Keep an eye out for logistics updates, and draft any messages needed to get everyone on the same page. Help me get an idea off the ground Ask me about an idea I\u2019ve been wanting to pursue and who I want to reach. Help me build a website and create a short launch video, then keep looking for opportunities to grow it. Find my next opportunity Ask me about my business and the kinds of customers I want to reach. Overnight, find a promising prospect, tailor my pitch deck and demo to their needs, and identify a potential partner who could help me win the deal. Catch issues before a launch Ask me what I\u2019m getting ready to launch and when. Review the latest work for anything that could go wrong, walk through the flow and flag the biggest risks, and help me fix them before launch day. Stay on top of important follow-ups Keep track of what I\u2019ve promised the people I\u2019m working with across email, Slack or Teams, and from meeting notes. Flag conversations that have gone quiet or commitments I\u2019ve given that are coming up, and draft follow-ups that pick up where we left off. If I\u2019ve already followed up, take it off the list. Keep the list fresh. Tell me what needs me today Every weekday morning, check my calendar and recent messages. Tell me what\u2019s changed since yesterday, which decisions are waiting on me, and what you can take off my plate. Get one thing started, like drafting the proposal I promised before today\u2019s client call. Show me today\u2019s brief now. Find ways to save on my bills Keep an eye on my recurring bills and flag any unexpected increases. When you spot one, look into what changed and find ways I could p",
-   "category": "Agents"
-  },
-  "392737408": {
-   "tweets": [
-    "Pillsbury using ChatGPT Enterprise to tap into their firm\u2019s collective legal knowledge is pretty neat. Lawyers can search past M&A deals and compare how specific provisions were worded, with every answer anchored directly back to the original source."
-   ],
-   "source": "Law firm Pillsbury uses ChatGPT Enterprise to access collective legal knowledge. Chief AI Officer Oz Benamram explains how AI helps lawyers draw on prior work. AI is used to find relevant agreements and compare how provisions were handled in past M&A deals. AI tools anchor every answer in the source to help build trust with legal judgment. Pillsbury advises clients on business and regulatory matters across various industries. Benamram emphasizes following adoption through to the client experience. Pillsbury is rethinking access to its collective legal knowledge | OpenAI OpenAI December 3, 2026 Pillsbury is rethinking access to its collective legal knowledge Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm\u2019s prior work while keeping legal judgment in their hands. Contact sales Company size: Enterprise Region: North America Industry: Services Products: ChatGPT Share How did Pillsbury word a particular provision in comparable M&A deals over the past five years? For Chief AI Officer Oz Benamram, that question illustrates the potential of AI to make the firm\u2019s accumulated knowledge easier for lawyers to use. Pillsbury Winthrop Shaw Pittman LLP advises clients on business and regulatory matters across industries including energy, financial services, real estate, and technology. Benamram\u2019s ambition is to help its lawyers bring relevant prior work into the decisions they make for clients. \u201cWhat are the processes? What are the resources you need, and how do we work better to do more than we did yesterday? AI is a big part of that.\u201d Oz Benamram, Chief AI Officer, Pillsbury Bringing prior deal work into view Pillsbury uses ChatGPT Enterprise. Benamram\u2019s M&A example points to a more specific ambition: finding relevant agreements and comparing how the firm has addressed a provision before. \u201cWe used to say that AI can do today what a lawyer had to do yesterday. But that's only describing the evolutionary part of AI,\u201d explains Oz Benamram, Chief AI Officer at Pillsbury. \u201cThe revolutionary part of AI is that those things nobody was able to do before, we can do together now.\u201d In Benamram\u2019s example, a lawyer could ask how Pillsbury handled a particular provision in comparable past deals. AI would find matters matching the lawyer\u2019s criteria from a much richer dataset than the firm might have had access to in the past, compare the relevant provisions, and surface the most common wording. That would give the lawyer strong prior examples to consider when deciding what fits a new matter. \u201cThat's the most exciting and sophisticated use of AI today,\u201d Benamram says. \u201cIt gives every lawyer access to the firm's collective knowledge, which is precisely what clients come to us for.\u201d Building trust with judgment For Benamram, the value of distilled evidence is that it helps lawyers think. In the provision example, comparing past wording would give a lawyer material to consider when deciding what fits a new matter. Access to a source helps a lawyer check an answer; it does not by itself establish that the answer is accurate. \u201cOur AI tools anchor every answer in the source,\u201d he says. \u201cIf you can see where it came from and the context around it, you can trust that information.\u201d Leadership lessons Benamram\u2019s advice for adoption starts with helping people understand the change and making sure clients experience the benefit. Explain the change to lawyers. \u201cAny transformation is difficult, especially when people are good at what they do,\u201d Benamram explains. \u201cSo you need to explain why the future is going to be better.\u201d Follow adoption through to the client experience. \u201cMake sure the clients really feel the results,\u201d Benamram suggests. \u201cThat they understand what we give them is better, faster, and a more delightful experience.\u201d What\u2019s next Benamram\u2019s longer-term ambition is to rethink the M&A process itself, extending beyond finding and comparing prior work. \u201cThe pace of change and the capabilities are really astonishing,\u201d Benamram says. \u201cThe systems keep getting better.\u201d He frames that as a direction for the future. \u201cIt\u2019s not yet, \u2018let\u2019s reinvent the way we do M&A,\u2019\u201d he says. \u201cBut that\u2019s where I think we\u2019re headed.\u201d \u201cThis transformation is exciting because we're inventing the future together with our clients, our lawyers, and our technology partners.\u201d \u2014Oz Benamram, Chief AI Officer, Pillsbury Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Ropes & Gray develops AI for transactional diligence Oct 29, 2026 How law firm Gilbert + Tobin governs and scales AI with OpenAI Sep 1, 2026 How Cooley is accelerating IPO work with ChatGPT Sep 17, 2026",
-   "category": "Industry"
-  },
   "420361314": {
    "tweets": [
     "Google just announced Gemini 4 Live and Gemini 4 Live Translate. Audio latency is down to 0.39 seconds\u2014over 3x faster than 3.8 Live. Live translation start time is also cut nearly in half across 70+ languages.",
@@ -1386,27 +1372,39 @@
    ],
    "source": "Tencent solves 65 unsolved math problems with open-weight models and traces  Tencent Hy",
    "category": "news"
+  },
+  "600350521": {
+   "tweets": [
+    "Liberty Mutual is reportedly investigating a data breach tied to a third-party vendor used for photo submissions in its home claims app. Extortion group Redwire claims to have leaked 165k records and 257k photos on the dark web. This is developing. cc @LawrenceAbrams"
+   ],
+   "source": "Liberty Mutual investigates data breach after hackers email customers Home News Security Liberty Mutual investigates data breach after hackers email customers Liberty Mutual investigates data breach after hackers email customers By Lawrence Abrams December 6, 2026 04:01 PM 0 Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information. The company is one of the largest property and casualty insurers in the United States, offering homeowners, auto, and commercial insurance. In emails sent to Liberty Mutual customers on Friday and seen by BleepingComputer, the threat actors claim to have stolen insurance records containing customers' names, home addresses, property details, conditions, and claim information. The hackers also claim to have stolen photographs of customers' homes, including interiors, exteriors, and roofs, taken during the insurer's home-scan process. \"We contacted Liberty Mutual privately to contain this but they decided that your sensitive details are not worth some money,\" the email reads. \"So now your records, among 165,000 other customer records and 257,000 home photos, are published on the dark web.\" Redwire email sent to Liberty Mutual customers Source: BleepingComputer The emails do not demand payment but instead direct recipients to Redwire's dark web extortion site, where the threat actors claim to have published 47 GB of data stolen from the insurer. The listing claims the leaked data consists of 165,014 insurance project records and 257,063 photographs of customers' homes. Liberty Mutual listed on Redwire's data leak site Source: BleepingComputer When contacted by BleepingComputer, Liberty Mutual confirmed it is investigating a security incident involving a third-party vendor customers use to submit photographs for homeowners insurance claims. \"Safeguarding our company data is a critical priority we take seriously. We are aware of a situation affecting a third-party vendor used for photo submission in our mobile app's homeowners claims experience, and we are actively investigating,\" Liberty Mutual told BleepingComputer. \"This is limited to customers who submitted photos for homeowners claims through that third-party service in the app. Photos shared through other channels, such as text message or email, are not affected.\" Liberty Mutual says the incident had no operational impact on its systems and that it suspended access to the third-party vendor in its mobile claims application after learning of the incident. BleepingComputer asked Liberty Mutual to identify the third-party vendor but received no response. The company has not confirmed how many customers were affected or the extent of the allegedly stolen data. Redwire is a new data-theft extortion gang that threatens to publicly release stolen data unless organizations pay a ransom. According to an FAQ on the group's dark web site, the threat actors claim that companies that pay will receive deletion logs containing SHA256 hashes and timestamps, a vulnerability report detailing how the hackers gained access, and, if needed, a copy of the stolen data. Redwire has also listed several healthcare organizations on its extortion site, claiming it stole millions of records. BleepingComputer has seen similar emails from the threat actors about an alleged breach at the University of Rochester Medical Center (URMC), in which the group claims to have leaked 3.4 million medical research and survey records. According to the emails, the stolen records relate to research into cancer, HIV and sexual health, mental health and depression, suicide, pregnancy and women's health, tobacco and alcohol use, and genetics. It is unclear whether the alleged healthcare breaches are linked to the compromise of a common third-party service provider. BleepingComputer contacted the healthcare organizations regarding Redwire's claims but has not received responses at the time of publication. The disclosure comes as another insurance giant, Principal Financial Group, confirmed it suffered a cyberattack that forced the company to take all its systems offline. However, Principal says its investigation has so far found no impact on customer data or accounts. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Principal Financial Group hit by cyberattack, takes systems offline Insurance provider Pacific Blue Cross investigates cyberattack New Balance Japan suffers breach exposing 3.7 million customer records ShinyHunters claims to return after FBI arrests, uses old PGP keys as proof Baker Tilly notifi",
+   "category": "Security"
+  },
+  "600363454": {
+   "tweets": [
+    "Principal Financial Group reportedly took all systems offline after detecting suspicious activity on Dec 2. The incident hit their website, mobile app, and call centers. Principal says their investigation hasn't found any impact to customer data yet. Developing story. cc @LawrenceAbrams"
+   ],
+   "source": "Principal Financial Group hit by cyberattack, takes systems offline Home News Security Principal Financial Group hit by cyberattack, takes systems offline Principal Financial Group hit by cyberattack, takes systems offline By Lawrence Abrams December 6, 2026 01:36 PM 0 Insurance giant Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days. Principal provides retirement plans, insurance, and investment management services to approximately 83 million customers worldwide. The outage affected the company's website, online customer portals, mobile app, and call centers, with customers unable to access their online accounts. Principal had previously displayed a notice on its website warning customers of an outage affecting multiple systems but had not disclosed that it was related to a security incident. Outage message previously displayed on Principal's website On Sunday, Principal confirmed the security incident in a statement to BleepingComputer, saying it had detected suspicious activity within its technology environment late on December 2. \"Late on December 2, we identified suspicious activity within our technology environment. We immediately launched an investigation and proactively took all systems offline as a protective measure,\" Principal told BleepingComputer. \"We have mitigated the suspicious activity and are continuing to monitor. Our investigation has not found any impact to customer data or customer accounts.\" \"Our teams are actively bringing all systems back online and restoring operations, with security and the needs of our customers as our top priorities. Some customers may continue to experience service delays, and we are focused on minimizing disruption and addressing their most critical needs.\" The company has since updated the notice on its website to disclose the security incident and apologize to customers for the disruption. Principal has not disclosed the the type of attack, how its systems were compromised, and whether data was stolen. On Sunday, insurance giant Liberty Mutual also confirmed it is investigating a data breach involving a third-party vendor after hackers began emailing customers, claiming to have stolen their personal information. Unlike Principal, Liberty Mutual says the incident had no operational impact on its systems. BleepingComputer contacted Principal with additional questions and will update the article if we receive a response. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: N-able says recent security breach led to major service outage Ahold Delhaize: Cyberattack affects services across US and Europe G.SKILL website hacked to distribute malware in software downloads Woolworths discloses data breach affecting up to 14 million Australians American Bar Association battles AI-powered cyberattack Insurance Outage Principal Security Incident Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules GL.iNet admits using reverse shells on routers during breach response Meta faces massive EU fine over Facebook, Instagram scam ads S ponsor Posts Every AI agent needs a named owner; lead with agent identity. Book the Token Security demo. Overdue a password health-check? Audit your Active Directory for free Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. CTM360\u2019s FameBait report tracks 36,000+ scam URLs and shows how ads impersonating MrBeast, Jake Paul, and Post Malone promoted casino web apps Breaking CVEs, attacker AI, real tradecraft. Join Huntress experts live monthly. No pitches, just hacks. Do you know how your teams use AI agents? Gain visibility with NordLayer AI Scout Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Principal Financial Group hit by cyberattack, takes s",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 0,
+  "majors": 2,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-07T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-06T17:31:52.881675+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-06T17:31:52.972465+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-06T17:31:53.069594+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-06T17:31:53.154976+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-06T17:31:53.247355+00:00",
-  "gemini-3.8-flash|0": "2026-12-06T17:34:15.409180+00:00",
-  "gemini-3.7-flash|0": "2026-12-06T17:36:12.961838+00:00",
-  "gemini-3.6-flash|0": "2026-12-06T17:38:16.214428+00:00",
-  "gemini-3.5-flash|0": "2026-12-06T17:38:18.040176+00:00"
+  "gemini-3.8-flash|0": "2026-12-06T23:42:04.249379+00:00",
+  "gemini-3.7-flash|0": "2026-12-06T23:44:05.286278+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-06T23:41:11.895769+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-06T23:41:11.978770+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-06T23:41:12.064498+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-06T23:41:12.139362+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-06T23:41:12.314987+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1531,15 +1529,10 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-06",
-  "n": 6,
+  "day": "2026-12-07",
+  "n": 0,
   "min_done": false,
-  "night_major": 1,
-  "sec_calls": 2,
-  "slots_done": [
-   9,
-   14
-  ]
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-06",
  "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3",
@@ -3522,13 +3515,18 @@
   "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
   "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
   "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
-  "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/"
+  "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+  "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+  "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+  "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
  ],
  "sec_init": true,
  "sec_sent": [
   "check point / rejettohackers exploit rej",
   "jetbrainscritical jetbrains teamcity fla",
-  "microsoft / ping identitycisa warns of c"
+  "microsoft / ping identitycisa warns of c",
+  "liberty mutualliberty mutual data breach",
+  "principal financial groupprincipal finan"
  ],
  "repo_pool": [
   {
@@ -3835,7 +3833,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "17:29 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "23:37 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -3894,6 +3892,24 @@
   "nist": {
    "handle": "",
    "t": "2026-12-06T08:45:50.577659+00:00"
+  },
+  "lawrence abrams": {
+   "handle": "LawrenceAbrams",
+   "followers": 18250,
+   "verified": true,
+   "t": "2026-12-06T23:39:15.205410+00:00"
+  },
+  "liberty mutual": {
+   "handle": "",
+   "t": "2026-12-06T23:39:15.205434+00:00"
+  },
+  "bleepingcomputer": {
+   "handle": "",
+   "t": "2026-12-06T23:39:15.205440+00:00"
+  },
+  "principal financial group": {
+   "handle": "",
+   "t": "2026-12-06T23:39:24.837786+00:00"
   }
  },
  "diag_digest": "17:29 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
@@ -3915,8 +3931,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-06T17:33:21.857657+00:00",
- "last_dur": 222,
- "last_sent": "2026-12-06T17:33:21.857663+00:00",
- "paused": false
+ "last_run": "2026-12-06T23:39:26.707026+00:00",
+ "last_dur": 106,
+ "last_sent": "2026-12-06T23:39:26.707032+00:00",
+ "paused": false,
+ "gap_pending": "\u26a0\ufe0f I was not running for about 6h 4m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

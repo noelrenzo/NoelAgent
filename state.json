@@ -1219,7 +1219,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 41,
+  "Z.ai": 42,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1231,14 +1231,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "392725845": {
-   "tweets": [
-    "Momentic\u2019s AI QA engineer Mo found 4.6x as many labeled bugs as Claude Code\u2019s best setup on QA Bench.\n\nIt\u2019s powered by GPT-6.2 Sol and GPT-6 Luna, using sub-agents for visual understanding, element grounding, functional correctness, and video reasoning.",
-    "The cool part: autohealing agents update tests automatically when your product changes, and Mo can turn any bug it finds straight into a regression test that it maintains."
-   ],
-   "source": "Startup Momentic uses GPT-6.2 Sol and GPT-6 Luna to power software test automation. Momentic's agents test workflows, bug-bash apps, diagnose failures, and repair test suites. Mo is Momentic's AI QA engineer that uses web, mobile, and desktop apps to find bugs. In QA Bench, Mo found 4.6x as many labeled bugs as Claude Code's best setup. Momentic uses sub-agents for visual understanding, functional correctness, element grounding, and video reasoning. The autohealing agent updates tests to match expected product changes automatically. Engineers can ask Mo to turn discovered bugs into regression tests that it maintains. Momentic builds software tests that adapt as products change | OpenAI OpenAI December 2, 2026 Startup Momentic builds software tests that adapt as products change Using GPT\u20116.2 Sol and GPT\u20116 Luna, Momentic\u2019s agents test workflows, bug-bash apps, diagnose failures, and more, freeing engineers to build. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API 1.2M Commits tested by Momentic (Sept. - Nov. 2026) 15,000+ Sessions using Mo, Momentic\u2019s AI QA engineer, across 2,400+ orgs (Sept. - Nov. 2026) 3.6M+ Tests run for customers (Sept. - Nov. 2026) Share As AI coding agents help teams generate features, refactor code, and open pull requests faster, every change still has to be verified before it reaches users, and most testing tools haven\u2019t kept pace. Traditional tools rely on scripts tied to a product\u2019s interface, making them fragile. When a login flow changes, a checkout page is redesigned, or a new product launches, the tests break. Engineers are left maintaining the tests that were supposed to protect their time. Momentic \u2060 (opens in a new window) started with a different premise. The company wanted engineers to be able to describe what should happen and let the system determine how to execute and verify it, moving from selector-based automation to intent-based verification. Today, Momentic uses GPT\u20116.2 Sol \u2060 and GPT\u20116 Luna to power efficient browser automation for self-maintaining test suites where agents diagnose failures, repair workflows, and keep tests current as products change. The same models also power Mo, Momentic\u2019s AI QA engineer that uses web, mobile, and desktop apps like real users to find bugs before they ship. \u201cWe needed a model that\u2019s reliable in production and strong at reasoning and instruction-following. And we care a lot about latency, throughput, and consistency at scale. OpenAI gives us the performance and operational maturity to support enterprise workloads.\u201d \u2014Wei-Wei Wu, co-founder and CEO, Momentic From generating tests to self-maintaining suites Momentic\u2019s product first focused on helping teams create and run individual tests from natural-language instructions. Engineers described steps and expected outcomes, and Momentic found the right elements on the page and checked the results. But when a login page changed or a new workflow launched, engineers still had to update or create the tests manually. Now, with Momentic\u2019s self-maintaining test suites, engineers can push code as they normally would while Momentic works in the background. Its agents identify new workflows and update tests when existing workflows change, taking on both test maintenance and the discovery of new flows to verify. Jeff An, co-founder of Momentic, sees this as Momentic disrupting its own category. His customers had been asking why they shouldn\u2019t just use AI to write their tests, but he believed the difference was what happened after the tests were written. His ambition is to offer 10x the value of AI-generated tests, just as the first generation of Momentic\u2019s product sought to improve on manual testing by 10x. Keeping thousands of tests aligned with a changing product requires understanding how it works, its terminology, and which workflows have changed. Momentic\u2019s agents are designed to build that understanding over time, so engineers do not have to manage every change themselves. To achieve that, Momentic has built on OpenAI models since GPT\u20114o, and each generation has let its agents take on longer, more autonomous work. Finding the bugs nobody thought to test Self-maintaining suites solved upkeep, but a suite still only checks the flows someone thought to write. Everything else means a manual bug bash: hours of clicking through the app and writing repro steps before each release. That\u2019s why Momentic built Mo, an AI QA engineer that bug-bashes web, mobile, or desktop apps and hands back bugs it has already reproduced, each with repro steps, network and console logs, and a video recording. With Mo, an engineer provides a URL or uploads a mobile build, then describes how it should work: flows, test accounts, data rules, etc. Mo plans the test cases on GPT\u20116.2 Sol and runs them in parallel, with GPT\u20116 Luna handling actions. Engineers can then hand the bugs to Codex for a fix and ask Mo to retest once it ships. To see how many real bugs Mo catch",
-   "category": "Agents"
-  },
   "392732331": {
    "tweets": [
     "OpenAI just launched \"dots\" (proactive AI assistants) globally for ChatGPT Plus, Pro, and Business users, plus default on Enterprise.\n\nThey can track price drops, checkout via ChatGPT Wallet, and work in Slack, iMessage, & CarPlay. Dedicated dot email coming soon ngl."
@@ -1386,25 +1378,35 @@
    ],
    "source": "OpenAI mcpfs: MCP Filesystem Tools  GitHub - openai/mcpfs: MCP Filesystem Tools \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 1 Commit 1 Commit Folders and files Name Name Last commit message Last commit date examples examples fusefs fusefs ioctl ioctl scripts scripts src src tests tests vfs vfs virtiofs virtiofs .gitignore .gitignore Cargo.lock Cargo.lock Cargo.toml Cargo.toml LICENSE LICENSE NOTICE NOTICE README.md README.md View all files Repository files navigation mcpfs Expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input. mcpfs is a developer demo and is not production ready. Only use it with MCP servers you trust. Mounting a server processes its catalog immediately, before you open a file or run a tool. A slow or faulty server can delay startup for every server on the same mount. Build From the repository root on Linux, build all three binaries with Rust and Cargo. The TLS backend needs a C compiler, pkg-config , and OpenSSL development headers. cargo build --workspace --locked --release The binaries are target/release/mcpfs-fusefs (local mounts), target/release/mcpfs-virtiofs (VM backend), and target/release/mcpfs (guest helper). Examples To try mcpfs on a FUSE-capable host, run the single-server demo. It mounts the bundled Python fixture, reads a resource and a skill, invokes a tool, and unmounts on exit. ./examples/fuse-single/run.sh Adapter One MCP server Multiple MCP servers FUSE fuse-single fuse-multi QEMU virtio-fs qemu-single qemu-multi Mount with FUSE Run these commands from the repository root on Linux. For an unprivileged mount, the user needs access to /dev/fuse and the FUSE 3 fusermount3 helper. The mounted tool scripts use Bash. mkdir -p /tmp/openai-docs target/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs The mount runs in the foreground. In another terminal, read the tool's manual, run a search, and unmount it. ls /tmp/openai-docs/tools /tmp/openai-docs/tools/list_api_endpoints --help /tmp/openai-docs/tools/list_api_endpoints /tmp/openai-docs/tools/search_openai_docs --pretty --query ' Responses API streaming ' --limit=1 fusermount3 -u -- /tmp/openai-docs This example uses the public documentation server. OpenAI Docs MCP Server Arguments after mount Streamable HTTP, including request-scoped SSE https://host.example/mcp /tmp/mcp Local stdio, including authenticated bridges stdio:// /tmp/mcp -- program arg1 arg2 Concrete resource from a template or an unlisted URI https://host.example/mcp /tmp/mcp --resource 'records://team/42' For the single-server syntax above, set MCPFS_BEARER_TOKEN in the mounting process's environment for an HTTP bearer token. Have the server's auth client acquire or refresh the token and remount after replacing it. Stdio launches the supplied argv directly. Recommendation Use an https:// endpoint whenever you supply a bearer token, whether through MCPFS_BEARER_TOKEN or a named server's --bearer-token-env option. With http:// , mcpfs sends the token in the clear. Mount multiple servers mkdir -p /tmp/mcp target/release/mcpfs-fusefs mount /tmp/mcp \\ --server docs https://developers.openai.com/mcp \\ --server local stdio:// --command /path/to/mcp-server Repeat --server NAME URI to add a server. Put its --resource URI and --bearer-token-env VAR options before --command . For stdio, --command takes the program and its arguments up to the next --server . In a named mount, HTTP bearer tokens come from each server's explicit --bearer-token-env option. The example exposes docs/tools/ and the namespaces provided by local/ . The mount also provides merged tools/ , resources/ , and skills/ directories wherever there are entries. Unique names keep their paths. If two servers both have a tool named search , the merged directory exposes tools/docs:search and tools/local:search . Resources collide at the same relative path. Skill directory collisions receive the prefix on the directory, so each skill keeps its own SKILL.md and supporting files. A server named search , tools , resources , or skills gets a ~server- prefix on its top-level directory. Serve a virtio-fs share Install the mcpfs binary and Bash inside the Linux guest for executable tool and search scripts. On the host, run the virtio-fs backend with that guest binary's path and a socket in a private runtime directory. socket= \" $XDG_RUNTIME_DIR /mcpfs.sock \" target/release/mcpfs-virtiofs \\ --guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \\ https://developers.openai.com/",
    "category": "agents"
+  },
+  "578317929": {
+   "tweets": [
+    "Tencent just dropped research showing they solved 65 unsolved math problems using open-weight models and traces.\n\nLink to check it out: https://hy.tencent.ai/research/hymath?langVersion=en",
+    "Tencent Hy says they solved 65 unsolved math problems using open-weight models and traces.\n\nFull details here: https://hy.tencent.ai/research/hymath?langVersion=en"
+   ],
+   "source": "Tencent solves 65 unsolved math problems with open-weight models and traces  Tencent Hy",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 21,
-  "majors": 12,
-  "quotes": 15,
-  "chats": 2
+  "drafts": 0,
+  "majors": 0,
+  "quotes": 0,
+  "chats": 0
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-06T08:49:50.699182+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-06T08:49:50.775900+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-06T08:49:50.865400+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-06T08:49:50.941533+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-06T08:49:51.014216+00:00",
   "search|gemini-2.5-flash|0": "2026-12-07T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-06T08:51:04.000820+00:00",
-  "gemini-3.7-flash|0": "2026-12-06T08:50:19.090005+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-06T17:31:52.881675+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-06T17:31:52.972465+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-06T17:31:53.069594+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-06T17:31:53.154976+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-06T17:31:53.247355+00:00",
+  "gemini-3.8-flash|0": "2026-12-06T17:34:15.409180+00:00",
+  "gemini-3.7-flash|0": "2026-12-06T17:36:12.961838+00:00",
+  "gemini-3.6-flash|0": "2026-12-06T17:38:16.214428+00:00",
+  "gemini-3.5-flash|0": "2026-12-06T17:38:18.040176+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1457,12 +1459,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-06T08:44:46.519324+00:00",
- "last_scan": "2026-12-06T08:45:53.451886+00:00",
+ "last_digest": "2026-12-06T17:29:48.228643+00:00",
+ "last_scan": "2026-12-06T17:29:48.228750+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   122
+   131
   ],
   "alerted": []
  },
@@ -1530,17 +1532,20 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-06",
-  "n": 5,
+  "n": 6,
   "min_done": false,
   "night_major": 1,
-  "sec_calls": 1,
-  "slots_done": []
+  "sec_calls": 2,
+  "slots_done": [
+   9,
+   14
+  ]
  },
  "last_release_watch": "2026-12-06",
- "web_note": "Last web scan: Hacker News: 18 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3",
  "last_rumor": "2026-12-06",
- "q_idx": 2,
- "last_web": "2026-12-06T08:45:55.452543+00:00",
+ "q_idx": 4,
+ "last_web": "2026-12-06T17:29:53.248174+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1781,7 +1786,10 @@
   "https://forum.crystal-lang.org/t/im-archiving-the-gtk-bindings/9601",
   "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
   "https://ghollbeck.github.io/claude-coke-blog/",
-  "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+  "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+  "https://hy.tencent.ai/research/hymath?langVersion=en",
+  "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+  "https://www.roboticscenter.ai/research/papers/i-know-better-than-you-evaluating-silent-instruction-overrides-across-15-frontier-and-open-2612"
  ],
  "styles": [
   {
@@ -3343,8 +3351,8 @@
   }
  ],
  "gem_fail": 0,
- "last_weekly": "2026-11-29T17:57:24.768091+00:00",
- "last_bundle": "2026-12-04",
+ "last_weekly": "2026-12-06T17:31:57.929834+00:00",
+ "last_bundle": "2026-12-06",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
@@ -3512,7 +3520,9 @@
   "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
   "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
   "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/",
-  "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+  "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+  "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/",
+  "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -3520,7 +3530,6 @@
   "jetbrainscritical jetbrains teamcity fla",
   "microsoft / ping identitycisa warns of c"
  ],
- "scan_note": "Last scan: 'new AI model release' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
  "repo_pool": [
   {
    "name": "alesha-pro/llm.asm",
@@ -3682,6 +3691,20 @@
    "desc": "\u91d1\u5c18\u9a6c AI \u89c6\u9891\u526a\u8f91\uff1a\u4ece\u4e2d\u6587\u53e3\u64ad\u539f\u7247\u5230\u7eaf\u5b57\u5e55\u6216\u6697\u9ed1\u79d1\u6280\u98ce\u6210\u7247\u7684\u4e00\u6761\u9f99 Agent Skill",
    "stars": 71,
    "t": "2026-12-05T10:56:30.922313+00:00"
+  },
+  {
+   "name": "HKUDS/Game-Anything",
+   "url": "https://github.com/HKUDS/Game-Anything",
+   "desc": "Game-Anything: Play Games. Learn Anything",
+   "stars": 329,
+   "t": "2026-12-06T17:29:56.243074+00:00"
+  },
+  {
+   "name": "pddamq/ReelFlow",
+   "url": "https://github.com/pddamq/ReelFlow",
+   "desc": "Official douyin-open-cli GUI & Local AI Short-Video Factory + 11 MCP Tools | \u6296\u97f3\u5b98\u65b9 CLI \u53ef\u89c6\u5316\u5de5\u4f5c\u53f0\uff1a\u6296\u97f3/\u5c0f\u7ea2\u4e66/B\u7ad9/\u5feb\u624b/TikTok/\u89c6\u9891\u53f7\u591a\u5e73\u53f0\u53d1\u5e03\u3001\u5b98\u65b9\u63d0\u9010\u5b57\u7a3f\u3001AI \u7206\u6b3e\u62c6\u89e3\u3001\u76f4\u64ad 9:16 \u9ad8\u5149\u5207\u7247\u4e0e Claude/Cu",
+   "stars": 94,
+   "t": "2026-12-06T17:29:56.243140+00:00"
   }
  ],
  "last_deals": "2026-12-06",
@@ -3716,365 +3739,6 @@
   ]
  },
  "outbox": [
-  {
-   "t": "2026-12-04T13:58:38.191053+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\n\u27e6T\u27e7You can now run full agent evals entirely on the Hugging Face Hub using benchmarks like Google's PLE. Harbor runs tasks in HF Jobs sandboxes, handling inference and session traces right on HF infra.\n\nFull eval runs cost between $7 and $220 depending on the model and harness.\u27e6/T\u27e7\n\n\u27e6T\u27e7Harness choice changes things massively on the same benchmark. GLM-5.3-Flash scored 0.273 with terminus-2, but dropped to 0.152 with Codex. Meanwhile Hy4 hit the highest score overall at 0.349 on terminus-2.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/agent-evals-on-the-hub\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:392718191"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:392718191"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:392718191"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:392718191"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": {
-    "comp": {
-     "metric": "PLE Score",
-     "entries": [
-      {
-       "name": "Hy4 (terminus-2)",
-       "score": 0.349
-      },
-      {
-       "name": "GLM-5.3-Flash (terminus-2)",
-       "score": 0.273
-      },
-      {
-       "name": "GLM-5.3-Flash (Codex)",
-       "score": 0.152
-      }
-     ]
-    },
-    "source": "Hugging Face enabled evaluating agents entirely on the Hub using realistic benchmarks like Google's Physical-Engineering's Last Exam (PLE). Every part of the evaluation pipeline runs on the Hub, including sandboxing, harnesses, model inference, and traces. The evaluation framework Harbor runs each task in an HF Jobs sandbox. Finished trials are automatically pushed to a private dataset as session traces. A full evaluation run costs between $7 and $220 depending on the model and harness. Twelve PLE complex tasks were built using kaniko on high-performance jobs and pushed to the Hub's container registry. Models evaluated included Hy4, Inkling-2-Mini, GLM-5.3-Flash, and others using Terminus-2 and Codex harnesses. Evaluating agents entirely on the Hub Back to Articles Evaluating agents on the Hub: a benchmark run with no machine of your own Published November 28, 2026 Update on GitHub Upvote 2 Niels Rogge nielsr Follow TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to Inkling-2-Mini , on Google's Physical-Engineering's Last Exam (PLE) . All pieces, from sandboxing to traces, ran on HF's infrastructure. Code is here . AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM judge . Running all of this usually takes a workstation with Docker, a handful of API keys, and a laptop that has to stay awake for a day. This post explains how we did it, what broke along the way, and how to read the numbers. PLE is one of the natively supported benchmarks on the Hub (learn more about this new feature here ). If you're designing an evaluation of your own (choosing the claim, checking the verifier, reporting uncertainty, deciding what to open), start with How to build and maintain an agentic evaluation . This post is the second half. It focuses on running a large, hard and private benchmark at scale on the Hub, with harnesses that weren't built for it. In short Every piece of the run lives on the Hub. The benchmark's tasks are a gated dataset , the models are served through Inference Providers , and the evaluation framework, Harbor , runs each task in an HF Jobs sandbox, which is serverless CPU and GPU compute. Each PLE task comes with a Docker image, and the complex ones are stored in the Hub's container registry . Each finished trial is pushed to a private dataset as a session trace . Once you've run the launch_job.sh script, you can close your laptop. We evaluated all six models with Terminus-2 , a minimal agent harness created the by Harbor authors. We also ran GLM-5.3-Flash and the two Inkling models with OpenAI's Codex , a more sophisticated harness. Connecting them to the Hub took three thin infrastructure adapters. These are explained in detail below. A full run costs between about $7 and $220. PLE has 29 tasks and the agent gets 3 attempts (trials) at each; for GLM-5.3-Flash that came to $47\u201360 per harness, almost all of it inference, and sandboxes add about two dollars. Bigger models and longer Codex sessions cost more, as the cost section shows. The harness matters as much as the model. On the same tasks, with the same model and the same judge, GLM-5.3-Flash scores 0.273 with terminus-2 and 0.152 with Codex, while both Inkling models do better with Codex. The two harnesses don't run under the same conditions, though: terminus-2 has no image input and we capped it at 150 turns, while Codex sees images and has no turn cap. Across the six models, Hy4 scores highest, at 0.349 with terminus-2. The Harness Leaderboard compares more agent harnesses on the same benchmarks. Why run evaluations on the Hub Three things are hard about agent evals, and the Hub already has an answer for each: Problem Usual setup On the Hub Where the task r",
-    "topic": "huggingface agent evals"
-   },
-   "img": null
-  },
-  {
-   "t": "2026-12-04T13:58:45.845364+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7Momentic\u2019s AI QA engineer Mo found 4.6x as many labeled bugs as Claude Code\u2019s best setup on QA Bench.\n\nIt\u2019s powered by GPT-6.2 Sol and GPT-6 Luna, using sub-agents for visual understanding, element grounding, functional correctness, and video reasoning.\u27e6/T\u27e7\n\n\u27e6T\u27e7The cool part: autohealing agents update tests automatically when your product changes, and Mo can turn any bug it finds straight into a regression test that it maintains.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/momentic\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:392725845"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:392725845"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:392725845"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:392725845"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-04T13:58:52.331383+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7OpenAI just launched \"dots\" (proactive AI assistants) globally for ChatGPT Plus, Pro, and Business users, plus default on Enterprise.\n\nThey can track price drops, checkout via ChatGPT Wallet, and work in Slack, iMessage, & CarPlay. Dedicated dot email coming soon ngl.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/bringing-dots-to-more-people-in-chatgpt\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:392732331"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:392732331"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:392732331"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:392732331"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-04T13:58:57.408877+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\n\u27e6T\u27e7Pillsbury using ChatGPT Enterprise to tap into their firm\u2019s collective legal knowledge is pretty neat. Lawyers can search past M&A deals and compare how specific provisions were worded, with every answer anchored directly back to the original source.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/pillsbury\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:392737408"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:392737408"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:392737408"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:392737408"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-05T10:53:28.681211+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGS: no verified official accounts found, so nobody is tagged\n\n\u27e6T\u27e7Multiverse Computing dropped Ash, a compact VLA robot model built by compressing pi0.5 with CompactifAI.\n\nIt's ~60% smaller than pi0.5 and fits on off-the-shelf edge hardware where the original ran out of memory.\u27e6/T\u27e7\n\n\u27e6T\u27e7Two versions:\n\n- Ash-Droid (1.51B params): generalist, hits 30.8% on MolmoSpaces and 41.8% on RoboLab\n- Ash-Libero (1.46B params): specialist, hits 58.1% on LIBERO-PRO\n\nBoth beat the 3.62B original pi0.5 on benchmarks despite having less than half the parameters.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:468003375"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:468003375"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:468003375"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:468003375"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": {
-    "comp": {
-     "metric": "Parameters (B)",
-     "entries": [
-      {
-       "name": "pi0.5",
-       "score": 3.62
-      },
-      {
-       "name": "Ash-Droid",
-       "score": 1.51
-      },
-      {
-       "name": "Ash-Libero",
-       "score": 1.46
-      }
-     ]
-    },
-    "source": "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge. Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist). Ash models are about 60% smaller than the original pi0.5 model. Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters. Ash-Libero features 1.46B parameters. Ash models were created using CompactifAI technology applied to pi0.5. Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab. Ash-Libero scores 58.1% on the LIBERO-PRO benchmark. Ash: a leading Physical AI model built for the edge Back to Articles Ash: a leading Physical AI model built for the edge Team Article Published December 4, 2026 Upvote 8 +2 Antonio Tiene AntonioTN Follow MultiverseComputingCAI Ander Alvarez Sanz ander-alvarez Follow MultiverseComputingCAI Alessandro Genuardi AlexDGenu Follow MultiverseComputingCAI Oliver Wirjadi oliverwirjadi Follow MultiverseComputingCAI Bakbergen Ryskulov bryskulov-mc Follow MultiverseComputingCAI While a robot's low-level controls run on board, the AI models driving them often can't. Vision-Language-Action models (VLAs) are currently the standard for this kind of task, effectively being the \"brain\" of the robot. All of these compete for computing and memory on a board already busy enough running the controller's stack (movement, perception, energy management etc.). The cloud is the usual workaround, but it ties every decision to a network link that adds delay and can drop out. Our solution? Ash, a compact VLA built by applying our CompactifAI technology to \u03c00.5, one of the leading open-source robotic models pioneered by Physical Intelligence. It comes in two versions, Ash-Droid and Ash-Libero, both about 60% smaller than the original. Each scores higher on public benchmarks and runs in 40-50% less time with half the memory. Most importantly, it fits on an off-the-shelf edge computer, where the original, as released, runs out of memory. Models: Ash-Droid and Ash-Libero . At a glance \u03c00.5, original Ash-Droid Ash-Libero Role Generalist, real-robot data Specialist, simulated tabletop Parameters 3.62B 1.51B (58.3% fewer) 1.46B (59.7% fewer) Weights file 7.47 GB 3.02 GB 2.92 GB MolmoSpaces 20.5% 30.8% RoboLab 30.6% 41.8% LIBERO-PRO 53.7% 58.1% Latency, NVIDIA H200 30.2 ms and 26.1 ms 17.1 ms 15.6 ms Latency, NVIDIA RTX 5080 53.6 ms and 50.7 ms 25.7 ms 24.2 ms Latency, Jetson Orin Nano Super, 8 GB Did not fit* 230 ms 221 ms Latency, Raspberry Pi 5, 8 GB, INT8 16.9 s 7.1 s (2.4\u00d7 faster) Peak memory, NVIDIA H200 7.3 GB 3.6 GB 3.7 GB Peak memory, NVIDIA RTX 5080 7.0 GB 3.3 GB 3.4 GB * With stock PyTorch and TensorRT on JetPack 6.2.1, at full precision. See the speed section for details. Benchmark scores are from our own runs of both models. The parameter count of \u03c00.5 is that of its released checkpoint. Latency is with TensorRT; where the original has two values, they are its DROID and LIBERO versions. A robot carries its model with it A language model can live in a data center. A robot model usually cannot. It has to answer several times per second, on the computer inside the robot, next to the cameras and the motors. The best open robot models were built on large GPUs. \u03c00.5, released by Physical Intelligence, has 3.62 billion parameters in its released checkpoint. That is a lot to fit on embedded hardware, and every parameter costs memory and time in the control loop. Making the model smaller is the obvious answer. So we set ourselves three questions. Can the model lose more than half its size and keep its behaviour? Once it is small, can it still be trained to do better? And what does the smaller model buy on real hardware? Terms used in this post. A vision-language-action model (VLA) takes camera images and a written instruction and outputs robot movements. Task success is the share of attempts in which the robot completes the task. A decision is one run of the model, which produces a short sequence of movements. The frontier in our c",
-    "topic": "ash"
-   },
-   "img": null
-  },
-  {
-   "t": "2026-12-05T10:53:56.417089+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/expanding-ai-access-california-government\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Affected company)\n\n\u27e6T\u27e7OpenAI (@OpenAI) has partnered with California to bring ChatGPT Enterprise to state and local government workers as part of the OneGov 2.0 push. Eligible agencies receive no monthly platform fee per user, a 50% discount on usage, and no minimum seat count or spending commitment.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7OpenAI partnered with California to bring ChatGPT Enterprise to state and local government workers.\n\nEligible agencies get:\n- No monthly platform fee per user\n- 50% discount on usage\n- No minimum seat count or spending commitment\n\nPart of their OneGov 2.0 push.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/expanding-ai-access-california-government\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:468019467"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:468019467"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:468019467"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:468019467"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-05T10:54:16.219484+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/business/customer-stories/godaddy\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Technology provider)\n\n\u27e6T\u27e7It is notable that GoDaddy is using Daybreak from OpenAI (@OpenAI) for security. They built an AI pen-testing platform with Daybreak Blue handling dev code review and vulnerability triage, while Daybreak Red tests weaknesses like an attacker, and they are now extending this to legacy systems.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7GoDaddy using OpenAI Daybreak for security is pretty wild ngl.\n\nThey built an AI pen-testing platform with Daybreak Blue handling dev code review and vulnerability triage, while Daybreak Red tests weaknesses like an attacker.\n\nNow they're even extending it to legacy systems.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/godaddy\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:468050202"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:468050202"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:468050202"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:468050202"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-05T10:56:19.586955+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/business/customer-stories/sierra-internal-ai-codex\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Technology provider)\n\n\u27e6T\u27e7Sierra used OpenAI (@OpenAI) Codex to build their internal AI platform Pinecone, and the build speed is pretty wild:\n\n- Cloud agent running in 1 week\n- Role-based access built in 2 days vs 3 months estimated\n- Over 100 PRs & 50k lines of code generated\n- 90%+ team adoption in 3 months\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7Sierra used OpenAI Codex to build their internal AI platform Pinecone, and the build speed is pretty wild:\n\n- Cloud agent running in 1 week\n- Role-based access built in 2 days vs 3 months estimated\n- Over 100 PRs & 50k lines of code generated\n- 90%+ team adoption in 3 months\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/sierra-internal-ai-codex\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:468138975"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:468138975"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:468138975"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:468138975"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-06T08:45:51.301280+00:00",
-   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/joint-statement-recent-advances-cryptography\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, affected company)\n\n\u27e6T\u27e7wild joint statement from OpenAI (@OpenAI) and Anthropic: while testing unreleased models, both found math weaknesses in internet cryptography.\n\ndoesn't hit NIST's post-quantum standards. reported to the US gov, and both are moving their post-quantum migration up to the first half of 2027.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7wild joint statement from OpenAI and Anthropic: while testing unreleased models, both found math weaknesses in internet cryptography.\n\ndoesn't hit NIST's post-quantum standards. reported to the US gov, and both are moving their post-quantum migration up to the first half of 2027.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/joint-statement-recent-advances-cryptography\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:546748906"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:546748906"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:546748906"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:546748906"
-     ]
-    ]
-   ],
-   "kind": "news",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-06T08:47:25.647913+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 399 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://mistral.ai/products/vibe/\n\nMistral Vibe: The coding agent for chonky codebases\n\u2705 Official source\n\nWhy: Mistral rebranded Le Chat to Vibe and launched a dedicated desktop coding agent aimed at handling complex, large codebases.\n\n1)\n\u27e6T\u27e7Mistral just dropped Vibe (formerly Le Chat), an AI coding agent made for long-horizon tasks on chonky codebases. It can search your repo, write code fixes, run tests, and open PRs.\n\nOut now on macOS and Windows. Linux and mobile coming soon.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Mistral rebranded Le Chat to Vibe and turned it into an agent for big codebases. Looks like it handles end-to-end tasks like finding bugs, writing regression tests, and making PRs.\n\nAvailable on macOS and Windows right now.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:546845647"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:546845647"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:546845647"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:546845647"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-06T08:47:32.630194+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 188 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://microsoft.ai/news/mai-transcribe-2-5/\n\nMAI Transcribe 2.5: The new frontier of speech recognition\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Microsoft released MAI Transcribe 2.5, establishing a new accuracy and speed benchmark for low-cost speech recognition.\n\n1)\n\u27e6T\u27e7Microsoft just released MAI Transcribe 2.5 and the speed specs are crazy. Transcribes 1 hr of audio in under 6 seconds, running 7.5x faster than Scribe v3 and 8.7x faster than GPT-Transcribe. $0.10/hr for 65 languages with 10k keyword biasing.\n\nLive on OpenRouter and Vercel.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7MAI Transcribe 2.5 is out. Cuts word error rate by 23% over v2, supports 10,000 keywords, and processes an hour of audio in under 6 seconds for $0.10/hr.\n\nRanked #1 on FLEURS across 64 languages. Available via Microsoft Foundry, OpenRouter, Labs, and Vercel.\u27e6/T\u27e7\n\n\u26a0\ufe0f Could not verify: v2",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:546852630"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:546852630"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:546852630"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:546852630"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
   {
    "t": "2026-12-06T08:47:42.185530+00:00",
    "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 hands-on test \u00b7 Hacker News, 173 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://oleksgorpynich.com/blog/claude-drone\n\nI gave Claude a $100 drone and some instructions\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Demonstrates real usage stats and latency constraints when using Claude for physical drone control.\n\n1)\n\u27e6T\u27e7Hooked up Claude to a $100 Ryze Tello drone with Depth Anything V2 for collision guards.\n\nLoop stats per step:\n- Frame decode: 0.5s\n- Depth model: 0.1s\n- Claude: 5.6s\n- Drone move: 2-3s\n\nTotal step is ~9s, with Claude being the main bottleneck lol. Still a super cool test.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Tested autonomous navigation with Claude driving a $100 Tello drone on an M3 Mac.\n\nEvery step takes ~9s total, mostly because Claude takes 5.6s to make a decision while Depth Anything V2 takes just 0.1s.\n\nLatency is the main challenge here, but it works.\u27e6/T\u27e7",
@@ -4132,6 +3796,35 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-06T17:31:57.929719+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 287 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://hy.tencent.ai/research/hymath?langVersion=en\n\nTencent solves 65 unsolved math problems with open-weight models and traces\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Tencent using open-weight models to solve dozens of previously unsolved math problems is a notable win for open research.\n\n1)\n\u27e6T\u27e7Tencent just dropped research showing they solved 65 unsolved math problems using open-weight models and traces.\n\nLink to check it out: https://hy.tencent.ai/research/hymath?langVersion=en\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Tencent Hy says they solved 65 unsolved math problems using open-weight models and traces.\n\nFull details here: https://hy.tencent.ai/research/hymath?langVersion=en\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:578317929"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:578317929"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:578317929"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:578317929"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -4142,7 +3835,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "08:44 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "17:29 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -4203,7 +3896,7 @@
    "t": "2026-12-06T08:45:50.577659+00:00"
   }
  },
- "diag_digest": "08:45 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "17:29 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -4222,8 +3915,8 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-06T08:48:12.569562+00:00",
- "last_dur": 216,
- "last_sent": "2026-12-06T08:48:12.569567+00:00",
+ "last_run": "2026-12-06T17:33:21.857657+00:00",
+ "last_dur": 222,
+ "last_sent": "2026-12-06T17:33:21.857663+00:00",
  "paused": false
 }

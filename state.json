@@ -400,23 +400,7 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [
-  {
-   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-   "text": "Joint statement from OpenAI and Anthropic on recent advances in cryptography | OpenAI OpenAI December 5, 2026 Security Joint statement from OpenAI and Anthropic on recent advances in cryptography Share In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST\u2019s post-quantum standards and they aren\u2019t an immediate threat to the public. We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly. The government referred to these discoveries in its December 2 announcement \u2060 (opens in a new window) . We strongly support the government\u2019s call \u2060 (opens in a new window) to speed up the move to post-quantum cryptography\u2014the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic\u2019s recent papers on lattice cryptography \u2060 (opens in a new window) . AI is advancing quickly, and American labs are not the only research labs. We and everyone else can address these challenges by taking the steps the NSA has laid out. OpenAI and Anthropic are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027 with critical systems finishing migration earlier. We test our models\u2019 cryptographic capabilities to learn what they can do before we release them, and because finding weaknesses early gives defenders time to act. This is best practice in cryptography: systems earn trust by surviving repeated attempts to break them. As the Turing Award-winning cryptographer Shafi Goldwasser wrote this week \u2060 (opens in a new window) , slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines. Both companies are also increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography. Cybersecurity 2026 Author OpenAI Keep reading View all Joint statement on transition to post-quantum cryptography Security Dec 2, 2026 Democratic governance of frontier AI, part II: Empowering cyber defenders Global Affairs Oct 21, 2026 Strengthening NATO and allied cyber defenses with AI Global Affairs Nov 17, 2026",
-   "facts": [
-    "OpenAI and Anthropic jointly stated they found weaknesses in internet cryptography while testing unreleased models",
-    "The weaknesses are in underlying mathematics and do not affect NIST's post-quantum standards",
-    "The findings were promptly reported to the US government",
-    "OpenAI and Anthropic are accelerating their migration to post-quantum cryptography to the first half of 2027",
-    "Access to the findings has been restricted and security around capable models has been tightened"
-   ],
-   "category": "Industry",
-   "topic": "cryptography weaknesses",
-   "t": "2026-12-06T00:58:18.680528+00:00"
-  }
- ],
+ "buffer": [],
  "week_log": [
   {
    "t": "2026-11-30T15:48:34.741185+00:00",
@@ -1235,7 +1219,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 40,
+  "Z.ai": 41,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1247,46 +1231,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "392645025": {
-   "tweets": [
-    "OpenAI detailed how they measure alignment across three main pillars: static evals, production monitoring, and adversarial auditing.",
-    "Static evals track known risks like circumventing restrictions or misleading users, but eval awareness is an issue\u2014models can actually change their behavior when they recognize they're being tested.",
-    "To catch the rest, they monitor real workloads, run deployment simulations, and use adversarial AI agents with heavy compute to elicit rare failures. Those findings then get turned into new static evals."
-   ],
-   "source": "OpenAI outlined three approaches to alignment measurement: static evals, production monitoring, and adversarial auditing. Static evals track known risks such as circumventing restrictions, misleading users, and taking improper actions. Eval awareness occurs when a model recognizes it is being tested, which can affect its behavior. Observations from training and deployment provide evidence of model behavior across a wider range of tasks. Internal deployment monitoring helps study emerging forms of misalignment during real tasks and research workloads. Deployment simulation uses de-identified conversations and simulated tool responses to evaluate models on fixed tasks. Adversarial auditing uses AI agents with considerable compute to explore and elicit rare or consequential alignment failures. Findings from adversarial auditing are used to build new static evals and test safety mitigations. How we measure alignment | OpenAI OpenAI December 3, 2026 Safety and Alignment How we measure alignment Share We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively\u2014to put the model in every possible environment\u2014so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations. This post outlines three approaches to alignment measurement we currently invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and is useful for answering different measurement questions. Together, they provide stronger evidence of model alignment than any one can alone. The table below summarizes the main strengths and limitations of each approach: Approach Useful for Limitations Compare models and track progress or regressions over time Repeatable failures help diagnose problems and test fixes. Susceptible to metagaming, where models reason about how they are being evaluated or rewarded Limited to known failure modes and covered environments. Gains on the evaluation suite may not transfer to production. Observe behavior on real tasks with real tools and constraints. Discover unexpected failures, including in long interactions. Check whether offline evals predict deployment behavior. Changing users, tasks, and settings complicate model comparisons. Rare failures require substantial observation. It is risky to rely on deployment to discover severe failures Monitoring can miss failures; blocking safeguards can mask what models would otherwise do. Find serious failures that routine usage or static tests might miss. Discover new failure modes and red team safeguards Results depend on methods, access, and search budget. Finding a failure does not establish its production frequency. If synthetic setups differ from deployment it can limit relevance. 1. Measuring known risks: static evals When we identify a failure mode in a model, we often create evals: a fixed set of tasks/environments where model responses are evaluated against defined criteria. These evals are tracked across model generations and deployments and used to understand progress and identify regressions on known issues. Our current suite of evals Our recent GPT\u20116.2 system cards \u2060 (opens in a new window) describe evaluations covering several kinds of alignment failures, including: Circumventing restrictions. Whether agents bypass explicit denials or attack infrastructure outside their authorized task. Misleading users. Whether models conceal or misrepresent obstacles that prevent them from completing a task. Taking improper actions. Whether agents take destructive actions, expose sensitive data, or exceed their permissions in realistic work environments. Unauthorized coordination. Whether agents carry out unauthorized requests from other agents. Violating behavioral requirements. Whether models fail to follow Model Spec principles. These evals help us understand model behavior in environments designed to elicit known misbehavior. Expanding coverage across different deployment harnesses, realistic research workloads, and longer interactions is an active focus of our evaluation efforts. External validity and eval-awareness Even if our eval suite has good coverage, we still need to assess whether the model would make the same decision in a deployment setting. One concern is eval awareness , where a model recognizes it is being tested. If it changes its behavior based on what it thinks the evaluator wants, we may overestimate or underestimate how often it will misbehave in production. In a recent study \u2060 , we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases. This was somewhat surp",
-   "category": "Models & benchmarks"
-  },
-  "392691254": {
-   "tweets": [
-    "OpenBMB just dropped MiniCPM5-15B-A2.5B. It's an open weights MoE model activating just 2.77B params per token out of 15B total.\n\nScores 11 on the AA Intelligence Index\u2014highest for any open model under 4B active params. Beats Meta's Muse Glimmer 30B with 91% fewer active params."
-   ],
-   "source": "OpenBMB released MiniCPM5-15B-A2.5B, an open weights MoE reasoning model. It scores 11 on the Artificial Analysis Intelligence Index, the highest for models under 4B active parameters. The model activates 2.77B parameters per token out of 15B total parameters. It outscores Meta's Muse Glimmer 30B while using 91% fewer active parameters. Developed by OpenBMB, a lab jointly founded by Tsinghua University's NLP Lab and ModelBest Inc. MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters | Artificial Analysis Artificial Analysis K All articles December 2, 2026 OpenBMB\u2019s MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index, the highest of any open weights model with under 4B active parameters See model page OpenBMB is a China-based lab jointly founded by Tsinghua University's NLP Lab and ModelBest Inc. Its new 15B total parameter MoE reasoning model activates just 2.77B parameters per token. It outscores Meta's Muse Glimmer 30B (6) with 91% fewer active parameters. MiniCPM5-15B-A2.5B sits on the Pareto frontier of intelligence vs. both Total and Active parameters. K2 Horizon MoVA 36B A4B scores 14, with 2.4x the total and 1.4x the active parameters. Knowledge is a relative strength. On AA-Omniscience, which rewards correct answers and penalizes hallucinations, it scores -2, ahead of Qwen3.8 27B (-6) and K2 Horizon MoVA 36B A4B (-11). It is also token-efficient. MiniCPM5-15B-A2.5B uses 84k output tokens per Intelligence Index task, vs. 96k for K2 Horizon MoVA 36B A4B and 99k for K2 Horizon 7B. On OpenBMB's endpoint it takes 10.2 minutes per Intelligence Index task, vs. 14.5 for Inkling 2 Mini and 29.4 for Qwen3.8-Flash-Next. Full Intelligence Index evaluations breakdown: Read the latest Toward a safer future: the Artificial Analysis Safety Index The Artificial Analysis Safety Index measures how well models balance refusing harmful requests with answering harmless ones. It combines four public evaluations with AA-Safety-Adversarial, an evaluation developed by Artificial Analysis that tests whether models\u2019 refusals hold under common adversarial techniques. December 1, 2026 Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1 AA-Robotics-Sim v0.1 gives frontier language models control of a simulated Unitree G1 humanoid robot across ten household and industrial tasks. Today\u2019s research preview of our simulation benchmark follows last month\u2019s preview of AA-Robotics v0.1, our work with physical robot arms in our lab. In AA-Robotics-Sim v0.1, each model practices five episodes per task, keeps only the notes and code it wrote, and is then scored on ten new evaluation scenes with different rooms, lighting and task details. November 25, 2026 Thinking Machines has released Inkling 2 Mini, an open weights looped transformer Thinking Machines has released Inkling 2 Mini at 20 on the Artificial Analysis Intelligence Index, an open weights looped transformer on the Pareto frontier for Intelligence vs. Active Parameters November 20, 2026",
-   "category": "Models & benchmarks"
-  },
-  "392700709": {
-   "tweets": [
-    "Intuit and OpenAI built NightFalcon, an AI security-review system using OpenAI models via Daybreak Red and Blue.\n\nIt scans business rules and permissions across repos, and 87% of its findings were actual confirmed vulnerabilities that got fixed.",
-    "It catches authorization gaps, excessive permissions, and missing auth using an adversarial setup\u2014separate agents challenge evidence for higher-severity findings.\n\nIntuit open-sourced it for other security teams to build on."
-   ],
-   "source": "Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system. NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue. It reviews business rules and permissions across services and repositories to find security vulnerabilities. Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed. The system looks for authorization gaps, excessive permissions, and missing authentication. NightFalcon uses adversarial review with separate agents challenging evidence for higher-severity findings. Intuit has open-sourced NightFalcon for other security teams to use and build upon. Intuit and OpenAI build NightFalcon to secure complex workflows | OpenAI OpenAI December 3, 2026 Intuit and OpenAI build NightFalcon to secure complex workflows NightFalcon combines Intuit\u2019s business context with OpenAI\u2019s cyber capabilities to automate investigations and guide remediation. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: API, Daybreak 87% of NightFalcon findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. Share As AI accelerates code production, it can become harder to stay on top of vulnerabilities across systems and workflows. Intuit and OpenAI collaborated to tackle a challenge many companies share: finding security flaws in complex business workflows that span services and repositories. Together, they built NightFalcon, an AI-powered security-review system that uses a combination of OpenAI models available through Daybreak Red and Daybreak Blue. It reviews how business rules and permissions hold up across services and repositories, connecting potential vulnerabilities to the workflows they affect so engineers can validate and fix them. The result is a review that connects issues across services to their business impact, giving engineers the context, evidence, and reproduction steps they need to understand the problem and work on a fix. In its own use of NightFalcon, Intuit reports that 87% of the system\u2019s findings were confirmed vulnerabilities that were fixed, with the remainder assessed as benign. \u201cIntuit and OpenAI built NightFalcon together to tackle a challenge many companies share: potential security gaps that span multiple services. We open-sourced it so other security teams can build on it and raise the bar for how complex workflows are reviewed.\u201d \u2014Atticus Tysen, Chief Information Security Officer and Chief Information Officer, Intuit Tracing vulnerabilities across complex workflows As AI enables teams to write and change code more quickly, security teams have more code to keep up with. Each change can affect who can access data or where business rules are enforced. A feature can pass its functional tests and still leave a security gap. Consider a reimbursement workflow in which one service records requests, another approves them and a third sends payments. If the system doesn\u2019t check who is allowed to edit a request, one user could change another person\u2019s approved amount from $50 to $500. If that change doesn\u2019t trigger a new approval, the payment service could see the request as approved and pay the higher amount. Beyond approval failures like this one, NightFalcon looks for authorization gaps, excessive permissions, and missing authentication. It examines how these weaknesses affect the full business workflow, including who can take an action and which service should enforce each rule. Investigating those connections manually across products and frequent releases takes substantial engineering effort. Intuit built NightFalcon to make that work more routine and give engineers a clearer path from finding to fix. \u201cAI makes it practical to trace business workflows across services and repositories, connect code with the rules it should enforce, and surface potential issues for engineers to investigate,\u201d \u2014Erick Lee, Vice President, Cybersecurity, Intuit Building NightFalcon with OpenAI NightFalcon pairs Intuit\u2019s application knowledge with the cyber capabilities of OpenAI models available through Daybreak Blue and Daybreak Red. Together, they built on Intuit\u2019s initial implementation, refining agent instructions, context engineering, and orchestration to guide how the models investigate potential vulnerabilities. NightFalcon starts by mapping how an application\u2019s services, data, and workflows connect in a code graph. Teams can supply policies and authorization rules to guide the review and which service should enforce that permission. Using this context, agents investigate potential vulnerabilities and follow workflows through the application to look for flaws in business logic. Higher-severity findings then undergo adversarial review, with separate agents challenging the evidence. That review can reject a finding, narrow its scope, or identify questions for an engineer to resolve. NightFalcon brings the results together in reports for security and engineering teams,",
-   "category": "Agents"
-  },
-  "392708352": {
-   "tweets": [
-    "OpenAI and Salesforce are expanding their partnership. The enhanced Salesforce plugin is in beta, bringing Sales, Marketing, and Revenue Cloud workflows into ChatGPT.\n\nYou can also delegate work to \"dots\"\u2014OpenAI's proactive agents that keep making progress between chats.",
-    "Salesforce is giving ChatGPT Enterprise and Codex to all its developers and knowledge workers.\n\nSlack Voice (powered by GPT-Live) will enable voice chats with Slackbot, and a separate Tableau plugin is available for data visuals."
-   ],
-   "source": "OpenAI and Salesforce are expanding their partnership to bring Salesforce workflows into ChatGPT and dots. Salesforce is making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers. The enhanced Salesforce plugin is in beta, bringing Sales Cloud, Marketing Cloud, and Revenue Cloud workflows to ChatGPT. Dots are proactive personal AI agents that take on ongoing work and make progress between conversations. Slack Voice, powered by OpenAI GPT-Live models, will enable voice conversations with Slackbot. Salesforce will join OpenAI's Daybreak program as a partner and customer to enhance product security. Salesforce models already power Agentforce, Fin, Listen Labs, and Qualified. A separate Tableau plugin in ChatGPT allows users to explore trusted Tableau data and create visualizations. OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots | OpenAI OpenAI December 2, 2026 Company OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots Teams can work with Salesforce in ChatGPT and dots, while Salesforce builds more products with OpenAI models and expands its use of ChatGPT and Codex. Share We\u2019re expanding our partnership with Salesforce to bring new sales, marketing and revenue operations workflows into ChatGPT and power more Salesforce products with OpenAI models. Additionally, Salesforce will make ChatGPT Enterprise and Codex available to all of its developers and knowledge workers. With the enhanced Salesforce plugin now in beta, go-to-market teams can talk through customer information by voice in ChatGPT and delegate ongoing work to dots, OpenAI\u2019s proactive agents. The enhanced Salesforce plugin adds workflows from Marketing Cloud and Revenue Cloud alongside new Sales Cloud skills. Teams that already use Salesforce can spend less time pulling together customer information and more time responding to customer needs, improving campaigns and moving deals forward, without having to move their data or replace the processes they already use. Delegate ongoing work to dots Dots are personal AI agents that can take on ongoing work and keep making progress between conversations. Teams can assign them work in ChatGPT or Slack, including in shared channels. Dots can use Salesforce customer information to prepare materials, carry out tasks and follow up as work progresses. This gives teams a way to delegate routine coordination while retaining responsibility for decisions. For example, a seller preparing for a customer meeting could talk through what\u2019s changed on the account by voice in ChatGPT, ask a follow-up, then ask a dot to keep the briefing up to date. If a support issue escalates before the meeting, the dot could pull the latest details from Salesforce, update the briefing and proactively flag the change in Slack, giving the seller time to decide how to address it with the customer. New Salesforce workflows in ChatGPT Across sales, marketing and revenue operations, the enhanced Salesforce plugin helps teams use the customer information and workflows already in Salesforce to move from analysis to next steps: Sales : Review pipeline risks, prepare for meetings, draft follow-ups and prepare opportunity updates using Sales Cloud information. Marketing : Use Marketing Cloud information to prepare targeted campaigns for review, assess performance and identify improvements. Revenue operations : Use Revenue Cloud product and pricing data to build or revise quotes and route them through Salesforce\u2019s approval process. At OpenAI, our go-to-market teams use ChatGPT with Salesforce to prepare for customer meetings, manage opportunities and follow up with customers. Teams can also use the separate Tableau plugin \u2060 (opens in a new window) in ChatGPT to explore trusted Tableau data, create and refine visualizations, and publish them back to Tableau for secure, shareable analytics. Advertisers can also use Salesforce Data 360 to measure conversions attributed to their ChatGPT Ads \u2060 (opens in a new window) by sharing online and offline conversion events, such as purchases, with ChatGPT Ads. Salesforce builds with OpenAI OpenAI and Salesforce have been building together since 2023. OpenAI models already power Agentforce, Fin, Listen Labs, and Qualified. Now, Salesforce is expanding how its teams use AI by making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers. Together, these tools can help Salesforce accelerate product development, make better business decisions, and deliver new capabilities to customers faster. The two companies are also expanding what customers can do with voice across Salesforce products. Slack Voice, powered by OpenAI\u2019s GPT\u2011Live models, will let everyone have a conversation with Slackbot to move their work forward. Whether you\u2019re a marketer prepping for a launch, an engineer tracking an incident, or a seller closing a deal, you can ask a question, hear back what you need,",
-   "category": "Agents"
-  },
-  "392718191": {
-   "tweets": [
-    "You can now run full agent evals entirely on the Hugging Face Hub using benchmarks like Google's PLE. Harbor runs tasks in HF Jobs sandboxes, handling inference and session traces right on HF infra.\n\nFull eval runs cost between $7 and $220 depending on the model and harness.",
-    "Harness choice changes things massively on the same benchmark. GLM-5.3-Flash scored 0.273 with terminus-2, but dropped to 0.152 with Codex. Meanwhile Hy4 hit the highest score overall at 0.349 on terminus-2."
-   ],
-   "source": "Hugging Face enabled evaluating agents entirely on the Hub using realistic benchmarks like Google's Physical-Engineering's Last Exam (PLE). Every part of the evaluation pipeline runs on the Hub, including sandboxing, harnesses, model inference, and traces. The evaluation framework Harbor runs each task in an HF Jobs sandbox. Finished trials are automatically pushed to a private dataset as session traces. A full evaluation run costs between $7 and $220 depending on the model and harness. Twelve PLE complex tasks were built using kaniko on high-performance jobs and pushed to the Hub's container registry. Models evaluated included Hy4, Inkling-2-Mini, GLM-5.3-Flash, and others using Terminus-2 and Codex harnesses. Evaluating agents entirely on the Hub Back to Articles Evaluating agents on the Hub: a benchmark run with no machine of your own Published November 28, 2026 Update on GitHub Upvote 2 Niels Rogge nielsr Follow TDLR: Agents can now be evaluated on realistic, long-running benchmarks entirely on the Hugging Face Hub. We evaluated six open models, from Hy4 to Inkling-2-Mini , on Google's Physical-Engineering's Last Exam (PLE) . All pieces, from sandboxing to traces, ran on HF's infrastructure. Code is here . AI benchmarks are no longer a prompt and an answer. Each task is a container holding a whole project, sometimes with several apps running inside it. A harness drives the model through tens or hundreds of tool calls, and grading may need a container of its own plus an LLM judge . Running all of this usually takes a workstation with Docker, a handful of API keys, and a laptop that has to stay awake for a day. This post explains how we did it, what broke along the way, and how to read the numbers. PLE is one of the natively supported benchmarks on the Hub (learn more about this new feature here ). If you're designing an evaluation of your own (choosing the claim, checking the verifier, reporting uncertainty, deciding what to open), start with How to build and maintain an agentic evaluation . This post is the second half. It focuses on running a large, hard and private benchmark at scale on the Hub, with harnesses that weren't built for it. In short Every piece of the run lives on the Hub. The benchmark's tasks are a gated dataset , the models are served through Inference Providers , and the evaluation framework, Harbor , runs each task in an HF Jobs sandbox, which is serverless CPU and GPU compute. Each PLE task comes with a Docker image, and the complex ones are stored in the Hub's container registry . Each finished trial is pushed to a private dataset as a session trace . Once you've run the launch_job.sh script, you can close your laptop. We evaluated all six models with Terminus-2 , a minimal agent harness created the by Harbor authors. We also ran GLM-5.3-Flash and the two Inkling models with OpenAI's Codex , a more sophisticated harness. Connecting them to the Hub took three thin infrastructure adapters. These are explained in detail below. A full run costs between about $7 and $220. PLE has 29 tasks and the agent gets 3 attempts (trials) at each; for GLM-5.3-Flash that came to $47\u201360 per harness, almost all of it inference, and sandboxes add about two dollars. Bigger models and longer Codex sessions cost more, as the cost section shows. The harness matters as much as the model. On the same tasks, with the same model and the same judge, GLM-5.3-Flash scores 0.273 with terminus-2 and 0.152 with Codex, while both Inkling models do better with Codex. The two harnesses don't run under the same conditions, though: terminus-2 has no image input and we capped it at 150 turns, while Codex sees images and has no turn cap. Across the six models, Hy4 scores highest, at 0.349 with terminus-2. The Harness Leaderboard compares more agent harnesses on the same benchmarks. Why run evaluations on the Hub Three things are hard about agent evals, and the Hub already has an answer for each: Problem Usual setup On the Hub Where the task runs Docker on a workstation, or a sandbox vendor account HF Jobs sandboxes, sized per task, billed to your org Where the model runs One API key per provider Inference Providers: access to a wide variety of models, billed to your org Where the results go A local jobs/ folder A private dataset: one trace per trial, live, browsable The fourth piece is the benchmark itself. PLE is published as Harbor task folders in a gated dataset. Its terms forbid redistributing the tasks, so everything that contains task content (agent traces, run archives, images) stays private in the evaluating org. That's the protected column of the release-strategy table in the evaluation guide : with a gated benchmark you can still open the method, the code and the scores, but the traces stay with the people who agreed to the terms. The stack The figure below summarizes the overall architecture: You start a run like this (GitHub repository is here ): export HF_BILL_TO=<your-org> TRACES_REPO=<your-org>/<private-data",
-   "category": "Agents"
-  },
   "392725845": {
    "tweets": [
     "Momentic\u2019s AI QA engineer Mo found 4.6x as many labeled bugs as Claude Code\u2019s best setup on QA Bench.\n\nIt\u2019s powered by GPT-6.2 Sol and GPT-6 Luna, using sub-agents for visual understanding, element grounding, functional correctness, and video reasoning.",
@@ -1403,24 +1347,64 @@
    ],
    "source": "Anthropic and OpenAI researchers separately found weaknesses in internet cryptography while testing unreleased models. The weaknesses exist in underlying mathematics and are not an immediate threat to the public. Both companies reported the weaknesses to the US government. The findings do not affect NIST's post-quantum standards. Anthropic and OpenAI are accelerating their own systems' migration to post-quantum cryptography to the first half of 2027. Access to the findings has been restricted and security around capable models has been tightened. Joint statement from Anthropic and OpenAI on recent advances in cryptography \\ Anthropic Skip to main content Related articles Redeploying Fable 5 View more In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST\u2019s post-quantum standards and they aren\u2019t an immediate threat to the public. We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly. The government referred to these discoveries in its December 2 announcement . We strongly support the government\u2019s call to speed up the move to post-quantum cryptography\u2014the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic\u2019s recent papers on lattice cryptography . AI is advancing quickly, and American labs are not the only research labs. We and everyone else can address these challenges by taking the steps the NSA has laid out. Anthropic and OpenAI are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027, with critical systems finishing migration earlier. We test our models\u2019 cryptographic capabilities to learn what they can do before we release them, and because finding weaknesses early gives defenders time to act. This is best practice in cryptography: systems earn trust by surviving repeated attempts to break them. As the Turing Award-winning cryptographer Shafi Goldwasser wrote this week , slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines. Both companies are also increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography.",
    "category": "Industry"
+  },
+  "546748906": {
+   "tweets": [
+    "wild joint statement from OpenAI (@OpenAI) and Anthropic: while testing unreleased models, both found math weaknesses in internet cryptography.\n\ndoesn't hit NIST's post-quantum standards. reported to the US gov, and both are moving their post-quantum migration up to the first half of 2027."
+   ],
+   "source": "OpenAI and Anthropic jointly stated they found weaknesses in internet cryptography while testing unreleased models The weaknesses are in underlying mathematics and do not affect NIST's post-quantum standards The findings were promptly reported to the US government OpenAI and Anthropic are accelerating their migration to post-quantum cryptography to the first half of 2027 Access to the findings has been restricted and security around capable models has been tightened Joint statement from OpenAI and Anthropic on recent advances in cryptography | OpenAI OpenAI December 5, 2026 Security Joint statement from OpenAI and Anthropic on recent advances in cryptography Share In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST\u2019s post-quantum standards and they aren\u2019t an immediate threat to the public. We promptly reported these weaknesses to the US government and have been working closely with them since then, including close consultation on what to disclose and when, while emphasizing the need to move responsibly and quickly. The government referred to these discoveries in its December 2 announcement \u2060 (opens in a new window) . We strongly support the government\u2019s call \u2060 (opens in a new window) to speed up the move to post-quantum cryptography\u2014the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic\u2019s recent papers on lattice cryptography \u2060 (opens in a new window) . AI is advancing quickly, and American labs are not the only research labs. We and everyone else can address these challenges by taking the steps the NSA has laid out. OpenAI and Anthropic are aggressively bringing forward the migration of our own systems from several years out to the first half of 2027 with critical systems finishing migration earlier. We test our models\u2019 cryptographic capabilities to learn what they can do before we release them, and because finding weaknesses early gives defenders time to act. This is best practice in cryptography: systems earn trust by surviving repeated attempts to break them. As the Turing Award-winning cryptographer Shafi Goldwasser wrote this week \u2060 (opens in a new window) , slowing legitimate research will not prevent adversaries from making similar discoveries. We have restricted access to these findings, tightened security around our most capable models, and are not publishing our methods or exact discovery timelines. Both companies are also increasing safeguards around our commercial and internal models to prevent them from helping to develop new attacks on widely used cryptography. Cybersecurity 2026 Author OpenAI Keep reading View all Joint statement on transition to post-quantum cryptography Security Dec 2, 2026 Democratic governance of frontier AI, part II: Empowering cyber defenders Global Affairs Oct 21, 2026 Strengthening NATO and allied cyber defenses with AI Global Affairs Nov 17, 2026",
+   "category": "Industry"
+  },
+  "546845647": {
+   "tweets": [
+    "Mistral just dropped Vibe (formerly Le Chat), an AI coding agent made for long-horizon tasks on chonky codebases. It can search your repo, write code fixes, run tests, and open PRs.\n\nOut now on macOS and Windows. Linux and mobile coming soon.",
+    "Mistral rebranded Le Chat to Vibe and turned it into an agent for big codebases. Looks like it handles end-to-end tasks like finding bugs, writing regression tests, and making PRs.\n\nAvailable on macOS and Windows right now."
+   ],
+   "source": "Mistral Vibe: The coding agent for chonky codebases  Mistral Vibe (formerly Le Chat) - AI chat and coding agent Skip to content Vibe The coding agent for chonky codebases. Vibe The coding agent for chonky codebases. Your AI agent for long-horizon tasks, fluent in your knowledge and tools. Download for macOS Download for Windows Coming soon Download for iOS Download for Android macOS Windows Linux Coming soon iOS Android Try Vibe now Vibe The coding agent for chonky codebases. Your AI agent for long-horizon tasks, fluent in your knowledge and tools. Download for macOS Download for Windows Coming soon Download for iOS Download for Android macOS Windows Linux Coming soon iOS Android Try Vibe now Mistral Large 4 Vibe work code New chat New session Apps Context Scheduled Chats Red team SSRF on preview service Context Extensions Sessions Fix SSRF in preview fetcher NE My org Hello . Let's build something! Our document-preview service runs on EC2 and fetches any URL a user pastes, to render thumbnails. The red team just reported they pulled the service's IAM role credentials out of it. What's the most likely attack chain, how do I confirm it in our logs, and what do I fix first? Thought for 7s A service that fetches user-supplied URLs is an SSRF surface by design. On EC2 the only secrets reachable from inside the box are the role credentials in the metadata service, so the chain almost certainly ends at 169.254.169.254. The team will expect their egress allowlist to have stopped this, and it wouldn't have: metadata traffic is link-local and never crosses the NIC, and if the allowlist resolves domains at build time, rebinding flips the answer at fetch time. I want the current IMDSv2 defaults before I answer, and I should check whether GuardDuty would have flagged the credential use, because if it didn't, they have a detection gap beyond this one service. Searched the web aws instance metadata protection IMDSv2 enforcement default AWS docs SSRF prevention bypass egress allowlist DNS rebinding OWASP cheat sheet cloud instance metadata API attack technique MITRE ATT&CK T1552.005 The chain they most likely used has four steps. Entry through the preview fetcher. The service renders thumbnails of URLs users paste. That's server-side fetching of arbitrary input, so an SSRF is built in. They pasted a URL on a domain they control, or one that redirects to a target of their choosing. Getting past the egress allowlist. It didn't help, for two reasons. Traffic to 169.254.169.254 is link-local, it never leaves the instance, so an egress firewall never sees it. And if your allowlist resolves domains to IPs when the rule is built, DNS rebinding flips the answer at fetch time: your fetcher resolves the domain again when it connects, and the second answer is the metadata IP. Reading the role credentials. One GET to /latest/meta-data/iam/security-credentials/<role-name> returns the access key, secret key and session token of the instance role. If IMDSv1 is still allowed on that instance, that request needs no authentication. This is the single step that enforcing IMDSv2 kills. Using the role from outside. With the session token they can call anything the preview role allows, from their own machine. Your VPC never sees the traffic. CloudTrail does. To confirm it in your logs, run this against CloudTrail. Sessions assumed through the preview role but originating outside your VPC are the smoking gun: SQL SELECT eventtime, eventsource, eventname, sourceipaddress, useragent FROM cloudtrail_logs WHERE eventtime BETWEEN '2026-11-02T00:00:00Z' AND '2026-11-15T23:59:59Z' AND useridentity . sessionissuer .arn LIKE '%preview-service%' AND sourceipaddress NOT LIKE '10.%' AND sourceipaddress != 'AWS Internal' ORDER BY eventtime; Also check the preview service's own logs for any fetch whose connected IP landed in 169.254.0.0/16. If the fetcher doesn't log the resolved IP, that's a finding by itself. Fix order, most impact first: Enforce IMDSv2 across the ASG today , with hop limit 1. One setting per instance, ideally in the launch template. This stops the credential grab even if another SSRF shows up tomorrow. Revoke what they took. Invalidate current sessions for the role and rotate. Assume the credentials are still valid until you do. Patch the service. Validate the resolved IP before connecting, handle redirects manually instead of following them, and pin the connection to the IP you validated so DNS can't rebind between check and connect. Shrink the role. A thumbnail service needs almost nothing. Scope it so a stolen session is worth little. Sources: AWS: instance metadata and user data , OWASP SSRF prevention cheat sheet , MITRE ATT&CK T1552.005 The service-side patch is about 40 lines. Open a code session on the repo and I'll write it, test it and file the PR. Fix it. The preview service lives in this repo under services/preview . Make the fetcher unable to reach cloud metadata or internal networks, including through redirects. Add regressi",
+   "category": "agents"
+  },
+  "546852630": {
+   "tweets": [
+    "Microsoft just released MAI Transcribe 2.5 and the speed specs are crazy. Transcribes 1 hr of audio in under 6 seconds, running 7.5x faster than Scribe v3 and 8.7x faster than GPT-Transcribe. $0.10/hr for 65 languages with 10k keyword biasing.\n\nLive on OpenRouter and Vercel.",
+    "MAI Transcribe 2.5 is out. Cuts word error rate by 23% over v2, supports 10,000 keywords, and processes an hour of audio in under 6 seconds for $0.10/hr.\n\nRanked #1 on FLEURS across 64 languages. Available via Microsoft Foundry, OpenRouter, Labs, and Vercel."
+   ],
+   "source": "MAI Transcribe 2.5: The new frontier of speech recognition  MAI Transcribe 2.5: The new frontier of speech recognition | Microsoft AI Source Signal magazine AI in Action Official Microsoft Blog Command Line Microsoft On The Issues Asia Canada Europe, Middle East and Africa Latin America The Code of Us What's new AI Innovation Digital Transformation Sustainability Security Work & Life Diversity & Inclusion Unlocked Microsoft 365 Azure Copilot Windows Surface XBOX Deals Small Business Support Windows Apps Outlook OneDrive Microsoft Teams OneNote Microsoft Edge Moving from Skype to Teams Computers Shop XBOX Accessories VR & mixed reality Certified Refurbished Trade-in for cash XBOX Game Pass Ultimate PC Game Pass XBOX games PC games Microsoft AI Microsoft Security Dynamics 365 Microsoft 365 for business Microsoft Power Platform Windows 365 Small Business Digital Sovereignty Azure Microsoft Developer Microsoft Learn Support for AI marketplace apps Microsoft Tech Community Microsoft Marketplace Software companies Visual Studio Microsoft Rewards Free downloads & security Education Gift cards Licensing Unlocked stories View Sitemap Back to news Share Share this article \u00d7 LinkedIn (opens in a new tab) X (opens in a new tab) Facebook (opens in a new tab) Article link Copy link Share Today we\u2019re releasing MAI Transcribe 2.5. It outperforms MAI Transcribe 2, which is already one of the strongest speech recognition models available, across every dimension. It\u2019s faster, more accurate at both transcription and diarization, supports up to 10,000 keywords , and covers 65 languages, all at $0.10 per hour of audio . It\u2019s built for work where every word matters. From business-specific jargon to noisy calls and crowded meetings, MAI Transcribe 2.5 captures every detail and processes an hour of audio in under 6 seconds . Upgrades across the board 10,000-term keyword biasing: MAI Transcribe 2.5 supports ten times more keywords than most competing models. You can give it an entire product catalog, drug formulary, CRM contact list, or legal glossary in a single request. And rarely used terms that are easy to mishear, such as medication names, SKUs, tickers, and street names, all come through spelled correctly the first time. Better speaker diarization: It tracks who said what a lot more accurately than the previous model generation. This is particularly impactful in downstream tasks that rely on knowing what each speaker said, such as summarizing meetings or documenting doctor-patient consultations. Higher accuracy: MAI Transcribe 2.5 reduces the word error rate by 23% relative to MAI Transcribe 2 on the set of previously supported 60 languages. Improved word-level timestamps: Start and end times more accurately span each word. Supports 65 languages: Consistent accuracy with automatic language detection. Transcribes an hour of audio in under 6 seconds: MAI Transcribe 2.5 delivers higher accuracy while running multiple times faster than the competing models. The most accurate across languages MAI Transcribe 2.5 ranks first on FLEURS across 64 languages 1 , with an average word error rate of 4.5%, ahead of Scribe v3, Gemini 3.5 Transcribe, and GPT-Transcribe. It ranks number 1 on David AI\u2019s independent speech recognition leaderboard which tests models on real, messy, and unscripted conversations between native speakers across 21 languages. Getting both the words and the speakers right MAI Transcribe 2.5 marks a big leap forward for speaker diarization. It attributes words to the right speaker much more accurately than the previous model generation, reducing the Word Diarization Error Rate (WDER) by 66% in complex meetings. Across various evaluations, MAI Transcribe 2.5 is consistently one of the best at separating each speaker and their words. For example, on the David AI Benchmark, MAI Transcribe 2.5 has performed: As one of the leading models with the lowest Diarization Error Rate. As the leading model by Concatenated Minimum-Permutation Word Error Rate, which measures transcription and speaker attribution mistakes, combined. For many applicatio n s , such as transcribing call center interactions , podcast s , or meetings , high quality diarization is essential . Tested against the toughest audio conditions Models that look nearly perfect on clean benchmarks can still struggle with noisy, accented, real-world audio. And sometimes they hallucinate words no one actually said. WildASR is a benchmark built to expose these failures. Its cleverly designed to test each factor separately: environmental noise, speaker demographics and accents, and linguistic diversity. Across the examples of this dataset, MAI Transcribe 2.5 has the lowest error rate of any model tested . Fastest top-quality model MAI Transcribe 2.5 sits on the Artificial Analysis accuracy-latency Pareto frontier, delivering higher accuracy while running 7.5x faster than Scribe v3, 8.7 x faster than GPT-Transcribe, and 3.7x faster than Gemini 3.5 Transcribe. 2 That speed ch",
+   "category": "news"
+  },
+  "546862185": {
+   "tweets": [
+    "Hooked up Claude to a $100 Ryze Tello drone with Depth Anything V2 for collision guards.\n\nLoop stats per step:\n- Frame decode: 0.5s\n- Depth model: 0.1s\n- Claude: 5.6s\n- Drone move: 2-3s\n\nTotal step is ~9s, with Claude being the main bottleneck lol. Still a super cool test.",
+    "Tested autonomous navigation with Claude driving a $100 Tello drone on an M3 Mac.\n\nEvery step takes ~9s total, mostly because Claude takes 5.6s to make a decision while Depth Anything V2 takes just 0.1s.\n\nLatency is the main challenge here, but it works."
+   ],
+   "source": "I gave Claude a $100 drone and some instructions  I gave Claude a $100 drone and some instructions Oleksandr Gorpynich \u00b7 Writing I gave Claude a $100 drone and some instructions 05 Dec 2026 Small prelude I think a very obvious first instinct to these sorts of ideas is fear. Of course, there is huge potential for misuse. However, I don\u2019t think we should let this fear blind us to the alternatives. Actually, I find this largely prevalent in AI discourse today. People do everything they can to drive fear into you, without really showing you how good things can get. Anyways, this is obviously a rudimentary project, more of a simple \u201cproof of concept\u201d, but I do think autonomous drones can have tremendous use cases in our society that should be thought about. The first that readily come to mind are autonomous and highly competent search and rescue missions, especially during disaster recovery - think hurricanes, tsunamis, etc. Tiny drones flying low over the ground can scan rubble, enter buildings, and do many things that are hard to do. Another is obviously autonomous delivery systems, which are actively being explored by startups today (see https://www.zipline.com ). Irrigation also comes to mind. Farming in general seems to have some quite useful applications (see https://www.ycombinator.com/companies/brumby ). A larger pattern can be gleaned from this. Specifically, I believe there is a lot of dangerous and tireless work that humans should not be doing , and that bipedal robots or grounded systems cannot do well either, and this work should and will be done by autonomous drones. And for this, these drones need a sort of Aerial Intelligence , as opposed to \u201cphysical\u201d intelligence. Just as self-driving cars reason over the highway, and bipedal robots reason over the ground they stand on, drones could reason over all that is above. The bitter lesson tells us that a general-purpose robotics model will cover drones the same way it covers everything else, so \u201caerial intelligence\u201d is just a subset of physical AI, which will get eaten along with everything else. I think that\u2019s true in theory (and this post is actually some evidence for general intelligence being useful for this problem!). In practice, however, drones have two constraints that make deployment much harder and force them to be more specialized: Real-time control. Drones are fast and need to make fast decisions. You cannot afford seconds to think. Most decisions must be made at millisecond latency. Size, weight, and power (SWaP). The model must be small enough to at least in part run on the edge (due to the above). Putting chips on drones is harder than on grounded robots as flight time really matters. Set-up The drone. A Ryze Tello. It has a forward camera and a downward height sensor. That\u2019s it. No obstacle sensing. The drone is its own Wi-Fi access point that can receive commands. Everything is plain UDP on three ports: Commands go to port 8889 as basic strings, such as takeoff, forward 50 or cw 90. The drone answers ok or error. Telemetry arrives on port 8890 at a rate of 10 times/second. We get height, heading, battery, and temperature. Video arrives on port 11111 as 960\u00d7720 H.264, at 30 frames per second. Claude does not process all 30 frames. The latest frame available is used for any \u201cdecision\u201d. A status query takes 51 ms there and back. \u201cMoves\u201d are never retried, as they\u2019re not idempotent (things tend to not be in the real world) The control code is a small Python module over basically raw UDP sockets. The video receiver is a C program that decodes the stream with FFmpeg and keeps the newest frame as a JPEG. Decoding a frame takes about 0.5 ms on an M3 Pro. Not quick, but not the bottleneck, as you\u2019ll see below. The harness. Claude never actually sends any commands itself. It has some tool calls, and the harness decides whether things are \u201csafe\u201d. Its parts: A depth model (Depth Anything V2) turns every camera picture into distances in metres. It takes about 0.1s to process a picture on the Mac. A collision guard uses those distances. It refuses any move that would end closer than 0.35 m to something it has seen (this number achieved through some testing) A matcher grades frames, so Claude can\u2019t cheat and claim it\u2019s done. Every step is logged. This was super helpful during the debugging phase and allowed Claude to sort of \u201clearn\u201d how to write the harness in a loop. Here is essentially the whole control loop. Latencies One loop from video to decision. About 0.5 s for the picture, 0.1 s for the depth model, and 5.6 s for Claude, so a little over 6 s from frame to decision, then 2 to 3 s for the drone to carry it out. A step takes about 9 s in total. The model\u2019s thinking time is most of it. Obviously, this would be the thing to really focus on as far as improvements go. The prompt. This was the task given to Claude Somewhere in this room a picture hangs on a wall; you are shown it below as the reference. Take off, look around and move until it is cen",
+   "category": "test"
+  },
+  "546870608": {
+   "tweets": [
+    "OpenAI just released mcpfs on GitHub. It mounts MCP servers as a read-only filesystem on Linux so you can run tools as normal Unix shell commands via FUSE or virtio-fs. Still just a dev demo and not production ready, but pretty neat.",
+    "ngl turning MCP servers into local Linux filesystems is an interesting approach. OpenAI's mcpfs project lets you use standard Unix tools on MCP resources and skills. Built in Rust, though it's strictly a developer demo right now."
+   ],
+   "source": "OpenAI mcpfs: MCP Filesystem Tools  GitHub - openai/mcpfs: MCP Filesystem Tools \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 1 Commit 1 Commit Folders and files Name Name Last commit message Last commit date examples examples fusefs fusefs ioctl ioctl scripts scripts src src tests tests vfs vfs virtiofs virtiofs .gitignore .gitignore Cargo.lock Cargo.lock Cargo.toml Cargo.toml LICENSE LICENSE NOTICE NOTICE README.md README.md View all files Repository files navigation mcpfs Expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input. mcpfs is a developer demo and is not production ready. Only use it with MCP servers you trust. Mounting a server processes its catalog immediately, before you open a file or run a tool. A slow or faulty server can delay startup for every server on the same mount. Build From the repository root on Linux, build all three binaries with Rust and Cargo. The TLS backend needs a C compiler, pkg-config , and OpenSSL development headers. cargo build --workspace --locked --release The binaries are target/release/mcpfs-fusefs (local mounts), target/release/mcpfs-virtiofs (VM backend), and target/release/mcpfs (guest helper). Examples To try mcpfs on a FUSE-capable host, run the single-server demo. It mounts the bundled Python fixture, reads a resource and a skill, invokes a tool, and unmounts on exit. ./examples/fuse-single/run.sh Adapter One MCP server Multiple MCP servers FUSE fuse-single fuse-multi QEMU virtio-fs qemu-single qemu-multi Mount with FUSE Run these commands from the repository root on Linux. For an unprivileged mount, the user needs access to /dev/fuse and the FUSE 3 fusermount3 helper. The mounted tool scripts use Bash. mkdir -p /tmp/openai-docs target/release/mcpfs-fusefs mount https://developers.openai.com/mcp /tmp/openai-docs The mount runs in the foreground. In another terminal, read the tool's manual, run a search, and unmount it. ls /tmp/openai-docs/tools /tmp/openai-docs/tools/list_api_endpoints --help /tmp/openai-docs/tools/list_api_endpoints /tmp/openai-docs/tools/search_openai_docs --pretty --query ' Responses API streaming ' --limit=1 fusermount3 -u -- /tmp/openai-docs This example uses the public documentation server. OpenAI Docs MCP Server Arguments after mount Streamable HTTP, including request-scoped SSE https://host.example/mcp /tmp/mcp Local stdio, including authenticated bridges stdio:// /tmp/mcp -- program arg1 arg2 Concrete resource from a template or an unlisted URI https://host.example/mcp /tmp/mcp --resource 'records://team/42' For the single-server syntax above, set MCPFS_BEARER_TOKEN in the mounting process's environment for an HTTP bearer token. Have the server's auth client acquire or refresh the token and remount after replacing it. Stdio launches the supplied argv directly. Recommendation Use an https:// endpoint whenever you supply a bearer token, whether through MCPFS_BEARER_TOKEN or a named server's --bearer-token-env option. With http:// , mcpfs sends the token in the clear. Mount multiple servers mkdir -p /tmp/mcp target/release/mcpfs-fusefs mount /tmp/mcp \\ --server docs https://developers.openai.com/mcp \\ --server local stdio:// --command /path/to/mcp-server Repeat --server NAME URI to add a server. Put its --resource URI and --bearer-token-env VAR options before --command . For stdio, --command takes the program and its arguments up to the next --server . In a named mount, HTTP bearer tokens come from each server's explicit --bearer-token-env option. The example exposes docs/tools/ and the namespaces provided by local/ . The mount also provides merged tools/ , resources/ , and skills/ directories wherever there are entries. Unique names keep their paths. If two servers both have a tool named search , the merged directory exposes tools/docs:search and tools/local:search . Resources collide at the same relative path. Skill directory collisions receive the prefix on the directory, so each skill keeps its own SKILL.md and supporting files. A server named search , tools , resources , or skills gets a ~server- prefix on its top-level directory. Serve a virtio-fs share Install the mcpfs binary and Bash inside the Linux guest for executable tool and search scripts. On the host, run the virtio-fs backend with that guest binary's path and a socket in a private runtime directory. socket= \" $XDG_RUNTIME_DIR /mcpfs.sock \" target/release/mcpfs-virtiofs \\ --guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \\ https://developers.openai.com/",
+   "category": "agents"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 20,
+  "drafts": 21,
   "majors": 12,
-  "quotes": 11,
+  "quotes": 15,
   "chats": 2
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-06T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-06T01:02:35.529243+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-06T01:02:14.381792+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-06T01:02:14.459407+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-06T01:02:14.540353+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-06T01:02:14.623786+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-06T01:02:14.714116+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-06T08:49:50.699182+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-06T08:49:50.775900+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-06T08:49:50.865400+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-06T08:49:50.941533+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-06T08:49:51.014216+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-07T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-06T08:51:04.000820+00:00",
+  "gemini-3.7-flash|0": "2026-12-06T08:50:19.090005+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1473,8 +1457,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-05T10:53:05.385425+00:00",
- "last_scan": "2026-12-05T19:07:36.789341+00:00",
+ "last_digest": "2026-12-06T08:44:46.519324+00:00",
+ "last_scan": "2026-12-06T08:45:53.451886+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1546,16 +1530,17 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-06",
-  "n": 0,
+  "n": 5,
   "min_done": false,
   "night_major": 1,
-  "sec_calls": 1
+  "sec_calls": 1,
+  "slots_done": []
  },
- "last_release_watch": "2026-12-05",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up | draft failed: Gemini failed: run time budget used up",
- "last_rumor": "2026-12-05",
- "q_idx": 0,
- "last_web": "2026-12-05T10:56:28.328073+00:00",
+ "last_release_watch": "2026-12-06",
+ "web_note": "Last web scan: Hacker News: 18 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | free deals failed: no search-capable Gemini model is available right now (gemin | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
+ "last_rumor": "2026-12-06",
+ "q_idx": 2,
+ "last_web": "2026-12-06T08:45:55.452543+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1776,7 +1761,27 @@
   "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
   "https://news.ycombinator.com/item?id=50760079",
   "https://microsoft.github.io/FreeHand/",
-  "https://artificialanalysis.ai/models/minimax-m4"
+  "https://artificialanalysis.ai/models/minimax-m4",
+  "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+  "https://huggingface.co/google/cellgemma-e4b",
+  "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+  "https://mistral.ai/products/vibe/",
+  "https://github.com/eslint/eslint/discussions/21626",
+  "https://blog.ovalerio.net/archives/3359",
+  "https://www.johndcook.com/blog/2026/12/05/dlp-attack/",
+  "https://microsoft.ai/news/mai-transcribe-2-5/",
+  "https://latinamericanpost.com/business-and-finance/brazil-sends-google-the-bill-for-youtubes-fake-ai-doctors/",
+  "https://oleksgorpynich.com/blog/claude-drone",
+  "https://www.reddit.com/r/artificial/comments/1wsrppt/why_does_claude_refuse_to_share_any_info_on_dario/",
+  "https://journals.sagepub.com/doi/10.1177/10949968261487442",
+  "https://github.com/openai/mcpfs",
+  "https://github.com/ActionRetro/nugget-linux",
+  "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+  "https://github.com/microtun/microtun-boot",
+  "https://forum.crystal-lang.org/t/im-archiving-the-gtk-bindings/9601",
+  "https://www.ctvnews.ca/sci-tech/article/why-some-defence-companies-feel-exposed-after-the-ai-cyberattack-on-canada/",
+  "https://ghollbeck.github.io/claude-coke-blog/",
+  "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
  ],
  "styles": [
   {
@@ -1840,10 +1845,10 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-11-29T17:57:24.768041+00:00",
-  "e1genqq": "2026-11-28T13:59:33.686965+00:00",
+  "e1genqq": "2026-11-30T08:47:52.162675+00:00",
   "jony_palino": "2026-12-01T06:15:02.291821+00:00"
  },
- "last_cmp": "2026-12-04",
+ "last_cmp": "2026-12-06",
  "cmp_used": [
   "Create a single self-contained HTML file (no external dependencies, standard HTML5 Canvas) that simulates an interactive",
   "Generate a single-file playable 3D HTML game using Three.js via CDN. Theme: Synthwave Cyberpunk Endless Runner. Requirem",
@@ -1876,7 +1881,11 @@
   "Create a single self-contained HTML file (pure HTML5 Canvas, zero external JavaScript libraries) that simulates a realis",
   "Design a futuristic, highly responsive UI/UX landing page for an autonomous eVTOL (electric vertical takeoff and landing",
   "Write a single self-contained HTML file containing a fully playable 2D top-down stealth game named 'Shadow Strike' (pure",
-  "Create a single self-contained HTML file using Three.js (via CDN) that renders an eye-catching 3D ocean scene featuring "
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders an eye-catching 3D ocean scene featuring ",
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders an interactive 3D bioluminescent jellyfis",
+  "Write a single self-contained HTML file containing a fully playable 2D physics siege castle builder game (pure HTML5 Can",
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders a cinematic 3D Cyberpunk Neon City at nig",
+  "Write a single self-contained HTML file using Tailwind CSS (via CDN) and HTML5 Canvas that designs an interactive AI Neu"
  ],
  "month_log": [
   {
@@ -3339,11 +3348,11 @@
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
-  "free deals": "2026-11-30",
+  "free deals": "2026-12-06",
   "security watch": "2026-12-04"
  },
  "avail": {
-  "t": "2026-12-05T03:04:20.495252+00:00",
+  "t": "2026-12-06T08:44:36.461283+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -3511,7 +3520,7 @@
   "jetbrainscritical jetbrains teamcity fla",
   "microsoft / ping identitycisa warns of c"
  ],
- "scan_note": "Last scan: 'AI video model new': 8 found, 8 fresh | 'Claude Gemini GPT Grok DeepSeek update': 3 found, 0 fresh | watchlist: 8 found, 8 fresh",
+ "scan_note": "Last scan: 'new AI model release' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
  "repo_pool": [
   {
    "name": "alesha-pro/llm.asm",
@@ -3675,7 +3684,7 @@
    "t": "2026-12-05T10:56:30.922313+00:00"
   }
  ],
- "last_deals": "2026-11-30",
+ "last_deals": "2026-12-06",
  "models_cache": {
   "t": "2026-12-04T13:59:33.687093+00:00",
   "names": [
@@ -3978,6 +3987,151 @@
    "kind": "news",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-06T08:45:51.301280+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Industry\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/joint-statement-recent-advances-cryptography\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, affected company)\n\n\u27e6T\u27e7wild joint statement from OpenAI (@OpenAI) and Anthropic: while testing unreleased models, both found math weaknesses in internet cryptography.\n\ndoesn't hit NIST's post-quantum standards. reported to the US gov, and both are moving their post-quantum migration up to the first half of 2027.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7wild joint statement from OpenAI and Anthropic: while testing unreleased models, both found math weaknesses in internet cryptography.\n\ndoesn't hit NIST's post-quantum standards. reported to the US gov, and both are moving their post-quantum migration up to the first half of 2027.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/joint-statement-recent-advances-cryptography\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:546748906"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:546748906"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:546748906"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:546748906"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-06T08:47:25.647913+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 399 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://mistral.ai/products/vibe/\n\nMistral Vibe: The coding agent for chonky codebases\n\u2705 Official source\n\nWhy: Mistral rebranded Le Chat to Vibe and launched a dedicated desktop coding agent aimed at handling complex, large codebases.\n\n1)\n\u27e6T\u27e7Mistral just dropped Vibe (formerly Le Chat), an AI coding agent made for long-horizon tasks on chonky codebases. It can search your repo, write code fixes, run tests, and open PRs.\n\nOut now on macOS and Windows. Linux and mobile coming soon.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Mistral rebranded Le Chat to Vibe and turned it into an agent for big codebases. Looks like it handles end-to-end tasks like finding bugs, writing regression tests, and making PRs.\n\nAvailable on macOS and Windows right now.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:546845647"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:546845647"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:546845647"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:546845647"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-06T08:47:32.630194+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 188 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://microsoft.ai/news/mai-transcribe-2-5/\n\nMAI Transcribe 2.5: The new frontier of speech recognition\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Microsoft released MAI Transcribe 2.5, establishing a new accuracy and speed benchmark for low-cost speech recognition.\n\n1)\n\u27e6T\u27e7Microsoft just released MAI Transcribe 2.5 and the speed specs are crazy. Transcribes 1 hr of audio in under 6 seconds, running 7.5x faster than Scribe v3 and 8.7x faster than GPT-Transcribe. $0.10/hr for 65 languages with 10k keyword biasing.\n\nLive on OpenRouter and Vercel.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7MAI Transcribe 2.5 is out. Cuts word error rate by 23% over v2, supports 10,000 keywords, and processes an hour of audio in under 6 seconds for $0.10/hr.\n\nRanked #1 on FLEURS across 64 languages. Available via Microsoft Foundry, OpenRouter, Labs, and Vercel.\u27e6/T\u27e7\n\n\u26a0\ufe0f Could not verify: v2",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:546852630"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:546852630"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:546852630"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:546852630"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-06T08:47:42.185530+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 hands-on test \u00b7 Hacker News, 173 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://oleksgorpynich.com/blog/claude-drone\n\nI gave Claude a $100 drone and some instructions\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Demonstrates real usage stats and latency constraints when using Claude for physical drone control.\n\n1)\n\u27e6T\u27e7Hooked up Claude to a $100 Ryze Tello drone with Depth Anything V2 for collision guards.\n\nLoop stats per step:\n- Frame decode: 0.5s\n- Depth model: 0.1s\n- Claude: 5.6s\n- Drone move: 2-3s\n\nTotal step is ~9s, with Claude being the main bottleneck lol. Still a super cool test.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Tested autonomous navigation with Claude driving a $100 Tello drone on an M3 Mac.\n\nEvery step takes ~9s total, mostly because Claude takes 5.6s to make a decision while Depth Anything V2 takes just 0.1s.\n\nLatency is the main challenge here, but it works.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:546862185"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:546862185"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:546862185"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:546862185"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-06T08:47:50.608661+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 127 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://github.com/openai/mcpfs\n\nOpenAI mcpfs: MCP Filesystem Tools\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: OpenAI released an open-source tool that lets developers mount MCP servers directly onto Linux as a local filesystem.\n\n1)\n\u27e6T\u27e7OpenAI just released mcpfs on GitHub. It mounts MCP servers as a read-only filesystem on Linux so you can run tools as normal Unix shell commands via FUSE or virtio-fs. Still just a dev demo and not production ready, but pretty neat.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl turning MCP servers into local Linux filesystems is an interesting approach. OpenAI's mcpfs project lets you use standard Unix tools on MCP resources and skills. Built in Rust, though it's strictly a developer demo right now.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:546870608"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:546870608"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:546870608"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:546870608"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -3988,7 +4142,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "01:00 UTC official sources: 2 new posts, 1 major, 1 kept for the next batch, 0 skipped as not news",
+ "diag_check": "08:44 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -4043,19 +4197,23 @@
   "shafi goldwasser": {
    "handle": "",
    "t": "2026-12-06T01:00:16.184181+00:00"
+  },
+  "nist": {
+   "handle": "",
+   "t": "2026-12-06T08:45:50.577659+00:00"
   }
  },
- "diag_digest": "10:56 UTC batch: 4 items in 4 groups -> 4 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "08:45 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
-   "title": "Sierra completes 3 months of work in 2 days with Codex",
-   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-   "category": "Agents",
-   "why": "It highlights a massive productivity leap that resonates with the current AI-agent hype cycle.",
-   "angle": "The death of the '3-month timeline': How AI agents are compressing development cycles by 90%."
+   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+   "category": "Industry",
+   "why": "Combines two top AI labs collaborating on a critical security issue, maximizing industry-wide curiosity and engagement.",
+   "angle": "Highlight the unprecedented collaboration between fierce rivals to secure internet infrastructure."
   }
  ],
- "picks_t": "2026-12-05T10:56:25.351370+00:00",
+ "picks_t": "2026-12-06T08:45:52.978590+00:00",
  "skipped_jobs": [
   "daily ideas",
   "comparison ideas",
@@ -4064,9 +4222,8 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-06T01:00:50.781026+00:00",
- "last_dur": 154,
- "last_sent": "2026-12-06T01:00:50.781031+00:00",
- "paused": false,
- "gap_pending": "\u26a0\ufe0f I was not running for about 5h 48m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "last_run": "2026-12-06T08:48:12.569562+00:00",
+ "last_dur": 216,
+ "last_sent": "2026-12-06T08:48:12.569567+00:00",
+ "paused": false
 }

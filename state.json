@@ -1216,10 +1216,10 @@
   "Mistral": 0,
   "Anthropic": 0,
   "Meta AI": 0,
-  "xAI": 0,
+  "xAI": 1,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 44,
+  "Z.ai": 45,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1397,7 +1397,14 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-07T08:05:00+00:00"
+  "gemini-3.5-flash-lite|0": "2026-12-07T16:28:42.354521+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-07T16:28:45.086348+00:00",
+  "gemini-3.1-flash-lite|0": "2026-12-07T16:28:45.937617+00:00",
+  "gemini-2.5-flash-lite|0": "2026-12-08T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-07T16:28:47.352787+00:00",
+  "gemini-3.7-flash|0": "2026-12-07T16:28:48.400608+00:00",
+  "gemini-3.6-flash|0": "2026-12-07T16:28:49.186193+00:00",
+  "gemini-3.5-flash|0": "2026-12-07T16:28:52.934684+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1525,10 +1532,10 @@
   "day": "2026-12-07",
   "n": 0,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2
  },
  "last_release_watch": "2026-12-06",
- "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | security watch failed: Gemini failed: no Gemini model is available right now (all a",
  "last_rumor": "2026-12-06",
  "q_idx": 4,
  "last_web": "2026-12-06T17:29:53.248174+00:00",
@@ -3336,17 +3343,17 @@
    "bundled": false
   }
  ],
- "gem_fail": 0,
+ "gem_fail": 1,
  "last_weekly": "2026-12-06T17:31:57.929834+00:00",
  "last_bundle": "2026-12-06",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
   "free deals": "2026-12-06",
-  "security watch": "2026-12-04"
+  "security watch": "2026-12-07"
  },
  "avail": {
-  "t": "2026-12-06T08:44:36.461283+00:00",
+  "t": "2026-12-07T16:23:08.843626+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -3511,7 +3518,19 @@
   "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
   "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
   "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
-  "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+  "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+  "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/",
+  "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/",
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/",
+  "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
+  "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html",
+  "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+  "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+  "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+  "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+  "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
+  "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
+  "https://news.ycombinator.com/item?id=50795410"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -3826,7 +3845,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "04:39 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "16:24 UTC official sources: 1 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -3924,9 +3943,8 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-07T04:39:24.818771+00:00",
- "last_dur": 7,
- "last_sent": "2026-12-06T23:39:26.707032+00:00",
- "paused": false,
- "gap_pending": "\u26a0\ufe0f I was not running for about 4h 59m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "last_run": "2026-12-07T16:24:07.778808+00:00",
+ "last_dur": 59,
+ "last_sent": "2026-12-07T16:24:07.778814+00:00",
+ "paused": false
 }

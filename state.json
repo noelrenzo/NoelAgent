@@ -1219,7 +1219,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 43,
+  "Z.ai": 44,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1397,14 +1397,7 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-07T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-06T23:42:04.249379+00:00",
-  "gemini-3.7-flash|0": "2026-12-06T23:44:05.286278+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-06T23:41:11.895769+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-06T23:41:11.978770+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-06T23:41:12.064498+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-06T23:41:12.139362+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-06T23:41:12.314987+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-07T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -3833,7 +3826,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "23:37 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "04:39 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -3931,9 +3924,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-06T23:39:26.707026+00:00",
- "last_dur": 106,
+ "last_run": "2026-12-07T04:39:24.818771+00:00",
+ "last_dur": 7,
  "last_sent": "2026-12-06T23:39:26.707032+00:00",
  "paused": false,
- "gap_pending": "\u26a0\ufe0f I was not running for about 6h 4m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 59m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

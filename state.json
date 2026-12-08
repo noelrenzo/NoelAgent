@@ -386,7 +386,9 @@
   "https://huggingface.co/blog/qvac/visionpsy2-blog",
   "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
   "https://openai.com/index/joint-statement-recent-advances-cryptography",
-  "https://www.anthropic.com/news/joint-statement-cryptography"
+  "https://www.anthropic.com/news/joint-statement-cryptography",
+  "https://huggingface.co/blog/harness-adapters-for-all",
+  "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1"
  ],
  "init": [
   "OpenAI",
@@ -400,7 +402,41 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [],
+ "buffer": [
+  {
+   "title": "Harness Adapters for All, Now!",
+   "url": "https://huggingface.co/blog/harness-adapters-for-all",
+   "text": "Harness Adapters for All, Now! Back to Articles Harness Adapters for All, Now! Published December 7, 2026 Update on GitHub Upvote 35 +29 ben burtenshaw burtenshaw Follow Younes B ybelkada Follow Nathan Habib SaylorTwift Follow Lysandre lysandre Follow The community is training harness adapters to make open-weight models work better in the tools people already use. We\u2019ll show what we learned from training Inkling 2 Mini adapters for six harnesses, how we chose tasks and evaluated the results, and how to use the same recipe to train an adapter for your own model and harness. Harness adapters are small sets of weights that you add to a language model to help it use a particular harness. They can improve performance in specific domains and help the model use the harness\u2019s tools more efficiently. When an open-weight model has had little practice with your harness, it can spend more time figuring out how to use its tools by trial and error. For example, on Terminal-Bench 2.1, the Inkling 2 Mini Pi adapter solved 70.8% of the 89 tasks in at least one of three attempts, compared with 56.2% for the base model. Both used Pi at high reasoning effort with a one-hour limit per attempt. The training recipes are available to try. Community members are already building their own, including Hermes Agent adapters and 3D coding models , and you can browse ~200 published runs under the harness-adapter tag on the Hub. To see where to start, it helps to look at what the adapter learns during training. What the adapter learns It\u2019s common to try the same model in Pi and Codex CLI and get different results. Each harness gives the model different prompts, tools, and ways to work through the task. In our harness adapter experiments , we kept the harness loop in place and trained a small set of extra weights, called a LoRA , while keeping the base weights frozen. At inference, you can load the adapter alongside the base model and use the harness it trained in. You can also merge the weights and serve a single model to simplify deployment. During training, the harness runs a task in a sandbox and makes its normal model calls. A proxy records the tokens the model generates, and a verifier checks whether the result meets the task requirements, for example by running tests on a code change. TRL\u2019s asynchronous GRPO trainer learns from several attempts at the same task while the next attempts are already running. The reward gives successful attempts a higher score when they use fewer tool calls. In our Inkling-2-Mini recipe ablations (temperature 1.0, learning rate 1e-5), capping the length penalty on correct rollouts at 65,536 tokens and replacing the fixed 0.1 reward bonus with a term that decreases as tool calls increase, 0.1\u00b7clip(1 \u2212 n_calls/30, 0, 1) , gave the best token efficiency without hurting downstream scores. Figure 1 traces one rollout through the four stages. The updated weights are then served for the next attempt. Figure 1. The harness runs the work in a Hugging Face Job, the proxy records tokens, the verifier grades the result, and TRL\u2019s AsyncGRPOTrainer updates only the LoRA. Six harnesses for Inkling 2 Mini To test whether this works across different setups, we trained six Inkling 2 Mini adapters at high reasoning effort. You can find Pi , Hermes Agent , and Codex CLI in the Inkling 2 Mini adapter collection , including GGUF files for running locally. We also trained adapters for Oh My Pi , OpenCode , and DeepSeek Harness . Each harness gives the model a different tool loop, so we evaluate every adapter inside the harness it trained in. In Pi, the adapter finishes tasks with fewer tokens and tool calls, so the difference shows up most clearly when a run hits a deadline. We found that the evaluation process was dependent on the time limit for Pi result . In turn, the infra underneath the harness had a meaningful impact on performance. With a four-hour limit, the base model caught up to a similar pass rate, but the adapter still solved the same tasks using 38% fewer output tokens and 22% fewer tool calls. Figure 2 compares the final scores at the one-hour cutoff on Terminal-Bench 2.1. In a separate comparison within that hour, the adapter reached the base model\u2019s one-hour score at the 25-minute cutoff. Figure 2. Inkling 2 Mini versus the Pi adapter on Terminal-Bench 2.1 at high reasoning effort (89 tasks, three attempts per task, one-hour limit). The Hermes Agent adapter showed its clearest accuracy gain on SWE-bench Pro. Given two hours per attempt on the 50 SWE-bench Pro hard tasks in the comparison, the adapter solved 42 tasks in at least one of three tries, compared with 36 for the base model. On the 18 tasks both versions solved every time, the adapter used 37% fewer output tokens. We also evaluated on Terminal-Bench 2.1. The average pass rate across three attempts was 60.9% for both models, and the adapter used 40% fewer output tokens on tasks both versions solved every time. That brings us to the most impactful part of the recipe. Which tasks should the model practice on? Finding tasks worth training on We want tasks that give the model room to improve. GRPO compares attempts at the same task, so when every attempt gets the same reward, that group provides no relative learning signal. In our task validation and scoring pipeline , we saw how much that depends on the model. On terminal use tasks attempted by both Qwen3.8-27B and Flash-Next, we found that tasks split roughly into thirds for all pass, all mix, and all fail. So we decided to work on these tasks to make more of them a mixture for the model we were training. We built UltraTerminal by bringing existing coding environments and new tasks into one format. We converted tasks from SWE-smith and SWE-Gym, used Tasksmith (our soon to be released RL data tool \ud83e\udd2b) to turn merged pull requests into new problems, and later added tasks such as spreadsheet analysis and business workflows. The inventory now catalogs ~5k tasks in Harbor format. Each bundle describes the task, the environment it runs in, and how to grade the result. Before training, we can score task difficulty for the target model and prioritize tasks more likely to produce groups with mixed rewards. UltraTerminal Hard: How do we qualify the difficulty of RL tasks? Once the basic task pipeline was in place, we wanted to see whether it could teach models to perform longer tasks, like those found in Terminal-Bench 4.1 for domains like systems, science, and media. The Hard split extends UltraTerminal across all seven Terminal-Bench 4.1 domains, including systems, scientific, and media work. We used GLM-5.3 and Qwen3.8-27B as reference models to check how well the Hard split covers different difficulty levels. We ran four attempts per task on each model, since the same task may give a useful mix of successes and failures for one model and be too easy or too hard for another. Figure 3 breaks down the GLM-5.3 pass-rate distribution across those 1,060 scored tasks. To prevent leakage, we group related tasks before splitting the data into train and test so a task family stays on one side of the training and evaluation boundary. Figure 3. GLM-5.3 pass-rate distribution across ~1k dual-qualified UltraTerminal Hard tasks (K = 4). In Figure 3, 17.1% of scored tasks failed on every GLM-5.3 attempt, and 36.5% passed every time. Neither group produces group-relative variance on its own. The learning signal sits in the three middle bars, where 46.4% of the scored pool is mixed, with an overall GLM-5.3 mean pass rate of 61.1%. Those mixed tasks are good training candidates for GLM-5.3. When training a different model, repeat the scoring with that base model in the target harness and use its results to choose tasks. Combining GLM-5.3 with Qwen3.8-27B (47.7% mean pass rate, 38.6% mixed) widens the usable set. Across both models, 66.2% of scored tasks are RL-informative. Another 20.3% passed every attempt on both models and route to difficulty evolution, while 13.5% went unsolved and are quarantined. To see where that mixed signal comes from, Figure 4 splits the scored tasks by source pool, ordered from hardest to easiest. We can use this to filter our dataset, potentially based on the lineage of these task groups. Figure 4. UltraTerminal Hard qualification bands and GLM-5.3 mean pass rates by source pool, ordered from hardest to easiest. Source pools vary sharply in difficulty. The two hardest pools in Figure 4, mimo_code and mimo_cyber , supply 65% of GLM-5.3\u2019s mixed tasks. Middle-tier pools such as termgrade and tmax_13k add systems and command-line variety, while frontier_synth and mimo_terminal skew toward all-pass. Across the ~2.3k UltraTerminal Hard tasks, qualification so far covers 47.6% of tasks. Ideally, we would now increase the pools with less learning signal by improving the solvable tasks, or collecting harder tasks. Before scaling up, we ran a short 24-step Inkling 2 Mini canary in Pi comparing ~70 Hard tasks against ~1.3k tasks fro",
+   "facts": [
+    "Harness adapters are small sets of weights added to language models to help them use particular harnesses and tools more efficiently.",
+    "The community is training harness adapters to make open-weight models work better in existing tools.",
+    "TRL\u2019s asynchronous GRPO trainer was used to learn from several attempts at the same task while next attempts run.",
+    "Six Inkling 2 Mini adapters were trained at high reasoning effort for harnesses including Pi, Hermes Agent, and Codex CLI.",
+    "The Inkling 2 Mini Pi adapter solved 70.8% of Terminal-Bench 2.1 tasks compared to 56.2% for the base model.",
+    "UltraTerminal was built by bringing existing coding environments and new tasks into one format containing around 5k tasks in Harbor format.",
+    "The Hard split of UltraTerminal extends across all seven Terminal-Bench 4.1 domains including systems, science, and media."
+   ],
+   "category": "Agents",
+   "topic": "harness-adapters",
+   "t": "2026-12-08T05:19:02.700498+00:00"
+  },
+  {
+   "title": "SubQ Snap 1.3 scores 77 on the Decision Index v2.1 December 7, 2026",
+   "url": "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1",
+   "text": "SubQ Snap 1.3 scores 77 on the Decision Index v2.1 | Artificial Analysis Artificial Analysis K All articles December 7, 2026 SubQ Snap 1.3 is the #1 decision model on the Artificial Analysis Decision Index v2.1 at 77, marginally ahead of Liquid AI d1.3-ultra (76) and Base Labs Bison 31B (76) See leaderboard SubQ Snap 1.3 is the latest decision model from Subquadratic, following Snap 1.2 (73) and Snap 1.1 (68). Pricing is unchanged at $0.04 per 1M input tokens with a 384K token context window. \u27a4 The largest gains are on AA-Symmetry (+11 points) and AA-Paperclip (+6 points), with the Paperclip all-pass rate rising from 62% to 69%. \u27a4 The HLE-MultiChoice gain comes from abstention, not accuracy: Snap 1.3 attempts 22% of questions, down from 50%, and accuracy falls from 9% to 2%. Snap 1.3 scores 92 on AA-Symmetry v1.1, up from 81 and the highest on the leaderboard, ahead of Bison 31B (89). AA-Symmetry asks the same question in several forms and checks that the choice and confidence do not change. Snap 1.3 increases consistency to 69% of questions, up from 53%. Snap 1.3 costs $137 per 1M Decision Index tasks, the same as Snap 1.2 and close to d1.3-ultra ($133). The model is available for free through December 13. On headline metrics, which ignore confidence, Snap 1.3 scores 64, up from 59 and level with decision models d1.3-ultra (64) and Bison 31B (63). Its Brier score falls from 0.17 to 0.14 (lower is better). Full breakdown of results Read the latest MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters OpenBMB\u2019s MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index, the highest of any open weights model with under 4B active parameters December 2, 2026 Toward a safer future: the Artificial Analysis Safety Index The Artificial Analysis Safety Index measures how well models balance refusing harmful requests with answering harmless ones. It combines four public evaluations with AA-Safety-Adversarial, an evaluation developed by Artificial Analysis that tests whether models\u2019 refusals hold under common adversarial techniques. December 1, 2026 Can language models drive a humanoid robot? Introducing AA-Robotics-Sim v0.1 AA-Robotics-Sim v0.1 gives frontier language models control of a simulated Unitree G1 humanoid robot across ten household and industrial tasks. Today\u2019s research preview of our simulation benchmark follows last month\u2019s preview of AA-Robotics v0.1, our work with physical robot arms in our lab. In AA-Robotics-Sim v0.1, each model practices five episodes per task, keeps only the notes and code it wrote, and is then scored on ten new evaluation scenes with different rooms, lighting and task details. November 25, 2026",
+   "facts": [
+    "SubQ Snap 1.3 scored 77 on the Artificial Analysis Decision Index v2.1.",
+    "It is ranked as the #1 decision model on the Artificial Analysis leaderboard.",
+    "It is priced at $0.04 per 1M input tokens with a 384K token context window.",
+    "It achieved gains on AA-Symmetry (+11 points) and AA-Paperclip (+6 points).",
+    "Its Brier score fell from 0.17 to 0.14.",
+    "The model is available for free through December 13, 2026."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "subq-snap-1-3",
+   "t": "2026-12-08T05:19:10.304276+00:00"
+  }
+ ],
  "week_log": [
   {
    "t": "2026-11-30T15:48:34.741185+00:00",
@@ -1207,6 +1243,35 @@
     "Anthropic and OpenAI are accelerating their own systems' migration to post-quantum cryptography to the first half of 2027.",
     "Access to the findings has been restricted and security around capable models has been tightened."
    ]
+  },
+  {
+   "t": "2026-12-08T05:19:02.700498+00:00",
+   "title": "Harness Adapters for All, Now!",
+   "url": "https://huggingface.co/blog/harness-adapters-for-all",
+   "category": "Agents",
+   "facts": [
+    "Harness adapters are small sets of weights added to language models to help them use particular harnesses and tools more efficiently.",
+    "The community is training harness adapters to make open-weight models work better in existing tools.",
+    "TRL\u2019s asynchronous GRPO trainer was used to learn from several attempts at the same task while next attempts run.",
+    "Six Inkling 2 Mini adapters were trained at high reasoning effort for harnesses including Pi, Hermes Agent, and Codex CLI.",
+    "The Inkling 2 Mini Pi adapter solved 70.8% of Terminal-Bench 2.1 tasks compared to 56.2% for the base model.",
+    "UltraTerminal was built by bringing existing coding environments and new tasks into one format containing around 5k tasks in Harbor format.",
+    "The Hard split of UltraTerminal extends across all seven Terminal-Bench 4.1 domains including systems, science, and media."
+   ]
+  },
+  {
+   "t": "2026-12-08T05:19:10.304276+00:00",
+   "title": "SubQ Snap 1.3 scores 77 on the Decision Index v2.1 December 7, 2026",
+   "url": "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1",
+   "category": "Models & benchmarks",
+   "facts": [
+    "SubQ Snap 1.3 scored 77 on the Artificial Analysis Decision Index v2.1.",
+    "It is ranked as the #1 decision model on the Artificial Analysis leaderboard.",
+    "It is priced at $0.04 per 1M input tokens with a 384K token context window.",
+    "It achieved gains on AA-Symmetry (+11 points) and AA-Paperclip (+6 points).",
+    "Its Brier score fell from 0.17 to 0.14.",
+    "The model is available for free through December 13, 2026."
+   ]
   }
  ],
  "fail": {
@@ -1216,10 +1281,10 @@
   "Mistral": 0,
   "Anthropic": 0,
   "Meta AI": 0,
-  "xAI": 1,
+  "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 45,
+  "Z.ai": 46,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1231,32 +1296,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "420361314": {
-   "tweets": [
-    "Google just announced Gemini 4 Live and Gemini 4 Live Translate. Audio latency is down to 0.39 seconds\u2014over 3x faster than 3.8 Live. Live translation start time is also cut nearly in half across 70+ languages.",
-    "Major technical updates in this release:\n- Adjustable thinking levels for complex reasoning (79.6% Tau Voice v2 score)\n- Proactive video that analyzes live camera feeds and speaks up when scenes change\n- 2,000+ preset voices + custom voice replication",
-    "Available today in the Gemini app, Google Translate, and Google AI Studio / Gemini Live API. Rolling out to Search, Google Meet, and intelligent eyewear launching Dec 10."
-   ],
-   "source": "Introduced Gemini 4 Live and Gemini 4 Live Translate for real-time audio and speech translation. Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds compared to Gemini 3.8 Live. Gemini 4 Live Translate reduces initial translation latency nearly in half across more than 70 languages. Added more than 2,000 preset voices and custom voice replication for developers in Google AI Studio and the Gemini Live API. Gemini 4 Live features adjustable thinking levels for complex multi-step reasoning tasks, achieving a 79.6% Tau Voice v2 score. Introduced proactive video support allowing Gemini 4 Live to analyze live camera or screen feeds and speak up when scenes change. Both models are rolling out across the Gemini app, Google Translate, Google Meet, Search, and upcoming intelligent eyewear. Gemini 4 Live & Gemini 4 Live Translate: Real-time AI Introducing Gemini 4 Live and Gemini 4 Live Translate Dec 02, 2026 | x.com Facebook LinkedIn Mail Copy link Gemini 4 Live and Gemini 4 Live Translate deliver faster, higher-quality, real-time audio experiences with proactive video and live translation across 70+ languages and over 2,000 expressive voices. Bo Li Principal Research Scientist Evan Crew Member of Technical Staff, On behalf of the Gemini Audio Team Share x.com Facebook LinkedIn Mail Copy link Read AI-generated summary We\u2019re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural voice interactions. Gemini 4 Live cuts audio latency by over 3x and offers adjustable thinking levels for complex tasks. Gemini 4 Live Translate reduces wait times for live speech translation across more than 70 languages. Developers can access over 2,000 preset voices, custom voice replication, and proactive video in Google AI Studio. These models are rolling out to the Gemini app, Search, Google Translate, Google Meet, and intelligent eyewear. Summaries were generated by Google AI. Generative AI is experimental. We\u2019re introducing Gemini 4 Live and Gemini 4 Live Translate to make your voice conversations and language translations faster and more natural. These models significantly reduce wait times, allowing you to chat or translate speech in over 70 languages with better accuracy and rhythm. You\u2019ll find these updates in the Gemini app, Google Translate, Google Meet, and our new intelligent eyewear, helping you communicate, learn, and work more effectively in your daily life. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: General summary Bullet points Basic explainer Today we're announcing Gemini 4 Live and Gemini 4 Live Translate. Building on the capabilities of Gemini 3.8 Live and Gemini 3.5 Live Translate , these new models deliver even faster and more natural real-time interactions. This generation cuts latency sharply, making real-time conversations and live speech translation feel more immediate. We\u2019ve also added more than 2,000 preset voices for developers in Google AI Studio and the Gemini Live API. Each model is tailored to a different real-time need: Gemini 4 Live: Cuts time to first audio by over 3x compared to Gemini 3.8 Live, with an optional high thinking level that improves multi-step reasoning for more reliable task completion. It also adds custom voice replication and proactive video for developers, and real-time visual responses. Gemini 4 Live Translate: Cuts initial live translation start time nearly in half across more than 70 languages, with higher overall translation accuracy, and automatic echo reduction for clearer playback on speakers and wearables. Both models are rolling out in Google AI Studio and the Gemini Live API . They are coming soon to Gemini for business and our newly announced intelligent eyewear with Gemini built-in . Gemini 4 Live is already available in Antigravity and the Gemini app, and is rolling out in Search. Gemini 4 Live Translate is rolling out in Google Translate and Google Meet. Faster, higher-quality conversations Voice agents usually force a tradeoff. Fast models struggle with complex requests, while smarter models leave callers waiting in awkward silence \u2014 or listening to repetitive fillers \u2014 while they look up an order, check a policy, or coordinate a booking. Gemini 4 Live bridges this gap by pairing speed with strong reasoning and task competition. It is more than 3x faster than Gemini 3.8 Live, cutting initial latency down to 0.39 seconds (from over a second in our previous generatio",
-   "category": "Models & benchmarks"
-  },
-  "420408541": {
-   "tweets": [
-    "Alibaba just dropped Qwen4-35B-A3B and the architecture is wild. It's a natively multimodal MoE with ~35B main params, but only ~3.8B active per token (~56B total including PLE). Supports text, image, and video with a 1M context window under Apache-2.0.",
-    "Under the hood, it runs a hybrid text decoder combining Gated DeltaNet with Qwen Sparse Attention, sampling video at 2 fps. Ngl having built-in adjustable reasoning_effort levels ('xhigh', 'high', 'low', 'off') is super slick.",
-    "Day-0 support is already live across transformers, llama.cpp, vLLM, SGLang, MLX, and Inference Endpoints."
-   ],
-   "source": "Qwen4-35B-A3B is a natively multimodal Mixture-of-Experts model with ~35B total parameters and ~3.8B active parameters per token. It features ~20.5B Per-Layer N-gram Embedding (PLE) parameters, bringing the total to ~56B. Supports native text, image, and video inputs with a 1M token context window. Uses a hybrid text decoder architecture combining Gated DeltaNet and Qwen Sparse Attention (QSA). Employs a vision transformer to encode images and video, sampling video at 2 frames per second. Licensed under Apache-2.0. Ships with day-0 ecosystem support across transformers, llama.cpp, vLLM, SGLang, MLX, and Inference Endpoints. Includes adjustable reasoning_effort levels ('xhigh', 'high', 'low', 'off'). Welcome Qwen 4: Cutting-edge intelligence on-device Back to Articles Welcome Qwen 4: Cutting-edge intelligence on-device Published December 4, 2026 Update on GitHub Upvote 179 +173 merve merve Follow Adina Yakefu AdinaY Follow Pedro Cuenca pcuenq Follow Albert Villanova del Moral albertvillanova Follow Jun Kim Jundot Follow Anton Vlasjuk AntonV Follow Xuan-Son Nguyen ngxson Follow ben burtenshaw burtenshaw Follow Aritra Roy Gosthipaty ariG23498 Follow Alvaro Bartolome alvarobartt Follow Qwen4-35B-A3B by the Alibaba Qwen Team is out on Hugging Face! Following the architectural preview in Qwen3.8-Flash-Next, Qwen4-35B-A3B brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with ~35B main parameters and ~3.8B active parameters per token and ~20.5B Per-Layer N-gram Embedding (PLE) parameters (~56B total). It supports native text, image, and video inputs, a 1M token context window , and is licensed under Apache-2.0 . We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks. TL;DR Architecture: Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings. Modalities & Context: Native text, image, and video inputs \u2192 text output, with a 1M token native context window. Checkpoints: BF16, FP8, OMLX, GGUF quantized versions Inference: Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels (\"xhigh\", \"high\", \"low\", \"off\"). Day-0 Ecosystem support: transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints. What is new with Qwen4? Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end. Qwen4-35B-A3B also changes how information moves between layers. Each token starts with four copies of its 2,048-dimensional embedding. These become four residual streams. Before each attention or MoE block, learned gates mix the streams into a single input. The eight selected experts and the shared expert process that input and produce one combined output. Each stream then adds a scaled copy of that same output to its own state. A learned gate sets the scale separately for each stream. One of the biggest pieces of the model sits in the second decoder layer. This layer has a per-layer embedding table (PLE), which consists of 20.5B parameters. Each token reads just 16 rows of the PLE table. Eight lookups encode the last two tokens and the other eight lookups encode the last three tokens (the current token and two tokens immediately before that). The layer joins those 16 embeddings into one, gates their contribution to each residual stream, and uses a short convolution to mix in nearby patterns. The model employs a vision transformer to encode images and video. The ViT reads images into 16 \u00d7 16 patches and merges each 2 \u00d7 2 group of spatial patches into one visual token, which is passed to the text decoder. For video, the processor samples 2 frames per second and groups consecutive sampled frames into pairs. The vision transformer then lets every patch attend to every other patch within that frame pair. Benchmark Results Qwen team has published the model benchmarks in the model card, we have picked community favorites across different tasks below. Qwen4-35B-A3B punches way above its size and class across various benchmarks. For example, it is comparable to the ",
-   "category": "Models & benchmarks"
-  },
-  "420454870": {
-   "tweets": [
-    "BREAKING: Tether AI just dropped VisionPsy2, and sub-1B open-weights VLMs are officially insane.\n\nVisionPsy2-850M scores 69.30 avg across 26 multimodal benchmarks, beating models up to 5.3x its size (Gemma4-E4B, Ministral-3-3B) on-device in under 4s.",
-    "Even the ultra-compact VisionPsy2-490M pruned 44% of parameters from Qwen3.5-0.8B and still scores higher than the original (60.98 vs 59.70).\n\nBoth do multi-image reasoning + multi-turn chat. Released under Apache 2.0 with safetensors and GGUF weights."
-   ],
-   "source": "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models. The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact). VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size. VisionPsy2-490M cuts 44% of parameters from the base model while scoring higher than the original. Both models support multi-image reasoning and multi-turn conversations. Models are released under Apache 2.0 with open weights in safetensors and GGUF formats. VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs Back to Articles VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs Team Article Published December 3, 2026 Upvote 23 +17 Khurram Azeem Hashmi Khashmi Follow qvac Rishabh Jain rishabhja Follow qvac Nicholas Moratelli NicholasMoratelli Follow qvac Changdae Park cdpark Follow qvac Louis Louis1239 Follow qvac pengfei pfwei Follow qvac Tianchi Liu liu-tianchi Follow qvac Amril Nurman Nurman Follow qvac Today, Tether AI Research is proud to announce VisionPsy2, the next generation of our lightweight, on-device multimodal model family. Until now, running vision-language models on edge devices meant choosing between poor quality or poor performance. Small models struggle with basic tasks and even 2B\u20134B parameter models overheat mobile chips, drain battery life, and introduce unacceptable multi-second response delays. VisionPsy2 solves these problems. VisionPsy2 introduces two state-of-the-art models engineered specifically for edge execution: our flagship VisionPsy2-850M and our newly compressed, ultra-compact VisionPsy2-490M . Built upon an extensively enhanced post-training and failure-analysis pipeline, coupled with principled geometric depth and vocabulary pruning, these models set a new standard for intelligence per parameter. Resource What it is Link \ud83c\udfc6 VisionPsy2-850M Quality-focused ~850M flagship model. #1 rank overall across all evaluated VLMs below 4B Open the model card \u26a1 VisionPsy2-490M Ultra-compact ~490M model created via 2-Sign Test depth pruning, MLP width pruning, and vocab surgery. #1 in sub-0.5B cohort. Open the model card \ud83d\udce6 GGUF weights Quantized (Q4, Q8) builds for on-device deployment in llama.cpp and the QVAC SDK. VisionPsy2-850M-GGUF \u00b7 VisionPsy2-490M-GGUF \ud83d\udc19 GitHub Repository Deployment scripts and runtimes across Transformers, vLLM, llama.cpp, and QVAC sdk. tether-ai-research/qvac-visionpsy2 Key Highlights VisionPsy2-850M punches far above its weight: Our flagship model VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks\u00b9, the highest score of any VLM below 4B parameters we evaluated. It outperforms models up to 5.3\u00d7 its size, including Qwen3.5-2B (2.4x), LFM3-VL-2B (2.3x), LFM2.5-VL-3B (3.7x), Ministral-3-3B (4.5x) and Gemma4-E4B (5.3\u00d7), and performs on par with InternVL3.5-4B at 5.6\u00d7 fewer parameters. The most capable VLM you can run on a phone: VisionPsy2-850M answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+\u00b2, while every model of comparable accuracy is 1.8\u20133.9x slower and needs 1.5\u20133.9x more memory. VisionPsy2-490M keeps 88% of its performance while answering 23% faster (2.9 s) with 36% less memory (0.8 GB). Pruned to 490M, still ahead of its 0.8B source: Using depth, MLP width and vocabulary pruning, followed by distillation-based recovery, we cut 44% of Qwen3.5-0.8B 's parameters, and the resulting VisionPsy2-490M still scores higher than the original (60.98 vs 59.70). It outperforms every competing VLM up to 1.1B we evaluated, as well as models up to 7x its size. Both models lead their weight class by a significant margin: VisionPsy2-850M and VisionPsy2-490M each score more than 9 points above the next-best VLM of similar size. A generational leap, now multi-image and multi-turn: At a similar size as our previous VisionPsy-Nano-460M, VisionPsy2-490M scores 9 points higher on average, and VisionPsy2-850M extends the gain to more than 17 points. Both models are new to the VisionPsy family in reasoning across multiple images and holding aligned, multi-turn conversations, with VisionPsy2-850M scoring higher on alignment than Qwen3.5-4B, a model 5.5x its size\u00b3. Built for real on-device tasks: VisionPsy2-850M reads documents, charts and text in images on par with 2B models (95.6 on DocVQA, 81.2 on ChartQA), follows detailed instructions better than most models up to 4B (58.4 on MM-IFEval), and rarely makes up objects that aren\u2019t there (88.1 on POPE). Open and runs everywhere, from phone to server: Both models are released under Apache 2.0 with open weights in safetensors and GGUF for research and educational purposes. They run out of the box in Transformers and vLLM on servers, and in llama.cpp and the QVAC SDK on device. Copyright Complaints We will take appropriate actions in response to notice of copyright infringement. If you believe your work has been used or copied in a manner that infringes upon your intellectual property rights, please email data-apps@te",
-   "category": "Models & benchmarks"
-  },
   "420481157": {
    "tweets": [
     "Hackers are reportedly targeting JetBrains TeamCity On-Premises to hijack build agents via CVE-2026-136858. Situation is developing. JetBrains released fixes in versions 2026.1.7, 2026.2.3, and 2026.3, plus a patch plugin for 2021.2+. TeamCity Cloud is already safe."
@@ -1386,25 +1425,52 @@
    ],
    "source": "Principal Financial Group hit by cyberattack, takes systems offline Home News Security Principal Financial Group hit by cyberattack, takes systems offline Principal Financial Group hit by cyberattack, takes systems offline By Lawrence Abrams December 6, 2026 01:36 PM 0 Insurance giant Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days. Principal provides retirement plans, insurance, and investment management services to approximately 83 million customers worldwide. The outage affected the company's website, online customer portals, mobile app, and call centers, with customers unable to access their online accounts. Principal had previously displayed a notice on its website warning customers of an outage affecting multiple systems but had not disclosed that it was related to a security incident. Outage message previously displayed on Principal's website On Sunday, Principal confirmed the security incident in a statement to BleepingComputer, saying it had detected suspicious activity within its technology environment late on December 2. \"Late on December 2, we identified suspicious activity within our technology environment. We immediately launched an investigation and proactively took all systems offline as a protective measure,\" Principal told BleepingComputer. \"We have mitigated the suspicious activity and are continuing to monitor. Our investigation has not found any impact to customer data or customer accounts.\" \"Our teams are actively bringing all systems back online and restoring operations, with security and the needs of our customers as our top priorities. Some customers may continue to experience service delays, and we are focused on minimizing disruption and addressing their most critical needs.\" The company has since updated the notice on its website to disclose the security incident and apologize to customers for the disruption. Principal has not disclosed the the type of attack, how its systems were compromised, and whether data was stolen. On Sunday, insurance giant Liberty Mutual also confirmed it is investigating a data breach involving a third-party vendor after hackers began emailing customers, claiming to have stolen their personal information. Unlike Principal, Liberty Mutual says the incident had no operational impact on its systems. BleepingComputer contacted Principal with additional questions and will update the article if we receive a response. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: N-able says recent security breach led to major service outage Ahold Delhaize: Cyberattack affects services across US and Europe G.SKILL website hacked to distribute malware in software downloads Woolworths discloses data breach affecting up to 14 million Australians American Bar Association battles AI-powered cyberattack Insurance Outage Principal Security Incident Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules GL.iNet admits using reverse shells on routers during breach response Meta faces massive EU fine over Facebook, Instagram scam ads S ponsor Posts Every AI agent needs a named owner; lead with agent identity. Book the Token Security demo. Overdue a password health-check? Audit your Active Directory for free Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. CTM360\u2019s FameBait report tracks 36,000+ scam URLs and shows how ads impersonating MrBeast, Jake Paul, and Post Malone promoted casino web apps Breaking CVEs, attacker AI, real tradecraft. Join Huntress experts live monthly. No pitches, just hacks. Do you know how your teams use AI agents? Gain visibility with NordLayer AI Scout Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Principal Financial Group hit by cyberattack, takes s",
    "category": "Security"
+  },
+  "707162560": {
+   "tweets": [
+    "NHN Cloud reportedly suffered a security breach after attackers exploited NVIDIA GPU driver flaws in its Gwangju region containers. First attempt was Nov 29 and the situation is developing. NHN Cloud advises checking for communications with IPs 84.32.70.155 and 66.165.226.43. cc @billtoulas"
+   ],
+   "source": "Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach Home News Security Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach By Bill Toulas December 7, 2026 05:15 PM 0 Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers. In a notice published yesterday, the company said that the attackers leveraged the flaws to breach containers in the Gwangju region. The first intrusion attempt was recorded on November 29, although the company is still investigating the exact time of the breach. NHN Cloud is a major cloud service provider in South Korea, with more than 7,200 domestic and international customers, including the Bank of Korea, Coupang, HYBE, and several government organizations. \u201cWe are informing you that a security breach has been confirmed in a cloud service operated by our company, resulting from unauthorized access by an external party and the installation of malware,\u201d NHN Cloud said . \u201cWe have taken emergency security measures to prevent further damage and have completed reporting the incident to the Korea Internet & Security Agency (KISA) in accordance with applicable laws and regulations. We are also issuing separate data leak notifications to affected customers.\u201d The company reports it identified traces of external communications involving some customer instances on the compromised hypervisor, but has not confirmed any personal information exfiltration so far. In response to the incident, the company blocked the attacker\u2019s IP addresses, disabled the compromised management tool\u2019s API, isolated nodes used in the attack, and revoked privileges believed to have been leaked. Customers are advised to check for communications with the IP addresses 84.32.70[.]155 and 66.165.226[.]43 to determine the impact on their environments. Another notification confirmed that NHN Cloud completed additional emergency infrastructure stabilization work and restored API access across all cloud regions earlier today, at 09:00 (UTC+9). The company announced on December 4, that its Pyeongchon (KR2) region was being targeted by a distributed denial-of-service (DDoS) attack . The attack caused intermittent disruptions to cloud console access, API operations, and some API calls to the Notification service. On September 30, five vulnerabilities ( CVE-2026-47503 , CVE-2026-47496 , CVE-2026-47597 , CVE-2026-47591 , and CVE-2026-47501 ), all with a high severity score were disclosed in NVIDIA GPU Display Driver for Linux and Windows. For most of them, successful exploitation could lead to code execution and privilege escalation. However, the vulnerabilities leveraged in the attack against NHN Cloud remain unknown at this time. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Radware discloses breach exposing customer cloud access keys Cursor confirms security breach led to malicious Claude Code extension Barracuda links cloud breach to ARTEX AI-powered cyberattack Hackers compromise 4,800 GitHub accounts to steal cloud credentials Railway warns devs to rotate secrets after potential breach Cloud DDoS Malware NHN Cloud NVIDIA Security Breach Service Disruption South Korea Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories GL.iNet admits using reverse shells on routers during breach response Principal Financial Group hit by cyberattack, takes systems offline Anthropic, OpenAI confirm flaws in cryptography securing the internet S ponsor Posts Breaking CVEs, attacker AI, real tradecraft. Join Huntress experts live monthly. No pitches, just hacks. Every AI agent needs a named owner; lead with agent identity. Book the Token Security demo. Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. Join the 2026 Onion Intelligence Awards. Come for the levity. Leave the tomatoes at home. CTM360\u2019s FameBait report tracks 36,000+ scam URLs and shows how ads impersonating MrBeast, Jake Paul, and Post Malone promoted casino web apps Overdue a password health-check? Audit your Active Directory for free Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this ",
+   "category": "Security"
+  },
+  "707204907": {
+   "tweets": [
+    "LG Energy Solution reportedly suffered a cyberattack over the weekend, prompting a preemptive shutdown of all global production. 10 of their 15 facilities have already recovered and resumed operations as of Dec 7 KST, with the rest coming back in phases. Story is developing. cc @billtoulas"
+   ],
+   "source": "LG Energy Solution cyberattack disrupts global production Home News Security LG Energy Solution cyberattack disrupts global production LG Energy Solution cyberattack disrupts global production By Bill Toulas December 7, 2026 03:30 PM 0 LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. The incident occurred in the early hours of December 6, and after identifying it, the company ran a full system verification and started assessing the impact on business performance. LG Energy Solution is the world's third-largest electric vehicle battery manufacturer and the largest non-Chinese battery maker in the sector, supplying major automakers including Toyota, Tesla, General Motors, Hyundai, and Volkswagen. The company employs over 32,000 people, operates production facilities in six countries, and reported annual revenue of $16 billion in 2025. According to a DART (Data Analysis, Retrieval and Transfer System) filing, South Korea's official electronic corporate disclosure system, operated by the Financial Supervisory Service (FSS), the incident impacts 32.4% of the firm\u2019s current revenue. However, this percentage applies only to South Korea-based operations, with the filing specifically mentioning Ochang Plants 1 and 2, so the total worldwide impact is higher. The company also operates production facilities in the United States, China, Poland, and Canada, and the operational suspension covers all overseas units as well. \u201cFollowing the detection of an external cyberattack in the early hours of December 6, 2026, production activities were suspended as a result of a preemptive shutdown of network systems to prevent further spread of damage,\u201d reads LG's DART filing . \u201cSecurity verification of all systems and sequential resumption of production by each corporate entity based on the verification results. The impact on business performance is being assessed.\u201d At the time of writing, no ransomware groups claimed LG Energy Solution as a victim on their extortion portals. It is unclear whether the incident involved data encryption, whether customer or LG data has been compromised, which systems were compromised, and how initial access was achieved. BleepingComputer has contacted LG Energy Solution for additional details about the incident, and a spokesperson shared the following statement: \"As of 3:00 PM today (Dec. 7 KST), 7 of our 15 global production facilities have completed system inspection and resumed production. The remaining facilities are expected to resume production in phases following safety checks, and we will provide an update on the timing of full resumption once it is confirmed.\" The representative said that the company is working closely with \"relevant authorities to investigate the precise circumstances surrounding the incident and the extent of the impact.\" \"We are maintaining round-the-clock emergency response operations and will make every effort to minimize the impact on our customers and business partners,\" the company said. In an updated statement, the company spokesperson also said that \"as of 10:00 PM today (Dec. 7 KST), 10 of our 15 global production facilities have completed system recovery and resumed production.\" The rest of the facilities will resume production in stages after safety checks. Korea\u2019s Internet and Security Agency (KISA) has reportedly been notified of the incident, but the agency has not yet published a statement. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories GL.iNet admits using reverse shells on routers during breach response Principal Financial Group hit by cyberattack, takes systems offline Anthropic, OpenAI confirm flaws in cryptography securing the internet S ponsor Posts Breaking CVEs, attacker AI, real tradecraft. Join Huntress experts live monthly. No pitches, just hacks. Join the 2026 Onion Intelligence Awards. Come for the levity. Leave the tomatoes at home. CTM360\u2019s FameBait report tracks 36,000+ scam URLs and shows how ads impersonating MrBeast, Jake Paul, and Post Malone promoted casino web apps Overdue a password health-check? Audit your Active Directory for free Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. Every AI agent needs a named owner;",
+   "category": "Security"
+  },
+  "707237492": {
+   "tweets": [
+    "Reportedly, hackers compromised two HashiCorp bot accounts on Dec 5 to run credential-stealing workflows across 12 repositories like Vault and Terraform, in a developing incident."
+   ],
+   "source": "HashiCorp GitHub breach exposes keys used to publish software Home News Security HashiCorp GitHub breach exposes keys used to publish software HashiCorp GitHub breach exposes keys used to publish software By Bill Toulas December 7, 2026 01:25 PM 0 Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. HashiCorp is a major cloud infrastructure and cybersecurity software company that IBM acquired in February 2025 for $6.4 billion. It has over 4,800 customers , including 85% of Fortune 500 firms, such as Bloomberg, Comcast, Deutsche Bank, GitHub, JPMorgan Chase, Starbucks, and Vodafone. Its products include the Terraform cloud management platform, the Vault secrets management solution, the Consul service networking tool, and the Packer machine image creation tool. Researchers at application security company Aikido say that the attacker successfully exfiltrated credentials from at least six repositories: HashiCorp Vault, Packer, Terraform AWS provider, Terraform Google provider, Terraform Azure provider, and HashiCorp's developer portal. \u201cOn 5 December, two HashiCorp bot accounts, hc-github-team-secure-vault-core and hashibot-web, pushed branches to 12 HashiCorp repositories with GitHub Actions workflows and Go tests that steal CI/CD secrets and cloud identity tokens,\u201d Aikido notes in a report today. The cybersecurity company says that the hacker stole production and staging release keys, signing service credentials, an Artifactory token, a Terraform Registry synchronization token, and multiple GitHub tokens. These credentials could be used to build, sign, and distribute malicious software releases through HashiCorp\u2019s official distribution channels. A Vercel API token has also been exfiltrated and could be used to modify download links and installation instructions on HashiCorp's developer website. The attacker created temporary branches with malicious GitHub Actions workflows and opened pull requests to trigger credential-stealing code in repository test jobs, then deleted most branches and closed the pull requests shortly afterward. The payloads were designed to collect secrets and cloud authentication tokens and send them to external servers and webhooks. Attackers also used public job logs as an exfiltration channel, encoding the stolen secrets in Base64 or hexadecimal to bypass GitHub's secret-masking mechanism. Safety uncertain Aikido noted that it found no malicious code pushed to users through default branches, release branches, published software releases, or the production developer website. Because release-signing credentials were stolen, future releases with a valid digital signature should not be automatically trusted. As of writing, HashiCorp or IBM has not released any public statement on the incident. Aikido recommends that users pin existing software versions, suspend automatic upgrades, retain Terraform lock files, and avoid installing new releases until HashiCorp confirms it has rotated the exposed credentials and remediated the incident. BleepingComputer has contacted both HashiCorp and IBM for a comment on the reported incident, but we have not received a response yet. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: SAP confirms security incident after suspicious GitHub activity Hackers compromise 4,800 GitHub accounts to steal cloud credentials Hugging Face malware campaign returns to hijack GPUs for crypto mining Hackers flood GitHub with fake Windows apps to spread infostealers CISA warns of Microsoft Azure vulnerability exploited in attacks Credential Theft Cyberattack GitHub GitHub Actions HashiCorp Supply Chain Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories GL.iNet admits using reverse shells on routers during breach response Principal Financial Group hit by cyberattack, takes systems offline Anthropic, OpenAI confirm flaws in cryptography securing the internet S ponsor Posts Overdue a password health-check? Audit your Active Directory for free Breaking CVEs, attacker AI, real tradecraft. Join Huntress experts live monthly. No pitches, just hacks. Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. CTM360\u2019s FameBait report tracks 36,000+ sc",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 2,
+  "majors": 5,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "gemini-3.5-flash-lite|0": "2026-12-07T16:28:42.354521+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-07T16:28:45.086348+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-07T16:28:45.937617+00:00",
   "gemini-2.5-flash-lite|0": "2026-12-08T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-07T16:28:47.352787+00:00",
-  "gemini-3.7-flash|0": "2026-12-07T16:28:48.400608+00:00",
-  "gemini-3.6-flash|0": "2026-12-07T16:28:49.186193+00:00",
-  "gemini-3.5-flash|0": "2026-12-07T16:28:52.934684+00:00"
+  "gemini-3.8-flash|0": "2026-12-08T05:24:16.077818+00:00",
+  "gemini-3.7-flash|0": "2026-12-08T05:24:16.410322+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-08T05:21:27.797188+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-08T05:21:27.923366+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-08T05:21:28.035599+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-08T05:21:28.163316+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-08T05:21:28.266552+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-08T08:05:00+00:00",
+  "gemini-3.6-flash|0": "2026-12-08T05:25:27.749296+00:00",
+  "gemini-3.5-flash|0": "2026-12-08T05:25:30.262398+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-08T05:25:42.019431+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-08T05:25:42.264008+00:00",
+  "gemini-3.1-flash-lite|0": "2026-12-08T05:25:42.809987+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1462,7 +1528,7 @@
  "credits": {
   "month": "2026-12",
   "used": [
-   131
+   139
   ],
   "alerted": []
  },
@@ -1529,13 +1595,13 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-07",
+  "day": "2026-12-08",
   "n": 0,
   "min_done": false,
-  "sec_calls": 2
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-06",
- "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | security watch failed: Gemini failed: no Gemini model is available right now (all a",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | security watch failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: no Gemini model is available right now (all a",
  "last_rumor": "2026-12-06",
  "q_idx": 4,
  "last_web": "2026-12-06T17:29:53.248174+00:00",
@@ -3099,17 +3165,33 @@
     "Both companies reported the weaknesses to the US government.",
     "The findings do not affect NIST's post-quantum standards."
    ]
+  },
+  {
+   "t": "2026-12-08T05:19:02.700498+00:00",
+   "title": "Harness Adapters for All, Now!",
+   "url": "https://huggingface.co/blog/harness-adapters-for-all",
+   "category": "Agents",
+   "facts": [
+    "Harness adapters are small sets of weights added to language models to help them use particular harnesses and tools more efficiently.",
+    "The community is training harness adapters to make open-weight models work better in existing tools.",
+    "TRL\u2019s asynchronous GRPO trainer was used to learn from several attempts at the same task while next attempts run.",
+    "Six Inkling 2 Mini adapters were trained at high reasoning effort for harnesses including Pi, Hermes Agent, and Codex CLI."
+   ]
+  },
+  {
+   "t": "2026-12-08T05:19:10.304276+00:00",
+   "title": "SubQ Snap 1.3 scores 77 on the Decision Index v2.1 December 7, 2026",
+   "url": "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1",
+   "category": "Models & benchmarks",
+   "facts": [
+    "SubQ Snap 1.3 scored 77 on the Artificial Analysis Decision Index v2.1.",
+    "It is ranked as the #1 decision model on the Artificial Analysis leaderboard.",
+    "It is priced at $0.04 per 1M input tokens with a 384K token context window.",
+    "It achieved gains on AA-Symmetry (+11 points) and AA-Paperclip (+6 points)."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "mistral multimodal embed",
-   "t": "2026-11-30T15:48:38.524670+00:00",
-   "urls": [
-    "https://mistral.ai/news/mistral-multimodal-embed/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "olmicro",
    "t": "2026-12-01T06:13:12.100562+00:00",
@@ -3341,16 +3423,24 @@
     "https://huggingface.co/blog/qvac/visionpsy2-blog"
    ],
    "bundled": false
+  },
+  {
+   "topic": "subq-snap-1-3",
+   "t": "2026-12-08T05:19:10.304276+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 1,
+ "gem_fail": 0,
  "last_weekly": "2026-12-06T17:31:57.929834+00:00",
  "last_bundle": "2026-12-06",
  "job_err": {
   "top picks": "2026-11-23",
   "comparison ideas": "2026-11-30",
   "free deals": "2026-12-06",
-  "security watch": "2026-12-07"
+  "security watch": "2026-12-08"
  },
  "avail": {
   "t": "2026-12-07T16:23:08.843626+00:00",
@@ -3530,7 +3620,14 @@
   "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
   "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
   "https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/",
-  "https://news.ycombinator.com/item?id=50795410"
+  "https://news.ycombinator.com/item?id=50795410",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/",
+  "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+  "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+  "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+  "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+  "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -3538,7 +3635,10 @@
   "jetbrainscritical jetbrains teamcity fla",
   "microsoft / ping identitycisa warns of c",
   "liberty mutualliberty mutual data breach",
-  "principal financial groupprincipal finan"
+  "principal financial groupprincipal finan",
+  "nhn cloud / nvidianvidia driver flaws ex",
+  "lg energy solutionlg energy solution cyb",
+  "hashicorphashicorp github breach exposes"
  ],
  "repo_pool": [
   {
@@ -3845,7 +3945,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "16:24 UTC official sources: 1 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "05:19 UTC official sources: 2 new posts, 0 major, 2 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -3922,6 +4022,24 @@
   "principal financial group": {
    "handle": "",
    "t": "2026-12-06T23:39:24.837786+00:00"
+  },
+  "bill toulas": {
+   "handle": "billtoulas",
+   "followers": 3926,
+   "verified": false,
+   "t": "2026-12-08T05:19:33.771519+00:00"
+  },
+  "nhn cloud": {
+   "handle": "",
+   "t": "2026-12-08T05:19:33.771544+00:00"
+  },
+  "nvidia": {
+   "handle": "",
+   "t": "2026-12-08T05:19:33.771549+00:00"
+  },
+  "lg energy solution": {
+   "handle": "",
+   "t": "2026-12-08T05:20:11.508730+00:00"
   }
  },
  "diag_digest": "17:29 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
@@ -3943,8 +4061,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-07T16:24:07.778808+00:00",
- "last_dur": 59,
- "last_sent": "2026-12-07T16:24:07.778814+00:00",
- "paused": false
+ "last_run": "2026-12-08T05:20:52.024059+00:00",
+ "last_dur": 112,
+ "last_sent": "2026-12-08T05:20:52.024068+00:00",
+ "paused": false,
+ "gap_pending": "\u26a0\ufe0f I was not running for about 12h 54m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

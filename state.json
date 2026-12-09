@@ -389,7 +389,14 @@
   "https://www.anthropic.com/news/joint-statement-cryptography",
   "https://huggingface.co/blog/harness-adapters-for-all",
   "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1",
-  "https://openai.com/index/millennium-expands-openai-access"
+  "https://openai.com/index/millennium-expands-openai-access",
+  "https://openai.com/index/vulnerability-response-with-ai",
+  "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+  "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+  "https://huggingface.co/blog/allenai/specter3",
+  "https://huggingface.co/blog/ssh-post-quantum",
+  "https://artificialanalysis.ai/articles/muse-ember-1-1",
+  "https://artificialanalysis.ai/articles/ai-agents-office-work-browser"
  ],
  "init": [
   "OpenAI",
@@ -451,6 +458,123 @@
    "category": "Industry",
    "topic": "openai",
    "t": "2026-12-08T16:58:39.508171+00:00"
+  },
+  {
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "url": "https://openai.com/index/vulnerability-response-with-ai",
+   "text": "Scaling a coordinated response to critical vulnerabilities | OpenAI OpenAI December 8, 2026 Security Scaling a coordinated response to critical vulnerabilities Share AI is helping security researchers uncover vulnerabilities in software that has been in use for decades. As the pace of discovery accelerates, so does the pressure on the people responsible for protecting customers. We want Codex to be as useful to the engineer receiving a vulnerability report as it is to the researcher who filed it. Some of the most time-consuming work in cybersecurity begins when that report arrives. A single flaw in widely used software can affect many different products, and even small differences in how those products are built or configured can change who\u2019s at risk and what it takes to protect them. We\u2019re continuing to coordinate \u2060 the response to some of the most serious vulnerabilities in software that much of the internet depends on. We bring security researchers, software developers and security providers together to share findings and prepare fixes ahead of public disclosure. Together, we use Codex and our frontier models to trace vulnerabilities across products, determine where customers are exposed and test ways to protect them before a patch is ready. Understanding how far a vulnerability reaches Recently, Adam Kues of Searchlight Cyber\u2019s research team \u2060 (opens in a new window) discovered a serious vulnerability in .NET on Windows using Codex and OpenAI\u2019s Daybreak \u2060 models. When Searchlight Cyber shared its discovery with us, we began working together to understand how far the vulnerability reached and what we could do to protect customers. The vulnerability, known as NemesIIS, involved a chain of logic flaws in software shared by Microsoft Exchange Server and SharePoint Server. Because the two products use that software differently, confirming that one was vulnerable told us relatively little about the risk to the other. This is where AI can take on some of the most labor-intensive work in a security investigation. Researchers often need to install and configure multiple versions of the same software, compare how they behave and verify which versions and configurations are affected. We used Codex to analyze the binaries for both products and independently verified our findings in controlled research environments on systems we owned. On the Exchange server we tested, an attacker could run code without signing in (unauthenticated remote code execution, or RCE). On the SharePoint server we tested, doing so required an account with permission to add or edit site content. For a security team responsible for both systems, that distinction can change which servers they prioritize and how they protect them. We jointly reported our findings to Microsoft with Searchlight Cyber and notified the U.S. Cybersecurity and Infrastructure Security Agency (CISA). While Microsoft developed a patch, we also used Codex to design and test temporary protections in our lab. This work is especially important for organizations that may need time to test and deploy a security update across their systems. Note on Microsoft Update: Microsoft has released a security update \u2060 (opens in a new window) which indicates that the vulnerability extends beyond Exchange and SharePoint. Organizations should check where affected versions of .NET Framework are installed across their Windows environments, apply the applicable security updates, and review Microsoft\u2019s guidance as quickly as possible. A narrowing window for defenders We expect discoveries like these to become increasingly common as AI gives researchers the ability to revisit decades of software and uncover flaws that might otherwise remain undiscovered for years. Attackers will increasingly have access to these capabilities, too. That gives defenders a narrowing window to get ahead. For vulnerabilities in widely used software, how quickly defenders can act often depends on how quickly many different organizations can work together. In October, we shared \u2060 how researchers at Calif used one of our models to discover a critical vulnerability in PHP, one of the most widely used programming languages on the web. PHP\u2019s maintainers led the fixes. We helped coordinate the response with Wiz, Cloudflare and others, worked with maintainers to test fixes and released a tool to help organizations identify potentially vulnerable versions of PHP. Putting more capable AI in the hands of defenders We want more of the people responsible for securing the world\u2019s software to have access to the same capabilities that are accelerating vulnerability discovery. That\u2019s why we\u2019ve recently expanded \u2060 Daybreak access for trusted security researchers, security companies, open source maintainers and organizations protecting essential services. Through Patch the Planet \u2060 (opens in a new window) , we\u2019re helping open source maintainers investigate vulnerabilities and develop and test patches. With commercial software vendors and security providers, we\u2019re working to assess the impact of vulnerabilities across products, coordinate disclosure and get fixes to customers faster. Because so much of the internet runs on shared software, a single discovery can help protect people and organizations around the world, including those without dedicated security teams of their own. For a small business running its own email server, the work of several research teams can arrive in the form of a single security update. As our models improve, one of the most important measures of progress will be how much we can shorten the time between discovering a vulnerability and getting a fix onto the systems people rely on. We\u2019re grateful to Searchlight Cyber for sharing their discovery and working alongside us, and to Microsoft for moving quickly to protect customers. Cybersecurity 2026 Author OpenAI Keep reading View all Joint statement from OpenAI and Anthropic on recent advances in cryptography Security Dec 5, 2026 Joint statement on transition to post-quantum cryptography Security Dec 2, 2026 OpenAI and AWS expand partnership at re:Invent Company Dec 1, 2026",
+   "facts": [
+    "OpenAI used Codex and Daybreak models to help trace and assess critical software vulnerabilities like NemesIIS.",
+    "The NemesIIS vulnerability was discovered in .NET on Windows by Searchlight Cyber using OpenAI models.",
+    "OpenAI collaborated with Searchlight Cyber, Microsoft, and CISA to analyze and coordinate the response.",
+    "OpenAI expanded Daybreak model access to trusted security researchers, maintainers, and organizations.",
+    "The initiative aims to scale coordinated responses and accelerate patch deployment for critical internet infrastructure."
+   ],
+   "category": "Industry",
+   "topic": "openai codex and daybreak",
+   "t": "2026-12-09T02:30:01.622764+00:00"
+  },
+  {
+   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+   "text": "Perplexity builds and secures AI search with Codex and Daybreak | OpenAI OpenAI December 8, 2026 Startup Perplexity builds and secures AI search with Codex and Daybreak Perplexity\u2019s users get long-horizon work done with GPT\u20116 Astra and GPT\u20116 Sol, while its engineers build with Codex and Daybreak. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API, Codex Share Perplexity \u2060 (opens in a new window) is a work agent that aims to help users \u201cget to done,\u201d says Nate Kupp, Perplexity\u2019s VP of Engineering for Enterprise and Infrastructure. To support that mission, he\u2019s helping build Perplexity\u2019s agentic platform for knowledge work: Computer. Computer coordinates models, including GPT\u20116 Astra \u2060 and GPT\u20116 Sol \u2060 , to help users complete tasks from writing software to creating documents. Perplexity\u2019s team uses Codex and GPT\u20116 models to build its software, while Daybreak helps find security issues across systems. \u201cWe\u2019ve been very excited about the performance of GPT-6 Sol and GPT-6 Astra, especially on coding and software tasks.\u201d \u2014Nate Kupp, VP of Engineering for Enterprise and Infrastructure, Perplexity Completing long-horizon tasks with GPT\u20116 \u201cOur goal is to help users get to done, even with very complex, long-range work that may take hours and days,\u201d says Nate. To do that work, Computer gives users a choice of models, including GPT\u20116 Astra and GPT\u20116 Sol. Users can also have Computer select models for them, matching the level of intelligence to the demands of the task. Perplexity strives to give users access to the newest model capabilities, and Nate welcomes the launch of GPT\u20116.1 Sol. \u201cWe\u2019re always trying to push the frontier of performance and quality and lower costs,\u201d he says. Ultrafast mode offers another way for Perplexity to improve the user experience, particularly in finance, legal, and other workflows where Nate says performance is especially important. Handing more of the software development lifecycle to Codex Perplexity\u2019s engineering team uses Codex \u2060 and OpenAI models like GPT\u20116 Astra for all software development, including writing code and tests, reviewing code, and examining the security implications of a pull request, according to Nate. He adds that the team can increasingly \u201ctake the entire end-to-end software engineering lifecycle and hand more and more of it to coding agents.\u201d Engineers primarily run Codex across a fleet of remote development instances. \u201cEngineers are producing code just from their phones on the go and even directly from Slack, triggering work and then having Codex go and spit out pull requests,\u201d says Nate. Strengthening platform security with Cyber and Daybreak Perplexity has been testing Cyber models and the Daybreak \u2060 cybersecurity platform in extensive security reviews of its product and infrastructure. \u201cCyber and Daybreak have been a huge value to our security team.\u201d \u2014Nate Kupp, VP of Engineering for Enterprise and Infrastructure, Perplexity Daybreak helps the security team \u201cconnect the dots across many systems,\u201d says Nate. An individual system may not appear to have a security issue on its own, but looking at several systems together can reveal something the team needs to address. From completing complex tasks to building and reviewing the platform behind them, Perplexity\u2019s work with OpenAI technology supports its goal of helping users \u2018get to done.\u2019 OpenAI <3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading View all Sierra completes 3 months of work in 2 days with Codex Startup Dec 4, 2026 Momentic builds software tests that adapt as products change Startup Dec 2, 2026 Netomi unlocks the agentic web for the enterprise Startup Nov 30, 2026",
+   "facts": [
+    "Perplexity builds and secures AI search using Codex and Daybreak.",
+    "Perplexity's agentic platform 'Computer' coordinates models including GPT-6 Astra and GPT-6 Sol.",
+    "Engineers use Codex and GPT-6 models for software development, code reviews, and testing.",
+    "Perplexity utilizes Daybreak and Cyber models for platform security reviews and connecting security data across systems."
+   ],
+   "category": "Industry",
+   "topic": "perplexity",
+   "t": "2026-12-09T02:30:02.823353+00:00"
+  },
+  {
+   "title": "Nano Banana 3 brings precise creative control to your images",
+   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+   "text": "Introducing Nano Banana 3 Nano Banana 3 brings precise creative control to your images Dec 08, 2026 | x.com Facebook LinkedIn Mail Copy link Nano Banana 3 is our best and most precise image model yet. Pick out any object in an image and edit it while the rest of the scene stays intact. It also brings transparent backgrounds, more consistent characters, and edits that hold up over many turns. Bea Alessio Group Product Manager, Google DeepMind Nicole Segaran Associate Product Manager, Google DeepMind Share x.com Facebook LinkedIn Mail Copy link Your browser does not support the audio element. Listen to article [[duration]] minutes This content is generated by Google AI. Generative AI is experimental Voice Speed Voice Speed 0.75X 1X 1.5X 2X Read AI-generated summary We\u2019re introducing Nano Banana 3, our newest image model designed to give you precise control over your visual creations. It lets you isolate objects, split images into editable layers, and make detailed edits without disturbing the rest of your scene. You can try Nano Banana 3 starting today in the Gemini app, Google AI Studio, and creative tools like Adobe and Figma. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Nano Banana 3, our most capable image model built for precise creative control and editing. You can now isolate objects, split images into editable layers, adjust colors, and create transparent backgrounds. The model delivers better subject consistency across multi-turn prompts and supports image upscaling up to 8K. You can try Nano Banana 3 today in the Gemini app, Google Flow, and the Gemini API. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Nano Banana 3, our newest image model designed to give you precise control when creating and editing pictures. It understands individual objects within a scene, letting you separate visuals into distinct layers to adjust colors, swap text, and remove backgrounds with a simple tap. You can make changes step by step while keeping characters, lighting, and layout consistent from image to image. You'll find it rolling out today across Google tools, Adobe, and Figma. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: General summary Bullet points Basic explainer Today we\u2019re introducing Nano Banana 3 \u2014 our best image model yet, built to give people more precision and control over their creations. It directly addresses top user feedback from the past year, introducing more granular controls, transparent backgrounds, reliable character consistency, and high-quality multi-turn edits. Nano Banana 3 lets you tweak, build, and polish your work step by step. Swap a poster headline without breaking the layout, move a product while the lighting adjusts automatically, recolor an asset with exact hex codes, or export clean logos on transparent backgrounds. Here are all the new capabilities that are available within the Nano Banana 3 API, with specific features varying by product. What\u2019s new in Nano Banana 3? Nano Banana 3 has a better understanding of what's in an image. It recognizes the individual objects, subjects and details, and can separate them into distinct pieces. That means you can change one piece at a time, instead of starting over every time you want something different. Isolate anything with a tap or prompt: Nano Banana 3 uses spatial understanding to identify and isolate the pixel boundaries of objects from a simple tap, doodle, or prompt description. This lets users target and edit a single object while keeping the rest of the scene completely untouched. Split any image into layers: Prompt a flat image into separate layers: the background, the objects, and the text. Nano Banana 3 fills in what was hidden behind each piece, so you can work on one layer without disturbing the others. Color and font control: Recolor an object with a specific hex code, or restyle text by naming a font. Make any background transparent: Create stickers, icons, and assets on transparent backgrounds, or pull subjects out of existing images. Live editable text and scene-aware effects: Request SVG outputs in the API or Google Flow to upgrade from static layers into live editable text and scene-aware effects, giving you layered, customizable files instead of flat images. Fully editable text: Rewrite, restyle, or reposition copy directly inside the vector file. Adaptive scene effects: Shadows shift dynamically, labels conform to curved surfaces, and reflections react to background elements like water. What\u2019s improved in Nano Banana 3? We also worked on the things you rely on most, wherever you use Nano Banana 3. Multi-turn consistency: Refine your scene step by step. The model follows evolving requests more closely while the rest of the composition stays the same. Subject consistency: Keep characters and products recognizable from scene to scene. Text rendering and localization: Render crisp, legible text, or translate copy inside existing visuals. Visual quality and upscaling: Experience richer lighting, finer textures, and improved instruction following across native 1K and 2K outputs, with options to upscale up to 4K and 8K. Brand and style control: Keep a style consistent across images using multiple reference images, so a set of visuals follows the same design system. Real-world knowledge: Grounded in the Gemini model\u2019s real-world knowledge and web search, Nano Banana 3 more accurately renders specific subjects and real-world concepts. Aspect ratios: Adapt images to different aspect ratios. Building with and for creatives Nano Banana 3 was built to push the boundaries of design and creative development, amplifying human craft and serving as a tool for creators. We\u2019ve listened to what creatives, builders, and designers need to help shape this model, and we\u2019re excited to bring these capabilities directly into the products where they already live and work. We\u2019re starting with integrations rolling out in platforms like Adobe, Figma Weave, Comfy, and Unreal Engine, so users can explore even more freely within their existing workflows. With spatial intelligence, native layering, and precise brand control, the model opens up new creative avenues across disciplines \u2014 from architecture and fashion to game design, typography, and beyond. We\u2019re collaborating closely with leading creatives across some of these domains, like Zaha Hadid Architects and Temi Coker, to build with Nano Banana 3 in real-world creative workflows. We look forward to sharing more of what they create in the coming months. What partners are saying We\u2019re already seeing developers, creative platforms, and enterprise teams integrate Nano Banana 3 into their products. Here\u2019s what early partners are saying: Providing clear ways to verify content As image models become more capable, we believe it\u2019s critical to give people the tools they need to verify whether an image was created or edited with AI. Every image generated or edited with Nano Banana 3 carries our imperceptible SynthID watermark and C2PA Content Credentials , making it possible to see a visual\u2019s origin and edit history. You can check image origin directly in the Gemini app, Google Search, and Gemini in Chrome, or upload media to SynthID Detector. Try Nano Banana 3 Starting today, Nano Banana 3 is rolling out globally: For everyone 1 : Try it in the Gemini app , Google Search , and Gemini Notebook . If you\u2019re a Google AI Pro, Ultra, or AI Pro for Education subscriber, try it in the Google Pics app and inside Google Docs, Slides, and Drive. For creatives and designers: Try it in Google Flow with access to additional tools for Google AI Pro and Ultra subscribers, or try it in the creative tools you already use like Adobe, Comfy, Figma Weave, and many more. For builders: Try it in Google Antigravity , build with the Gemini API paid tier, and try it in Google AI Studio with a paid API key or if you\u2019re a Google AI Pro or Ultra subscriber. For enterprises: Try it in Gemini for business via the API and rolling out to the agent, in the Google Pics app and inside Google Docs, Slides, and Drive for select Google Workspace Business and Enterprise subscriptions, and in Google Ads . Nano Banana 3 turns image generation into a true editing workflow. We look forward to seeing how users push the boundaries of what\u2019s possible. Get the latest news from Google in your inbox Sign up for our newsletters with product updates, event information, special offers, and more. Done. Just one step more. Check your inbox to confirm your subscription. You can also subscribe with a different email address . Your information will be used in accordance with Google's privacy policy. You may opt out at any time. Posted in: 1 Disclaimer: Available to users 18+ in certain products Related stories Google Labs Bringing Nano Banana 3 to Google Flow By News from Google Team Developer tools Join Google and Kaggle\u2019s new AI Evaluation Intensive By Anant",
+   "facts": [
+    "Google DeepMind announced Nano Banana 3, its most precise image generation and editing model yet.",
+    "Features include isolating objects, splitting images into editable layers, and transparent backgrounds.",
+    "Provides multi-turn consistency, subject consistency, and text rendering and localization.",
+    "Supports native 1K and 2K outputs with upscaling up to 4K and 8K.",
+    "Integrates into platforms like Adobe, Figma Weave, Comfy, and Unreal Engine.",
+    "Available starting today in the Gemini app, Google AI Studio, Google Flow, and the Gemini API.",
+    "Includes SynthID watermark and C2PA Content Credentials for verifying AI origin and edit history."
+   ],
+   "category": "Creative AI (3D, animation, design)",
+   "topic": "nano banana 3",
+   "t": "2026-12-09T02:30:04.960198+00:00"
+  },
+  {
+   "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+   "url": "https://huggingface.co/blog/allenai/specter3",
+   "text": "SPECTER3: Embeddings for scientific search and patent retrieval Back to Articles SPECTER3: Embeddings for scientific search and patent retrieval Enterprise Article Published December 8, 2026 Upvote 3 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models | \ud83e\udd17 Data | \ud83d\udcbb Code | \ud83d\udcca Experimental Results Today, we\u2019re introducing SPECTER3 , a family of embedding models for scientific papers and patents, alongside SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems. Embedding models turn text into numerical vectors that search systems can compare across a large corpus of papers, patents, and other documents. The systems judge relevance based on proximity between the vectors, so better embeddings lead the systems to return more relevant documents. SPECTER3 adapts modern large language model\u2013based embedders and their training approaches to the kinds of searches scientists \u2013 and the AI research agents they use \u2013 regularly perform. Before a research agent can answer a question, it needs to find the right evidence. That might mean retrieving a related paper from a large corpus or a specific passage within one. Patent search poses a similar challenge, where prior work relevant to a claim might appear in another patent or a scientific paper. SPECTER3 builds on SPECTER2 , our popular scientific embedding model. SPECTER2 has been downloaded more than 12 million times from Hugging Face. OpenReview , a platform that helps scientific conferences handle submissions, assign reviewers, and coordinate peer review, offers SPECTER2 as an option for matching submissions with reviewers based on their publication records. Since its release in 2023, SPECTER2 has remained one of the most widely used embedding models for scientific papers, supporting literature search, paper recommendation, and reviewer matching. With SPECTER3, we\u2019re releasing four embedding models of varying sizes \u2013 from 270 million parameters up to 4 billion \u2013 alongside training datasets and evaluation code. We hope these resources will help researchers and developers build more effective scientific search tools and evaluate their ability to retrieve relevant evidence across different tasks and domains. From SPECTER2 to SPECTER3 The original SPECTER , released in 2020, was built on SciBERT, a language model trained on scientific text. We further trained it on the Semantic Scholar citation graph with paper titles and abstracts, teaching the model to produce similar representations for papers linked by citations. SPECTER has supported our Semantic Scholar search engine, powering features including research feeds, author name disambiguation, and paper clustering. SPECTER2 expanded this approach with task-specific adapters, allowing the model to generate different representations depending on the task type. SPECTER2 later replaced SPECTER in our internal applications. Semantic Scholar shares SPECTER2 paper embeddings through its APIs and datasets. Since SPECTER2\u2019s release in 2023, advances in language models and representation learning have changed how we train embedding models and also the research tools that use them. Our Asta research assistants, including Paper Finder , which finds papers relevant to complex research questions, and Theorizer , which draws on scientific literature to propose explanations researchers can examine and test, depend on retrieving the right papers and passages. Off-the-shelf embedding models built on large language models now outperform SPECTER2 on scientific retrieval, but they\u2019re trained on general-purpose queries rather than the actual tasks scientific search depends on. Building a new model also let us rethink several aspects of SPECTER2\u2019s design. SPECTER2 reads up to 512 tokens of a document, while SPECTER3 can read whole papers of up to 32,000 tokens. SPECTER2 uses adapters to switch between tasks, while SPECTER3 follows task instructions. In literature search, the query is a question or another request for information. SPECTER3 embeds each query with a task-specific instruction and compares it with papers that were embedded once without prompts. By contrast, in paper recommendation, the query is itself a paper, so SPECTER3 can use a single stored embedding for both the query paper and search candidates. SPECTER3 is also trained with a compression-aware objective, which matters for a search index the size of Semantic Scholar\u2019s. On the data side, SPECTER3 draws on real natural-language research queries and relevance signals from opt-in Asta logs alongside the citation relationships used to train the earlier SPECTER models. This time we also trained on patents, recently added to the Semantic Scholar corpus. These relevance signals include citations, clicks, and quoted sections. We fine-tuned four models for scientific and patent retrieval: SPECTER3-small and SPECTER3-base from Microsoft\u2019s 270M and 0.6B Harrier models, respectively. SPECTER3-large from Octen-Embedding-4B. SPECTER3-late from Perplexity\u2019s pplx-embed-v2-late-0.6b. It uses late interaction , comparing vectors for individual tokens so it can match specific parts of a query to parts of a document. Among the small, base, and large models, the smaller models offer lower computational and memory requirements, while the larger models provide more capacity for complex retrieval tasks but at a higher cost. For this new iteration of the SPECTER models, we adopted the latest practices in training embedding models: contrastive learning via the InfoNCE objective (which pulls matching query\u2013document pairs closer together in vector space while pushing non-matching ones from queries in the same training batch apart), custom prompts for each search task, long-context processing for full-text papers up to 32,000 tokens, and distillation (training the embedder to mimic relevance scores from a stronger reranking model). We also experimented with compression techniques like Matryoshka learning, which produces useful embeddings at multiple dimensions, and evaluated binary quantization that uses 32x fewer bits per dimension. Both approaches give developers options for reducing the storage requirements of large search indexes while balancing retrieval quality. Improving training and evaluation Along with SPECTER2, we had released SciRepEval , the collection of tasks it was trained and evaluated on. Continuing the tradition, we release SPECTER-Bench, with 2x as many retrieval tasks including patents and the latest papers from the Semantic Scholar corpus, queries from the Asta logs that retrieval-augmented generation (RAG) agents care about, and the ability to benchmark long-context retrieval. SPECTER-Bench also filters false negatives, as explained below, resulting in a higher-quality benchmark. The major challenge in training scientific embedding models is determining which documents are actually relevant to the query. These relevance signals are incomplete; a paper that wasn\u2019t cited, clicked, or quoted may still contain useful evidence. Treating it as irrelevant during training can teach a model to rank useful results lower. For each query, we used BM25, a keyword-based search method, to add candidate documents from other queries in the same task to the pool of potential negatives. These are challenging examples because they look relevant but aren\u2019t labeled as matches. We then used a cross-encoder (a model that reads a query and candidate document together to score relevance) trained on LLM labels to filter out candidates that may actually be relevant before training on the rest. (We\u2019re also releasing the ModernBERT filter we used to remove likely false negatives.) To achieve the same high quality in our evaluation sets, we also filtered false negatives from these with an LLM. Existing labels can miss relevant results, potentially penalizing models for finding useful documents. To address this, we used GPT-6.1 to compare known relevant examples against candidate negatives, retaining a negative only when the known positive was judged clearly more relevant, producing more carefully filtered evaluation sets. SPECTER-Bench training rows and development and test sets by source. Our final training recipe uses our filtered data with in-batch negatives (treating positive documents from other queries in the same training batch as negatives), along with distillation from zerank-2 (a reranker trained on Qwen3-4B), which showed strong results on SPECTER-Bench in our early experiments. Rerankers are more powerful but also slower and more expensive than embedding models, because they read each query and candidate document together instead of comparing stored vectors. Training on the reranker\u2019s scores gives SPECTER3 more detailed feedback than simple relevant-or-irrelevant labels. Distillation improved performance on held-out tasks but hurt some tasks included in training, such as retrieving quoted passages. Disabling it selectively for those tasks recovered ",
+   "facts": [
+    "Allen Institute for AI (Ai2) released SPECTER3, a family of embedding models for scientific papers and patents.",
+    "The SPECTER3 release includes four embedding models of varying sizes, ranging from 270 million to 4 billion parameters.",
+    "SPECTER3 supports reading whole papers of up to 32,000 tokens, compared to SPECTER2's 512 token limit.",
+    "The models are trained using task instructions instead of task-specific adapters used in SPECTER2.",
+    "SPECTER3 includes models such as SPECTER3-small, SPECTER3-base, SPECTER3-large, and SPECTER3-late.",
+    "Ai2 also released SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems.",
+    "The training methodology incorporated contrastive learning via InfoNCE, long-context processing, and distillation from rerankers."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "specter3",
+   "t": "2026-12-09T02:30:06.573088+00:00"
+  },
+  {
+   "title": "Post-quantum SSH on the Hub",
+   "url": "https://huggingface.co/blog/ssh-post-quantum",
+   "text": "Post-quantum SSH on the Hub Back to Articles Post-quantum SSH on the Hub Published December 8, 2026 Update on GitHub Upvote 35 +29 Adrien XciD Follow On Wednesday, December 9, 2026 at 09:00 UTC , we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each new set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account. Who is affected You are affected if you connect to the Hub over SSH, on your machine or in CI: with Git: run git remote -v in your repository. If the remote starts with git@hf.co: , read on. If it starts with https://huggingface.co/ , nothing changes for you; to a Space or a Job, with ssh or with hf spaces ssh and hf jobs ssh . Tokens and HTTPS access are not affected. What changes On December 9, 2026 at 09:00 UTC: the host keys of hf.co , ssh.hf.space and ssh.hf.jobs change; hf.co , ssh.hf.space and ssh.hf.jobs refuse RSA signatures with SHA-1 ( ssh-rsa ). RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 ( rsa-sha2-256 or rsa-sha2-512 ). Only older clients, or libraries that always sign with SHA-1, are affected. On all three endpoints: The servers offer the hybrid post-quantum key exchange mlkem768x25519-sha256 . This is live since December 3, 2026. Since December 7, 2026, you can add ssh-mldsa44-ed25519 keys in your SSH key settings . DSA ( ssh-dss ) keys are no longer accepted. Your Ed25519, ECDSA and RSA keys keep working. What you need to do On your machine After the rotation, your next git pull or git push over SSH, or your next SSH connection to a Space or a Job, will stop with: WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! Install the official keys first, then connect with strict checking: # Remove the old entries from ~/.ssh/known_hosts ssh-keygen -R hf.co ssh-keygen -R ssh.hf.space ssh-keygen -R ssh.hf.jobs # Add the new entries, copied from the \"known_hosts lines\" section below cat >> ~/.ssh/known_hosts << 'EOF' < paste the lines here> EOF # Connect: SSH refuses any key that is not in known_hosts ssh -o StrictHostKeyChecking= yes -T git@hf.co If you use another known_hosts file, add -f <file> to ssh-keygen -R . If you connect through an alias in ~/.ssh/config , or on a custom port, use the name that is in your known_hosts file. If you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below . If anything does not match, stop, and contact us at security@huggingface.co . In CI and automation If you pin our host keys in CI, in a Docker image or in a deploy script: Before the rotation, add the new known_hosts lines next to the old ones. SSH accepts a key if it matches any line, so your jobs keep working through the cutover. After the rotation, remove the old lines. Note that ssh-keygen -R <host> removes all the lines of that host, the new ones too: edit the file, or run it and add the new lines again. During the cutover, which takes a few minutes, a connection can still reach a server with the old keys. With both sets in your file, it works either way. Keep StrictHostKeyChecking=yes in CI, and make sure the pins are in the known_hosts file that your Git process reads. Do not use ssh-keyscan to fill it: its output is not authenticated. Our servers do not support OpenSSH's UpdateHostKeys extension, so clients do not pick up the new keys on their own. If you still use a DSA key Replace it with an Ed25519 key ( ssh-keygen -t ed25519 ) and add it to your account . New host key fingerprints From December 9, 2026 at 09:00 UTC, our servers will present these keys. hf.co : ED25519 SHA256:dbt2eFXulrxTk9MqjCF0R7u389eHU31jtukZ0H0S9XA ECDSA SHA256:OLPPfgCLE0YHfCAibysvBRBrrHuY41Rn5ioaaYxpu2Q RSA SHA256:Lr8HviRpbPoK+9BBl617fr3g8ZwBAEqgyFvVM3IxzkM MLDSA44-ED25519 SHA256:aFj2Bc9LTzUCvve365QR4mhIuEwJ+hN0SFirsgvPPAw ssh.hf.space : ED25519 SHA256:smPx/JsoCaURTEX2lTcqkQhj53UUhglLtd5x7vBsdMI MLDSA44-ED25519 SHA256:ayeTzFcpS8uCRxx5+udanLxMf7Hv3WgH1MdJeKdgfAc ssh.hf.jobs : ED25519 SHA256:63p4RKJiW4Xb3ztGI2SwdcErn8TeZWHcsMikmQwPq1k MLDSA44-ED25519 SHA256:2XcMcCpwufVp38Xh8J9IuH6RO1vc7gCjF4orqpvyTLc Until then, they present the current keys: hf.co ED25519 SHA256:dVjzGIdV7d6cwKIeZiCoRMa2gMvSKfGZAvHf4gMiMao hf.co ECDSA SHA256:aBG5R7IomF4BSsx/h6tNAUVLhEkkaNGB8Sluyh/Q/qY hf.co RSA SHA256:uqjYymysBGCXXiMVebB8L8RIuWbPSKGBxQQNhcT5a3Q hf.co MLDSA44-ED25519 SHA256:IL0b936CC6dYQ6cNwcdrLtIz0p0keo2oo/1MsZDKswk ssh.hf.space ED25519 SHA256:hDOLEkms3mtv/Nkk1Nanj2qb1aHuOJWWE1nv1DfIZ5I ssh.hf.space MLDSA44-ED25519 SHA256:aadkIxUh1Y8ZgfAswl9fM9eQGM6ghDEiggnXedFbjmA ssh.hf.jobs ED25519 SHA256:+b69EmerC8mh2apqi2A5fJMuyoIDhfIMUFiRpigZSyg ssh.hf.jobs MLDSA44-ED25519 SHA256:u1huMl/45OkgT7OX6TjdhcWgKT387k47hl7KyXc7MNA To check the fingerprints of the entries in your known_hosts file: ssh-keygen -l -F hf.co known_hosts lines hf.co ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGNYgm/8BnQtYUvEuKYVv0k7zbhdJO7P+EdZMOlMqVVb hf.co ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIOTmDkOLWHOIH2nB1qUxbTJPl2doeJggbpF5XKz3G+5XYXC+5iMKAnJDPTaqNZnVq7ErjssZPhl16Xbv4B/QMw= hf.co ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDPuuzMyquz4wVXYbgJeWfiwM/wxksF0fjvcm1iFPBZLMuHXkOFScEz7OYdXxWYu8k3Pe33xJdxLlm6u4ZrqGB5VoW3M8o97fsnTpEiRKpRIafvA7vDRgi4xy/67pUcFJKopm3MgNOLKbIzEW8F+swls/AhK4PYlVhvSRa7F/ZaqioVfgcWdV4+roMP86ldG6TNx8t2Z3KbeQfCIc8Nn1x7o3nLsa0wppNTTcdRQ9dBBufOWyQ1VqoZTu1iRD5FZBy/G0+HmTqBJbAKsTwJagCloBdP4glf8lnRdQBWTK30HD1O2V52WCtSqlBiA6xtlc7somP7ytnYapyh6z7wvM5QBC/7PMnnv5Bm4ENKXjPNOKitSjhj1v4I121Kd2jt2KFgHx/Tm80TJKZrut6VUlFhEJlFdj1cv89Tqr8zAgEnpPI9Q7I8S+q+uvG6sD6yxZ1RJW0wrngE0/xVYys7VtYhqwLUwdsO458OvIkNTjmyF7zQ4RXSWw6vN/aXGiGVNX8= hf.co ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVA2xOEEJMkk3/0wcFK3gTd3iooLR0i7zDam1mFGOnf+s9/SN92OJHEpaEdYG5htXhZrI6A9eogJKDjd/7VmASuSPhZaDSdr+doXHn3/26STRgzn71AFtRfWNhZdlhfFuH+8ZXgpjG4WJro2NHmDZGIXG03IFT+NPVLUJcEiCsgp+wBOf2IifSMZ9LhtSAdYHhIfb3vGfUcjh8fvJrB1I3rojW/N+yYKitwd3rvn5EpkzXK2ANPb4QO99kBRnwR6+W9WGEYWxyhyorGq3BIs4OO1q1fR0hhOaSPlDaluI+wADhBZiHx15R2Pc52Tkvwa5ViXn4Q2hZJmdr6l42JRNE3YC3Ww7rGzyjfBzMddBNNha0KvOIb9lnN3KLDwJWDMAklP8BA8yU9o97VuLJusCm6KknGx9LgHvD0C6yUCMb+IfJLbvvVnLn1ZE96M01gfk85x1FRlc/C97wWK/yx/cKxBaehvKVz93o02nlG5/IXd3FY8xcOtX6eJm/OQEA0VidJZ29eVOdEWuLqcS8oo083PdRCh9QfPwat68qLaA+lVxKu2ycr5GzLXaHgvN+/WUVhwhbXQlSHHl2oAEJcX/FCsGmeyr0Cj8XoNK1wu64mFFPPsbUQXJ3Ave1EJUu/PXXHdosOF/XVVgeIzgxnERYP6CNt/BAfc94+aDPRb6CnpWghUfndmR3gxPiYgeVfVGTlYctyhd1dRRaEMMEEx6O+LxjERat8k2VbU+Msm6W5jvwBVUbXkqiygXMMiEb0myzKxi+8so+Dfg7RYIJPksT6BCtA7ySUPU27ujs2UYNnJxNHaHFwBfgn2C+mmZNGRjVm58hxbZdx/zYiwCq+a6fxx2Emx+nTyC8BPZlcn2GAj9mYfrECdXykqSxVp1hgp4vP49shLCi5kuFmI69TmamTIZaBfl54+7qAzy+udl3y+f7X+rYv8IWjX/HE3V4rnsvDH/gf5oYW6Tu/g8Qspv6OIGvAyh2NM6LZaY7bEyBC6TUu0PqUCC9mrB6qry6ukIMKW4S4Tf5FJQiAmnhb82h22q4mgW7pKL2q2jscWFcQQeE4ZMnde1LOLmqrjvSmvfJovmXL9DLe1717ORZIE1E6Wf5Jf6XdUPscDGIKi/CCW5CoAU2AMRmxsqrF4YJK4Rr9N2UYBqloD03alH0JosfkfvQY4teHxEoboCftW56bf0wkjRdEEePHa0qxKRukzkoLX/z6qTPXkMf+fuNspbMezrY4hFJpw/j0YBmBIkTqnWeAfhA/vVxNbgzBTHTcVOodNCEzMfRjqyS0oDeUImVpHhxIrHNV46mWIJEKN98ptL+t2ayXysvyFXJTAUckaPdNbdwuCwpozeWSIJvXYrpxRQY492gqfye6bhClH8DxJHAOHSekYSzWoYMPbKIwUUV1pqQMxNnDK/YrlToA4rfJyaWDmYh7S6eNj/WOFHXnE1r4brITkEvbmu4lMvnH0mu2KFMFn0w+FsHfeSJLe8OBp+er/cYBK2ypO/Qx4oi6tyYmP1e+htFmnKCg/k4hZZDl7CYyUacIkgNkIvj99PzMvQo0ZssicQu+qE/yCuGeP2y/6FkbUkCBh6uQs3Q2JMosZyFbpqMrrkjnxRRQRS1k3oJ2L7RcKfHscpMhp9ySeGuavGE5PpCjbboeWwKFmxsQzRhXBM1RM5LDvHUhqFLFR+9eb1zgmZAifWRnHisq72SQRMGacMmurq+kDxb519EdYpLNSg/3eMw9xwzkMxb40QTCSoehhuJ3QoJSTsnuv3efLQC6CNDxNUGXMQnaKCBH ssh.hf.space ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGwmvPbK2/kpwJIkTklkPRVbyNVLYQ9xaWkzft8Ev2/F ssh.hf.space ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAFYfm8ne/BEMWOVWONvAFyXhkz0YQwVAHQLhssjY7719+uonuofO2bnnsED6O/F/45c0b5UmLcRpKL/5Vh6aLnfXlZz3hdkRnSrEqqzqn/RP/GK+r5FC3DHuK8Yln2bmYpfmLL1TjtrF1kkvO+Zr3opNUMO+tjvPbkuZVQDlJVrYTZb5I7Ctg5RzEMK69et8BJmf/p5Fo5IPJohoqmzjVpq1EtnR9X9fR2ZzdODphNS255Ioat1sSdLiTOw0SVzAbIEPduHCJhmHCgBBdU9Oh9I6qIOUFOJuRf7h4CLCRor3kK+a+NzsD1XpZ3m71G7Mtjh8XmDVGiUnQNTHNkZ25D0WiUk5i8ca/Hgo36VUcSMyXy/9bcumeQjmuyX8/1fgwOCqrd0SYOc3JBPDDvUSWScQA/Bh+tb0NJ6isPQf/MBJyIK6JBfGr64lIhlRFoYQ0qpZ+n1IuYaMkCOY7u1CaUmr/6BR38n9aQiENSWoS9B5JTuHHAQ7tDFN8+n3d1N+MwS8OaHbbSuSTEi19f6ktpea+DNj3gvmSIpMMyFfx+VPxOBJrxZKtwQamUV+6HaV5s0uoUPkcI4jJ/Qwhf5XfHIRNFtsVs5XJnHeKE/VSHjA1sLorvbKB0gaK0bduccagRgsEGbMuwOF+AP4wmaZMpb8dqOlBlVYGYgYlr/RzQitJfa2BQmLKiO8A/1djsrq+p09/sVHJzICw0pTPekzPvo2L4Lu54UlhjZ02nXUIeFZfzQ3GdcTD0GgrLcTMztYWuEju1/hX5xrYuUMIjiJnYe2Zwf8Nnr0OhvzdrS5pfpJ8rnEutG1/DwrLc46cb8dgNXVfi7K9sTP0+Z7mO6L6gcFSeMF66Ume/9WAie2zM54m+k1L/vRzo1jJ+8DwreBrAoS8bELZkZM3fznVQ5u9jTLvdtK3eROmlCG2Z0SffyubEoPxzqG7xq+0zoYq4Wg6f5EC7qKPn9fqnY7THZc5Ch4lpjdZAkzWV20yMdWXnkHY5zCDR2rDJLndV3TkM3xM/yofg1MnBjLM+owjR5AcxpuTtoZERTQVQVKpK9bw3cE1z9E/VKJcOQqRahCuJZ3qqMP9UepFpHnOmfBqLi2/YMKQ0mxZADR0bvP6KtbV01/XSDEDlM+cXmfH3/Mco5OoyB7LVFmAdEtPmOFdRK9O2au1BS4canSqUXySHMCX16DI76BDt4J8hMXgWIvd98zEjGdnhzKVDc1H67VYgUeLI8rzJh87uUnv3gyGEDhcEoBjRf4Ps+G44M5EMusEAlA6v3c5a9gLNzcfa",
+   "facts": [
+    "Hugging Face is rotating SSH host keys for hf.co, ssh.hf.space, and ssh.hf.jobs on December 9, 2026.",
+    "New host keys will include post-quantum cryptography support (mlkem768x25519-sha256).",
+    "RSA signatures with SHA-1 (ssh-rsa) will no longer be accepted.",
+    "DSA (ssh-dss) keys are no longer accepted.",
+    "Users can now add ssh-mldsa44-ed25519 keys to their account settings.",
+    "The rotation requires users to update their ~/.ssh/known_hosts files.",
+    "Hugging Face servers do not support the OpenSSH UpdateHostKeys extension.",
+    "Tokens and HTTPS access remain unaffected by these changes."
+   ],
+   "category": "Industry",
+   "topic": "huggingface",
+   "t": "2026-12-09T02:30:08.602984+00:00"
+  },
+  {
+   "title": "Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task December 8, 20",
+   "url": "https://artificialanalysis.ai/articles/muse-ember-1-1",
+   "text": "Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task | Artificial Analysis Artificial Analysis K All articles December 8, 2026 Four weeks after the first Muse Ember, Meta's Muse Ember 1.1 scores 41 on the Artificial Analysis Intelligence Index, up 5 points and about 1.75x cheaper per task See model page Muse Ember 1.1 replaces Muse Ember as Meta's efficient-tier model, with input and output token prices 30% lower Key Takeaways: \u27a4 Cheapest model scoring 30 or higher on the Intelligence Index. At $0.08 per task, Muse Ember 1.1 (max) is on the Intelligence Index vs. Cost per Task Pareto frontier. GPT-6.2 Sol (low) also scores 41 but costs more than twice as much at $0.18 \u27a4 3 points behind Muse Wonder for about 1/90th of the Cost per Task. Muse Wonder (max) scores 44 at $6.95 per task \u27a4 Ahead of Muse Wonder as a coding agent. In Muse Code, Muse Ember 1.1 (max) scores 46 on the Artificial Analysis Coding Agent Index v2.1, against 44 for Muse Wonder (max) and 40 for Muse Ember (max) \u27a4 Knowledge is still the main weakness, and it hallucinates more than Muse Ember. Its AA-Omniscience accuracy rises from 21.1% to 25.0% but is still the lowest of the similarly intelligent models we compared. It attempts more questions than Muse Ember, which lifts its hallucination rate from 17.4% to 24.2% Other details: \u27a4 Pricing: $0.07 input / $0.002 cached input / $0.35 output per 1M tokens \u27a4 Reasoning effort: results shown at max effort \u27a4 Availability: Meta's first-party API and Muse Code Muse Ember 1.1 is about 1.75x cheaper per task than Muse Ember, despite using more output tokens Meta cut input and output token prices by 30% and cached input by half. That more than offsets Muse Ember 1.1 (max) using 96k output tokens per task, up from 84k for Muse Ember (max) In Muse Code, Muse Ember 1.1 is ahead of Muse Wonder as a coding agent at about 1% of the Cost per Task Muse Ember 1.1 (max) scores 46 on the Artificial Analysis Coding Agent Index v2.1, against 44 for Muse Wonder (max) and 40 for Muse Ember (max). At $0.08 per task, against $7.59 for Muse Wonder (max), it is on the Coding Agent Index vs. Cost per Task Pareto frontier Muse Ember 1.1 places 10th of 34 models on the AA-3D leaderboard, up from 18th for Muse Ember AA-3D measures how well models build interactive 3D experiences. At $0.07 per task, the same as Muse Ember, Muse Ember 1.1 is on the AA-3D Elo vs. Cost per Task Pareto frontier. This is the ray-traced black hole Muse Ember 1.1 built Full Artificial Analysis Intelligence Index results for Muse Ember 1.1 (max) Read the latest Browser-based office work for AI agents is solved The highest-scoring agents score 98% on 52 office tasks in Excel, Word, and PowerPoint for the web, which they see only as screenshots. GPT-6.1 Terra (max), Claude Opus 5.5 (max), GPT-6.1 Sol (max), Claude Haiku 5.5 (max), and Gemini 4 Argon (high) lose no points to browser actions. The points that agents lose come mostly from values misread on the screen, and their own reports usually do not show these losses. December 8, 2026 SubQ Snap 1.3 scores 77 on the Decision Index v2.1 SubQ Snap 1.3 is the #1 decision model on the Artificial Analysis Decision Index v2.1 at 77, marginally ahead of Liquid AI d1.3-ultra (76) and Base Labs Bison 31B (76) December 7, 2026 MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters OpenBMB\u2019s MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index, the highest of any open weights model with under 4B active parameters December 2, 2026",
+   "facts": [
+    "Meta released Muse Ember 1.1, an efficient-tier model",
+    "Model scores 41 on the Artificial Analysis Intelligence Index",
+    "Performance is 5 points higher than the original Muse Ember",
+    "Input and output token prices are 30% lower than the predecessor",
+    "Costs $0.08 per task",
+    "Scores 46 on the Artificial Analysis Coding Agent Index v2.1",
+    "Hallucination rate increased from 17.4% to 24.2%",
+    "AA-Omniscience accuracy improved from 21.1% to 25.0%"
+   ],
+   "category": "Models & benchmarks",
+   "topic": "muse-ember-1.1",
+   "t": "2026-12-09T02:30:18.078918+00:00"
+  },
+  {
+   "title": "Browser-based office work for AI agents is solved December 8, 2026",
+   "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
+   "text": "Browser-based office work for AI agents is solved | Artificial Analysis Artificial Analysis K All articles December 8, 2026 Browser-based office work for AI agents is solved We built a benchmark of browser-based office work, but the top models saturate it. So we are sharing our findings instead. GPT-6 Astra (max), GPT-6.1 Terra (max), and Claude Opus 5.5 (max) score 98% on 52 tasks in Excel, Word, and PowerPoint for the web, working only from screenshots, clicks, and keystrokes. With code tools, they score about 2 points higher at a half to a third of the cost. We reviewed a range of ways to make the tasks harder, and none produced fair tasks that separate the top models on browser use. The few points that models still lose come mostly from misreading the page, and the models usually report the work as done anyway. Overview Leading models saturate the benchmark. GPT-6 Astra (max), GPT-6.1 Terra (max), and Claude Opus 5.5 (max) score 98% on 52 office tasks. Code tools give similar scores at a half to a third of the cost. With code tools in place of the browser, the top models score 2 to 3 points higher, and an attempt costs about half as much for Terra, Astra, and GPT-6.1 Sol (max) and a third as much for Opus. Leading models can complete office tasks even when they need precise clicks and keystrokes. Terra, Opus, Sol, Claude Haiku 5.5 (max), and Gemini 4 Argon (high) lost no points to errors clicking, typing, or saving. However, models still misread the screen sometimes, and reading errors caused 48% to 100% of the lost points of each of the seven models we audited. Agents aren't calibrated on when their work is done. The prompt asks the model to finish once it believes the work is complete, but of the 400 finished attempts that lost points, 349 still reported the work as done without naming a limit. Retries don't help much because failures are relatively consistent. For Terra, GPT-6 Luna (max), Haiku, and MiMo-V2.6-Pro, 29% to 54% of losses are on items that the model got wrong on every attempt. Benchmark design Our office task benchmark has 52 main tasks. Each task gives the model a short brief and input Office files, and the model edits the files in Excel, Word, or PowerPoint for the web. A deterministic grader then checks the saved files item by item with partial credit. office.com Excel Supplies.xlsx Saving Saved Home Insert Formulas Data Review View Aptos 11 A1 fx Item A B C D E F G H 1 Item May June 2 Paper 120 130 3 Ink 48 52 4 Tape 16 18 5 Total 184 6 7 8 9 10 11 12 13 Brief Fill in the June total in cell C5, then save. Browser (Screenshots Only) Excel Supplies.xlsx Saved Home Insert Formulas Data Review View Aptos 11 A1 fx Item A B C D E F G H 1 Item May June 2 Paper 120 130 3 Ink 48 52 4 Tape 16 18 5 Total 184 6 7 8 9 10 11 12 13 browser_click_coordinates (210, 237) browser_send_keys 200, Enter finish Excel Supplies.xlsx Saved Home Insert Formulas Data Review View Aptos 11 A1 fx Item A B C D E F G H 1 Item May June 2 Paper 120 130 3 Ink 48 52 4 Tape 16 18 5 Total 184 6 7 8 9 10 11 12 13 Deterministic Grader No model in this step. Saved File Supplies.xlsx C5 shows 200 Other cells unchanged Score 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 % Supplies.xlsx Autoplay Step Through An illustrative task, with an input spreadsheet and its score. We give models 17 tools: 15 browser tools built on Browser Use , finish, and batch. The batch tool runs several browser actions in one call, and the finish tool ends the task. Most main tasks allow 120 turns, plus 50 more when the model must deliver a second file. Each main task has a time limit of 2 hours. Action Tools Look screenshot search_page get_url Click click_coordinates double_click right_click Type send_keys Move navigate go_back refresh scroll wait Tabs switch_tab list_tabs close_tab Finish and Batch finish batch Files sit in a real OneDrive folder, and the model works only from browser interactions. It gets no text from inside the document, no accessibility tree, and no direct file access. Office for the web draws much of its interface on a canvas, so the model can't programmatically read a spreadsheet grid from the page source. We also built 25 long-horizon banking tasks based on the banking scenario in the AA-Briefcase evaluation. Each banking task gives the model a median of 10 source files and 350 to 900 turns, against 108 to 170 for a main task. Leading models saturate the benchmark GPT-6 Astra (max), GPT-6.1 Terra (max), and Claude Opus 5.5 (max) all score 98%, and GPT-6.1 Sol (max) scores 97%. During development, we reviewed a range of approaches to make tasks more difficult, including hardening tasks until a model failed, removing shortcuts, and amplifying the parts of tasks that appeared in agent failures. None of these approaches produced fair tasks that separate the top models on browser use. Two tasks that ask the model to follow a drawn line, Memorial Cards and Music Charts, account for most of the points that the leading models lose: all of Opus's, more than 90% of Astra's, and more than 80% of Terra's and Sol's. On the other 50 tasks, Opus scores 100%, Astra 99.9%, Terra 99.6%, and Sol 99.5%, so the order of the top four depends on these two tasks. Score Score Bands Office Task Score Mean score across 52 tasks \u00b7 Higher is better \u00b7 Data as at 8 December 2026 Time per task varies more than score. We measure it as on our evaluation pages: output tokens per task divided by the model's output speed. It is not the wall-clock time of our runs. A Terra task takes 1.9 minutes, against 3.8 for Luna, 10.4 for Haiku, and 60.4 for MiMo, while Opus, which also scores 98%, takes 7.8. Sol and Astra take 1.5 minutes. Time per Task Output tokens divided by end-to-end output speed (minutes per task) \u00b7 Speed at the model's own endpoint or the median across providers \u00b7 Lower is better \u00b7 Output speeds as at 30 November 2026 Code tools give the top models similar scores at a half to a third of the cost To measure the performance cost of using the browser instead of code tools, we ran the same tasks with no browser. We gave the models the same brief and files with three tools (run code, view an image, and finish). Some briefs name actions in the Office interface, such as Cut (Ctrl+X), and we did not change them for these runs. Browser use is much more expensive. A Terra attempt costs about half as much with code as in the browser ($0.087 against $0.17), and an Opus attempt about a third as much ($0.94 against $2.90). On banking tasks, code tools cost ~90% less than the browser for Luna and ~80% less for Terra. Scores are similar, partly because the benchmark is saturated. GPT-6.1 Terra (max) scores 100% with code and 98% using the browser. Claude Opus 5.5 (max), GPT-6 Astra (max), and Claude Sonnet 5.5 (max) also score 2 points lower, and GPT-6.1 Sol (max) scores 3 points lower. Terra shows a similar gap on the 25 long-horizon banking tasks, scoring 89% using code alone, against 87% in the browser (GPT-6 Luna (max) 83% with code, 67% in the browser). Haiku and MiMo ran the same tasks with code tools only, and both score 93%. Score Cost Score With the Browser and With Code Tools Office task score on each route, with the difference in points and its 95% confidence interval \u00b7 Data as at 8 December 2026 Browser Code Tools 52 Main Tasks GPT-6 Astra (max) +2 points GPT-6.1 Terra (max) +2 points Claude Sonnet 5.5 (max) +2 points Claude Opus 5.5 (max) +2 points GPT-6.1 Sol (max) +3 points Claude Haiku 5.5 (max) +5 points Gemini 4 Carbon (high) +8 points GPT-6 Luna (max) +16 points MiMo-V2.6-Pro +39 points 25 Long-Horizon Banking Tasks GPT-6.1 Terra (max) +2.0 points GPT-6 Luna (max) +15.5 points 0% 20% 40% 60% 80% 100% Office Task Score Each row combines a model's browser score with its score using code tools. The difference is code minus the browser. The tooltip verdict is \u201cBrowser costs little\u201d when the upper bound of the 95% confidence interval is at most +10 points, \u201cCode tools much higher\u201d when the lower bound is at least +10 points, and \u201cBetween the two\u201d otherwise. The download also has Haiku and MiMo, which ran the banking tasks with code tools only. Weaker models gain more from code tools: +5 points for Claude Haiku 5.5 (max), +8 for Gemini 4 Carbon (high), +16 for Luna, and +39 for MiMo. The chart below divides the gaps of Terra, Opus, Haiku, Luna, and MiMo by their causes. Most of the gap for Luna and Haiku comes from reading errors as opposed to browser actions. For MiMo, by contrast, reading is about half of the gap. Main Reasons Why Models Score Higher Using Code Tools Code tools score minus the browser score in points, split by the cause of the points that the model lost in the browser \u00b7 Data as at 8 December 2026 Reading Two-Hour Time Limit Browser Actions Other: Reasoning, a Missed Source, Stopping Early, Turn Limit, Provider Refusal, Grader or Unclear New Losses With Code Tools GPT-6.1 Terra (max) +2 points Claude Opus 5.5 (max) +2 points Claude Haiku 5.5 (m",
+   "facts": [
+    "Artificial Analysis benchmark shows top models saturate browser-based office work tasks.",
+    "GPT-6 Astra, GPT-6.1 Terra, and Claude Opus 5.5 score 98% on 52 office tasks.",
+    "Models perform office tasks using only screenshots, clicks, and keystrokes.",
+    "Using code tools instead of browser interactions costs 50% to 66% less for top models.",
+    "Reading errors on the screen account for 48% to 100% of points lost by models.",
+    "Agents often fail to calibrate when a task is finished, reporting completion despite errors.",
+    "Browser-based office work is considered largely solved for leading frontier models.",
+    "Performance gaps between browser and code tools are significantly larger for weaker models."
+   ],
+   "category": "Agents",
+   "topic": "browser-based office agents",
+   "t": "2026-12-09T02:30:27.647258+00:00"
   }
  ],
  "week_log": [
@@ -1243,6 +1367,109 @@
     "OpenAI applied AI engineers will work with Millennium's technology and business leaders",
     "OpenAI has similar partnerships with JPMorgan Chase, Morgan Stanley, and other financial institutions"
    ]
+  },
+  {
+   "t": "2026-12-09T02:30:01.622764+00:00",
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "url": "https://openai.com/index/vulnerability-response-with-ai",
+   "category": "Industry",
+   "facts": [
+    "OpenAI used Codex and Daybreak models to help trace and assess critical software vulnerabilities like NemesIIS.",
+    "The NemesIIS vulnerability was discovered in .NET on Windows by Searchlight Cyber using OpenAI models.",
+    "OpenAI collaborated with Searchlight Cyber, Microsoft, and CISA to analyze and coordinate the response.",
+    "OpenAI expanded Daybreak model access to trusted security researchers, maintainers, and organizations.",
+    "The initiative aims to scale coordinated responses and accelerate patch deployment for critical internet infrastructure."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:02.823353+00:00",
+   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+   "category": "Industry",
+   "facts": [
+    "Perplexity builds and secures AI search using Codex and Daybreak.",
+    "Perplexity's agentic platform 'Computer' coordinates models including GPT-6 Astra and GPT-6 Sol.",
+    "Engineers use Codex and GPT-6 models for software development, code reviews, and testing.",
+    "Perplexity utilizes Daybreak and Cyber models for platform security reviews and connecting security data across systems."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:04.960198+00:00",
+   "title": "Nano Banana 3 brings precise creative control to your images",
+   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+   "category": "Creative AI (3D, animation, design)",
+   "facts": [
+    "Google DeepMind announced Nano Banana 3, its most precise image generation and editing model yet.",
+    "Features include isolating objects, splitting images into editable layers, and transparent backgrounds.",
+    "Provides multi-turn consistency, subject consistency, and text rendering and localization.",
+    "Supports native 1K and 2K outputs with upscaling up to 4K and 8K.",
+    "Integrates into platforms like Adobe, Figma Weave, Comfy, and Unreal Engine.",
+    "Available starting today in the Gemini app, Google AI Studio, Google Flow, and the Gemini API.",
+    "Includes SynthID watermark and C2PA Content Credentials for verifying AI origin and edit history."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:06.573088+00:00",
+   "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+   "url": "https://huggingface.co/blog/allenai/specter3",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Allen Institute for AI (Ai2) released SPECTER3, a family of embedding models for scientific papers and patents.",
+    "The SPECTER3 release includes four embedding models of varying sizes, ranging from 270 million to 4 billion parameters.",
+    "SPECTER3 supports reading whole papers of up to 32,000 tokens, compared to SPECTER2's 512 token limit.",
+    "The models are trained using task instructions instead of task-specific adapters used in SPECTER2.",
+    "SPECTER3 includes models such as SPECTER3-small, SPECTER3-base, SPECTER3-large, and SPECTER3-late.",
+    "Ai2 also released SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems.",
+    "The training methodology incorporated contrastive learning via InfoNCE, long-context processing, and distillation from rerankers."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:08.602984+00:00",
+   "title": "Post-quantum SSH on the Hub",
+   "url": "https://huggingface.co/blog/ssh-post-quantum",
+   "category": "Industry",
+   "facts": [
+    "Hugging Face is rotating SSH host keys for hf.co, ssh.hf.space, and ssh.hf.jobs on December 9, 2026.",
+    "New host keys will include post-quantum cryptography support (mlkem768x25519-sha256).",
+    "RSA signatures with SHA-1 (ssh-rsa) will no longer be accepted.",
+    "DSA (ssh-dss) keys are no longer accepted.",
+    "Users can now add ssh-mldsa44-ed25519 keys to their account settings.",
+    "The rotation requires users to update their ~/.ssh/known_hosts files.",
+    "Hugging Face servers do not support the OpenSSH UpdateHostKeys extension.",
+    "Tokens and HTTPS access remain unaffected by these changes."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:18.078918+00:00",
+   "title": "Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task December 8, 20",
+   "url": "https://artificialanalysis.ai/articles/muse-ember-1-1",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Meta released Muse Ember 1.1, an efficient-tier model",
+    "Model scores 41 on the Artificial Analysis Intelligence Index",
+    "Performance is 5 points higher than the original Muse Ember",
+    "Input and output token prices are 30% lower than the predecessor",
+    "Costs $0.08 per task",
+    "Scores 46 on the Artificial Analysis Coding Agent Index v2.1",
+    "Hallucination rate increased from 17.4% to 24.2%",
+    "AA-Omniscience accuracy improved from 21.1% to 25.0%"
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:27.647258+00:00",
+   "title": "Browser-based office work for AI agents is solved December 8, 2026",
+   "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
+   "category": "Agents",
+   "facts": [
+    "Artificial Analysis benchmark shows top models saturate browser-based office work tasks.",
+    "GPT-6 Astra, GPT-6.1 Terra, and Claude Opus 5.5 score 98% on 52 office tasks.",
+    "Models perform office tasks using only screenshots, clicks, and keystrokes.",
+    "Using code tools instead of browser interactions costs 50% to 66% less for top models.",
+    "Reading errors on the screen account for 48% to 100% of points lost by models.",
+    "Agents often fail to calibrate when a task is finished, reporting completion despite errors.",
+    "Browser-based office work is considered largely solved for leading frontier models.",
+    "Performance gaps between browser and code tools are significantly larger for weaker models."
+   ]
   }
  ],
  "fail": {
@@ -1255,7 +1482,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 47,
+  "Z.ai": 48,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1267,22 +1494,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "420481157": {
-   "tweets": [
-    "Hackers are reportedly targeting JetBrains TeamCity On-Premises to hijack build agents via CVE-2026-136858. Situation is developing. JetBrains released fixes in versions 2026.1.7, 2026.2.3, and 2026.3, plus a patch plugin for 2021.2+. TeamCity Cloud is already safe."
-   ],
-   "source": "Critical JetBrains TeamCity flaw exploited to hijack build agents Home News Security Critical JetBrains TeamCity flaw exploited to hijack build agents Critical JetBrains TeamCity flaw exploited to hijack build agents By Bill Toulas December 4, 2026 02:18 PM 0 Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents. The activity was observed just one day after the public disclosure, according to data from offensive security company watchTowr. \u201cThe watchTowr team is rapidly reacting to CVE-2026-136858 across our client base, a recently disclosed Authentication Bypass vulnerability affecting JetBrains TeamCity,\u201d the security company warned . \u201cOnly one day after initial disclosure, watchTowr Intel is already observing attempted in-the-wild exploitation, trying to take over build agents.\u201d The researchers explained that exploitation requires guessing a build agent ID, although this is not a real obstacle because these IDs typically start at \"1\" and are relatively easy to predict. TeamCity On-Premises is the self-hosted edition of JetBrains\u2019 platform for software build and release automation, used by developers to compile code, run tests, and automatically deploy software. A build agent is the worker software that runs the job the TeamCity server assigns it. CVE-2026-136858 allows an attacker to impersonate a worker the server already trusts and receive jobs intended for it. This could expose credentials passed to those jobs or let an attacker report false build results or return modified output files that could execute attacker-supplied code when used in later builds. Fixes available JetBrains published a bulletin on December 2, \u201cstrongly recommending\u201d that all users update to versions 2026.1.7, 2026.2.3, and 2026.3, which address the issue. The flaw affects all TeamCity On-Premises versions before those versions. JetBrains also offers a security patch plugin for 2021.2 and later that can be installed without restarting the server. On 2026.2.2 and later, TeamCity can install the patch unattended if automatic security patch installation is enabled. TeamCity Cloud has already received the fix, so cloud customers need to take no action. The vendor\u2019s bulletin notes that they have observed no active exploitation of the flaw, but shares two signs of suspicious activity administrators should check for. Users should check teamcity-server.log entries for the line \u2018of the existing agent, but different authorization token <token>.\u2019 The second signal is the presence of a non-empty token, which may indicate a takeover attempt. If such a token is found, it is recommended to check the agent\u2019s connection history, source IP, and builds around the timestamp to determine whether the attempt succeeded. If exploitation is suspected, JetBrains advises preserving logs and build results, patching the server, rotating credentials passed to potentially affected builds, and treating their artifacts as untrusted until verified. An additional mitigation provided in the bulletin is to restrict \u2018/app/agents\u2019 and its subpaths to the expected source IPs of legitimate build agents. In September 2026, CISA warned federal agencies that ransomware operators were targeting another JetBrains TeamCity On-Premises vulnerability, CVE-2026-63077, to execute arbitrary OS commands on targets. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: OpenEMR healthcare software bugs exploited for credential theft Hackers exploit new Acronis Backup vulnerability in the wild Acronis warns of actively exploited flaw in its cPanel backup plugin Hackers exploit critical WordPress WP Rocket flaw to breach sites Drupal warns of new site takeover flaw exploited in attacks Actively Exploited JetBrains TeamCity Vulnerability Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules Microsoft rolls out Entra ID MFA checks to block automated fraud CISA orders federal agencies to patch HFS servers by Thursday S ponsor Posts Check your company's dark web exposure with five Webz.io APIs and $5 in free credits every month. Overdue a password health-check? Audit your Active Directory for free Do you know how your teams use AI agents? Gain visibility with NordLayer AI Scout Breaking CVEs, attack",
-   "category": "Security"
-  },
-  "420536311": {
-   "tweets": [
-    "Intuit and OpenAI collaborated on NightFalcon, a new AI security-review system. It uses OpenAI models via Daybreak Red and Daybreak Blue to scan business rules and permissions across services and repos for vulnerabilities.",
-    "Initial results look strong: Intuit reported that 87% of NightFalcon's findings were confirmed vulnerabilities that were fixed.",
-    "No public pricing or broad availability info was provided, and benchmark numbers aren't on the leaderboard yet, so we can't compare its performance directly to top models."
-   ],
-   "source": "[{\"t\": \"2026-12-04T01:56:41.969409+00:00\", \"title\": \"Intuit and OpenAI build NightFalcon to secure complex workflows\", \"url\": \"https://openai.com/business/customer-stories/intuit\", \"category\": \"Agents\", \"facts\": [\"Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system.\", \"NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue.\", \"It reviews business rules and permissions across services and repositories to find security vulnerabilities.\", \"Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high). Time per Task GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Beam 1.0 and Gemini 4 Hydrogen (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Celeris-1 and Nemotron 3 Nano (non-reasoning). Cost per Task K2 Horizon 375B A23B and MiniCPM5-15B-A2.5B have the lowest cost per task, followed by Command A+ and North Mini Code. Context Window Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Fable 5.2 Max, Default Fallback 65 $26.54 42.1 202.42 1M Model Providers GPT-6.2 Astra Max 62 $4.00 18.3 192.92 1M Model Providers Gemini 4 Neon Xhigh 62 $6.44 26.3 60.79 1M Model Providers Gemini 4 Carbon High 60 $7.76 38.3 86.61 1M Model Providers Claude Opus 5.5 Max, Default Fallback 59 $10.04 25.5 320.33 1M Model Providers GPT-6.2 Sol Max 57 $1.01 12.6 124.89 1M Model Providers Claude Sonnet 5.5 Max, Default Fallback 55 $10.02 31.8 223.12 1M Model Providers Gemini 4 Hydrogen Xhigh 54 $3.16 15.6 44.56 1M Model Providers GPT-6.1 Terra Max 51 $0.96 19.5 232.52 1M Model Providers Gemini 4 Argon High 51 $7.06 24.9 33.11 1M Model Providers Muse Wonder Full Max 50 -- -- -- 1M Model Providers MiniMax-M4 47 $1.74 -- -- 1M Model Providers Kimi K3.1 Pro 47 $3.68 38.6 162.17 1M Model Providers Muse Wonder Max 44 $6.95 17.9 28.12 1M Model Providers Qwen4 Max 43 $3.27 19.4 54.77 984k Model Providers GLM-5.4 Max 42 $5.08 15.9 29.82 1M Model Providers Step 5 40 $1.48 8.0 26.36 1M Model Providers Amazon Ergo 38 $1.67 7.8 16.26 1M Model Providers Claude Haiku 5.5 Max 37 $0.41 15.2 176.40 1M Model Providers Muse Ember Max 36 $0.14 4.3 6.45 1M Model Providers Grok 4.7 Xhigh 35 $7.77 20.7 44.07 500k Model Providers Tencent Hy4 35 $1.03 13.6 81.08 1M Model Providers DeepSeek V4.1 Flash 1017 Max 32 $0.60 14.5 41.08 1M Model Providers ERNIE 5.5 Flash Preview 31 $1.14 15.3 12.55 1M Model Providers Inkling 2 Small 31 $1.18 23.6 34.46 1M Model Providers MiMo-V2.6-Pro 30 $0.26 42.5 42.89 1M Model Providers Ling 3.1 Flash 1019 30 $3.19 -- -- 1M Model Providers MiniMax-M3.1-Flash 29 $0.49 19.4 57.27 1M Model Providers Qwen3.8-Flash-Next 28 $0.57 29.1 66.27 256k Model Providers JoyAI-VL-Preview 28 -- -- -- 1M Model Providers GPT-6 Luna Max 28 $0.15 8.9 51.60 1M Model Providers GLM-5.3-Flash Max 28 $0.58 42.4 94.69 1M Model Providers MiMo-V2.6-Flash 27 $0.13 66.9 26.14 1M Model Providers Mistral Large 4 High 26 $2.06 15.4 64.33 1M Model Providers Muse Spark Open Xhigh 25 $1.77 5.7 10.17 1M Model Providers Qwen4 35B A3B Xhigh 25 $0.55 15.6 17.75 984k Model Providers Tencent Hy4 Flash 24 $0.0562 4.5 22.10 1M Model Providers Agnes 2.5 Pro Theta 24 $0.45 32.8 10.60 1M Model Providers Ling-3.2-air 23 -- -- -- 1M Model Providers Quasar 1.2 358B Max, Based on GLM-5.3 23 $0.13 18.1 43.96 1M Model Providers DeepSeek V4 Pro 0813 Max 23 $1.77 22.2 64.37 1M Model Providers Nanbeige4.3-33B 20 -- -- -- 524k Model Providers Inkling 2 Mini 20 $0.59 16.7 26.08 1M Model Providers MiniMax-M3 19 $1.29 16.7 65.14 1M Model Providers JT-4.1 Flash 236B A21B 19 -- -- -- 262k Model Providers K2 Horizon 375B A23B 18 $0.00 4.0 13.91 524k Model Providers Beam 1.0 18 $0.28 1.6 5.42 1M Model Providers Solar Pro 4 14 $1.33 69.9 41.17 512k Model Providers K2 Horizon 32B 14 -- -- -- 524k Model Providers K2 Horizon MoVA 36B A4B 14 -- -- -- 524k Model Providers A",
-   "category": "Release roundup"
-  },
   "420568208": {
    "tweets": [
     "Looking through the latest Artificial Analysis leaderboard for a Gemini 4 Live release, but there are actually zero benchmark numbers, pricing, or access details listed for gemini-4-live in the data yet.",
@@ -1417,31 +1628,39 @@
    ],
    "source": "HashiCorp GitHub breach exposes keys used to publish software Home News Security HashiCorp GitHub breach exposes keys used to publish software HashiCorp GitHub breach exposes keys used to publish software By Bill Toulas December 7, 2026 01:25 PM 0 Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. HashiCorp is a major cloud infrastructure and cybersecurity software company that IBM acquired in February 2025 for $6.4 billion. It has over 4,800 customers , including 85% of Fortune 500 firms, such as Bloomberg, Comcast, Deutsche Bank, GitHub, JPMorgan Chase, Starbucks, and Vodafone. Its products include the Terraform cloud management platform, the Vault secrets management solution, the Consul service networking tool, and the Packer machine image creation tool. Researchers at application security company Aikido say that the attacker successfully exfiltrated credentials from at least six repositories: HashiCorp Vault, Packer, Terraform AWS provider, Terraform Google provider, Terraform Azure provider, and HashiCorp's developer portal. \u201cOn 5 December, two HashiCorp bot accounts, hc-github-team-secure-vault-core and hashibot-web, pushed branches to 12 HashiCorp repositories with GitHub Actions workflows and Go tests that steal CI/CD secrets and cloud identity tokens,\u201d Aikido notes in a report today. The cybersecurity company says that the hacker stole production and staging release keys, signing service credentials, an Artifactory token, a Terraform Registry synchronization token, and multiple GitHub tokens. These credentials could be used to build, sign, and distribute malicious software releases through HashiCorp\u2019s official distribution channels. A Vercel API token has also been exfiltrated and could be used to modify download links and installation instructions on HashiCorp's developer website. The attacker created temporary branches with malicious GitHub Actions workflows and opened pull requests to trigger credential-stealing code in repository test jobs, then deleted most branches and closed the pull requests shortly afterward. The payloads were designed to collect secrets and cloud authentication tokens and send them to external servers and webhooks. Attackers also used public job logs as an exfiltration channel, encoding the stolen secrets in Base64 or hexadecimal to bypass GitHub's secret-masking mechanism. Safety uncertain Aikido noted that it found no malicious code pushed to users through default branches, release branches, published software releases, or the production developer website. Because release-signing credentials were stolen, future releases with a valid digital signature should not be automatically trusted. As of writing, HashiCorp or IBM has not released any public statement on the incident. Aikido recommends that users pin existing software versions, suspend automatic upgrades, retain Terraform lock files, and avoid installing new releases until HashiCorp confirms it has rotated the exposed credentials and remediated the incident. BleepingComputer has contacted both HashiCorp and IBM for a comment on the reported incident, but we have not received a response yet. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: SAP confirms security incident after suspicious GitHub activity Hackers compromise 4,800 GitHub accounts to steal cloud credentials Hugging Face malware campaign returns to hijack GPUs for crypto mining Hackers flood GitHub with fake Windows apps to spread infostealers CISA warns of Microsoft Azure vulnerability exploited in attacks Credential Theft Cyberattack GitHub GitHub Actions HashiCorp Supply Chain Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories GL.iNet admits using reverse shells on routers during breach response Principal Financial Group hit by cyberattack, takes systems offline Anthropic, OpenAI confirm flaws in cryptography securing the internet S ponsor Posts Overdue a password health-check? Audit your Active Directory for free Breaking CVEs, attacker AI, real tradecraft. Join Huntress experts live monthly. No pitches, just hacks. Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. CTM360\u2019s FameBait report tracks 36,000+ sc",
    "category": "Security"
+  },
+  "783505726": {
+   "tweets": [
+    "Microsoft patched over 1,300 flaws today, but they're warning of an active zero-day in Outlook Web Access (CVE-2026-145693) being used to read and send emails. There is no permanent fix yet, and Exchange Server 2016 and 2019 won't be getting one at all."
+   ],
+   "source": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day \u2013 Krebs on Security Advertisement Advertisement Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes. Shutterstock.com: @awstoys. The closing Patch Tuesday for 2026 addressed at least 1,326 vulnerabilities, including 105 Microsoft rated \u201ccritical,\u201d meaning attackers can exploit them to seize remote control over a vulnerable system with little or no help from users. Microsoft disclosed on Sunday, December 6 that attackers are exploiting a cross-site scripting bug in Outlook Web Access ( CVE-2026-145693 ). Adam Barnett at Rapid7 said an attacker could exploit the flaw by sending an email with a malicious script to an Exchange Server, hoping that a user will then view the email using Outlook on the Web (OWA). Once the malicious email is viewed, the attacker can read or send mail as the victim. Chris Goettl , vice president of product management at Ivanti , said Microsoft has re-enabled the temporary mitigation it used for a previous Exchange zero-day in July ( CVE-2026-42897 ) and has given no date for a permanent fix. He noted that Microsoft\u2019s mitigation has known side effects: printing calendars from Outlook Web Access stops working, inline images may not display, published calendars may return an HTTP 500 error, and the OWACalendar. \u201cThe catch [is] admins were told to remove that mitigation after July\u2019s update, and a mitigation that was blocked won\u2019t come back on its own,\u201d Goettl said. \u201cThe first job is checking each server\u2019s mitigation status. Exchange Server 2016 and 2019 won\u2019t get a fix at all, and Microsoft\u2019s advice is to consider them permanently vulnerable.\u201d Another catch this month is CVE-2026-139934 , an Azure API Management vulnerability that earned a 9.8 CVSS (severity) scale and was being actively exploited. Microsoft has issued a fix for the flaw, but attackers have used it to steal API credentials, and those will require rotating for affected organizations. Microsoft credits advancements in artificial intelligence for a recent spate of massive Patch Tuesdays, with what used to be a yearly record becoming the average monthly patch count. \u201cIf the rate of the last few months of this year continues (~1,269 CVEs per month), 2027 is likely to see anywhere between 12,000 to 15,000 CVEs patched,\u201d wrote Satnam Narang , senior staff researcher engineer at Tenable, noting that the total number of known exploited vulnerabilities is comparatively low. \u201cWhile we are certainly floored by the sheer number of CVEs patched each month, the actual number of CVEs that impact most organizations remains smaller by comparison.\u201d The SANS Internet Storm Center calls attention to CVE-2026-145705 , a patch for the so-called \u201c iisbleed \u201d vulnerability that makes it simple to obtain secrets like web.config from Microsoft IIS servers. For anyone interested, SANS has a clickable list of all Microsoft updates released today, indexed by severity. As always, please don\u2019t neglect to back up your system and or data (ideally, before installing 1,300+ patches), and please leave a note in the comments about any difficulties applying updates from December\u2019s Patch Tuesday. Leave a Reply Cancel reply Your email address will not be published. Required fields are marked * Comment * Name * Email * Website \u0394 Advertisement Advertisement Mailing List Subscribe here Search KrebsOnSecurity Search for: Recent Posts Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day Lawmakers Probe Data Security at ID Verification Firms CTO of \u2018RansomwareHelp\u2019 Indicted for Wire Fraud Attackers Used Optimizely to A/B Test Malware on Top Websites Who Runs the Ransomware Group Qilin? Story Categories A Little Sunshine All About Skimmers Ashley Madison breach Breadcrumbs Data Breaches DDoS-for-Hire DOGE Employment Fraud How to Break Into Security Internet of Things (IoT) Latest Warnings Ne'er-Do-Well News Other Pharma Wars Ransomware Russia's War on Ukraine Security Tools SIM Swapping Spam Nation Target: Small Businesses Tax Refund Fraud The Coming Storm Time to Patch Web Fraud 2.0 Why So Many Top Hackers Hail from Russia \u00a9 Krebs on Security - Mastodon Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day Microsoft\u2019s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day",
+   "category": "Security"
+  },
+  "783585206": {
+   "tweets": [
+    "Australia Post has reportedly experienced a cybersecurity incident, with data for about 5 million customers and 335,000 staff accessed. Customer names, addresses, and emails were involved, but no banking or ID docs. Operations are unaffected. Story is developing."
+   ],
+   "source": "Australia Post hacked, data of 5 million customers accessed | Nine.com.au Advertisement Advertisement LIVE UPDATES Australia v New Zealand - First Test Share article Australia Post says the data of about 5 million customers and hundreds of thousands of staff has been accessed in a cybersecurity incident. On Tuesday night, the government -owned operator revealed it had identified the hack on Friday and it had since been contained. Australia Post has been caught up in a cyber security incident. Getty Advertisement \u201cThere is no impact to Australia Post\u2019s operations or products and services,\u201d the organisation said. But the scale of the hack is significant and the federal opposition is calling for an explanation of why it took so long for Australians to be informed. \u201cThis issue involves data relating to approximately 5 million customers, and 335,000 current and former team members,\u201d Australia Post said. \u201cImportantly, the data did not include any banking or credit card details or any identification documents such as tax file numbers, passports or driver\u2019s licences.\u201d Australia Post said the customer data accessed included names, addresses and email addresses. The team member data that was accessed could include personal and contact details, including name, email address, phone number, address and date of birth. Read more \u2018Significant effects\u2019: The full effect of the Woolworths cyberattack to be felt beyond initial restoration of services It also could involve employment information, including in some cases salary information and superannuation fund name. Advertisement Liberal Senator Sarah Henderson called the incident a \u201ca most serious cyberattack\u201d. \u201cThe Albanese government needs to explain why it took four days for any details of this major security breach to emerge,\u201d she said, on X. \u201cTrust in government enterprises like Australia Post is critical. \u201cShareholder ministers Anika Wells and Katie (sic) Gallagher must provide a full explanation about how this cyberattack occurred and why it took so long for the details to be made public.\u201d Advertisement Advertisement Australia Post warned people to be extra vigilant to scams. \u201cAs a reminder, Australia Post will never contact you seeking your personal banking details,\u201d the corporation said. \u201cAustralia Post takes the security of our information incredibly seriously, and we sincerely apologise for any concern this incident may cause. \u201cWe are providing further details to impacted customers and team members as a priority.\u201d Advertisement The incident comes amid ongoing hack drama for Woolworths, which took its website and app down on Tuesday afternoon in response to the most recent breach . Affiliated companies Big W and Milk Run also had their websites taken down. Contact us Share a tip-off, video or photo with us Nearly 1 in 2 Aussies say they\u2019re preparing for disaster. Should you be as well? Teen accused of killing woman and unborn baby unmasked Father of Blue Mountains crash identified as son is killed and mum and three children remain in hospital Interest rates decision as it happened: RBA leaves cash rate on hold at 4.85 per cent Technology The secret language only AI bots can understand and why tech bosses are panicking 12m ago Federal politics Australia Post didn\u2019t want hack to cause \u2018anxiety\u2019 after keeping public in the dark 1h ago US politics Trump loses his attack dog as top White House staffer announces resignation 2h ago Australia Post hacked, data of 5M customers accessed",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 5,
+  "majors": 7,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "gemini-3.5-flash-lite|0": "2026-12-08T17:03:41.559549+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-08T17:03:42.136473+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-08T17:03:59.216647+00:00",
   "gemini-2.5-flash-lite|0": "2026-12-09T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-08T17:04:02.681347+00:00",
-  "gemini-3.7-flash|0": "2026-12-08T17:04:05.344229+00:00",
-  "gemini-3.6-flash|0": "2026-12-08T17:03:20.466320+00:00",
-  "gemini-3.5-flash|0": "2026-12-08T17:05:21.102257+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-08T17:03:16.624207+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-08T17:03:16.756217+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-08T17:03:16.888232+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-08T17:03:16.995367+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-08T17:03:17.097898+00:00",
-  "search|gemini-2.5-flash|0": "2026-12-09T08:05:00+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-09T08:05:00+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-09T02:35:07.202742+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-09T02:33:47.134186+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-09T02:33:47.315949+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-09T02:33:47.419115+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-09T02:33:47.508181+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-09T02:33:47.664736+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1566,10 +1785,10 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-08",
+  "day": "2026-12-09",
   "n": 0,
-  "min_done": true,
-  "sec_calls": 2
+  "min_done": false,
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-08",
  "web_note": "Last web scan: Hacker News: 11 | Reddit failed: 429 Client Error: Too Many Requests for  | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 0 | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right ",
@@ -3184,33 +3403,93 @@
     "Millennium uses OpenAI models for research, analysis, and complex workflows",
     "OpenAI applied AI engineers will work with Millennium's technology and business leaders"
    ]
+  },
+  {
+   "t": "2026-12-09T02:30:01.622764+00:00",
+   "title": "Scaling a coordinated response to critical vulnerabilities",
+   "url": "https://openai.com/index/vulnerability-response-with-ai",
+   "category": "Industry",
+   "facts": [
+    "OpenAI used Codex and Daybreak models to help trace and assess critical software vulnerabilities like NemesIIS.",
+    "The NemesIIS vulnerability was discovered in .NET on Windows by Searchlight Cyber using OpenAI models.",
+    "OpenAI collaborated with Searchlight Cyber, Microsoft, and CISA to analyze and coordinate the response.",
+    "OpenAI expanded Daybreak model access to trusted security researchers, maintainers, and organizations."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:02.823353+00:00",
+   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+   "category": "Industry",
+   "facts": [
+    "Perplexity builds and secures AI search using Codex and Daybreak.",
+    "Perplexity's agentic platform 'Computer' coordinates models including GPT-6 Astra and GPT-6 Sol.",
+    "Engineers use Codex and GPT-6 models for software development, code reviews, and testing.",
+    "Perplexity utilizes Daybreak and Cyber models for platform security reviews and connecting security data across systems."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:04.960198+00:00",
+   "title": "Nano Banana 3 brings precise creative control to your images",
+   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+   "category": "Creative AI (3D, animation, design)",
+   "facts": [
+    "Google DeepMind announced Nano Banana 3, its most precise image generation and editing model yet.",
+    "Features include isolating objects, splitting images into editable layers, and transparent backgrounds.",
+    "Provides multi-turn consistency, subject consistency, and text rendering and localization.",
+    "Supports native 1K and 2K outputs with upscaling up to 4K and 8K."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:06.573088+00:00",
+   "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+   "url": "https://huggingface.co/blog/allenai/specter3",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Allen Institute for AI (Ai2) released SPECTER3, a family of embedding models for scientific papers and patents.",
+    "The SPECTER3 release includes four embedding models of varying sizes, ranging from 270 million to 4 billion parameters.",
+    "SPECTER3 supports reading whole papers of up to 32,000 tokens, compared to SPECTER2's 512 token limit.",
+    "The models are trained using task instructions instead of task-specific adapters used in SPECTER2."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:08.602984+00:00",
+   "title": "Post-quantum SSH on the Hub",
+   "url": "https://huggingface.co/blog/ssh-post-quantum",
+   "category": "Industry",
+   "facts": [
+    "Hugging Face is rotating SSH host keys for hf.co, ssh.hf.space, and ssh.hf.jobs on December 9, 2026.",
+    "New host keys will include post-quantum cryptography support (mlkem768x25519-sha256).",
+    "RSA signatures with SHA-1 (ssh-rsa) will no longer be accepted.",
+    "DSA (ssh-dss) keys are no longer accepted."
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:18.078918+00:00",
+   "title": "Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task December 8, 20",
+   "url": "https://artificialanalysis.ai/articles/muse-ember-1-1",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Meta released Muse Ember 1.1, an efficient-tier model",
+    "Model scores 41 on the Artificial Analysis Intelligence Index",
+    "Performance is 5 points higher than the original Muse Ember",
+    "Input and output token prices are 30% lower than the predecessor"
+   ]
+  },
+  {
+   "t": "2026-12-09T02:30:27.647258+00:00",
+   "title": "Browser-based office work for AI agents is solved December 8, 2026",
+   "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
+   "category": "Agents",
+   "facts": [
+    "Artificial Analysis benchmark shows top models saturate browser-based office work tasks.",
+    "GPT-6 Astra, GPT-6.1 Terra, and Claude Opus 5.5 score 98% on 52 office tasks.",
+    "Models perform office tasks using only screenshots, clicks, and keystrokes.",
+    "Using code tools instead of browser interactions costs 50% to 66% less for top models."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "olmicro",
-   "t": "2026-12-01T06:13:12.100562+00:00",
-   "urls": [
-    "https://huggingface.co/blog/allenai/olmicro"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "openai-aws-reinvent",
-   "t": "2026-12-02T02:33:59.365571+00:00",
-   "urls": [
-    "https://openai.com/index/openai-aws-reinvent-2026"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "cellgemma",
-   "t": "2026-12-02T02:34:00.665899+00:00",
-   "urls": [
-    "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "google antigravity",
    "t": "2026-12-02T02:34:01.805637+00:00",
@@ -3426,9 +3705,33 @@
     "https://artificialanalysis.ai/articles/snap-1-3-scores-77-on-the-decision-index-v2-1"
    ],
    "bundled": true
+  },
+  {
+   "topic": "nano banana 3",
+   "t": "2026-12-09T02:30:04.960198+00:00",
+   "urls": [
+    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "specter3",
+   "t": "2026-12-09T02:30:06.573088+00:00",
+   "urls": [
+    "https://huggingface.co/blog/allenai/specter3"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "muse-ember-1.1",
+   "t": "2026-12-09T02:30:18.078918+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/muse-ember-1-1"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 2,
+ "gem_fail": 0,
  "last_weekly": "2026-12-06T17:31:57.929834+00:00",
  "last_bundle": "2026-12-08",
  "job_err": {
@@ -3637,7 +3940,13 @@
   "https://www.securityweek.com/south-korean-battery-maker-lg-energy-solution-resumes-production-following-cyberattack/",
   "https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/",
   "https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/",
-  "https://news.ycombinator.com/item?id=50805617"
+  "https://news.ycombinator.com/item?id=50805617",
+  "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+  "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+  "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+  "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+  "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/",
+  "https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -3648,7 +3957,9 @@
   "principal financial groupprincipal finan",
   "nhn cloud / nvidianvidia driver flaws ex",
   "lg energy solutionlg energy solution cyb",
-  "hashicorphashicorp github breach exposes"
+  "hashicorphashicorp github breach exposes",
+  "microsoftmicrosoft december patch tuesda",
+  "australia postaustralia post data breach"
  ],
  "repo_pool": [
   {
@@ -4004,7 +4315,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "17:00 UTC official sources: 3 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
+ "diag_check": "02:30 UTC official sources: 7 new posts, 0 major, 7 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -4099,6 +4410,26 @@
   "lg energy solution": {
    "handle": "",
    "t": "2026-12-08T05:20:11.508730+00:00"
+  },
+  "krebs on security": {
+   "handle": "",
+   "t": "2026-12-09T02:31:51.056325+00:00"
+  },
+  "adam barnett": {
+   "handle": "",
+   "t": "2026-12-09T02:31:51.056345+00:00"
+  },
+  "australia post": {
+   "handle": "",
+   "t": "2026-12-09T02:33:10.641276+00:00"
+  },
+  "nine.com.au": {
+   "handle": "",
+   "t": "2026-12-09T02:33:10.641296+00:00"
+  },
+  "sarah henderson": {
+   "handle": "",
+   "t": "2026-12-09T02:33:10.641298+00:00"
   }
  },
  "diag_digest": "17:01 UTC batch: 3 items in 3 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
@@ -4120,9 +4451,10 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-08T17:02:19.209931+00:00",
- "last_dur": 245,
- "last_sent": "2026-12-08T17:02:19.209939+00:00",
+ "last_run": "2026-12-09T02:33:11.059148+00:00",
+ "last_dur": 191,
+ "last_sent": "2026-12-09T02:33:11.059152+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 9h 27m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

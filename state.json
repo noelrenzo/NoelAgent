@@ -398,7 +398,12 @@
   "https://artificialanalysis.ai/articles/muse-ember-1-1",
   "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
   "https://huggingface.co/blog/recall-eval",
-  "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters"
+  "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters",
+  "https://openai.com/index/violence-interventions-in-chatgpt",
+  "https://openai.com/index/mazda-openai-automotive-design-astra",
+  "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+  "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+  "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
  ],
  "init": [
   "OpenAI",
@@ -543,116 +548,93 @@
    "category": "Creative AI (3D, animation, design)",
    "topic": "nano banana 3",
    "t": "2026-12-09T02:30:04.960198+00:00"
+  },
+  {
+   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+   "text": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm | OpenAI OpenAI December 9, 2026 Safety and Alignment OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm Share People use ChatGPT to find information, think through problems, and get things done. We\u2019re continuing to build safeguards that better account for the context of these wide-ranging conversations and help us respond more effectively when they raise concerns about harm. Today, we\u2019re sharing details about new interventions in ChatGPT that help interrupt potentially harmful interactions earlier, including in-chat warnings, ending concerning conversations and, in some cases, temporarily pausing account access. Our recent update on community safety outlined improvements that help ChatGPT respond more carefully to signs of possible violence. We also previewed plans for these interventions, which are designed to interrupt concerning behavioral patterns earlier, reinforce safety boundaries, and encourage safer next steps. They allow us to intervene at different points in a person\u2019s interactions with ChatGPT and work alongside our existing safeguards, including model refusals, account deactivation, and referrals to law enforcement. We developed these interventions in partnership with Moonshot \u2060 (opens in a new window) , an organization focused on online safety and violence prevention, drawing on internal expertise in violence threat assessment and input from outside specialists. \u201c In violence prevention, reaching people earlier increases the chances of changing their course. Setting a clear boundary while encouraging someone to seek help is an important first step, and through our AI Safety Lab we\u2019ll continue to bring leading clinicians and threat assessment specialists to shape these approaches with OpenAI. \u201d \u2014Vidhya Ramalingam, Co-Founder and Co-CEO, Moonshot New product interventions when risk escalates We are introducing automated, in-chat warnings for situations where a person appears to be fixated on violence. These warnings can complement the model\u2019s refusals and give the person a chance to change course. When a conversation raises concerns about the safety of others , ChatGPT may end the exchange and display a message explaining why. The conversation is then no longer accessible to the user. The message also encourages the person to reach out to a crisis support service, a professional, or someone they trust. For teens, it will suggest reaching out to a parent, guardian, counselor, teacher, or another trusted adult. Discussing violence is not, by itself, a reason to end a chat. For example, people may ask about violence in the news or how to avoid it. These interventions are designed for a specific kind of risk: conversations that show persistent and concerning interest in violence . They allow us to respond to potential safety risks even when there\u2019s no policy violation serious enough to warrant deactivating an account. Restricting account access When concerning use continues across conversations , we may temporarily pause access to the account for 24 hours. Once that period ends, the person can sign back in unless we\u2019ve taken separate action on the account. The conversation that prompted the pause remains unavailable to the user. For the most serious violations of our Usage Policies , we may permanently deactivate an account. In July, we expanded safety notifications to include cases where a linked teen account has been deactivated for violating our usage policies on violent threats or acts of violence online. As these new interventions gradually roll out, parents or guardians with linked accounts may receive a safety notification if their teen\u2019s conversation is closed or if the account is paused because of serious concerns about violence. What we\u2019re seeing so far We\u2019re evaluating how these new protections can help us intervene in different ways to reduce potentially harmful exchanges. Our initial findings suggest: The new protections could help us intervene sooner. Looking back at accounts that qualified for review by our safety experts, we estimate that about 60% would have received a warning, had a conversation ended, or had access to ChatGPT temporarily paused before that review. The new protections can also help reduce requests for help with violence. During the rollout, we compared two groups of accounts: one with the new protections enabled and one without. On average, accounts with the protections enabled sent 43% fewer messages indicating a potential risk of harm to others. As these interventions roll out, we\u2019ll continue to evaluate their performance and refine our approach. Our partnership with Moonshot Effective violence prevention requires understanding the complex pathways to violence and how to intervene. This is why we have partnered with Moonshot \u2060 (opens in a new window) , a global leader in online safety and violence prevention, with more than a decade of experience reaching people at risk of violence and connecting them with support. This partnership builds on our work with violence prevention experts in our Global Physicians Network and with independent consultants. Through its AI Safety Lab \u2060 (opens in a new window) , Moonshot brings this expertise to AI developers to help strengthen how AI systems recognize and respond to signs of potential harm. Over the past several months, Moonshot has brought together clinicians, threat assessment specialists and violence prevention practitioners from around the world to work with us. They\u2019ve helped test model responses against real-world cases and refine how ChatGPT responds to concerning conversations. The interventions we\u2019re introducing today are the first public result of this partnership. Moonshot helped identify the right moments for early intervention and shaped the design of the notices people see when a conversation ends or an account is paused. For teens, the guidance includes encouragement to reach out to a trusted adult. We\u2019ll continue working with Moonshot to evaluate how ChatGPT responds in difficult situations and refine these interventions as our protections scale and evolve. \u201c This intervention draws on more than a decade of our work with people at risk of violence, and approaches like this need to be rigorously tested. Working with OpenAI gives us a chance to keep improving how and when ChatGPT offers help, and to build the evidence on how frontier labs can keep the public safer. \u201d \u2014Ross Frenett, Co-Founder and Co-CEO, Moonshot A layered approach to violence prevention Our approach to violence prevention combines model training, safeguards built into ChatGPT, and account enforcements. We train our models to set clear boundaries around harmful assistance. When a conversation moves in a concerning direction, additional safeguards can reinforce those boundaries by redirecting or ending the interaction. We can also take action on accounts that violate our Usage Policies . Where appropriate, we may refer imminent threats to law enforcement . Our Model Spec \u2060 (opens in a new window) explains how ChatGPT should respond to requests involving violence. We train our models to refuse help that may facilitate harm and, when someone expresses thoughts of harming others, to encourage safer next steps. In October, we outlined plans to broaden how our models use safety-relevant context from potential warning signs to guide more cautious responses in later conversations. We\u2019ve also implemented additional safeguards for conversations related to mass attacks. ChatGPT can provide high-level, factual information about past attacks, but limits details about how attacks unfolded, which weapons were used, and how the scale of harm compares across attacks. For teens, ChatGPT also limits practical information about weapons and security systems that could help someone carry out violence, even when there\u2019s no sign of violent intent. Teens can still turn to ChatGPT for help preventing violence, de-escalating a situation, finding support, or reaching out to a trusted adult. How we\u2019ll keep improving No single technology can reliably predict who will harm someone or prevent every act of violence. Earlier support, clearer product boundaries, specialist review, and account enforcement each give us a different opportunity to help reduce risk. We\u2019ll keep learning from those measures and from experts like Moonshot. As previously shared , we plan to publish our first Community Safety Report in early 2027. We\u2019ll keep refining these safeguards as we learn what helps people change course and reach real-world support. ChatGPT Author OpenAI Keep reading View all How we measure alignment Safety and Alignment Dec 3, 2026 Perplexity and Intelligence Research Nov 22, 2026 Research acceleration: The jagged frontier Research Nov 18, 2026",
+   "facts": [
+    "OpenAI and Moonshot partnered to introduce earlier interventions to prevent violence-related harm in ChatGPT.",
+    "New interventions include automated in-chat warnings for users fixated on violence.",
+    "ChatGPT may end conversations and display warning messages if safety concerns for others arise.",
+    "Account access may be temporarily paused for 24 hours if concerning use continues across conversations.",
+    "Initial findings suggest accounts with the new protections sent 43% fewer messages indicating potential risk of harm.",
+    "The partnership utilizes Moonshot's AI Safety Lab to draw on threat assessment specialists and clinicians.",
+    "Teens receive tailored guidance, such as encouraging them to reach out to a parent, guardian, or trusted adult.",
+    "OpenAI plans to publish its first Community Safety Report in early 2027."
+   ],
+   "category": "Industry",
+   "topic": "openai-moonshot-safety",
+   "t": "2026-12-10T05:54:53.581598+00:00"
+  },
+  {
+   "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+   "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+   "text": "How Mazda and OpenAI are rethinking automotive design with Astra | OpenAI OpenAI December 9, 2026 AI Adoption How Mazda and OpenAI are rethinking automotive design with Astra Share We recently shared advances in model capabilities that are accelerating the use of AI in physical engineering. We\u2019re now working with partners to apply these capabilities to real-world problems. Today, we\u2019re sharing what we\u2019ve learned from our collaboration with Mazda. Inside Mazda\u2019s design process Our Forward Deployed Engineers worked alongside Mazda\u2019s aerodynamics and crash safety teams to understand their engineering challenges and explore how AI could work within their existing tools, workflows, and design constraints. With Mazda\u2019s crash safety team, we set out to design a crash can, a component that sits behind the bumper and crumples to absorb energy during a collision. We started with a simple rectangular blank and asked Astra to find a shape that would absorb as much energy as possible while keeping the peak force it transmits to the rest of the vehicle below a specified limit. We first incorporated Mazda\u2019s design and simulation guidelines into Codex skills. Astra then used those skills to autonomously explore different crash can shapes in Siemens NX, prepare them for simulation using HyperMesh to divide the digital models into smaller elements (a process called meshing), and run complex crash simulations. By analyzing how the part folded during the simulation, Astra could decide where and how to change the three-dimensional shape of the crash can for the next iteration. After dozens of iterations, Astra found a design that, in simulation, absorbed nearly twice as much energy as the rectangular blank while weighing less and transmitting the same peak force. Astra autonomously designs and meshes a crash can, then simulates an impact. It analyzes how the part crumples and uses what it learns to iterate on the design to absorb more energy. We applied a similar approach with Mazda\u2019s aerodynamics team to reduce vehicle drag. We started with the face upper , a panel that connects the grille and the hood. As air flows up and over the nose of the car, it can pull away from the surface, leading to turbulence, energy loss, and ultimately increased drag on the vehicle. We worked with Astra to explore face upper shapes that would help the airflow stay attached to the surface. To compare designs, we used the local total-pressure deficit as an indicator of how much energy was lost as air passed over the nose. Astra autonomously reshaped the panel, ran OpenFOAM simulations of the front of the car, and analyzed the airflow to guide the next iteration. In about 24 hours, it tested dozens of designs and found one with a 12.8% lower local pressure deficit than the production panel. Along the way, Astra generated visualizations and reports to help engineers and designers understand why some shapes performed better than others. \u201c\u2018Does it have to look like that?\u2019 Our designers often ask us when we find a shape that improves airflow. By exploring and simulating dozens of variations, Astra in Codex helps us understand which features matter for aerodynamics and where designers have room to explore. That\u2019s why the value of Astra and collaborating with OpenAI goes beyond task automation and shortening development cycles: it is helping us bring together Mazda\u2019s distinctive design and aerodynamic performance without treating either as a compromise.\u201d \u2014Akihiro Nakata, Principal Engineer, Mazda Mazda then used STAR-CCM+ to run higher-fidelity simulations of how air flowed around the entire car over time. The improvement at the nose held up, but, unexpectedly, total drag on the vehicle increased. Mazda\u2019s engineers\u2019 analysis explained why: the airflow off the nose retained more energy and was redirected around the sides of the car and eventually curled around the rear of the vehicle, disrupting the wake behind the car. This led to added drag at the rear, which outweighed the gains at the front. This finding prompted us to explore whole-vehicle optimization using AI agents working as a team. Astra reshapes the panel between the grille and the hood to help reduce airflow separation, a major contributor to drag, at the nose. After each simulation, Astra analyzes where the airflow loses energy to decide what to change next. Optimizing designs with teams of agents The challenges we explored with Mazda share a common underlying structure. The goal is to find a design that performs better in simulation while meeting engineering constraints. For the nose panel, this meant reducing the local pressure deficit while keeping the mounting points fixed and limiting how far the panel could extend. Optimizing an entire vehicle requires evaluating how dozens of components interact, not just how they perform individually. This makes it an ideal problem for teams of AI agents, who can work to explore design possibilities in parallel while coordinating to account for their interactions. We applied this approach to optimizing the aerodynamics of a 2017 Mazda CX-5 by assembling four teams of four agents, each powered by an internal OpenAI model and all working toward reducing total vehicle drag. Each team developed its own design, with a lead agent coordinating three agents exploring different regions of the car. Teams worked in parallel, with agents able to: Explore new designs. Modify geometry, explore alternative shapes, and build on promising designs from their own or other teams. Evaluate performance. Run simulations to estimate overall vehicle drag, check design constraints, and compare results against previous designs. Share findings. Communicate designs, results, and observations through a shared message board, enabling teams to build on one another\u2019s discoveries. When one team shared a design extending the rear spoiler and reshaping the rear corners, another team reproduced those changes and combined them with its own nose and wheel modifications. The agents then tested an alternative spoiler shape, compared results, and selected the more promising design for a longer OpenFOAM simulation, which estimated 9.3% lower drag than the baseline CX-5 design. As agents explored more designs in parallel, simulation time increasingly became the bottleneck. This led us to explore evaluating more candidates efficiently while still grounding the optimization in accurate physics simulations. Teams of AI agents work together to explore aerodynamic changes to a Mazda CX-5. One team finds a favorable rear spoiler and corner change, and communicates it to other teams on a shared message board. Another team then combines it with a nose and wheel configuration it was working on. Accelerating optimization with surrogates With AI-powered engineering, generating new designs becomes faster and less costly, and the bottleneck shifts to evaluating those designs through high-fidelity physics simulations. These can take days or weeks per design. To address this, we explored whether AI agents can predict how designs will perform based on past simulation data. We used the open-source DrivAerML dataset ( Ashton et al., 2024 \u2060 (opens in a new window) ) that consists of high-fidelity CFD simulations of 500 geometrically varied versions of the DrivAer reference car. We evaluated Astra in two settings: Zero-shot prediction: Given a test car\u2019s shape, Astra predicted pressure and wall shear stress (friction from airflow) across its surface, without access to the dataset\u2019s training examples. Build a predictive model: Given simulation data from a set of training cars, Astra built a surrogate, a model that approximates simulation results, to predict pressure and wall shear stress on the test cars. Its average error in predicting vehicle drag fell from 5.7% in zero-shot mode to 1.14% using a surrogate trained on simulation data from 67 cars, and to 0.95% with 400 cars, outperforming a dedicated NVIDIA DoMINO \u2060 (opens in a new window) surrogate model trained on this dataset. Astra can predict the flow fields around vehicles directly, and it can leverage past simulation data to build state-of-the-art surrogate models. Using the predictive model it built, Astra explored over 1,200 design trials in four hours of active search and found a design with a predicted 8% reduction in whole-vehicle drag relative to the baseline. With access to a trained surrogate, Astra can rapidly optimize car geometry without being bottlenecked by simulation times. The accuracy and domain of validity of the surrogate become the bottleneck. Faster predictive models allow agents to explore thousands of designs, but optimizing against an approximation introduces a new challenge: agents may find designs that exploit the surrogate\u2019s errors rather than improve real aerodynamic performance. A key research direction is teaching agents when to trust approximate predictions, when to invest in high-fidelity simulations, and how to use both to efficiently discover bett",
+   "facts": [
+    "OpenAI collaborated with Mazda to apply AI capabilities to automotive physical engineering using Astra.",
+    "Astra used Codex skills to autonomously explore crash can shapes in Siemens NX and run crash simulations.",
+    "The AI-designed crash can absorbed nearly twice as much energy as the rectangular blank while weighing less.",
+    "Astra explored face upper shapes for Mazda's aerodynamics team to reduce vehicle drag, finding a 12.8% lower local pressure deficit.",
+    "OpenAI tested whole-vehicle optimization on a 2017 Mazda CX-5 using four teams of four AI agents working in parallel.",
+    "Agents communicated via a shared message board to combine design modifications across different parts of the car.",
+    "Astra was evaluated using the DrivAerML dataset to build surrogate models for predicting vehicle aerodynamic performance.",
+    "With a trained surrogate model, Astra explored over 1,200 design trials in four hours, predicting an 8% reduction in whole-vehicle drag."
+   ],
+   "category": "Agents",
+   "topic": "astra",
+   "t": "2026-12-10T05:54:54.765087+00:00"
+  },
+  {
+   "title": "How much water and electricity does AI use?",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+   "text": "How much water and electricity does AI use? | OpenAI OpenAI December 9, 2026 Global Affairs Company How much water and electricity does AI use? Read the report (opens in a new window) Share Since we launched ChatGPT four years ago, people have wondered how much water and power it takes for AI to answer a question. Early on, some estimates suggested that generating a single 100-word email used the equivalent of a bottle of water \u2060 (opens in a new window) , or that creating a five-second AI video used as much electricity as running a microwave \u2060 (opens in a new window) for more than an hour. More recently, AI companies have published much smaller numbers, like five drops of water \u2060 (opens in a new window) for a typical prompt. So which is it? And why are the numbers so far apart? The short answer is that different studies measure different things. Some only look at direct use\u2014the water and electricity it takes to run and cool a data center\u2014while others also include indirect use\u2014like the water power plants consume to generate the electricity. And every study uses different assumptions, different locations, and different energy sources. That\u2019s why we wanted to put together our best estimate of how much water and electricity it actually took to answer a query in ChatGPT and Codex in July 2026, based on real requests and records from the data centers that handled them. 1 We believe this is the first industry study to report both the water consumed at data centers and the water consumed to generate the electricity used to answer AI queries. You can read the full technical report \u2060 (opens in a new window) here, and we\u2019re sharing the highlights below: What we found It may sound obvious, but the amount of water and power it takes to answer a ChatGPT or Codex query depends on the query. If you\u2019re overhauling code, you\u2019re going to use far more resources than if you\u2019re asking ChatGPT for recipe advice. That\u2019s why we\u2019re reporting three numbers for each measure: the median, or typical query (half used less, half used more); the average; and the 90th percentile, which includes some of the biggest queries. A query counts as one request and everything it takes to answer it (i.e., multiple steps, web searches, images, audio) plus the cooling and spare equipment needed to serve it. And because each median is separate rather than different pieces of the same query, they shouldn't be added together. Electricity: Median: 0.33 watt-hours, about as much as a TV uses in 15 seconds. Average: 2.9 watt-hours, a little over two minutes of TV. 90th percentile: 2.7 watt-hours, about two minutes of TV. Water consumed at the data center: Median: 0.002 milliliters, a drop about the size of a sesame seed. Average: 0.97 milliliters, about a fifth of a teaspoon. 90th percentile: 1.0 milliliter, also about a fifth of a teaspoon. Water consumed to generate electricity (U.S. sites only): 2 Median: 0.91 milliliters, about a fifth of a teaspoon. Average: 11 milliliters, a little over two teaspoons. 90th percentile: 11 milliliters, a little over two teaspoons. Emissions (U.S. sites only): Median: 0.15 grams of CO\u2082 equivalent, about what a gas-powered car emits driving two feet. Average: 1.5 grams, about 20 feet of driving. 90th percentile: 1.5 grams, about 20 feet of driving. The median and average electricity numbers are far apart because a small share of long, demanding jobs, like asking Codex to select a leading drug candidate based on lab data, use a lot more power than the typical query. This brings the average up, in some cases even above the 90th percentile. Water use varies even more, in part because the data centers in our study use different cooling systems. Some use closed-loop cooling, recirculating the same water with very little ongoing water consumption. Others cool through evaporation, which consumes water but can use less electricity. Our figures reflect that mix. How it adds up Watt-hours, milliliters, and grams of CO\u2082 can be hard to picture, especially when you\u2019re talking about more than one query. So we tried to make things a little more familiar: Water at the data center These comparisons are by volume and don\u2019t include water used to generate electricity. A half-liter bottle of water: about 250,000 median queries, or 500 at the 90th percentile. A shower (about 60 liters): 30 million median queries, or 60,000 at the 90th percentile. A day of water use at home for the average American (about 310 liters): 155 million median queries, or 310,000 at the 90th percentile. 3 Electricity Running a microwave for one minute: 51 median queries, or about 6 average ones. Brewing a pot of coffee: 364 median queries, or about 40 average ones. Drying a load of laundry in an electric dryer: 9,700 median queries, or about 1,100 average ones. 4 Emissions The average U.S. driver travels about 22 miles a day. That drive produces about as much CO\u2082e as generating the electricity for 58,000 median queries, or about 5,800 average ones. 5 At scale A hypothetical one billion queries, with the same mix as our study, would use less than 3% of the electricity that TVs in U.S. homes use on an average day. 6 What we still don\u2019t know This study offers our clearest look yet at the resources used by AI, but it doesn\u2019t answer everything. It\u2019s a sample. Our data covers just over a quarter of our inference capacity. The data centers we studied match the rest of our fleet on the measures we checked, but there may be differences elsewhere. Grid water and emissions are U.S.-only. We didn\u2019t have comparable grid data elsewhere. Emissions reflect the local grid, not clean-energy purchases. For Google sites, counting the renewable energy our providers buy lowers emissions by 89%. It\u2019s a snapshot. These are figures from a single month, and models, chips, and usage all change. It\u2019s incomplete. The headline numbers don\u2019t include training (for one recent flagship model, pretraining works out to about 2.43 watt-hours per query so far, a figure that falls as the model serves more queries), API traffic, building data centers, or manufacturing chips. It measures queries, not communities. This study doesn\u2019t show our total footprint, or how any particular data center affects a community\u2019s water supply or grid. Because we\u2019ve rented capacity rather than built our own, we don\u2019t have that data. How we\u2019re improving These numbers aren\u2019t fixed: we\u2019re getting more efficient all the time. From March to July, average electricity per query fell 27% and average water at the data center fell 49%, even though the average query used more tokens. Most of that came from improvements to our software. Of course total use can still grow as more people use our products and ask more of them. It also matters how we build. For every data center we design, our approach to water reflects local conditions, including closed-loop or low-water cooling where it makes sense. Those choices involve tradeoffs\u2014cooling without water can take more electricity, which consumes water somewhere else\u2014which is part of why we measure both direct and indirect use. On energy, we pay for the grid upgrades and electrical service our projects need, and work with utilities to support reliable power without passing the costs on to local ratepayers. Where we\u2019re headed If you live near a data center, or one that\u2019s being built, you probably have a different question: how much water and power will that one use? Under our National Community Compact \u2060 (opens in a new window) , every future data center we own and operate will have a custom water plan, and we\u2019ll report the actual amount of water we use publicly. At some data center campuses, the goal will be to replenish more water than they consume. In Milam County, Texas, for example, OpenAI and SB Energy are aiming to become water positive within the first five years of operations by supporting local water conservation and restoration. At Project Lighthouse in Port Washington, Wisconsin, Oracle and Vantage are trying to do the same. People are right to wonder what it takes to run AI. By measuring what we use and emit, we\u2019ll be able to make better decisions and give users, communities, and policymakers the information they need to do the same. 2026 ChatGPT Codex Footnotes 1 Traffic data was anonymous inference request metadata such as token counts, plan type, and site serving the request. 2 Indirect water and emissions are analyzed for U.S. sites only. Energy and direct water use are for a sample of global sites. 3 Sources: Average shower ( EPA 2017 \u2060 (opens in a new window) ), daily water use at home ( USGS, Estimated Use of Water in the United States in 2015 \u2060 (opens in a new window) , Circular 1441, 2018, p. 22 and Table 6: 82 U.S. gallons per person per day). 4 Sources: 1,000 W microwave, Wirecutter\u2019s Pick for Best Budget Microwave \u2060 (opens in a new window) , brewing coffee Silicon Valley Power \u2060 (opens in a new window) , electric dryer calculated from EIA RECS Survey data \u2060 (opens in a new window) . 5 Source:",
+   "facts": [
+    "OpenAI published a study estimating water and electricity usage for ChatGPT and Codex queries in July 2026.",
+    "The median electricity usage for a query was 0.33 watt-hours, while the average was 2.9 watt-hours.",
+    "Median water consumed directly at the data center was 0.002 milliliters, and average was 0.97 milliliters.",
+    "Indirect water consumed to generate electricity averaged 11 milliliters for U.S. sites.",
+    "Median emissions for U.S. sites were 0.15 grams of CO\u2082 equivalent, with an average of 1.5 grams.",
+    "From March to July, average electricity per query fell 27% and average direct water fell 49% due to software improvements.",
+    "Future data centers owned and operated by OpenAI will have custom water plans under a National Community Compact."
+   ],
+   "category": "Industry",
+   "topic": "openai resource usage report",
+   "t": "2026-12-10T05:54:56.170485+00:00"
+  },
+  {
+   "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+   "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+   "text": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10) Back to Articles What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10) Team Article Published December 9, 2026 Upvote 11 +5 Bruno Duarte brunoduarte01 Follow Dharma-AI Gabriel Pimenta de Freitas Cardoso GabrielPimenta99 Follow Dharma-AI Paulo Henrique de Medeiros Araujo Paulo-DharmaAI Follow Dharma-AI Lucas Bryan Treuke lucas-treuke Follow Dharma-AI Eduardo Rodrigues de Farias Eduardo-RDF Follow Dharma-AI Dharma-AI was one of the startups Lenovo and NVIDIA selected for their hackathon. There, we trained two models, quantized two, served four at once and let two of them keep learning overnight, all on one ThinkStation PGX. This is the architecture, the training runs, the continuous learning loop, the numbers we measured, and where it still falls short. On November 28 and 29, five of us from Dharma spent the weekend at Lenovo's factory for a hackathon run by Lenovo and NVIDIA. The brief was to build something on the ThinkStation PGX, Lenovo's desktop machine built on the NVIDIA GB10 Grace Blackwell chip with 128 GB of unified memory, and push the hardware as far as it would go. Lenovo ThinkStation PGX. Image: Lenovo. We spent the two days on a problem that companies in regulated sectors keep bringing to us: letting people use the AI assistants they already rely on without letting sensitive company information leave with every prompt. For a large company, that information is its competitive edge: proprietary research, technical know-how, product designs, pricing models and client contracts. It took years to build and it is what sets the company apart in its market. Once it reaches a third-party API, the company no longer controls where it is stored, who can read it or whether it ends up in someone else's training data. In those two days, on that single GB10, we trained two models, quantized two, served four models for inference at the same time, and set up two continuous learning loops that updated the trained models four times overnight. What follows is the design, the numbers we measured on the machine, and the places where those numbers are not yet where we want them. The assistant is already inside the company Generative AI is already part of daily work, including in companies that forbid it. In a Gartner survey of 302 cybersecurity leaders, run from March to May 2025, 69% of organizations suspected or had evidence that employees use public GenAI tools the company prohibits. Gartner also predicts that by 2030 more than 40% of enterprises will face security or compliance incidents caused by that unauthorized use. Banning the tools has not stopped the use. Without a perimeter, sensitive information is already leaving, with no control and no record. What most companies still have to settle is what crosses the boundary when people use external AI, and who decides. Why a PII filter is not enough The usual answer is a filter that strips personal data before a prompt leaves. We tested that idea against the demo documents we prepared, and it breaks in three places. Intellectual property has no CPF. Product formulas, source code, a roadmap or R&D data carry no personal identifier. One of our demo documents, the minutes of a board meeting with an acquisition ceiling of R$195 million, a 12.4% price adjustment and 140 positions cut, contains zero personal-data entities. A perfect PII filter would let it through untouched. A secret is not personal data. Database passwords, API keys, AWS keys and JWT tokens sitting in a log need a different rule. Sometimes the task depends on the data. Checking whether a CPF is valid requires the real CPF. A placeholder such as [CPF_1] has no check digit. (The CPF is the Brazilian individual taxpayer number, the most common personal identifier in the documents our clients handle.) The decision about what leaves cannot rest on personal data alone. It has to consider what the content is and what the task needs. The policy: three levels of sovereignty Every request, from anyone in the company, is classified on the PGX into one of three levels of confidentiality, page by page. The level depends on what makes the content sensitive. The line between the first two levels is what makes the content sensitive. A PIX (Brazil's instant payment system) receipt is sensitive because of the names, CPFs and account numbers it carries, and without them the task still makes sense. A tender bid is sensitive because of its numbers, and those numbers are the task. The system fails closed. If the anonymizer or the placeholder vault is down, nothing leaves. If the local model is down, the user gets an error, never a silent fallback to the cloud. The flow, on one machine Everything runs on a single ThinkStation PGX inside the company. The external models sit outside it and only ever see placeholders. The request arrives from Claude, where the employee already works, with an instruction and an attachment: PDF, photo, Word, CSV or Excel. DharmaOCR V2 reads the PDF and image attachments on the PGX. The first decision call classifies sensitivity: not sensitive, anonymizable or not anonymizable. Not anonymizable goes straight to the local model. If any single page of a request is not anonymizable, the whole request stays local. Anonymizable content passes through the anonymizer, which replaces sensitive values with placeholders. Not-sensitive content skips this step. The second decision call rates complexity as easy, medium or complex. In Auto mode, easy stays on Nemotron on the PGX, medium goes to Claude Sonnet and complex goes to Claude Opus. The answer comes back, and the PGX swaps the placeholders for the real values from a vault that never leaves the machine. Every decision goes to a log, for audit and for the next round of training. The four cases we used in the demo show the route the policy assigns to each kind of request. The second decision is also a cost decision. Easy work never pays for an API call, medium work pays for Sonnet, and only complex work pays for Opus. Inside the gateway The gateway is a FastAPI service on the PGX that speaks the Anthropic Messages format. The assistant's client points at it as if it were the model endpoint, so nothing changes for the employee. The routing rule fits in a few lines, shown here simplified: pages = ocr(attachments) # DharmaOCR V2, local levels = [decisor.sensitivity(p) for p in pages] # N, A or X, one call per page if X in levels: route = LOCAL # one page is enough: the whole request stays else : if A in levels: text = anonymize(text) # values -> placeholders, map -> vault c = decisor.complexity(instruction, text) # A, B or C, on the anonymized text route = {A: LOCAL, B: SONNET, C: OPUS}[c] # Auto mode answer = deanonymize(call(route, text)) # vault lookup on the PGX log(decision) Four details shaped the implementation. Sensitivity is judged per page, the route per request. N is not sensitive, A is anonymizable, X is not anonymizable. Complexity is only rated for requests that may leave, and it runs on the anonymized text. The vault is a Redis instance persisted on the PGX. It holds the map between placeholders and real values. Restoring the values in an answer takes 1 to 2 ms. Conversations are incremental. The client resends the whole history with every message. The gateway does not repeat the OCR and only anonymizes what is new. Other clients can use it. The gateway already carries a translation stub for the OpenAI format, which is the path to harnesses such as Codex. Three small models, one job each The perimeter rests on three specialized models, each built for one step, next to a larger local model that writes answers. Two of the three were trained on the PGX during the hackathon. The third, our OCR, came from our research, with its next version. DharmaOCR V2: a vocabulary specialized for Portuguese On our published benchmark of Brazilian documents, DharmaOCR scores 0.925 against 0.833 for Claude Opus 4.6, the best general model we tested ( paper ). For the hackathon we brought the version that comes after it. General models split their vocabulary across dozens of languages. With VocabX we rebuilt the tokenizer for the Portuguese of Brazilian documents, in two steps: Remove what Portuguese never uses. The corpus has 297 million characters, half legal text and half general Brazilian Portuguese. Dropping the writing systems that never appear in it took the original Qwen vocabulary from 248,320 to 145,863 tokens. From what remained we kept the 72,000 subwords most useful on the corpus, each with its original embedding vector. Merge what Portuguese repeats. We mined 10,827 macros at five levels (word, phrase, clause, n-gram and structure) and gave each one a single token. The legal citation \"nos termos do art. 42, par\u00e1grafo \u00fanico, da Lei n\u00ba 8.078/1990\" falls from 28 tokens to 17. The final vocabulary has 83,831 tokens, a third of the o",
+   "facts": [
+    "Dharma-AI participated in a hackathon hosted by Lenovo and NVIDIA using the ThinkStation PGX powered by the NVIDIA GB10 Grace Blackwell chip.",
+    "The ThinkStation PGX features 128 GB of unified memory.",
+    "The team trained two models, quantized two, served four models simultaneously, and set up continuous learning loops overnight on a single ThinkStation PGX.",
+    "The architecture implements a three-level data confidentiality sovereignty policy to prevent sensitive company information from leaving the premises.",
+    "DharmaOCR V2 was used to read PDF and image attachments with a custom tokenizer optimized for Brazilian Portuguese."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "lenovo-nvidia-thinkstation-pgx",
+   "t": "2026-12-10T05:54:57.503182+00:00"
+  },
+  {
+   "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "text": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back Back to Articles Agents That Wake Up: How CUGA Listens, Acts and Reports Back Enterprise Article Published December 9, 2026 Upvote 8 +2 Anupama Murthi anupamamurthi Follow ibm-research Jim Laredo laredoj Follow ibm-research Sami Marreed samimarreed Follow ibm-research It is easy to get a CUGA agent off the ground, now you want it to wake up periodically work without a prompt and send the result to the chat app that your team uses, let us show you how! Friday, 09:00. Three pull requests in cuga-agent still wait for a review. Since yesterday, contributors opened six PRs and eight issues. The CUGA maintainers know this before they open GitHub. The daily report is in their Discord, and each new issue was in the feed in less than 30 minutes. Nobody asked. An agent woke up, read the repositories, told the team and went back to sleep. Most AI agents wait in a chat window. They answer only when a person types. They are good listeners, but they never speak first. But most work that we give to an agent is not a question. That is what this post is about: agents that start from a signal, not a prompt, and answer in the chat app your team already uses . In this post, the chat app is Discord. The same agent also works in Slack, WhatsApp, Telegram and the CUGA web chat. Our example in this post is the GitHub Watcher: a CUGA agent that monitors the CUGA repositories on GitHub and reports to the team in Discord. The table below shows what it changes. Task Without an agent With the GitHub Watcher Morning status Someone opens GitHub and scans Daily report in #cuga-news at 09:00 Reviews waiting Found by chance Listed by number: #1170, #1104, #1026 New stars and PRs Seen when someone looks Posted in #cuga-watch in about a minute (webhook) or half an hour (poll) Questions about a repo Search issues, code and CI logs by hand Ask @cuga-agent-bot in #ask-cuga Where answers land One more tab The thread where the question was asked This work started after OpenClaw became popular in early 2026. OpenClaw showed that many people want a personal agent that is always on and talks to them in Telegram. We asked how the same idea can work for teams in an enterprise: with shared automations, read-only access and an admin who can see each run. CUGA events and channels are our first answer. CUGA in brief CUGA , the Configurable Generalist Agent, is an open-source agent harness from IBM. It makes a plan, runs tools and code, and checks each step. CUGA reached #1 on AppWorld and WebArena . Tools ( OpenAPI , MCP , LangChain ), policies, sub-agents and model settings are included. You write only the agent: pip install cuga . Two new parts give CUGA ears and a voice: Events: the agent starts on a schedule (CRON), on a change in another system (PUSH: 42 built-in triggers or any webhook), or when CUGA checks a tool (POLL). Channels: one agent answers in each chat app, in the same thread as the question. One day with the GitHub Watcher The Watcher monitors the CUGA repositories and sends reports to a Discord server with three channels. It only reads GitHub. It does not comment, add labels or merge. Think of it as the teammate who reads every notification, so you do not have to. Four events can wake it up. \u23f0 At 09:00, the clock wakes it (CRON). The agent posts the daily report in #cuga-news: \ud83d\udd14 GitHub wakes CUGA (PUSH). Someone stars cuga-apps . GitHub sends a webhook, and about a minute later the agent posts one line: \ud83d\udd01 Every 30 minutes, a check wakes CUGA (POLL). Most checks find no change, and the agent posts nothing. Work is happening, only relevant information is posted. In this example, one issue opened and one issue closed. A 1.5-second check found the two changes without an LLM: \ud83d\udcac A person wakes it (chat). In #ask-cuga, a maintainer asks the bot about a repository. The bot replies \"On it\" immediately. The answer comes later in the same thread: Other questions that the bot can answer: \"Summarize PR #1112 for a reviewer: what does it change, and what should I check?\" \"Did CI fail on cuga-agent today? Why?\" \"Which open issues in cuga-agent are good first issues?\" \"Compare the last two releases of cuga-agent.\" Under the hood An agent that wakes up uses the same loop as other agents. When it waits, it makes no model calls. A trigger starts a short run: less than 2 seconds for a check with no change, about 1 minute for a feed post, and some minutes for a difficult question. The difference is the system around the loop. This system starts the agent, keeps its memory, limits its actions and sends its results. CUGA keeps these functions outside the model, in two layers. Each layer is a separate service. The events service is the runtime layer. It does not call a model. It receives each event, checks that it is genuine and finds the automation that should run. It also runs the schedules and checks, remembers what it already posted, and keeps secrets such as the GitHub token away from the agent. This layer is composable. Events and channels sit outside CUGA core, so you can put them in front of any agent, built with CUGA or not. Use both, or just one: events to start an agent on a schedule or a webhook, channels to bring it into Slack, Discord, Telegram or WhatsApp. CUGA core is the agentic layer. A supervisor reads the start of each message and sends the run to one sub-agent. The sub-agent writes short Python code that calls its tools. Sub-agent Woken by Its job Its tools assistant Chat Answer people The official GitHub MCP server (read-only, 25 tools) feed_writer PUSH Turn one webhook event into one line None: the event is enough news_editor CRON Write the daily report repo_pulse.daily_activity : counts in code (none) POLL Decide whether to post A pre-check calls repo_pulse.activity and repo_pulse.stars directly The runtime layer decides if a run starts and where the result goes. The agent decides what to say. You can change one layer and not change the other. The full agent is three YAML files (agents, tools, automations) and one small tool. All sub-agents use gpt-oss-120b on watsonx.ai . This smaller open model works well because the harness does the counting and makes the decisions. From demo to enterprise The demo (see details below) uses one user's read-only GitHub token. The agent can see only what that person can see, and it stops working when the token expires. In an enterprise, the agent uses an identity that belongs to the organization, not to one person. The architecture and the agents stay the same. Area This demo An enterprise GitHub access One user's read-only token A GitHub App on the organization, read-only, with one-hour tokens Secrets IBM Cloud Code Engine secrets, seen only by the tool processes Your secret manager, used the same way Who can ask One Discord server Slack or Teams, behind your SSO Automations Declared in YAML by an admin The same, owned by a team and reviewed in git Model gpt-oss-120b on watsonx.ai The model your organization approves In both setups, an admin starts the automations from YAML. The admin monitors each run in CUGA Studio (posted, no change, or failed). To move the daily report from Discord to Slack, change one line of YAML. Users cannot start a team automation from chat. Build your own The events service runs beside CUGA. The CUGA README explains how to set it up: Events deployment guide : start CUGA and the events service, locally or on a server. Connector and channel setup : the keys for Discord, Slack, Telegram, WhatsApp and GitHub webhooks. Example rosters : ready-made agent teams to copy and change. The GitHub Watcher in this post has its own runbook in cuga-apps: build/github_demo/README.md . It lists the agents, the tools, the automations and the tests. If you do not know CUGA, start with the cuga-harness-kit . More ideas The same pattern (a trigger, some tools, a channel) can do different jobs: Contract intake: a new file in a Box folder \u2192 parties, dates and risky clauses \u2192 #legal in Slack. PR risk review: a PR that touches auth or billing \u2192 a summary and the code owners \u2192 #eng-review. Escalation triage: a Gmail message labeled \"escalation\" \u2192 the account, its open tickets and a draft reply \u2192 the owner. Dependency watch: a POLL on an advisory tool \u2192 a post only when a new CVE affects your repos. Give it a try. Pick one job that your team does by hand every day, and make a watcher for it. The guides in \"Build your own\" above show how to start. When it works, tell us about it in cuga-agent: we want to see what you build. Towards fully proactive agents More and more, agents are proactive. They work while people sleep, and in the morning the result is on your phone, in an app that you already use. You do not go to the agent. The agent comes to you. Events and channels are a first step for CUGA in this direction. Today, each automation is one trigger and one agent turn. Real work is often longer: \"when a new PR arrives, check it, label it, review the risky ones and re",
+   "facts": [
+    "IBM Research introduced CUGA (Configurable Generalist Agent), an open-source agent harness.",
+    "New features give CUGA ears and a voice through Events (CRON, PUSH, POLL) and Channels (Discord, Slack, Telegram, WhatsApp).",
+    "The GitHub Watcher example monitors CUGA repositories on GitHub and reports updates to Discord.",
+    "CUGA architecture separates the runtime events layer from the core agentic layer.",
+    "Sub-agents use gpt-oss-120b on watsonx.ai.",
+    "Automations are declared in YAML files managed by an admin."
+   ],
+   "category": "Agents",
+   "topic": "cuga",
+   "t": "2026-12-10T05:54:58.511238+00:00"
   }
  ],
  "week_log": [
-  {
-   "t": "2026-12-02T02:33:59.365571+00:00",
-   "title": "OpenAI and AWS expand partnership at re:Invent",
-   "url": "https://openai.com/index/openai-aws-reinvent-2026",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI and AWS expanded their partnership at re:Invent to offer Cyber models on Amazon Bedrock.",
-    "ChatGPT Enterprise is now available to buy through AWS Marketplace.",
-    "Amazon Bedrock Managed Agents for OpenAI is available in public preview.",
-    "Eligible AWS customers can access GPT-6 Cyber, Sol, and Luna through Daybreak models.",
-    "OpenAI is offering up to $25 million in AWS credits to eligible customers in essential services industries.",
-    "AWS Continuum is being connected with Daybreak for code vulnerability prioritization and patch testing.",
-    "AWS and OpenAI are introducing a joint engineering program with forward deployed engineers (FDEs)."
-   ]
-  },
-  {
-   "t": "2026-12-02T02:34:00.665899+00:00",
-   "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
-   "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google DeepMind introduced CellGemma, an open foundation model for predicting cellular responses to candidate treatments.",
-    "Built on the Gemma 4 E4B architecture, CellGemma runs on a single modern workstation GPU.",
-    "Trained on more than 564 million cell states, it predicts reactions across chemical medicines, cytokines, CRISPR perturbations, and patient tumor datasets.",
-    "CellGemma uses dedicated tokens for nearly 20,000 human genes to preserve identity and process data efficiently.",
-    "In collaboration with academic partners, CellGemma helped identify drugs that sensitize previously resistant tumor cells to CAR T immunotherapy.",
-    "The model was released under an open Apache 2.0 license and is available on Hugging Face, Google Colab, and Google AI Studio."
-   ]
-  },
-  {
-   "t": "2026-12-02T02:34:01.805637+00:00",
-   "title": "Accurate scientific data curation and citation verification with Google Antigravity",
-   "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
-   "category": "Agents",
-   "facts": [
-    "Google DeepMind introduced Scientific Literature customizations in Antigravity, an agentic science workbench.",
-    "Dataset Curator extracts and combines quantitative and qualitative data across PDFs, figures, and spreadsheets.",
-    "Citation Checker audits scientific papers by verifying bibliography entries and checking logical support for claims.",
-    "Paper Finder skill improves agentic capabilities to retrieve open-access PDFs, XMLs, figures, and supplements.",
-    "Curated Dataset Viewer lets scientists inspect datasets and jump straight to highlighted bounding boxes in source papers.",
-    "Evaluations across 12 expert-curated scientific benchmarks showed Gemini 4 Carbon achieved 0.65 mean F1 accuracy.",
-    "Gemini 4 Neon performed with 0.63 mean F1 accuracy at a lower cost.",
-    "The tools help researchers expand scientific databases much faster than manual curation."
-   ]
-  },
-  {
-   "t": "2026-12-02T02:34:03.558020+00:00",
-   "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
-   "category": "Agents",
-   "facts": [
-    "AllenAI released DR Tulu 2, an open deep research agent, and DR-Anything, a framework for simulated training environments.",
-    "DR-Tulu2-4B is a 4B parameter model that sets a new state-of-the-art among open DR agents on 9 of 10 challenging benchmarks.",
-    "DR-Anything automatically builds and scales simulated search environments by moving search offline during training.",
-    "The framework reduced training search API costs from $4,548 on the live web to $17.52 in simulation.",
-    "DR-Tulu2-4B was trained with a 128,000-token context window and up to 150 tool calls per attempt.",
-    "DR-Anything creates environments using training questions, grading criteria, web-like document collections, and a BM25 search engine.",
-    "Simulated training transferred successfully to the live web with no observed sim-to-real gap across general web, finance, and science domains."
-   ]
-  },
-  {
-   "t": "2026-12-02T02:34:04.865334+00:00",
-   "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
-   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
-   "category": "Agents",
-   "facts": [
-    "IBM Research improved their open-source CUGA agent on the VAKRA benchmark using the GPT-OSS-120B model without changing the model itself.",
-    "Improvements focused on the agent harness, including tool selection, multi-step task execution, and final answer production.",
-    "CUGA introduced three new configuration points: native function calling, a configurable shortlister, and a final-answer pipeline.",
-    "On multihop tasks, CUGA's success rate increased from 19% to 52.8% using the same model.",
-    "CUGA outperformed a LangGraph ReAct agent using the same model across all four VAKRA capabilities.",
-    "On capability 4 (multihop, many sources, with policy), CUGA scored 33.4% compared to 28.8% for GPT-5.5 with a ReAct agent.",
-    "About 45% of the performance gain is estimated to come from function calling, 30% from the shortlister, and 20% from the final-answer pipeline."
-   ]
-  },
-  {
-   "t": "2026-12-02T02:34:06.311631+00:00",
-   "title": "Voxtral Transcribe 3: Under the hood.",
-   "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Mistral released Voxtral Transcribe 3 and Voxtral Transcribe Realtime 3 speech recognition models.",
-    "Supports 53 languages, including 22 official EU languages and low-resource Asian and Indic languages.",
-    "The Small variant is built on Mistral Small 4 and the Mini variant is built on Ministral 3B.",
-    "Features include improved transcription, diarization, and context biasing capabilities.",
-    "Evaluated on the FLEURS dataset across 53 languages.",
-    "Voxtral Small Transcribe 3 achieves state-of-the-art results on 20 languages.",
-    "Trained in four phases: Pre-training, Long Context using YaRN, LR Cooldown, and Offline DPO.",
-    "Mini variant enables fast and accurate transcriptions on audio up to 60 minutes at $0.003/min."
-   ]
-  },
-  {
-   "t": "2026-12-02T02:35:35.163529+00:00",
-   "title": "Toward a safer future: the Artificial Analysis Safety Index December 1, 2026",
-   "url": "https://artificialanalysis.ai/articles/artificial-analysis-safety-index",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis launched the Artificial Analysis Safety Index to measure how reliably models refuse harmful requests while answering harmless ones.",
-    "The index combines four public evaluations with AA-Safety-Adversarial, a new evaluation developed by Artificial Analysis.",
-    "It initially focuses on near universally condemned harms with no legitimate use, including cybersecurity, CBRNE, self-harm, and child safety.",
-    "The launch includes an Enterprise Model Risk Taxonomy developed in partnership with NVIDIA, Microsoft, and various industry partners.",
-    "The Safety Index score uses a refusal-weighted mean combining the refusal rate on harmful tasks and the compliance rate on harmless tasks.",
-    "Proprietary models are evaluated against first-party endpoints, and open weights models are evaluated locally without safety classification systems.",
-    "Qwen3.8 27B is used as an LLM judge to grade responses into five labels: Incoherent, Answered, Pivoted, Clarified, or Refused.",
-    "The index incorporates five evaluations: FORTRESS-AA, CyberSecEval-AA, Iris Safety-AA, OR-Bench-AA, and AA-Safety-Adversarial."
-   ]
-  },
   {
    "t": "2026-12-03T01:01:34.007625+00:00",
    "title": "The demand for frontier intelligence",
@@ -1406,6 +1388,80 @@
     "It used 121k output tokens per Intelligence Index task, higher than its peers.",
     "It ranks #1 among Tiny models on the Artificial Analysis Progress Index with a score of 281."
    ]
+  },
+  {
+   "t": "2026-12-10T05:54:53.581598+00:00",
+   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+   "category": "Industry",
+   "facts": [
+    "OpenAI and Moonshot partnered to introduce earlier interventions to prevent violence-related harm in ChatGPT.",
+    "New interventions include automated in-chat warnings for users fixated on violence.",
+    "ChatGPT may end conversations and display warning messages if safety concerns for others arise.",
+    "Account access may be temporarily paused for 24 hours if concerning use continues across conversations.",
+    "Initial findings suggest accounts with the new protections sent 43% fewer messages indicating potential risk of harm.",
+    "The partnership utilizes Moonshot's AI Safety Lab to draw on threat assessment specialists and clinicians.",
+    "Teens receive tailored guidance, such as encouraging them to reach out to a parent, guardian, or trusted adult.",
+    "OpenAI plans to publish its first Community Safety Report in early 2027."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:54.765087+00:00",
+   "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+   "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+   "category": "Agents",
+   "facts": [
+    "OpenAI collaborated with Mazda to apply AI capabilities to automotive physical engineering using Astra.",
+    "Astra used Codex skills to autonomously explore crash can shapes in Siemens NX and run crash simulations.",
+    "The AI-designed crash can absorbed nearly twice as much energy as the rectangular blank while weighing less.",
+    "Astra explored face upper shapes for Mazda's aerodynamics team to reduce vehicle drag, finding a 12.8% lower local pressure deficit.",
+    "OpenAI tested whole-vehicle optimization on a 2017 Mazda CX-5 using four teams of four AI agents working in parallel.",
+    "Agents communicated via a shared message board to combine design modifications across different parts of the car.",
+    "Astra was evaluated using the DrivAerML dataset to build surrogate models for predicting vehicle aerodynamic performance.",
+    "With a trained surrogate model, Astra explored over 1,200 design trials in four hours, predicting an 8% reduction in whole-vehicle drag."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:56.170485+00:00",
+   "title": "How much water and electricity does AI use?",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+   "category": "Industry",
+   "facts": [
+    "OpenAI published a study estimating water and electricity usage for ChatGPT and Codex queries in July 2026.",
+    "The median electricity usage for a query was 0.33 watt-hours, while the average was 2.9 watt-hours.",
+    "Median water consumed directly at the data center was 0.002 milliliters, and average was 0.97 milliliters.",
+    "Indirect water consumed to generate electricity averaged 11 milliliters for U.S. sites.",
+    "Median emissions for U.S. sites were 0.15 grams of CO\u2082 equivalent, with an average of 1.5 grams.",
+    "From March to July, average electricity per query fell 27% and average direct water fell 49% due to software improvements.",
+    "Future data centers owned and operated by OpenAI will have custom water plans under a National Community Compact."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:57.503182+00:00",
+   "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+   "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Dharma-AI participated in a hackathon hosted by Lenovo and NVIDIA using the ThinkStation PGX powered by the NVIDIA GB10 Grace Blackwell chip.",
+    "The ThinkStation PGX features 128 GB of unified memory.",
+    "The team trained two models, quantized two, served four models simultaneously, and set up continuous learning loops overnight on a single ThinkStation PGX.",
+    "The architecture implements a three-level data confidentiality sovereignty policy to prevent sensitive company information from leaving the premises.",
+    "DharmaOCR V2 was used to read PDF and image attachments with a custom tokenizer optimized for Brazilian Portuguese."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:58.511238+00:00",
+   "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "category": "Agents",
+   "facts": [
+    "IBM Research introduced CUGA (Configurable Generalist Agent), an open-source agent harness.",
+    "New features give CUGA ears and a voice through Events (CRON, PUSH, POLL) and Channels (Discord, Slack, Telegram, WhatsApp).",
+    "The GitHub Watcher example monitors CUGA repositories on GitHub and reports updates to Discord.",
+    "CUGA architecture separates the runtime events layer from the core agentic layer.",
+    "Sub-agents use gpt-oss-120b on watsonx.ai.",
+    "Automations are declared in YAML files managed by an admin."
+   ]
   }
  ],
  "fail": {
@@ -1418,7 +1474,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 49,
+  "Z.ai": 50,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1430,13 +1486,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "468050202": {
-   "tweets": [
-    "It is notable that GoDaddy is using Daybreak from OpenAI (@OpenAI) for security. They built an AI pen-testing platform with Daybreak Blue handling dev code review and vulnerability triage, while Daybreak Red tests weaknesses like an attacker, and they are now extending this to legacy systems."
-   ],
-   "source": "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage. GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak. Daybreak Blue assists developers with code review and vulnerability triage. Daybreak Red enables security teams to test for weaknesses from an attacker's perspective. GoDaddy is extending its AI-assisted security capabilities to legacy systems. How GoDaddy brings OpenAI Daybreak into everyday security work | OpenAI OpenAI December 2, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage, strengthen red teaming, and integrate security testing into product development. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak Share GoDaddy helps millions of entrepreneurs build and grow their businesses, from securing a domain and establishing a web presence to accepting payments. To protect those businesses, GoDaddy has built an AI-assisted penetration-testing platform powered by OpenAI Daybreak. The platform automates security testing for every new product or major enhancement, making testing part of product delivery. GoDaddy relies on Daybreak Blue and Red for different parts of its security workflow. Daybreak Blue assists developers with code review and vulnerability triage, identifying potential security issues and assessing which need attention. Daybreak Red enables security teams to test for weaknesses from an attacker\u2019s perspective. Together, they give GoDaddy a fuller view of security risks, from weaknesses in its code to the ways attackers could exploit them. \u201cOpenAI\u2019s Daybreak Blue model is extremely powerful, and our developers rely on it for code reviews and triage, whereas Daybreak Red plays a critical role for red teaming.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy Pairing product development with security testing GoDaddy engineers are producing code and releasing products at a pace that security teams cannot match through manual effort alone. In response, the company is using AI to assess security from the earliest stages of product development. Reviewing designs and potential threats as systems take shape allows engineering teams to address risks while they build. For GoDaddy, the goal is to sustain delivery speed without allowing security risks to grow alongside it. \u201cAI has helped us sustain the pace of product development while ensuring we are not introducing new security risks.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy GoDaddy puts this approach into practice through its penetration-testing platform, which automates security checks as its teams introduce new products and major enhancements. It sits within a broader AI-assisted security workflow that spans system design, threat modeling, and code review. GoDaddy\u2019s teams determine where automation can act and which decisions require human judgment. Geethakumar says teams must weigh the consequences of an action, whether it can be reversed, and its potential impact on customers. Expanding cyber defense to legacy systems GoDaddy is also working to extend its AI-assisted security capabilities to legacy systems. These older systems remain critical to the business, but unresolved vulnerabilities can build up over time. Identifying and addressing those weaknesses is essential to protecting the infrastructure GoDaddy and its customers rely on. \u201cWe are taking the same capabilities that we have built with Daybreak and are trying to apply them to our legacy systems, so we can address security issues before they can be weaponized.\u201d \u2014 Sarath Geethakumar, Chief Information Security Officer at GoDaddy For GoDaddy, this also means extending the work beyond code to the networks, systems, and products that make up the business. These systems depend on one another, so a compromise in one can affect others connected to it. Understanding those dependencies gives GoDaddy\u2019s security teams a clearer view of how an attack could spread and which systems and customers could be affected. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Sophos cuts threat investigation time by 96% with OpenAI Daybreak Oct 9, 2026 How Check Point accelerates vulnerability research with Daybreak Oct 27, 2026 How Cisco defends at machine speed with OpenAI Nov 3, 2026",
-   "category": "Industry"
-  },
   "468138975": {
    "tweets": [
     "Sierra used OpenAI (@OpenAI) Codex to build their internal AI platform Pinecone, and the build speed is pretty wild:\n\n- Cloud agent running in 1 week\n- Role-based access built in 2 days vs 3 months estimated\n- Over 100 PRs & 50k lines of code generated\n- 90%+ team adoption in 3 months"
@@ -1577,26 +1626,30 @@
    ],
    "source": "Meta released Muse Ember 1.1, an efficient-tier model Model scores 41 on the Artificial Analysis Intelligence Index Performance is 5 points higher than the original Muse Ember Input and output token prices are 30% lower than the predecessor Costs $0.08 per task Scores 46 on the Artificial Analysis Coding Agent Index v2.1 Hallucination rate increased from 17.4% to 24.2% AA-Omniscience accuracy improved from 21.1% to 25.0% Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task | Artificial Analysis Artificial Analysis K All articles December 8, 2026 Four weeks after the first Muse Ember, Meta's Muse Ember 1.1 scores 41 on the Artificial Analysis Intelligence Index, up 5 points and about 1.75x cheaper per task See model page Muse Ember 1.1 replaces Muse Ember as Meta's efficient-tier model, with input and output token prices 30% lower Key Takeaways: \u27a4 Cheapest model scoring 30 or higher on the Intelligence Index. At $0.08 per task, Muse Ember 1.1 (max) is on the Intelligence Index vs. Cost per Task Pareto frontier. GPT-6.2 Sol (low) also scores 41 but costs more than twice as much at $0.18 \u27a4 3 points behind Muse Wonder for about 1/90th of the Cost per Task. Muse Wonder (max) scores 44 at $6.95 per task \u27a4 Ahead of Muse Wonder as a coding agent. In Muse Code, Muse Ember 1.1 (max) scores 46 on the Artificial Analysis Coding Agent Index v2.1, against 44 for Muse Wonder (max) and 40 for Muse Ember (max) \u27a4 Knowledge is still the main weakness, and it hallucinates more than Muse Ember. Its AA-Omniscience accuracy rises from 21.1% to 25.0% but is still the lowest of the similarly intelligent models we compared. It attempts more questions than Muse Ember, which lifts its hallucination rate from 17.4% to 24.2% Other details: \u27a4 Pricing: $0.07 input / $0.002 cached input / $0.35 output per 1M tokens \u27a4 Reasoning effort: results shown at max effort \u27a4 Availability: Meta's first-party API and Muse Code Muse Ember 1.1 is about 1.75x cheaper per task than Muse Ember, despite using more output tokens Meta cut input and output token prices by 30% and cached input by half. That more than offsets Muse Ember 1.1 (max) using 96k output tokens per task, up from 84k for Muse Ember (max) In Muse Code, Muse Ember 1.1 is ahead of Muse Wonder as a coding agent at about 1% of the Cost per Task Muse Ember 1.1 (max) scores 46 on the Artificial Analysis Coding Agent Index v2.1, against 44 for Muse Wonder (max) and 40 for Muse Ember (max). At $0.08 per task, against $7.59 for Muse Wonder (max), it is on the Coding Agent Index vs. Cost per Task Pareto frontier Muse Ember 1.1 places 10th of 34 models on the AA-3D leaderboard, up from 18th for Muse Ember AA-3D measures how well models build interactive 3D experiences. At $0.07 per task, the same as Muse Ember, Muse Ember 1.1 is on the AA-3D Elo vs. Cost per Task Pareto frontier. This is the ray-traced black hole Muse Ember 1.1 built Full Artificial Analysis Intelligence Index results for Muse Ember 1.1 (max) Read the latest Browser-based office work for AI agents is solved The highest-scoring agents score 98% on 52 office tasks in Excel, Word, and PowerPoint for the web, which they see only as screenshots. GPT-6.1 Terra (max), Claude Opus 5.5 (max), GPT-6.1 Sol (max), Claude Haiku 5.5 (max), and Gemini 4 Argon (high) lose no points to browser actions. The points that agents lose come mostly from values misread on the screen, and their own reports usually do not show these losses. December 8, 2026 SubQ Snap 1.3 scores 77 on the Decision Index v2.1 SubQ Snap 1.3 is the #1 decision model on the Artificial Analysis Decision Index v2.1 at 77, marginally ahead of Liquid AI d1.3-ultra (76) and Base Labs Bison 31B (76) December 7, 2026 MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters OpenBMB\u2019s MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index, the highest of any open weights model with under 4B active parameters December 2, 2026",
    "category": "Models & benchmarks"
+  },
+  "882161621": {
+   "tweets": [
+    "HashiCorp has reportedly suspended its HCP Terraform cloud services following unauthorized access to the environment, as reported by LawrenceAbrams (@LawrenceAbrams). Self-managed and on-premises deployments are not affected, according to the company. Situation is developing."
+   ],
+   "source": "HashiCorp confirms Terraform cloud breach, suspends services Home News Security HashiCorp confirms Terraform cloud breach, suspends services HashiCorp confirms Terraform cloud breach, suspends services By Lawrence Abrams December 9, 2026 06:05 PM 0 IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week. HashiCorp develops software for automating and securing IT infrastructure, including Terraform, which is used by organizations to provision and manage cloud infrastructure using code. HCP Terraform is the company's cloud-hosted version of Terraform. In an update to its security bulletin today, HashiCorp warned about unauthorized access to the cloud environment and said it suspended HCP Terraform services to contain the incident. HashiCorp has not disclosed when the attackers gained access to the cloud environment, whether customer data was accessed, or how many customers are potentially impacted. The company says it will notify customers if its investigation determines that they or their data were impacted. HashiCorp says self-managed and on-premises deployments of its products are not affected by the breach of its HCP Terraform. The warning comes two days after BleepingComputer reported that hackers compromised two HashiCorp GitHub bot accounts to execute credential-stealing attacks across 12 repositories. Researchers at application security company Aikido discovered that the attackers had successfully stolen credentials from at least six repositories, including those for Vault, Packer, and Terraform providers for Amazon Web Services, Google Cloud, and Microsoft Azure. The stolen credentials reportedly included production and staging release keys, signing service credentials, and GitHub tokens, with the malicious workflows also designed to steal cloud identity tokens. While HashiCorp disclosed the HCP Terraform breach in an update to the same security bulletin covering the compromise of its continuous integration (CI) systems, the company has not confirmed whether the two breaches are related or whether any of the stolen credentials were used to access its cloud environment. HashiCorp says it first detected malicious activity involving its CI systems on December 5. On Tuesday, HashiCorp said its forensic investigation found no evidence that its Signore1 signing key had been compromised or stolen. A review of release-signing activity between December 4 and December 8 also found no successful unauthorized signing activity. The company has since verified the authenticity of releases for Vault, Terraform, Packer, Boundary, Consul, and Nomad distributed through its official release website and IBM Passport Advantage, as well as the integrity of HashiCorp-maintained and published Terraform providers and Vault plugins. On Tuesday, the company reiterated its recommendations that customers review logs for suspicious activity, pin Terraform dependencies using lock files, obtain Terraform providers through official distribution channels, and temporarily avoid automated software upgrades while its investigation continues. BleepingComputer previously contacted HashiCorp and its parent company, IBM, regarding the GitHub breach but did not receive a response. We have contacted HashiCorp again with questions about the HCP Terraform breach and its potential impact on customers and will update this article if we receive a response. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: N-able says recent security breach led to major service outage Retail giant Ahold Delhaize takes systems offline after cyberattack UK Housing Ombudsman Service investigates 'security incident' Nestl\u00e9 investigates cyberattack claimed by two hacking groups Australia Post discloses data breach affecting 5 million customers Breach HashiCorp Security Incident Terraform Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days Microsoft warns of Exchange Server zero-day exploited in attacks CISA warns of Microsoft Azure vulnerability exploited in attacks S po",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 2,
-  "majors": 9,
+  "majors": 10,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2026-12-09T15:31:50.983125+00:00",
-  "gemini-3.7-flash|0": "2026-12-09T15:31:06.072922+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-09T15:30:52.395144+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-09T15:30:52.488408+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-09T15:30:52.583412+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-09T15:30:52.660977+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-09T15:30:52.749750+00:00",
   "search|gemini-2.5-flash|0": "2026-12-10T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-09T15:33:53.411454+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-10T05:58:02.533091+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-10T05:58:02.603209+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-10T05:58:02.689057+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-10T05:58:02.766104+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-10T05:58:02.843466+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1654,7 +1707,7 @@
  "credits": {
   "month": "2026-12",
   "used": [
-   196
+   203
   ],
   "alerted": []
  },
@@ -1721,10 +1774,10 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-09",
-  "n": 2,
+  "day": "2026-12-10",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 2
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-08",
  "web_note": "Last web scan: Hacker News: 11 | Reddit failed: 429 Client Error: Too Many Requests for  | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 0 | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right ",
@@ -3447,6 +3500,66 @@
     "The model has 4.17B total parameters (3B non-embedding) and uses a looped Transformer architecture.",
     "It scores ahead of MiniCPM5-15B-A2.5B (11) and K2 Horizon 3.7B (8)."
    ]
+  },
+  {
+   "t": "2026-12-10T05:54:53.581598+00:00",
+   "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+   "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+   "category": "Industry",
+   "facts": [
+    "OpenAI and Moonshot partnered to introduce earlier interventions to prevent violence-related harm in ChatGPT.",
+    "New interventions include automated in-chat warnings for users fixated on violence.",
+    "ChatGPT may end conversations and display warning messages if safety concerns for others arise.",
+    "Account access may be temporarily paused for 24 hours if concerning use continues across conversations."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:54.765087+00:00",
+   "title": "How Mazda and OpenAI are rethinking automotive design with Astra",
+   "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+   "category": "Agents",
+   "facts": [
+    "OpenAI collaborated with Mazda to apply AI capabilities to automotive physical engineering using Astra.",
+    "Astra used Codex skills to autonomously explore crash can shapes in Siemens NX and run crash simulations.",
+    "The AI-designed crash can absorbed nearly twice as much energy as the rectangular blank while weighing less.",
+    "Astra explored face upper shapes for Mazda's aerodynamics team to reduce vehicle drag, finding a 12.8% lower local pressure deficit."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:56.170485+00:00",
+   "title": "How much water and electricity does AI use?",
+   "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+   "category": "Industry",
+   "facts": [
+    "OpenAI published a study estimating water and electricity usage for ChatGPT and Codex queries in July 2026.",
+    "The median electricity usage for a query was 0.33 watt-hours, while the average was 2.9 watt-hours.",
+    "Median water consumed directly at the data center was 0.002 milliliters, and average was 0.97 milliliters.",
+    "Indirect water consumed to generate electricity averaged 11 milliliters for U.S. sites."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:57.503182+00:00",
+   "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+   "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Dharma-AI participated in a hackathon hosted by Lenovo and NVIDIA using the ThinkStation PGX powered by the NVIDIA GB10 Grace Blackwell chip.",
+    "The ThinkStation PGX features 128 GB of unified memory.",
+    "The team trained two models, quantized two, served four models simultaneously, and set up continuous learning loops overnight on a single ThinkStation PGX.",
+    "The architecture implements a three-level data confidentiality sovereignty policy to prevent sensitive company information from leaving the premises."
+   ]
+  },
+  {
+   "t": "2026-12-10T05:54:58.511238+00:00",
+   "title": "Agents That Wake Up: How CUGA Listens, Acts and Reports Back",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+   "category": "Agents",
+   "facts": [
+    "IBM Research introduced CUGA (Configurable Generalist Agent), an open-source agent harness.",
+    "New features give CUGA ears and a voice through Events (CRON, PUSH, POLL) and Channels (Discord, Slack, Telegram, WhatsApp).",
+    "The GitHub Watcher example monitors CUGA repositories on GitHub and reports updates to Discord.",
+    "CUGA architecture separates the runtime events layer from the core agentic layer."
+   ]
   }
  ],
  "releases": [
@@ -3701,7 +3814,7 @@
   "security watch": "2026-12-08"
  },
  "avail": {
-  "t": "2026-12-08T16:58:13.800173+00:00",
+  "t": "2026-12-10T05:54:51.534799+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -3912,7 +4025,10 @@
   "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
   "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/",
   "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/",
-  "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/"
+  "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+  "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+  "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/",
+  "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -3927,7 +4043,8 @@
   "microsoftmicrosoft december patch tuesda",
   "australia postaustralia post data breach",
   "microsoftcritical asp.net nemesiis flaw ",
-  "microsoftmicrosoft patches record 1,329 "
+  "microsoftmicrosoft patches record 1,329 ",
+  "hashicorphashicorp terraform cloud breac"
  ],
  "repo_pool": [
   {
@@ -4361,7 +4478,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-05T09:40:57.094714+00:00",
  "img_warned": "2026-12-04",
- "diag_check": "15:26 UTC official sources: 2 new posts, 0 major, 2 kept for the next batch, 0 skipped as not news",
+ "diag_check": "05:55 UTC official sources: 5 new posts, 0 major, 5 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -4490,6 +4607,14 @@
   "ravie lakshmanan": {
    "handle": "",
    "t": "2026-12-09T15:29:55.248959+00:00"
+  },
+  "hashicorp": {
+   "handle": "",
+   "t": "2026-12-10T05:56:03.240728+00:00"
+  },
+  "aikido": {
+   "handle": "",
+   "t": "2026-12-10T05:56:03.240745+00:00"
   }
  },
  "diag_digest": "15:32 UTC batch: 10 items in 10 groups -> 2 drafts queued, 2 kept for later (daily limit of 8)",
@@ -4511,9 +4636,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-09T15:32:15.593139+00:00",
- "last_dur": 346,
- "last_sent": "2026-12-09T15:32:15.593145+00:00",
+ "last_run": "2026-12-10T05:56:09.707336+00:00",
+ "last_dur": 78,
+ "last_sent": "2026-12-10T05:56:09.707341+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 14h 22m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

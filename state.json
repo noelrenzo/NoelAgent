@@ -419,7 +419,13 @@
   "https://huggingface.co/blog/phonon-15-languages",
   "https://huggingface.co/blog/evaleval-eu-ai-office",
   "https://www.anthropic.com/news/risk-report-updates",
-  "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index"
+  "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
+  "https://openai.com/index/introducing-gpt-6-3-astra",
+  "https://openai.com/business/customer-stories/mozilla-firefox-security",
+  "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+  "https://huggingface.co/blog/training-swarms-part-2",
+  "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
+  "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
  ],
  "init": [
   "OpenAI",
@@ -656,185 +662,95 @@
    "category": "Models & benchmarks",
    "topic": "phonon-tts",
    "t": "2026-12-11T11:38:35.821709+00:00"
+  },
+  {
+   "title": "Introducing GPT\u20116.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "text": "Introducing GPT\u20116.3 Astra | OpenAI OpenAI GPT-6.3 Astra Expanding what you can build with AI. Try GPT\u20116.3 Astra (opens in a new window) We\u2019re introducing GPT\u20116.3 Astra, our new flagship model for your hardest work. It\u2019s smarter, faster, and a better collaborator. GPT\u20116.3 Astra sets a new frontier across coding, visual design, and professional work. Together, these advances unlock the ability to build things end to end that no model could before. On Terminal-Bench 4.1, GPT\u20116.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable\u2019s cost per task. Benchmark GPT-6.3 Astra Claude Opus 5.5 Claude Fable 5.2 Gemini 4 Neon Vals Index v2.3 Professional work 71.7% $15.94 68.6% $24.93 70.4% $17.93 69.8% $7.36 AA Intelligence Index v5.0.2 General capabilities 64.0 $6.13 59.1 $10.04 64.8 $26.54 61.5 $6.44 Terminal-Bench 4.1 Agentic coding 67.3% $4.40 65.8% $14.30 65.8% $49.98 61.2% $5.82 FrontierCode-AA 2.0 Agentic coding 48.4% $7.78 46.9% $13.46 48.8% $43.37 44.4% $8.65 Vals Code Migration v1.1 Agentic coding 89.6% $46.77 80.5% $72.30 85.8% $68.68 75.8% $18.09 Terminal-Bench-Science 0.1 Scientific research 78.9% $10.28 63.3% $23.21 74.6% \u2014 70.5% \u2014 Harvey Legal Agent Benchmark-AA v1.1 Multi-step legal tasks 17.5% $13.22 4.2% $17.93 7.2% $39.84 5.8% $7.57 Julius DeepFinance Deal analysis 64.7% $5.99 54.8% $8.63 62.0% $37.77 \u2014 Data Science (internal) Business data analysis 51.0% $13.83 38.9% $15.74 43.5% $42.31 45.7% $5.24 At medium effort, a setting people more commonly use for day-to-day work, GPT\u20116.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks. We\u2019re increasing GPT-6.3 Astra usage by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users to put our frontier model within reach of more people, for more of their work. And in the API, we\u2019re increasing the speeds at which we serve both standard and fast modes by 25%, making GPT-6.3 Astra our fastest frontier model to date. GPT-6.3 Astra is also a better collaborator\u2014it communicates clearly, uses your context effectively, and better gets what you mean. Early testers especially appreciated how approachable it felt, even when working through complex ideas. And for the first time, Astra can perceive motion and sound directly. This allows it to understand how speech, audio, and action fit together, picking up on details that a transcript or still frames would miss. Software and hardware engineering Internal designers and early testers found GPT-6.3 Astra\u2019s frontend designs to be more stylistically creative and responsive. Across 855 website prompts, reviewers preferred the sites built by GPT\u20116.3 Astra over those built by GPT\u20116.2 Astra in nearly four out of five comparisons. GPT\u20116.3 Astra is better at learning from how a team has built and tested similar features and following the project\u2019s conventions. It\u2019s also better at judging when to involve a developer. If a test won\u2019t run, Astra is more likely to investigate and resolve the issue on its own. GPT\u20116.3 Astra sets a new high of 89.6% on the Vals AI Code Migration \u2060 (opens in a new window) benchmark, which measures how well models can rewrite programs in another language without changing how they work. With a single prompt, an early tester used Astra to build a tool for bringing games to Apple devices. It translates shaders\u2014the code behind visual effects like reflections on water\u2014from DirectX and Vulkan to Metal, Apple\u2019s graphics API. \u201c We put GPT-6.3 Astra in the hands of AMD engineers and asked them to use it on the challenging engineering workflows they use day in and day out. GPT-6.3 Astra handled demanding hardware tasks quickly and asked useful questions when it needed more context. This will certainly be a model we reach for in our daily engineering work. \u201d Alex Starr, AMD Corporate Fellow of Applied AI \u201c We\u2019ve been seeing GPT-6.3 Astra be meaningfully more efficient than comparable frontier models, using almost half the tokens and less time to get to the same or even better results. In day-to-day work, it just feels like we\u2019re getting more intelligence, faster and cheaper. It gets to the point directly and doesn\u2019t mince words. \u201d Matt Lee, Sr. Staff Engineer, Datadog Physical engineering GPT-6.3 Astra sets a new standard for professional engineering capabilities across mechanical engineering, electrical engineering, and simulation. Astra can take on more complex engineering tasks and is better at seeing them through. Improvements in 3D visual understanding and engineering knowledge help Astra take on time-intensive tasks like converting 3D models into 2D technical drawings, laying out complex circuit boards, and working with dense assemblies. It\u2019s also better at working across multiple stages of an engineering project, including running simulations and using the results to refine a design for greater efficiency and performance, as we recently highlighted in our work with Mazda \u2060 . Visual and audio intelligence Until now, our models have relied on tools to analyze recordings, for example by transcribing speech or extracting individual frames from a video. GPT\u20116.3 Astra can process sound directly as tokens, much as it does text and images, allowing it to pick up on changes in a speaker\u2019s tone and background sounds a transcript might miss. In video, Astra can pick up on movements too subtle to notice in still frames and understand how sounds line up with the action on screen. GPT\u20116.3 Astra can also encode video frames together, a form of compression that uses fewer tokens than processing each frame individually. This makes video analysis faster and less expensive. To catch details it might otherwise miss, Astra can also decide when to revisit a few seconds of an hour-long video at a higher frame rate or listen again to a short exchange. LVBench tests how well models answer questions about hour-long videos. We gave GPT\u20116.3 Astra an AI-generated video of a tennis rally from a single camera angle behind the server. By listening for each racket hit and watching the movements of the players and the ball, Astra reconstructed the ball\u2019s path in three dimensions, including a perspective view showing how high the ball cleared the net, and an overhead view showing where it bounced. Reconstructing a tennis rally The model used the sound of each hit and the motion of the ball in an AI-generated video to estimate its path in 3D. Astra added the yellow trail to the original video and created two new views of the same rally. Original video Perspective Overhead Play Pause 0:00 / 0:28 Off On Ball path Audio timeline Select a mark to replay a sound. Racket hits Bounces Shoe squeaks Player grunts Crowd Commentary Jump to 0.00s Serve and return 16.65s Wide return 23.25s The final exchange 1 of 5 \u201c OpenAI\u2019s video perception stands out for how it combines visual reasoning with audio comprehension, from lip sync to speaker attribution and camera-motion analysis. We see real potential for creative and marketing professionals with this model. \u201d Hannah Elsakr, Global VP, GenAI New Business, Adobe \u201c We were impressed by how reliably OpenAI\u2019s video perception answered tough questions about videos from our platform. It picked up details that matter to creators, from who said what to on-screen text and subtle motion. That\u2019s the level of detail we\u2019re looking for as we build video Q&A into Magnific. \u201d Agustin Rodr\u00edguez, Head of AI Tools, Magnific \u201c At Higgsfield, we believe AI can help creators and advertisers bring their ideas to the screen faster while keeping them in the director\u2019s seat. In our tests, OpenAI video perception performed best at spotting details that only show up in motion, like a camera moving past a product label faster than viewers can read it. That means less time on routine edits and more time on creative concepts. \u201d Toktar Akhmetov, Head of Agentic Products, Higgsfield \u201c Our customers expect Fin Voice to pronounce their names and product terms correctly. In our two-choice English pronunciation test, OpenAI\u2019s audio perception matched human judgments on 204 of 215 clips and got all 30 phone-compressed clips right. That could help us check those pronunciations across more calls without listening to every clip by hand. \u201d David Wardrope, Staff Machine Learning Scientist, Fin \u201c OpenAI\u2019s audio perception in the Responses API makes it possible to evaluate voice agents at the audio layer. Most evaluations still rely on the transcript, which can miss talk-overs, long silences, tone mismatches, and background issues that are clear in the recording. Evaluating those moments directly from the audio is a big step up from transcript-based testing. \u201d David Zhao, Co-Founder and CTO, LiveKit Adobe Magnific Higgsfield Fin LiveKit Adobe Magnific Higgsfield Fin LiveKit Creating and communicating with video 00:00 GPT\u20116.3 Astra is our best model yet for accelerating creative work, with higher-quality outputs in domains like marketing, design, gaming, and entertainment. This model is subs",
+   "facts": [
+    "OpenAI introduced GPT-6.3 Astra as its new flagship model.",
+    "GPT-6.3 Astra scores higher than Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task.",
+    "OpenAI is increasing GPT-6.3 Astra usage limits by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users.",
+    "API speeds for standard and fast modes are increased by 25% for GPT-6.3 Astra.",
+    "GPT-6.3 Astra can perceive motion and sound directly, processing audio as tokens.",
+    "The model achieves 89.6% on the Vals AI Code Migration benchmark.",
+    "It features improved 3D visual understanding for mechanical and electrical engineering tasks.",
+    "GPT-6.3 Astra can process video frames together via compression for faster and cheaper video analysis."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "gpt-6.3-astra",
+   "t": "2026-12-12T04:32:51.869761+00:00"
+  },
+  {
+   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+   "text": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs | OpenAI OpenAI December 11, 2026 How Mozilla used GPT\u20116 Cyber to find 146 Firefox bugs Mozilla built an agentic GPT\u20116 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak, Codex 146 Bugs found in about 3 weeks of live testing ~8x Bugs discovered and fixed across Mozilla\u2019s security program in 2026 compared with 2025, as reported in October 17 High-severity bugs within the 146 findings Share Mozilla used GPT\u20116 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening. In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity. The team built an agentic workflow around GPT\u20116 Cyber to inspect Firefox code, test suspected vulnerabilities with Mozilla\u2019s fuzzing tools, and produce reproducible test cases and suggested fixes. Verified findings move into Mozilla\u2019s engineering review process, where browser engineers assess the evidence, develop the final patches, and have another engineer review them before they are merged into Firefox\u2019s codebase. This process turns validated findings into security improvements that protect Firefox\u2019s millions of users. \u201cEvery vulnerability we fix makes Firefox safer for our users. OpenAI cyber models, like GPT-6 Cyber, help our engineers find more bugs, fix them, and ship security updates to millions of users.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Finding and verifying vulnerabilities with GPT\u20116 Cyber Mozilla built the workflow around testing tools its security researchers already used, with a thin Python wrapper around the Codex SDK providing orchestration. The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs. Mozilla\u2019s technical documentation and threat model guide target selection, alongside file-level risk factors such as memory safety and exposure to web content. Each target goes to an agent in its own virtual machine, with access to Firefox\u2019s source code and Mozilla\u2019s fuzzing tools. The agent develops theories about potential vulnerabilities and tests them. A finding must pass a deterministic check, such as producing a test case that crashes Firefox. A second agent checks whether the finding is valid, including whether the first agent altered the code to create the crash, and assesses its severity against Mozilla\u2019s threat model. \u201cBetween those two gates, we actually have an extremely low false positive rate,\u201d Grinstead says. The pipeline also produces a suggested patch and test case. A browser engineer evaluates the evidence and checks whether the patch addresses the underlying problem, rather than only the demonstrated crash. The engineer makes any necessary changes and submits the fix for another engineer\u2019s review, which also covers code conventions and regression testing. \u201cReproducible test cases and fixed patches keep our engineers in the driver's seat, but help them get fixes out the door quickly.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Mozilla uses the feedback from that work to improve the pipeline. The team brings together comments from Bugzilla, Slack, and code review to identify recurring problems in generated patches and reports. If engineers need a test written for a particular harness, for example, the team can add that guidance to the agent\u2019s instructions. Engineers\u2019 everyday review work becomes a source of improvements to future runs. Across Mozilla\u2019s broader security program, both discovery and fixes have increased substantially. \u201cWe\u2019re finding roughly eight times as many bugs as in 2025. Just as importantly, we\u2019re fixing roughly eight times as many, too.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Mozilla\u2019s collaboration with OpenAI had already helped it ship fixes ahead of the 2026 Pwn2Own hacking competition. Shortly before the event, OpenAI\u2019s cyber team reported vulnerabilities that Mozilla fixed and moved into updated Firefox releases. According to Grinstead, some registered attacks relied on those same bugs, and no competitor successfully compromised Firefox at the event. Architectural hardening and variant scanning In addition to finding new bugs, GPT\u20116 Cyber has changed how Mozilla approaches known issues. In some cases, GPT\u20116 Cyber has found ways around existing security protections, revealing that vulnerabilities previously considered low-risk were actually high-severity. \u201cGPT\u20116 Cyber helps us prioritize the vulnerabilities that matter most and identify where we can strengthen Firefox\u2019s layered defenses,\u201d Grinstead says. Mozilla uses GPT\u20116 Cyber for variant scans as well, where the agent searches for patterns related to known security bugs across the codebase. In one run, the team used 198 targets derived from high-severity bugs fixed in 2023 and found 14 new bugs, including three rated high-severity. Across the team\u2019s scanning program, variant scans accounted for the majority of bugs found in September, making them a central part of Mozilla\u2019s approach. Mozilla is now focused on improving suggested patches and expanding commit scanning to catch vulnerabilities in newly added code. \u201cWe\u2019re working toward a future where browser security bugs are tremendously hard to find,\u201d Grinstead says. \u201cWe don\u2019t know exactly when we\u2019ll get there, but that would be a better world than the one we started with.\u201d Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Intuit and OpenAI build NightFalcon to secure complex workflows Dec 3, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work Dec 2, 2026 How iFood scales coding agents across 15,000 repositories Nov 24, 2026",
+   "facts": [
+    "Mozilla used an agentic GPT-6 Cyber workflow to find 146 Firefox bugs in about three weeks.",
+    "The findings included 17 high-severity issues.",
+    "The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs.",
+    "Each target goes to an agent in its own virtual machine with access to Firefox's source code and fuzzing tools.",
+    "A second agent checks whether the finding is valid and assesses its severity against Mozilla's threat model.",
+    "Mozilla reported discovering and fixing roughly eight times as many bugs in 2026 compared with 2025.",
+    "GPT-6 Cyber was also used for variant scans to search for patterns related to known security bugs across the codebase."
+   ],
+   "category": "Agents",
+   "topic": "gpt-6 cyber",
+   "t": "2026-12-12T04:32:52.969126+00:00"
+  },
+  {
+   "title": "Easing power grid congestion",
+   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+   "text": "Easing Power Grid Congestion with CANOS-PST & CANOS-Switch \u00e2\u0080\u0094 Google DeepMind Skip to main content December 11, 2026 Research Easing power grid congestion The Energy Grids Team Read the CANOS-PST paper Read the CANOS-Switch paper Share Introducing two new methods that help relieve power grid congestion in milliseconds Today, we introduce two new machine learning models, CANOS-PST and CANOS-Switch , that could help grid operators relieve power congestion in a fraction of the time traditional tools take. By finding smarter ways to route electricity around bottlenecks, these models could support more affordable, reliable, and clean energy. As demand for electricity grows, power grids face a problem: even when they have enough power to meet demand, they often lack the transmission capacity to route that power where it needs to go. This problem is called congestion: each power line can carry only a limited amount of power, and beyond that limit it begins to overheat. Because even a single overloaded line threatens the safety of the entire grid, operators must take actions, such as cutting or adjusting power plant output, to address congestion. These actions are often costly: in 2025, U.S. grid congestion costs exceeded $17 billion , while European congestion management reached an estimated \u00e2\u0082\u00ac8.9 billion in 2024. Unfortunately, consumers often bear these costs either directly through their bills or indirectly through premiums built into supply contracts. In day-to-day operations, operators usually relieve congestion through last-minute adjustments to power generation schedules, turning down generation on one side of a bottleneck and ramping it up on the other. While there are methods to reroute power without this cost, they are often too slow to use in practice. With CANOS-PST and CANOS-Switch, we address this tradeoff: in simulations based on realistic networks, our models find routing options in milliseconds\u00e2\u0080\u0094orders of magnitude faster than conventional methods and without relying on costly generation changes. Tackling energy grid congestion Grids often have untapped capacity, where only a few lines are overloaded while headroom remains on neighboring lines. Grid operators can move power onto those uncongested lines using two strategies: power flow control, which steers how much power travels along each transmission line, and topology optimization, which changes how the power grid is connected. Our models focus on steering hardware that implements each approach: phase-shifting transformers (PSTs) for power flow control, and switches that open or close connections within substations for topology optimization. Adjusting a single PST or a switch affects the whole network, and can create wider effects across the grid. Traditional optimizers can trace those effects, but they must solve the physics of alternating current alongside vast combinations of possible settings. Because this process is very slow, operators fall back on expensive generator adjustments even when existing hardware could have cleared the bottleneck. CANOS-PST and CANOS-Switch are physics-constrained models that can solve these optimization problems fast enough for real-world grid scales. Both models take a snapshot of the grid as input, with features like overall layout and the demand and generation at particular points. They then predict physically valid grid control settings \u00e2\u0080\u0094 PST settings for CANOS-PST, and open or closed substation switches for CANOS-Switch \u00e2\u0080\u0094 by pairing a graph neural network and an embedded differentiable power flow solver, which means they can accurately model and predict how power flows across a network. We tested both models on synthetic datasets modeled on realistic U.S. transmission networks and data from the ARPA-E Grid Optimization Competition . On a synthetic network with over a thousand substations, thousands of lines, and 29 PSTs, CANOS-PST cut total line overloads by 31%, matching a traditional optimizer but 2\u00e2\u0080\u00933 orders of magnitude faster. On a similar network with 15 switches, CANOS-Switch cuts overloads by 21% \u00e2\u0080\u0094 more than double a fast approximate solver (10%) and on par with a slower, accurate optimizer (20%) \u00e2\u0080\u0094 at similar speedups. These results show that our models could help grid operators by studying thousands of possible scenarios for optimizing PST settings and network topologies, which traditional optimizers are too slow to analyze. Partnering for real-world impact CANOS-PST and CANOS-Switch are part of our growing family of machine learning tools for power grids and build on our CANOS model , which optimizes generator dispatch to lower costs. Moving solve times down to milliseconds changes what grid tools can do. In the short term, it could help operators clear daily bottlenecks without wasting clean power or increasing costs for consumers. In the long term, this could help open up more renewable energy options by demonstrating they would not be limited by congestion. For example, when planners run simulations to screen new solar or wind farm proposals for congestion, a project that might otherwise be turned down could be accommodated through careful control of PSTs or switches. While traditional methods are too slow for this screening process, CANOS-PST and CANOS-Switch can help uncover that untapped capacity. There is still significant work to move from research to live grid operations. While these two new models control PSTs and switches separately, real control rooms coordinate multiple types of equipment together. Extending this approach to jointly coordinate additional grid controls is a natural next step to unlock even more capacity from existing lines. Before either model can be deployed in control rooms, it must be evaluated by domain experts with rigorous offline testing and comparisons against live operations. We look forward to collaborating with transmission system operators, energy researchers, and the wider power systems community. Together with our work on weather forecasting for energy, we hope these tools open new paths toward reliable, affordable, and clean electricity for everyone. For questions, reach out to: canos-grid-ai@google.com Read the CANOS-PST paper Read the CANOS-Switch paper",
+   "facts": [
+    "Google DeepMind introduced two new machine learning models, CANOS-PST and CANOS-Switch, to relieve power grid congestion in milliseconds.",
+    "CANOS-PST focuses on power flow control using phase-shifting transformers (PSTs).",
+    "CANOS-Switch focuses on topology optimization using switches that open or close connections within substations.",
+    "Both models use a graph neural network paired with an embedded differentiable power flow solver.",
+    "In testing on synthetic networks, CANOS-PST cut total line overloads by 31% at speeds 2-3 orders of magnitude faster than traditional optimizers.",
+    "CANOS-Switch cut overloads by 21% on a similar network, outperforming fast approximate solvers.",
+    "The models aim to help grid operators manage bottlenecks without relying on costly generation changes."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "canos-pst-and-canos-switch",
+   "t": "2026-12-12T04:32:54.516027+00:00"
+  },
+  {
+   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+   "url": "https://huggingface.co/blog/training-swarms-part-2",
+   "text": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? Back to Articles Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? Published December 11, 2026 Update on GitHub Upvote 15 +9 ben burtenshaw burtenshaw Follow Kashif Rasul kashif Follow Part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1 . In this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute? In Part 1, each agent held information the others needed. Here we ask when it\u2019s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone. What do we expect from a multi-agent system? We want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer. In this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a solo agent performing the task, a slower serial solo , an improved but slower independent vote of 4 agents , and an improved faster communicating team . To measure what communication adds, compare the team with independent agents at the same token budget. To measure speed, compare how long each setup takes to reach the same solve rate. What\u2019s the baseline for a swarm? We\u2019ll use the evaluation ladder from Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems . The ladder tests when communicating agents beat independent attempts at the same cost. We compare three ways to spend the same token budget on the same questions. Serial solo gives one agent the entire budget. An independent vote splits it across four agents and takes their most common answer. A communicating team adds a message board before the vote. Here\u2019s what that looks like with 4,096 generated tokens per question. System What we buy with 4,096 tokens Serial solo (Solo) Give one solver the whole allowance to work through the problem and submit an answer. Independent vote (maj@4) Give four copies up to 1,024 tokens each. Keep their work private and take the most frequent final answer, with a tie rule fixed in advance. Communicating Team (Team@4) Give the same four copies the same total allowance. They can spend some of it writing messages, read what the others sent, then submit answers under the same voting rule. Suppose four agents answer independently to some question and give answers B, A, A, A , whilst the correct answer is B. One agent got it right on its own, but the majority vote picks A. If the agents can talk, the agent that chose B could share the evidence behind its answer. If two others switch to B, the team gets it right. We want to measure how often sharing evidence leads to a better answer than voting on independent attempts . Metric How to read it Solo accuracy (pass@1) The share of questions one independent attempt gets right. Majority vote (Maj@n) The share of questions the most common independent answer gets right. pass@n The share of questions where at least one of n independent attempts is correct. If just one of four gets it right, pass@4 counts that question as a success. Matched budget How many independent attempts the swarm\u2019s generated tokens would buy. That number sets the vote and pass@n baselines. Margin Swarm accuracy minus pass@n at the matched budget. A positive margin means the swarm solved a larger share of questions. The evaluation ladder raises the bar at each level. At level 1 , the swarm beats one ordinary independent attempt. At level 2 , it beats the vote from as many independent attempts as its tokens would buy. At level 3 , it beats pass@n at that same cost. Pass@n gives the independent group credit whenever any of its answers is correct. We can calculate it after the fact using the answer key. A team that clears this bar can do more than pick well from independent answers. The equal-budget evaluation ladder. He et al., Figure 2 . For example, a team that generates as many tokens as six ordinary solo attempts faces maj@6 and pass@6. In our practical example below, Serial solo gets the whole team\u2019s generation cap in one attempt. We calculate pass@4 from the four independent answers to see how often a correct answer was available. Select@4 is another way to use four independent attempts. A separate model call reads the four answers and chooses one. Pass@4 tells us how often a perfect selector could succeed on those same answers. The laptop experiment uses the independent vote. Select@4 is a useful baseline for future runs, especially when answers are too different to vote on. How can agents communicate? We\u2019ll use HiddenBench to explore how four agents reach a decision. They all receive clues pointing to a plausible wrong answer, and each starts with different private evidence. In one evacuation-site problem, the shared-context protocol lets agents share facts with comments. One agent reports that three agents independently picked Lunar Base. Even the agent with all the facts follows that lead, and all four answer incorrectly. When fact forwarding is added, one agent passes along a clue about the cleared landing pads, and all four answer correctly in that run. He et al., Figure 6(b) The figure below shows the accuracy margin for each communication protocol. Each protocol faces its own pass@n reference because each spends a different number of completion tokens. HiddenBench communication protocols. He et al., Figure 5(b) . Across those decisions, the ordinary blackboard, where agents send messages, scored 36.9% . That was enough to beat the independent vote. Several agents voting for the same decoy make a surprisingly easy opponent. In the fact-forwarding protocol, the agents were told the facts were split and asked to pass along their own evidence. They scored 95.9% , about 31 percentage points above independent pass@n, while spending the equivalent of 6.2 independent attempts. The ordinary board spent 8.6. For another point of comparison, a single agent given all the facts at equal budget scored 94.2%. Table 2 . HiddenBench results by communication protocol Protocol Accuracy n B Margin Level Debate: members exchange answers and reasons Blackboard 0.369 8.6 \u22120.331 2 Debate, 2 rounds 0.688 8.8 \u22120.015 2 Debate, 3 rounds + hint 0.841 11.1 +0.109 3 Evidence: members pass on their facts Shared context 0.881 7.9 +0.190 3 Fact forwarding 0.959 6.2 +0.310 3 Shared context + forwarding 0.972 6.0 +0.328 3 Full-information agent, equal budget 0.942 A facts-only blackboard enforces the rule in software. An agent can copy a line of evidence to the shared board. If it adds its recommendation, the host rejects the post. An agent might still spend tokens arguing for Lunar Base in private. The board keeps that argument out of three other agents\u2019 contexts, where each might spend more tokens following the same false lead. What changes when one agent can solve the problem? If you give multiple agents the same hard science question, the same clues are less helpful. In He et al.\u2019s tests across six benchmarks where agents all saw the same information, debate, a shared blackboard and a coordinator agent all scored at or below the token-matched vote for Qwen3.5-9B. In DocSweep, every agent could open the same documents, but the facts needed for an answer were spread across more documents than one agent could read within its limit. The team assigned different documents to different readers, then combined their findings into one answer. It beat pass@n at a matched generation budget. In other words, the team answered more questions correctly than the independent runs could cover, even if we used the answer key to pick a correct response whenever any of those runs produced one. DocSweep results and setup, Section 5.2 He et al. also trained a 9B model on turns from its own group conversations. After one generation, a solo agent scored the same. Yet on questions that both generations could solve alone, the trained team gained 17.7 percentage points when the facts were split. It got better at using the other agents. A",
+   "facts": [
+    "Part 2 of a blog series on how to build Agent Swarms from scratch by Hugging Face.",
+    "Explores when agents communicate in multi-agent systems and whether it helps versus spending more compute.",
+    "Compares serial solo, independent vote, and communicating team setups under the same token budget.",
+    "Evaluates communication protocols using HiddenBench with tasks where clues are split across agents.",
+    "Fact-forwarding protocol achieved 95.9% accuracy, scoring 31 percentage points above independent pass@n.",
+    "A facts-only blackboard enforces rules in software to keep misleading arguments out of other agents' contexts.",
+    "In benchmarks where agents all saw the same information, debate and shared blackboards scored at or below token-matched votes.",
+    "DocSweep results showed that a team dividing document-reading tasks beat pass@n at a matched generation budget."
+   ],
+   "category": "Agents",
+   "topic": "agent swarms",
+   "t": "2026-12-12T04:32:56.115387+00:00"
+  },
+  {
+   "title": "Evaluating a Beam 2.0 Pre-RL Checkpoint December 11, 2026",
+   "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
+   "text": "Evaluating a Beam 2.0 Pre-RL Checkpoint | Artificial Analysis Artificial Analysis K All articles December 11, 2026 Evaluating a Beam 2.0 Pre-RL checkpoint We\u2019ve evaluated a pre-RL checkpoint of Reflection\u2019s upcoming Beam 2.0 model and are seeing substantial Intelligence gains over Beam 1.0, particularly on agentic knowledge work and coding tasks. Beam 2.0 Pre-RL Checkpoint scores 31 on the Intelligence Index, +13 points over Beam 1.0. Beam 2.0 shows particular increases in agentic coding (Terminal-Bench 4.1: 3% \u2192 36%), scientific work (Terminal-Bench-Science: <1% \u2192 23%), knowledge work (AA-Briefcase Elo: 976 \u2192 1595), and cyber capability (Artificial Analysis Cyber Index: 34 \u2192 47). On agentic coding tasks, Beam 2.0 Pre-RL Checkpoint makes significant progress over Beam 1.0. Its Terminal-Bench-Science score of 23% is the second highest of any open weights model we have evaluated, behind only Kimi K3.1 Pro (34%), and its Terminal-Bench 4.1 score of 36% is second among US open weights models, behind Amazon Ergo (49%). On FrontierCode-AA 2.0 it scores 19%, up from 5%. Beam 2.0 Pre-RL Checkpoint also gains over Beam 1.0 in cyber defense capabilities. It scores 47 on the Artificial Analysis Cyber Index, up from 34, with gains on all three component evaluations: CWE-Bench-AA (49% \u2192 60%), CyberGym-E2E-AA (45% \u2192 64%), and DeepsecBench-AA (7% \u2192 16%). Beam 2.0 Pre-RL Checkpoint also makes gains on knowledge work performance with a gain of 976 \u2192 1595 in AA-Briefcase Elo. That places it third among open weights models, behind Kimi K3.1 Pro (1667) and Amazon Ergo (1630) and ahead of DeepSeek V4.1 Flash 1017 (1570). Read the latest OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index December 11, 2026 Can a model run a calendar consistently: Announcing AA-CalendarBench v0.1 AA-CalendarBench gives a model one working day as an executive's assistant: clashing meetings, facts it has to find, a calendar to change and emails to write. We run each scenario five times and count it only when all five runs pass. December 10, 2026 The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word The Artificial Analysis Diarization Index ranks Speech to Text APIs on Word Diarization Error Rate (WDER), the share of words given to the wrong speaker or to no speaker. December 10, 2026",
+   "facts": [
+    "Artificial Analysis evaluated a pre-RL checkpoint of Reflection's upcoming Beam 2.0 model.",
+    "Beam 2.0 Pre-RL Checkpoint scores 31 on the Artificial Analysis Intelligence Index, gaining +13 points over Beam 1.0.",
+    "Terminal-Bench 4.1 score increased from 3% to 36% for Beam 2.0.",
+    "Terminal-Bench-Science score reached 23%, up from under 1%.",
+    "AA-Briefcase Elo knowledge work score increased from 976 to 1595.",
+    "Artificial Analysis Cyber Index score increased from 34 to 47."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "beam-2.0",
+   "t": "2026-12-12T04:33:01.380864+00:00"
   }
  ],
  "week_log": [
-  {
-   "t": "2026-12-04T01:56:36.632687+00:00",
-   "title": "How we measure alignment",
-   "url": "https://openai.com/index/how-we-measure-alignment",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI outlined three approaches to alignment measurement: static evals, production monitoring, and adversarial auditing.",
-    "Static evals track known risks such as circumventing restrictions, misleading users, and taking improper actions.",
-    "Eval awareness occurs when a model recognizes it is being tested, which can affect its behavior.",
-    "Observations from training and deployment provide evidence of model behavior across a wider range of tasks.",
-    "Internal deployment monitoring helps study emerging forms of misalignment during real tasks and research workloads.",
-    "Deployment simulation uses de-identified conversations and simulated tool responses to evaluate models on fixed tasks.",
-    "Adversarial auditing uses AI agents with considerable compute to explore and elicit rare or consequential alignment failures.",
-    "Findings from adversarial auditing are used to build new static evals and test safety mitigations."
-   ]
-  },
-  {
-   "t": "2026-12-04T01:56:41.969409+00:00",
-   "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
-   "url": "https://openai.com/business/customer-stories/intuit",
-   "category": "Agents",
-   "facts": [
-    "Intuit and OpenAI collaborated to build NightFalcon, an AI-powered security-review system.",
-    "NightFalcon uses OpenAI models via Daybreak Red and Daybreak Blue.",
-    "It reviews business rules and permissions across services and repositories to find security vulnerabilities.",
-    "Intuit reports that 87% of NightFalcon findings were confirmed vulnerabilities that were fixed.",
-    "The system looks for authorization gaps, excessive permissions, and missing authentication.",
-    "NightFalcon uses adversarial review with separate agents challenging evidence for higher-severity findings.",
-    "Intuit has open-sourced NightFalcon for other security teams to use and build upon."
-   ]
-  },
-  {
-   "t": "2026-12-04T01:56:44.129834+00:00",
-   "title": "Pillsbury is rethinking access to its collective legal knowledge",
-   "url": "https://openai.com/business/customer-stories/pillsbury",
-   "category": "Industry",
-   "facts": [
-    "Law firm Pillsbury uses ChatGPT Enterprise to access collective legal knowledge.",
-    "Chief AI Officer Oz Benamram explains how AI helps lawyers draw on prior work.",
-    "AI is used to find relevant agreements and compare how provisions were handled in past M&A deals.",
-    "AI tools anchor every answer in the source to help build trust with legal judgment.",
-    "Pillsbury advises clients on business and regulatory matters across various industries.",
-    "Benamram emphasizes following adoption through to the client experience."
-   ]
-  },
-  {
-   "t": "2026-12-04T01:56:49.128600+00:00",
-   "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
-   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-   "category": "Agents",
-   "facts": [
-    "OpenAI and Salesforce are expanding their partnership to bring Salesforce workflows into ChatGPT and dots.",
-    "Salesforce is making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers.",
-    "The enhanced Salesforce plugin is in beta, bringing Sales Cloud, Marketing Cloud, and Revenue Cloud workflows to ChatGPT.",
-    "Dots are proactive personal AI agents that take on ongoing work and make progress between conversations.",
-    "Slack Voice, powered by OpenAI GPT-Live models, will enable voice conversations with Slackbot.",
-    "Salesforce will join OpenAI's Daybreak program as a partner and customer to enhance product security.",
-    "Salesforce models already power Agentforce, Fin, Listen Labs, and Qualified.",
-    "A separate Tableau plugin in ChatGPT allows users to explore trusted Tableau data and create visualizations."
-   ]
-  },
-  {
-   "t": "2026-12-04T01:56:53.975689+00:00",
-   "title": "Joint statement on transition to post-quantum cryptography",
-   "url": "https://openai.com/index/joint-statement-post-quantum-cryptography",
-   "category": "Industry",
-   "facts": [
-    "OpenAI issued a joint statement with Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, and Oracle",
-    "The statement supports U.S. government guidance on transitioning to NIST Post-Quantum Cryptography (PQC) standards",
-    "Organizations and governments are urged to accelerate migration to PQC algorithms"
-   ]
-  },
-  {
-   "t": "2026-12-04T01:56:57.345635+00:00",
-   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
-   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google announced Gemini 4 Live and Gemini 4 Live Translate.",
-    "Gemini 4 Live cuts audio latency by over 3x to 0.39 seconds.",
-    "Gemini 4 Live introduces an optional high thinking level improving multi-step reasoning.",
-    "Gemini 4 Live Translate supports live speech translation across over 70 languages.",
-    "Developers gain access to over 2,000 preset voices in Google AI Studio.",
-    "Gemini 4 Live includes custom voice replication for Tier 3 projects.",
-    "Proactive video allows the model to analyze live feeds and speak up when scenes change.",
-    "Updates are rolling out to the Gemini app, Google Translate, Google Meet, and intelligent eyewear."
-   ]
-  },
-  {
-   "t": "2026-12-04T01:58:58.473736+00:00",
-   "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-   "url": "https://huggingface.co/blog/allenai/molmo3",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Molmo 3 is an open vision-language model family featuring 3D understanding, grounding, and spatial reasoning.",
-    "Released in 4B and 8B model sizes with open weights, training code, and datasets.",
-    "Combines scene geometry understanding, depth estimation, surface orientation, and multi-view pointing capabilities.",
-    "Outperforms several closed models like Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction.",
-    "Introduces native segmentation alongside attention-based pointing architecture.",
-    "Trained on 22.32 million unique training examples including 11 new datasets built using human annotation and synthetic generation."
-   ]
-  },
-  {
-   "t": "2026-12-04T02:01:06.848710+00:00",
-   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
-   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models.",
-    "The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact).",
-    "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
-    "VisionPsy2-490M cuts 44% of parameters from Qwen3.5-0.8B while scoring higher (60.98 vs 59.70).",
-    "Both models support multi-image reasoning and multi-turn conversations.",
-    "Models are released under Apache 2.0 with open weights in safetensors and GGUF formats.",
-    "VisionPsy2-850M runs in under 4 seconds using 1.2 GB of memory on a Galaxy S26+."
-   ]
-  },
-  {
-   "t": "2026-12-04T02:01:42.829486+00:00",
-   "title": "Evaluating agents entirely on the Hub",
-   "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
-   "category": "Agents",
-   "facts": [
-    "Hugging Face enabled evaluating agents entirely on the Hub using realistic benchmarks like Google's Physical-Engineering's Last Exam (PLE).",
-    "Every part of the evaluation pipeline runs on the Hub, including sandboxing, harnesses, model inference, and traces.",
-    "The evaluation framework Harbor runs each task in an HF Jobs sandbox.",
-    "Finished trials are automatically pushed to a private dataset as session traces.",
-    "A full evaluation run costs between $7 and $220 depending on the model and harness.",
-    "Twelve PLE complex tasks were built using kaniko on high-performance jobs and pushed to the Hub's container registry.",
-    "Models evaluated included Hy4, Inkling-2-Mini, GLM-5.3-Flash, and others using Terminus-2 and Codex harnesses."
-   ]
-  },
-  {
-   "t": "2026-12-04T02:01:44.915085+00:00",
-   "title": "Introducing Mistral Crash Dynamics.",
-   "url": "https://mistral.ai/news/mistral-crash-dynamics/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Mistral announced Crash Dynamics (Crashtral), a physics foundation model for engineering and manufacturing.",
-    "Crashtral predicts a vehicle's full crash trajectory and structural deformation in seconds with millimeter-scale accuracy.",
-    "The model is pre-trained on 40,000 full-vehicle crash simulations across eight vehicle designs.",
-    "The largest version of the model contains 1.5 billion parameters.",
-    "The model uses a transformer architecture to organize vehicle meshes into a hierarchy of nodes, elements, and parts.",
-    "Open weights for the model preview will be released on Hugging Face in January 2027.",
-    "Organizations will be able to fine-tune the model using Mistral Forge to retain control of their data."
-   ]
-  },
-  {
-   "t": "2026-12-04T02:05:20.977398+00:00",
-   "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
-   "url": "https://mistral.ai/news/glm-5-4/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "GLM-5.4 is now available on Mistral Cloud on day zero.",
-    "It is Z.ai\u2019s latest flagship coding and agentic model.",
-    "Built on Z.ai\u2019s Loop Transformer architecture for deeper reasoning without added parameters.",
-    "Features a 1M-token context window and supports up to 128K output tokens.",
-    "Supports image input for workflows like UI screenshots and architecture diagrams.",
-    "Includes support for thinking mode, function calling, context caching, and structured output.",
-    "Available via Mistral\u2019s European infrastructure with zero data retention and EU endpoints.",
-    "Priced at $1.4 per million input tokens, $0.14 for cached input, and $4.4 per million output tokens."
-   ]
-  },
-  {
-   "t": "2026-12-04T02:09:02.168774+00:00",
-   "title": "MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters December 2, 2026",
-   "url": "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenBMB released MiniCPM5-15B-A2.5B, an open weights MoE reasoning model.",
-    "It scores 11 on the Artificial Analysis Intelligence Index, the highest for models under 4B active parameters.",
-    "The model activates 2.77B parameters per token out of 15B total parameters.",
-    "It outscores Meta's Muse Glimmer 30B while using 91% fewer active parameters.",
-    "Developed by OpenBMB, a lab jointly founded by Tsinghua University's NLP Lab and ModelBest Inc."
-   ]
-  },
   {
    "t": "2026-12-04T13:39:41.640555+00:00",
    "title": "Momentic builds software tests that adapt as products change",
@@ -1549,6 +1465,97 @@
     "Errors rise with the number of speakers, ranging from 6.1% to 29.9% for five to eight speakers.",
     "In-person meetings like NOTSOFAR-1 are much harder, with every API having a WDER above 16%."
    ]
+  },
+  {
+   "t": "2026-12-12T04:32:51.869761+00:00",
+   "title": "Introducing GPT\u20116.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI introduced GPT-6.3 Astra as its new flagship model.",
+    "GPT-6.3 Astra scores higher than Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task.",
+    "OpenAI is increasing GPT-6.3 Astra usage limits by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users.",
+    "API speeds for standard and fast modes are increased by 25% for GPT-6.3 Astra.",
+    "GPT-6.3 Astra can perceive motion and sound directly, processing audio as tokens.",
+    "The model achieves 89.6% on the Vals AI Code Migration benchmark.",
+    "It features improved 3D visual understanding for mechanical and electrical engineering tasks.",
+    "GPT-6.3 Astra can process video frames together via compression for faster and cheaper video analysis."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:32:52.969126+00:00",
+   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+   "category": "Agents",
+   "facts": [
+    "Mozilla used an agentic GPT-6 Cyber workflow to find 146 Firefox bugs in about three weeks.",
+    "The findings included 17 high-severity issues.",
+    "The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs.",
+    "Each target goes to an agent in its own virtual machine with access to Firefox's source code and fuzzing tools.",
+    "A second agent checks whether the finding is valid and assesses its severity against Mozilla's threat model.",
+    "Mozilla reported discovering and fixing roughly eight times as many bugs in 2026 compared with 2025.",
+    "GPT-6 Cyber was also used for variant scans to search for patterns related to known security bugs across the codebase."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:32:54.516027+00:00",
+   "title": "Easing power grid congestion",
+   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google DeepMind introduced two new machine learning models, CANOS-PST and CANOS-Switch, to relieve power grid congestion in milliseconds.",
+    "CANOS-PST focuses on power flow control using phase-shifting transformers (PSTs).",
+    "CANOS-Switch focuses on topology optimization using switches that open or close connections within substations.",
+    "Both models use a graph neural network paired with an embedded differentiable power flow solver.",
+    "In testing on synthetic networks, CANOS-PST cut total line overloads by 31% at speeds 2-3 orders of magnitude faster than traditional optimizers.",
+    "CANOS-Switch cut overloads by 21% on a similar network, outperforming fast approximate solvers.",
+    "The models aim to help grid operators manage bottlenecks without relying on costly generation changes."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:32:56.115387+00:00",
+   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+   "url": "https://huggingface.co/blog/training-swarms-part-2",
+   "category": "Agents",
+   "facts": [
+    "Part 2 of a blog series on how to build Agent Swarms from scratch by Hugging Face.",
+    "Explores when agents communicate in multi-agent systems and whether it helps versus spending more compute.",
+    "Compares serial solo, independent vote, and communicating team setups under the same token budget.",
+    "Evaluates communication protocols using HiddenBench with tasks where clues are split across agents.",
+    "Fact-forwarding protocol achieved 95.9% accuracy, scoring 31 percentage points above independent pass@n.",
+    "A facts-only blackboard enforces rules in software to keep misleading arguments out of other agents' contexts.",
+    "In benchmarks where agents all saw the same information, debate and shared blackboards scored at or below token-matched votes.",
+    "DocSweep results showed that a team dividing document-reading tasks beat pass@n at a matched generation budget."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:33:01.380864+00:00",
+   "title": "Evaluating a Beam 2.0 Pre-RL Checkpoint December 11, 2026",
+   "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis evaluated a pre-RL checkpoint of Reflection's upcoming Beam 2.0 model.",
+    "Beam 2.0 Pre-RL Checkpoint scores 31 on the Artificial Analysis Intelligence Index, gaining +13 points over Beam 1.0.",
+    "Terminal-Bench 4.1 score increased from 3% to 36% for Beam 2.0.",
+    "Terminal-Bench-Science score reached 23%, up from under 1%.",
+    "AA-Briefcase Elo knowledge work score increased from 976 to 1595.",
+    "Artificial Analysis Cyber Index score increased from 34 to 47."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:33:02.507684+00:00",
+   "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task December 11, 2026",
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI released GPT-6.3 Astra, ranking #2 in the Artificial Analysis Intelligence Index with an intelligence score of 64.",
+    "It sits 1 point behind Claude Fable 5.2 while offering ~4x lower Cost per Task.",
+    "At max effort, it costs $6.13 per Intelligence Index task compared to $26.54 for Claude Fable 5.2.",
+    "It features tiered pricing of $8/$40 below 272K input tokens and $16/$60 for requests above 272K input tokens.",
+    "It leads Terminal-Bench-Science 0.1 at 83% and scores 48% in FrontierCode-AA 2.0.",
+    "A new persistent reasoning mode replaces effort levels, allowing the model to work on tasks for up to 24 hours.",
+    "GPT-6.3 Astra shows improved performance in Warmth, Imagination, Transparency, and Informativeness on AA-PersonalityBench."
+   ]
   }
  ],
  "fail": {
@@ -1561,7 +1568,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 52,
+  "Z.ai": 53,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1573,36 +1580,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "830248691": {
-   "tweets": [
-    "Ai2 just dropped SPECTER3 for scientific paper and patent retrieval.\n\nNgl the context window jump is crazy:\n- 32k token context (SPECTER2 was stuck at 512)\n- 4 sizes from 270M to 4B params (small, base, large, late)\n- Task instructions instead of adapters\n\nSPECTER-Bench is out too."
-   ],
-   "source": "Allen Institute for AI (Ai2) released SPECTER3, a family of embedding models for scientific papers and patents. The SPECTER3 release includes four embedding models of varying sizes, ranging from 270 million to 4 billion parameters. SPECTER3 supports reading whole papers of up to 32,000 tokens, compared to SPECTER2's 512 token limit. The models are trained using task instructions instead of task-specific adapters used in SPECTER2. SPECTER3 includes models such as SPECTER3-small, SPECTER3-base, SPECTER3-large, and SPECTER3-late. Ai2 also released SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems. The training methodology incorporated contrastive learning via InfoNCE, long-context processing, and distillation from rerankers. SPECTER3: Embeddings for scientific search and patent retrieval Back to Articles SPECTER3: Embeddings for scientific search and patent retrieval Enterprise Article Published December 8, 2026 Upvote 3 Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models | \ud83e\udd17 Data | \ud83d\udcbb Code | \ud83d\udcca Experimental Results Today, we\u2019re introducing SPECTER3 , a family of embedding models for scientific papers and patents, alongside SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems. Embedding models turn text into numerical vectors that search systems can compare across a large corpus of papers, patents, and other documents. The systems judge relevance based on proximity between the vectors, so better embeddings lead the systems to return more relevant documents. SPECTER3 adapts modern large language model\u2013based embedders and their training approaches to the kinds of searches scientists \u2013 and the AI research agents they use \u2013 regularly perform. Before a research agent can answer a question, it needs to find the right evidence. That might mean retrieving a related paper from a large corpus or a specific passage within one. Patent search poses a similar challenge, where prior work relevant to a claim might appear in another patent or a scientific paper. SPECTER3 builds on SPECTER2 , our popular scientific embedding model. SPECTER2 has been downloaded more than 12 million times from Hugging Face. OpenReview , a platform that helps scientific conferences handle submissions, assign reviewers, and coordinate peer review, offers SPECTER2 as an option for matching submissions with reviewers based on their publication records. Since its release in 2023, SPECTER2 has remained one of the most widely used embedding models for scientific papers, supporting literature search, paper recommendation, and reviewer matching. With SPECTER3, we\u2019re releasing four embedding models of varying sizes \u2013 from 270 million parameters up to 4 billion \u2013 alongside training datasets and evaluation code. We hope these resources will help researchers and developers build more effective scientific search tools and evaluate their ability to retrieve relevant evidence across different tasks and domains. From SPECTER2 to SPECTER3 The original SPECTER , released in 2020, was built on SciBERT, a language model trained on scientific text. We further trained it on the Semantic Scholar citation graph with paper titles and abstracts, teaching the model to produce similar representations for papers linked by citations. SPECTER has supported our Semantic Scholar search engine, powering features including research feeds, author name disambiguation, and paper clustering. SPECTER2 expanded this approach with task-specific adapters, allowing the model to generate different representations depending on the task type. SPECTER2 later replaced SPECTER in our internal applications. Semantic Scholar shares SPECTER2 paper embeddings through its APIs and datasets. Since SPECTER2\u2019s release in 2023, advances in language models and representation learning have changed how we train embedding models and also the research tools that use them. Our Asta research assistants, including Paper Finder , which finds papers relevant to complex research questions, and Theorizer , which draws on scientific literature to propose explanations researchers can examine and test, depend on retrieving the right papers and passages. Off-the-shelf embedding models built on large language models now outperform SPECTER2 on scientific retrieval, but they\u2019re trained on general-purpose queries rather than the actual tasks scientific search depends on. Building a new model also let us rethink several aspects of SPECTER2\u2019s design. SPECTER2 reads up to 512 tokens of a document, while SPECTER3 can read whole papers of up to 32,000 tokens. SPECTER2 uses adapters to switch between tasks, while SPECTER3 follows task instructions. In literature search, the query is a question or another request for information. SPECTER3 embeds each query with a task-specific instruction and compares it with papers that were embedded once without prompts. By contrast, in paper r",
-   "category": "Models & benchmarks"
-  },
-  "830323227": {
-   "tweets": [
-    "Meta dropped Muse Ember 1.1 and the stats are wild for an efficient model.\n\nScores 41 on the Intelligence Index (+5 vs Ember) at $0.08/task. On coding, it hits 46 on the Coding Agent Index v2.1\u2014beating Muse Wonder (44) at a fraction of the cost.\n\nAvailable on Meta's API & Muse Code.",
-    "Tradeoff is hallucinations: rate jumped from 17.4% to 24.2% because it attempts more questions (AA-Omniscience accuracy is up to 25%).\n\nToken pricing is 30% lower than its predecessor at $0.07 input / $0.35 output per 1M tokens."
-   ],
-   "source": "Meta released Muse Ember 1.1, an efficient-tier model Model scores 41 on the Artificial Analysis Intelligence Index Performance is 5 points higher than the original Muse Ember Input and output token prices are 30% lower than the predecessor Costs $0.08 per task Scores 46 on the Artificial Analysis Coding Agent Index v2.1 Hallucination rate increased from 17.4% to 24.2% AA-Omniscience accuracy improved from 21.1% to 25.0% Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task | Artificial Analysis Artificial Analysis K All articles December 8, 2026 Four weeks after the first Muse Ember, Meta's Muse Ember 1.1 scores 41 on the Artificial Analysis Intelligence Index, up 5 points and about 1.75x cheaper per task See model page Muse Ember 1.1 replaces Muse Ember as Meta's efficient-tier model, with input and output token prices 30% lower Key Takeaways: \u27a4 Cheapest model scoring 30 or higher on the Intelligence Index. At $0.08 per task, Muse Ember 1.1 (max) is on the Intelligence Index vs. Cost per Task Pareto frontier. GPT-6.2 Sol (low) also scores 41 but costs more than twice as much at $0.18 \u27a4 3 points behind Muse Wonder for about 1/90th of the Cost per Task. Muse Wonder (max) scores 44 at $6.95 per task \u27a4 Ahead of Muse Wonder as a coding agent. In Muse Code, Muse Ember 1.1 (max) scores 46 on the Artificial Analysis Coding Agent Index v2.1, against 44 for Muse Wonder (max) and 40 for Muse Ember (max) \u27a4 Knowledge is still the main weakness, and it hallucinates more than Muse Ember. Its AA-Omniscience accuracy rises from 21.1% to 25.0% but is still the lowest of the similarly intelligent models we compared. It attempts more questions than Muse Ember, which lifts its hallucination rate from 17.4% to 24.2% Other details: \u27a4 Pricing: $0.07 input / $0.002 cached input / $0.35 output per 1M tokens \u27a4 Reasoning effort: results shown at max effort \u27a4 Availability: Meta's first-party API and Muse Code Muse Ember 1.1 is about 1.75x cheaper per task than Muse Ember, despite using more output tokens Meta cut input and output token prices by 30% and cached input by half. That more than offsets Muse Ember 1.1 (max) using 96k output tokens per task, up from 84k for Muse Ember (max) In Muse Code, Muse Ember 1.1 is ahead of Muse Wonder as a coding agent at about 1% of the Cost per Task Muse Ember 1.1 (max) scores 46 on the Artificial Analysis Coding Agent Index v2.1, against 44 for Muse Wonder (max) and 40 for Muse Ember (max). At $0.08 per task, against $7.59 for Muse Wonder (max), it is on the Coding Agent Index vs. Cost per Task Pareto frontier Muse Ember 1.1 places 10th of 34 models on the AA-3D leaderboard, up from 18th for Muse Ember AA-3D measures how well models build interactive 3D experiences. At $0.07 per task, the same as Muse Ember, Muse Ember 1.1 is on the AA-3D Elo vs. Cost per Task Pareto frontier. This is the ray-traced black hole Muse Ember 1.1 built Full Artificial Analysis Intelligence Index results for Muse Ember 1.1 (max) Read the latest Browser-based office work for AI agents is solved The highest-scoring agents score 98% on 52 office tasks in Excel, Word, and PowerPoint for the web, which they see only as screenshots. GPT-6.1 Terra (max), Claude Opus 5.5 (max), GPT-6.1 Sol (max), Claude Haiku 5.5 (max), and Gemini 4 Argon (high) lose no points to browser actions. The points that agents lose come mostly from values misread on the screen, and their own reports usually do not show these losses. December 8, 2026 SubQ Snap 1.3 scores 77 on the Decision Index v2.1 SubQ Snap 1.3 is the #1 decision model on the Artificial Analysis Decision Index v2.1 at 77, marginally ahead of Liquid AI d1.3-ultra (76) and Base Labs Bison 31B (76) December 7, 2026 MiniCPM5-15B-A2.5B is the highest-scoring open weights model under 4B active parameters OpenBMB\u2019s MiniCPM5-15B-A2.5B scores 11 on the Artificial Analysis Intelligence Index, the highest of any open weights model with under 4B active parameters December 2, 2026",
-   "category": "Models & benchmarks"
-  },
-  "882161621": {
-   "tweets": [
-    "HashiCorp has reportedly suspended its HCP Terraform cloud services following unauthorized access to the environment, as reported by LawrenceAbrams (@LawrenceAbrams). Self-managed and on-premises deployments are not affected, according to the company. Situation is developing."
-   ],
-   "source": "HashiCorp confirms Terraform cloud breach, suspends services Home News Security HashiCorp confirms Terraform cloud breach, suspends services HashiCorp confirms Terraform cloud breach, suspends services By Lawrence Abrams December 9, 2026 06:05 PM 0 IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week. HashiCorp develops software for automating and securing IT infrastructure, including Terraform, which is used by organizations to provision and manage cloud infrastructure using code. HCP Terraform is the company's cloud-hosted version of Terraform. In an update to its security bulletin today, HashiCorp warned about unauthorized access to the cloud environment and said it suspended HCP Terraform services to contain the incident. HashiCorp has not disclosed when the attackers gained access to the cloud environment, whether customer data was accessed, or how many customers are potentially impacted. The company says it will notify customers if its investigation determines that they or their data were impacted. HashiCorp says self-managed and on-premises deployments of its products are not affected by the breach of its HCP Terraform. The warning comes two days after BleepingComputer reported that hackers compromised two HashiCorp GitHub bot accounts to execute credential-stealing attacks across 12 repositories. Researchers at application security company Aikido discovered that the attackers had successfully stolen credentials from at least six repositories, including those for Vault, Packer, and Terraform providers for Amazon Web Services, Google Cloud, and Microsoft Azure. The stolen credentials reportedly included production and staging release keys, signing service credentials, and GitHub tokens, with the malicious workflows also designed to steal cloud identity tokens. While HashiCorp disclosed the HCP Terraform breach in an update to the same security bulletin covering the compromise of its continuous integration (CI) systems, the company has not confirmed whether the two breaches are related or whether any of the stolen credentials were used to access its cloud environment. HashiCorp says it first detected malicious activity involving its CI systems on December 5. On Tuesday, HashiCorp said its forensic investigation found no evidence that its Signore1 signing key had been compromised or stolen. A review of release-signing activity between December 4 and December 8 also found no successful unauthorized signing activity. The company has since verified the authenticity of releases for Vault, Terraform, Packer, Boundary, Consul, and Nomad distributed through its official release website and IBM Passport Advantage, as well as the integrity of HashiCorp-maintained and published Terraform providers and Vault plugins. On Tuesday, the company reiterated its recommendations that customers review logs for suspicious activity, pin Terraform dependencies using lock files, obtain Terraform providers through official distribution channels, and temporarily avoid automated software upgrades while its investigation continues. BleepingComputer previously contacted HashiCorp and its parent company, IBM, regarding the GitHub breach but did not receive a response. We have contacted HashiCorp again with questions about the HCP Terraform breach and its potential impact on customers and will update this article if we receive a response. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: N-able says recent security breach led to major service outage Retail giant Ahold Delhaize takes systems offline after cyberattack UK Housing Ombudsman Service investigates 'security incident' Nestl\u00e9 investigates cyberattack claimed by two hacking groups Australia Post discloses data breach affecting 5 million customers Breach HashiCorp Security Incident Terraform Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days Microsoft warns of Exchange Server zero-day exploited in attacks CISA warns of Microsoft Azure vulnerability exploited in attacks S po",
-   "category": "Security"
-  },
-  "941022112": {
-   "tweets": [
-    "Ai2 and Google Cloud just revealed the next Olmo MoE model at NeurIPS, and the training efficiency is crazy.\n\n72.6B total parameters, but only 4.1B active per token. Pretrained on 14 trillion tokens in just 17.8 days across a single slice of 3,072 Cloud TPU v4s.",
-    "In early tests it matches or beats Olmo 3 32B while using ~70% less training compute.\n\nArchitecture uses Olmo Hybrid (full attention every 8th layer + Kimi Delta Attention for the rest) on JAX and MaxText. Ai2 is targeting an early 2027 release."
-   ],
-   "source": "Ai2 and Google Cloud collaborated to train the next version of Olmo using Google Cloud TPUs. The new Olmo model is a mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active parameters per token. Pretraining was conducted on a single slice of 3,072 Cloud TPU v4 chips using 14 trillion tokens in 17.8 days. The training stack utilized JAX, MaxText, Cloud Pathways, Pallas custom kernels, and GKE. The model performed on par with or better than Olmo 3 32B while using roughly 70% less training compute. Architecture incorporates Olmo Hybrid, combining full attention every eighth layer and Kimi Delta Attention for the remaining layers. Ai2 is targeting an early 2027 release for this next version of Olmo. The model architecture and findings are being presented at NeurIPS. Training the next Olmo with Google Cloud TPUs Back to Articles Training the next Olmo with Google Cloud TPUs Enterprise Article Published December 10, 2026 Upvote 7 +1 Kyle Wiggers Ai2Comms Follow allenai In collaboration with Google Cloud, we\u2019re exploring how advances in model architecture, training methodology, and large-scale AI infrastructure can enable more capable and efficient open models. Since the first Olmo in February 2024, every Olmo release has included its weights, training data, and code. That openness has enabled an entire ecosystem of AI researchers to find and fix problems that would otherwise stay hidden in closed models. As we look ahead to the next version of Olmo, we\u2019re excited to work with Google Cloud as a hardware provider for our latest pretraining run. This collaboration builds on earlier research with Google Cloud. In September, Google Cloud\u2019s team demonstrated that it could reproduce the pretraining and mid-training of Olmo 3 7B using MaxText and Cloud TPUs, matching evaluation results from our original PyTorch-based training runs. That work demonstrated the portability of the Olmo training recipe and laid the groundwork for developing a new model together. \u201cOlmo\u2019s openness gives researchers and engineers a rare opportunity to study and reproduce the entire model development process. By combining Ai2\u2019s research expertise with Google Cloud\u2019s AI infrastructure, hardware-model co-design, and open-source software stack, we\u2019re helping advance what the broader AI community can build.\u201d \u2014 Max Sapo, Senior Product Manager, TPU Co-Design & Performance. This week at NeurIPS, we\u2019re sharing an early look at the results of this collaboration: the next version of Olmo, a mixture-of-experts model with 72.6 billion total parameters and 4.1 billion active per token. Using a single slice of 3,072 Cloud TPU v4 chips, we pretrained the model on 14 trillion tokens in 17.8 days. The next version of Olmo is part of our effort to make capable open models more efficient to train and easier to study and build on. In preliminary evaluations, it performed on par with or better than Olmo 3 32B while using roughly 70% less training compute. Ai2 designed the model architecture, built the Dolma training data, and developed the training recipe and evaluations. Google Cloud provided the TPU capacity and collaborated with us on hardware-aware architecture co-design \u2013 including ablations on expert granularity and the 7:1 hybrid attention ratio \u2013 while optimizing the full training stack across JAX, MaxText , Cloud Pathways (running single-controller across 768 hosts), Pallas custom kernels, and GKE to train efficiently and reliably at this scale. \u201cOur goal with Olmo has always been to democratize understanding of how language models are built, and allow the community to develop new approaches of their own. Pre-training on TPU allows us to extend that effort to a different training stack while exploring new directions in efficient model design and training.\u201d \u2014 Iz Beltagy, Director of AI Research, Ai2 While post-training is still underway, we\u2019re excited to share some of what we\u2019ve learned so far, from scaling the Olmo training recipe on TPUs to exploring how our new model routes tokens to its experts. Taking the Olmo recipe to TPUs Before scaling up to the full TPU slice, we wanted to establish that our new training recipe behaved consistently across two frameworks: Ai2\u2019s PyTorch-based Olmo-core and Google Cloud\u2019s MaxText. We converted checkpoints between the frameworks, ran both trainers with the same data loader, and aligned how they measured and logged training loss. In those tests, the two trainers produced matching loss curves and evaluation results, giving us the confidence to scale up with MaxText without changing our training data. We used the same TPU slice throughout pretraining. Of the 422 wall-clock hours, 406.5 (96.3%) went to training steps, 7.0 (1.7%) to checkpointing and evaluation, and 8.4 (2.0%) to recovery from unplanned restarts, while peak MFU rose from 12% in early October to ~30% on the hero run. Evolving Olmo\u2019s architecture Our new model uses a mixture-of-experts architecture, in which each mixture-of-experts ",
-   "category": "Models & benchmarks"
-  },
   "941059756": {
    "tweets": [
     "Microsoft just dropped an emergency out-of-band patch for a critical IIS zero-day (CVE-2026-105519) that is actively being exploited. It targets apps using ASP.NET Forms authentication, and Microsoft notes you aren't protected until the restart is complete. cc @LawrenceAbrams"
@@ -1719,31 +1696,54 @@
    ],
    "source": "Google DeepMind introduced AlphaFold Kinome, a molecular biology model predicting cellular messaging networks. Built on AlphaFold 3, the model predicts how kinases switch proteins on and off. More than 150 million kinase signaling predictions across six species are released in the AlphaFold Database. AlphaFold Kinome outperforms wet-lab peptide screens and sequence-based models. The model provides pairwise interaction probability scores and site trust scores. It successfully predicted signaling in fission yeast with zero yeast training examples. Live-cell experiments with Sir Paul Nurse's laboratory confirmed predicted targets for the Ark1 kinase. Predictions are made freely available for non-commercial research for humans and five model organisms. AlphaFold Kinome: Mapping the internal wiring of the cell \u00e2\u0080\u0094 Google DeepMind Skip to main content December 10, 2026 Science AlphaFold Kinome: Mapping the internal wiring of the cell AlphaFold Kinome team Read the paper Share Our new model predicts how kinases switch proteins on and off to coordinate cellular decisions, helping deepen our understanding of disease Today, we are introducing AlphaFold Kinome, our new molecular biology model that reveals life\u00e2\u0080\u0099s cellular messaging networks. One of biology's fundamental challenges is to uncover how cells interpret and respond to changing external conditions, like temperature or lack of food, and internal signals, like cell stress and DNA damage. Built on AlphaFold 3 , AlphaFold Kinome predicts how a cell\u00e2\u0080\u0099s signaling enzymes \u00e2\u0080\u0094 called kinases, and collectively known as the kinome \u00e2\u0080\u0094 flip the molecular switches that coordinate its responses, helping us better understand how cells function and the mechanisms of diseases like cancer. With EMBL\u00e2\u0080\u0099s European Bioinformatics Institute ( EMBL-EBI ), we are releasing more than 150 million kinase signaling predictions across six species \u00e2\u0080\u0094 humans and five model organisms \u00e2\u0080\u0094 in the AlphaFold Database , alongside an AlphaFold Kinome Science Skill for Google Antigravity . Decoding cellular signaling through protein structure Kinases act on target proteins by attaching chemical phosphate tags to specific sites. Right now, definitively confirming which kinase modifies a given protein requires a complex and time-consuming wet-lab assay. There is a faster, approximate route, which involves examining kinases one by one and testing them against short protein fragments, called peptides, from which kinase-protein interactions can be predicted. However, even this short peptide screening approach is time-intensive and costly, and doesn\u00e2\u0080\u0099t fully capture how full-length proteins fold and meet in 3D space. AI models like AlphaFold have enabled accurate prediction of the 3D structure of proteins, but these predictions don\u00e2\u0080\u0099t show how proteins transiently interact in living organisms. As a result, for more than 95% of known protein phosphate sites across species, scientists still do not know which kinase flips the switch. Without this wiring diagram of the cell, we cannot trace how cells coordinate complex decisions, such as when to grow, divide or repair DNA damage, or understand how faulty signaling drives diseases like cancer. With AlphaFold Kinome, we can now start to map out our cells\u00e2\u0080\u0099 wiring diagrams, predicting how kinases regulate proteins across organisms, along with confidence scores for each short-lived kinase interaction, moving from static structures into network biology. To do this, the model leverages AlphaFold 3, modeling the kinase, full-length target protein, and essential chemical cofactors together in 3D space. Your browser does not support the video tag. Your browser does not support the video tag. AlphaFold Kinome predicts the missing links in this wiring, most of which are still unknown. Cells pass on signals, like growth cues or DNA damage, through chains of kinases that switch target proteins on or off. Because the model looks at several components as a single interacting unit in 3D, it can capture physical effects that peptide screening misses, including distant docking interactions between the kinase and protein substrate. To test the model where experimental data is richest, we evaluated it on unseen human sites against all 372 active human serine and threonine kinases \u00e2\u0080\u0094 the enzymes that add more than 90% of the cell\u00e2\u0080\u0099s phosphate tags. AlphaFold Kinome outperforms both wet-lab peptide screens and leading sequence-based models. State-of-the-art predictions that scientists can trust A single protein target site can be regulated by one or more kinases. For each site, AlphaFold Kinome ranks all candidate kinases from most to least likely. We measured where the highest-ranked known kinase appears in these rankings, and found that a known kinase typically appears in the top 12 predictions for tested sites, compared to the top 33 for wet-lab peptide screens. This would cut the typical shortlist of candidates a biologist needs to test by nearly two-thirds. Still,",
    "category": "Models & benchmarks"
+  },
+  "050014983": {
+   "tweets": [
+    "OpenAI (@OpenAI) just dropped GPT-6.3 Astra and the cost efficiency is crazy.\n\nHits 64 on the Intelligence Index\u2014just 1 point behind Claude Fable 5.2 (65)\u2014at $6.13 per task vs Claude's $26.54. ~4x cheaper for virtually identical performance.",
+    "Key specs:\n- $8/$40 per M tokens below 272K input ($16/$60 above)\n- Leads Terminal-Bench-Science at 83%\n- 48% on FrontierCode-AA 2.0\n- New persistent reasoning mode lets it work on tasks for up to 24 hours"
+   ],
+   "source": "OpenAI released GPT-6.3 Astra, ranking #2 in the Artificial Analysis Intelligence Index with an intelligence score of 64. It sits 1 point behind Claude Fable 5.2 while offering ~4x lower Cost per Task. At max effort, it costs $6.13 per Intelligence Index task compared to $26.54 for Claude Fable 5.2. It features tiered pricing of $8/$40 below 272K input tokens and $16/$60 for requests above 272K input tokens. It leads Terminal-Bench-Science 0.1 at 83% and scores 48% in FrontierCode-AA 2.0. A new persistent reasoning mode replaces effort levels, allowing the model to work on tasks for up to 24 hours. GPT-6.3 Astra shows improved performance in Warmth, Imagination, Transparency, and Informativeness on AA-PersonalityBench. OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task | Artificial Analysis Artificial Analysis K All articles December 11, 2026 OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task See model page OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index, 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task Below 272K input tokens, GPT-6.3 Astra is priced at $8/$40, same as GPT-6.2 Astra. GPT-6.3 Astra uses tiered pricing, with requests above 272K input tokens priced at $16/$60 (2\u00d7 input, 1.5\u00d7 output), applied to the full request Key takeaways: \u27a4 Second in the Intelligence Index: With max effort, GPT-6.3 Astra gains 2 points over GPT-6.2 Astra to 64, behind only Claude Fable 5.2 (65) and still ahead of Gemini 4 Neon (62) \u27a4 Efficient on cost and tokens: Four of its effort levels sit on the Cost per Task Pareto frontier. At max it costs $6.13 per Intelligence Index task against $26.54 for Claude Fable 5.2, and uses ~6x fewer output tokens \u27a4 Leading in science and knowledge work: GPT-6.3 Astra leads Terminal-Bench-Science 0.1 at 83%, and its AA-Briefcase Elo rises 113 points to 1755, the highest of any non-Anthropic model \u27a4 Closing the gap in coding: It scores 48% in FrontierCode-AA 2.0, 1 point behind Claude Fable 5.2. Codex with GPT-6.3 Astra gains 2 points to 55 in the Artificial Analysis Coding Agent Index \u27a4 Warmer and more imaginative: In AA-PersonalityBench, GPT-6.3 Astra jumps to the 81st percentile in Warmth (from 63rd for GPT-6.2 Astra) and the 83rd in Imagination (from 59th), with slop still very low \u27a4 Weaker spots: Its AA-Omniscience hallucination rate rises 5 points to 64%, above GPT-6.2 Astra and Claude Fable 5.2 (59%), and it slips 1 point to 76% in AutomationBench-AA \u27a4 New persistent reasoning mode: Persistent reasoning replaces effort levels and lets the model work on a task for up to 24 hours. GPT-6.3 Astra scores 63 in this mode, between xhigh and max, at 3x the cost of max GPT-6.3 Astra's 2-point gain over GPT-6.2 Astra costs only ~4k extra output tokens per task. Claude Fable 5.2 spends ~230k more output tokens per task than GPT-6.3 Astra for its 1-point lead GPT-6.3 Astra costs $6.13 per Intelligence Index task at max effort, against $26.54 for Claude Fable 5.2 and $6.44 for Gemini 4 Neon. Most of its cost is input: cache reads and writes account for $4.28, against $1.79 for reasoning and answer tokens, because its agentic tasks carry long contexts across many turns Finishing ahead of every other lab\u2019s models, OpenAI now holds the top two places in Terminal-Bench-Science: GPT-6.3 Astra (83%) and GPT-6.2 Astra (78%) Codex with GPT-6.3 Astra (max) jumps to 5th place on the Coding Agent Index, previously at the 7th spot. Antigravity CLI with Gemini 4 Neon (59) and Claude Code with Claude Fable 5.2 (58) still lead the Artificial Analysis Coding Agent Index AA-Omniscience rewards a model for abstaining when it doesn't know an answer, and penalizes it for guessing wrong. GPT-6.3 Astra knows slightly less than GPT-6.2 Astra but abstains less often, so more of its answers are confident guesses that turn out to be wrong In persistent reasoning, the model gets a deadline instead of an effort level. We set the deadline to each evaluation's time limit, which is often below the 24-hour maximum, so these results don't test the mode's longest runs Persistent reasoning sees its biggest gain in coding: in FrontierCode-AA 2.0 in the Artificial Analysis Coding Agent Index, Codex with GPT-6.3 Astra scores 48 in persistent reasoning, up 3 points from max (45) and 1 point behind Claude Code with Claude Fable 5.2 (49) It doesn't help everywhere: in Terminal-Bench-Science, GPT-6.3 Astra scores 79% in persistent reasoning, 4 points below max (83%), though still ahead of GPT-6.2 Astra (78%) AA-PersonalityBench ranks each personality trait as a percentile against the other models we test. GPT-6.3 Astra's gains go beyond Warmth and Imagination: it is also more transparent (33rd \u2192 47th) and more informative (27th \u2192 41st) than GPT-6.2 Astra. Expressiveness and Conviction are unchanged, and slop stays near the bottom (6th \u2192 9th) Breakdown of the individual evaluations in the Artificial Analysis Intelligence Ind",
+   "category": "Models & benchmarks"
+  },
+  "050093041": {
+   "tweets": [
+    "Ryanair has reportedly disclosed a data breach at third-party payment provider APEXX, exposing names, contact info, and booking refs for roughly 500,000 passengers. No payment info was compromised and Ryanair's own systems weren't hit. Situation is developing."
+   ],
+   "source": "Ryanair data breach at payment provider impacts 500,000 passengers Home News Security Ryanair data breach at payment provider impacts 500,000 passengers Ryanair data breach at payment provider impacts 500,000 passengers By Lawrence Abrams December 11, 2026 03:16 PM 0 Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. The airline has suspended payment processing through APEXX and restricted online modifications to affected flight bookings to prevent unauthorized changes. In data breach notifications sent to affected customers and seen by BleepingComputer, Ryanair says an unauthorized third party accessed APEXX's database on or around December 3, 2026. The exposed information includes passengers' names, contact information, and flight booking references. However, the company said that no payment information was compromised in the incident. In a statement to BleepingComputer, Ryanair confirmed the number of affected passengers and stressed that its own systems were not compromised. \"This incident occurred within APEXX\u2019s systems and did not affect Ryanair\u2019s own IT systems,\" Ryanair told BleepingComputer. \"Ryanair has been working closely with APEXX to understand the nature and extent of the incident and assess its impact on individuals. We are notifying all affected customers and implementing measures to protect these bookings from unauthorised interference.\" Ryanair warns that the exposed information could be used in targeted phishing attacks, with threat actors impersonating the airline and using flight booking details to make emails, phone calls, or texts look legitimate. \"Please be cautious of unexpected communications about your booking, particularly those asking you to click on links or provide personal information, even if they appear to come from Ryanair,\" reads the notification. \"Ryanair will never ask you for your full card number or security code by email, text, or phone.\" While the incident remains under investigation, Ryanair says APEXX has implemented containment measures and additional firewall protections. The airline says it will not resume processing transactions through the payment provider until APEXX confirms that the incident has been fully resolved. As a precaution, the airline has also disabled some online booking modification features for affected passengers to prevent the threat actors from making unauthorized changes to reservations. This includes changing passenger names, flight dates, times, or routes online, and travelers must instead contact Ryanair's customer service team to make these changes. However, other modifications, such as adding baggage or reserving seats, can still be made online. Ryanair says it continues to monitor affected bookings and has reported the incident to Ireland's Data Protection Commission. In a statement to BleepingComputer, APEXX confirmed the security incident and said independent security specialists had verified that it was contained. \"APEXX Global recently identified a security incident affecting part of our systems. We acted immediately to commence our incident response procedures and the incident was quickly contained,\" APEXX told BleepingComputer. \"Independent security specialists have since confirmed that it is contained. Our services continue to operate as normal.\" The payment service provider says it is investigating the scope and impact of the incident and continues to monitor its systems. APEXX declined to share further details while the investigation remains ongoing. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: ShinyHunters FBI breach exposed sensitive data of at least 100,000 people Nestl\u00e9 investigates cyberattack claimed by two hacking groups Woolworths discloses data breach affecting up to 14 million Australians Northflank security breach leads to abuse of customers' AI API keys Nestl\u00e9 confirms cyberattack impacting customer, partner data Airline APEXX Data Breach Payment Processor Ryanair Security Incident Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Microsoft releases emergency patch for new IIS zero-day exploited in attacks Microsoft December 2026 ",
+   "category": "Security"
+  },
+  "050121261": {
+   "tweets": [
+    "GitHub confirmed about 4,300 internal repos were copied in the May supply chain attack, exposing some enterprise customer support and operational data.\n\nThey noted no data hosted in customer accounts or repos was impacted, and affected orgs have been notified directly."
+   ],
+   "source": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories \ue804 Swati Khandelwal \ue802 Dec 11, 2026 Data Breach / Software Security The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers were notified yesterday, when the Microsoft-owned developer platform published the findings of its completed review. That information sat in the company's own repositories, not in customer accounts. \"No data hosted within customer enterprises, organizations, or repositories was impacted,\" it said in the update. The exposed data is mainly operational and administrative, covering account setup, support, platform administration and configuration. Some records include names and business contact details. The company describes the amount as limited and has not said how many customers are affected. Notices went to each affected organization's designated security contact. An organization that was not contacted had no customer information tied to its account in the review, according to the company. In May, the company acknowledged that some of its internal repositories hold customer information, such as excerpts of support interactions, and promised to notify customers if it found any impact. At the time it said the attacker's claim of roughly 3,800 stolen repositories was \"directionally consistent\" with its investigation, without confirming a number. Yesterday's incident update settles both points: the content review of the copied repositories found customer-provided information, and further forensic analysis produced the higher count. One copied repository held the private key used to sign GitHub Enterprise Server update packages. That signature lets customers confirm, during a manually initiated update, that the software really came from the company. The key was replaced in May, outside the normal patch cycle, and the rotation instructions for administrators were issued on May 26. The company reports no misuse of the key, and said in May that all binaries it hosts are valid. Administrators of self-hosted instances who have not completed the key swap should run it now using those instructions. The May intrusion traced back to another supply chain attack. On May 11, malicious versions of 42 @tanstack/* npm packages carried a credential stealer onto the machines that installed them before being pulled the same day, the TanStack project said in a detailed postmortem . One of the tokens stolen in that campaign belonged to a contributor to Nx Console, an extension for Visual Studio Code, according to its maintainer Nx. On May 18, the attacker used that token to publish a malicious build of the extension, version 18.95.0. The build was pulled from both marketplaces within the hour, and the maintainer documented the compromise in a security advisory and an incident postmortem . Auto-update then put the malicious build on a GitHub employee's laptop, where it stole the employee's GitHub CLI OAuth token. With that token and compromised bot credentials, the attacker copied the internal repositories and ran workflows in 11 of them that printed the repository and organization secrets available to those workflows. The malicious extension is tracked as CVE-2026-48027 (CVSS score: 9.3) and has been in CISA's Known Exploited Vulnerabilities catalog since May 27, per its CVE record . The first clean release is 18.100.0, and anyone who had 18.95.0 installed should also rotate every credential that machine could reach. The company says the intrusion was contained as of May 23. Since then it has rotated and revoked credentials, isolated and reimaged the affected laptops, reviewed the exposed code and fixed a limited number of flaws it found there, and pinned third-party GitHub Actions to full commit SHAs across about 1,950 internal repositories, a policy enforced since June 10. Other changes are still in progress, including an allowlist for VS Code extensions, automatic revocation of tokens that behave unusually, workflow logs that cannot be erased, and limits on its Slack integrations. CISA's May supply chain bulletin lists mitigation steps for organizations that may have been exposed. A group calling itself TeamPCP claimed responsibility for the breach and posted excerpts from file listings to back its claim, according to a technical analysis by security vendor OX Security. GitHub has not named the attacker. It says it does not expect further impact and will notify customers directly if that changes. Found this article in",
+   "category": "Security"
+  },
+  "050150433": {
+   "tweets": [
+    "Online lender Avant has reportedly disclosed a data breach affecting nearly 11 million people after hackers accessed data using a third-party vendor's credentials. Compromised info includes SSNs, government IDs, and bank account details. Developing. cc @SecurityWeek"
+   ],
+   "source": "Avant Data Breach Impacts Close to 11 Million People - SecurityWeek Virtual Event: Cyber AI & Automation Summit - View All Sessions SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Online lender Avant has disclosed a data breach affecting the personal information of nearly 11 million people. Chicago-based Avant runs an online lending platform that offers US consumers personal loans and credit cards through partner banks. The first signs of an intrusion came to light on October 27. An investigation showed that hackers accessed data stored by Avant starting on April 8 using a third-party vendor\u2019s credentials. According to Avant , the affected information varies by individual but could include names, dates of birth, SSNs, phone numbers, email addresses, postal addresses, government-issued IDs, and bank account and/or bank routing numbers. For a \u201climited subset\u201d of impacted people, information on Avant-branded credit cards was also exposed. Avant\u2019s notice does not name an attacker, but the N0n extortion group listed the company on its leak site on December 2. The cybercriminals say the company refused to pay a ransom and they have made public data allegedly stolen from its systems. Advertisement. Scroll to continue reading. N0n is a data extortion group that surfaced in September 2026 and has since named hundreds of alleged victims on its Tor-based leak site. The group recently took credit for data leaks affecting JPMorgan, Visa, and Mastercard , which the companies attributed to incidents at third-party providers. Avant said in a filing with the Oregon Justice Department that the incident affects 10,986,148 people. Approximately 1.2 million of the total are Texas residents, according to a filing with the Texas Attorney General. With nearly 11 million people affected, the incident ranks among the largest data breaches disclosed in 2026, behind the DentaQuest breach , which affected up to 29 million people, but ahead of the Aesto Health incident , which impacted 9.5 million. Related : Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says Related : Nestle Confirms Hackers Accessed Employee and Consumer Data Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Nestle Confirms Hackers Accessed Employee and Consumer Data 10th Known ICS Malware \u2018Turntag\u2019 Hit Hundreds of PLCs Cisco Warns of Another Exploited Secure Email Gateway Vulnerability Hackers Target Ivanti ITSM a Day After Max-Severity Flaw Comes to Light ICS Patch Tuesday: Siemens, Schneider Close Out the Year Cobalt Strike Licenses Revoked After Mysterious Fortra Security Incident Cyberattacks Hit Several Munich Re Group Companies Microsoft\u2019s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day Latest News In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? IBM Eyes $30 Billion Quantum Business as Pressure Mounts to Modernize Encryption GitHub Confirms Customer Data Stolen in May Cyberattack Authorities Dismantle Chaos Ransomware Infrastructure Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability Intel\u2019s Etherscape Attack Turns Network Cards Into a VM Escape Route Microsoft Ships Out-of-Band Fix for Another Exploited IIS Flaw Trending Microsoft \u2018NemesIIS\u2019 Vulnerability Exploited Within Hours of Disclosure Exploitation of NemesIIS .NET Framework Flaw Surges AI Attacks Hit at Least 17 States\u2019 Unemployment Systems and 7 Take Portals Offline, AP Source Says Hackers Target Ivanti ITSM a Day After Max-Severity Flaw Comes to Light Microsoft\u2019s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV HashiCorp Restricts Software Releases Following Cyberattack Cyberattacks Hit Several Munich Re Group Companies Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. NOW LIVE: Cyber AI & Automation Virtual Summit Through December 9, 2026 SecurityWeek\u2019s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs. Register Webinar: Inside a SOC 2 + AIUC-1 Examination December 15, 2026 How do you show that an agent behaves the way yo",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 6,
-  "majors": 23,
+  "majors": 27,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2026-12-11T11:43:42.928826+00:00",
-  "gemini-3.7-flash|0": "2026-12-11T11:43:43.979123+00:00",
-  "gemini-3.6-flash|0": "2026-12-11T11:44:10.567254+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-11T11:43:25.032623+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-11T11:43:25.089642+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-11T11:43:25.171955+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-11T11:43:25.234054+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-11T11:43:25.307417+00:00",
   "search|gemini-2.5-flash|0": "2026-12-12T08:05:00+00:00",
-  "gemini-3.5-flash|0": "2026-12-11T11:42:40.142000+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-11T11:42:51.759767+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-11T11:45:52.476652+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-11T11:45:53.150254+00:00",
-  "gemini-2.5-flash-lite|0": "2026-12-12T08:05:00+00:00"
+  "gemini-2.5-flash-lite|0": "2026-12-12T08:05:00+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-12T04:37:51.167653+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-12T04:37:51.255235+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-12T04:37:51.341590+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-12T04:37:51.422379+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-12T04:37:51.508995+00:00",
+  "gemini-3.8-flash|0": "2026-12-12T04:38:49.188863+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1868,14 +1868,11 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-11",
-  "n": 4,
+  "day": "2026-12-12",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 1,
-  "slots_done": [
-   7,
-   11
-  ]
+  "night_major": 1,
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-11",
  "web_note": "Last web scan: Hacker News: 18 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a",
@@ -3847,41 +3844,81 @@
     "NVIDIA's Nemotron 3.5 Transcribe leads the index at 3.6% WDER.",
     "Mistral's Voxtral Small Transcribe 3 is second at 7.6% WDER."
    ]
+  },
+  {
+   "t": "2026-12-12T04:32:51.869761+00:00",
+   "title": "Introducing GPT\u20116.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI introduced GPT-6.3 Astra as its new flagship model.",
+    "GPT-6.3 Astra scores higher than Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task.",
+    "OpenAI is increasing GPT-6.3 Astra usage limits by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users.",
+    "API speeds for standard and fast modes are increased by 25% for GPT-6.3 Astra."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:32:52.969126+00:00",
+   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+   "category": "Agents",
+   "facts": [
+    "Mozilla used an agentic GPT-6 Cyber workflow to find 146 Firefox bugs in about three weeks.",
+    "The findings included 17 high-severity issues.",
+    "The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs.",
+    "Each target goes to an agent in its own virtual machine with access to Firefox's source code and fuzzing tools."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:32:54.516027+00:00",
+   "title": "Easing power grid congestion",
+   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google DeepMind introduced two new machine learning models, CANOS-PST and CANOS-Switch, to relieve power grid congestion in milliseconds.",
+    "CANOS-PST focuses on power flow control using phase-shifting transformers (PSTs).",
+    "CANOS-Switch focuses on topology optimization using switches that open or close connections within substations.",
+    "Both models use a graph neural network paired with an embedded differentiable power flow solver."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:32:56.115387+00:00",
+   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+   "url": "https://huggingface.co/blog/training-swarms-part-2",
+   "category": "Agents",
+   "facts": [
+    "Part 2 of a blog series on how to build Agent Swarms from scratch by Hugging Face.",
+    "Explores when agents communicate in multi-agent systems and whether it helps versus spending more compute.",
+    "Compares serial solo, independent vote, and communicating team setups under the same token budget.",
+    "Evaluates communication protocols using HiddenBench with tasks where clues are split across agents."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:33:01.380864+00:00",
+   "title": "Evaluating a Beam 2.0 Pre-RL Checkpoint December 11, 2026",
+   "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis evaluated a pre-RL checkpoint of Reflection's upcoming Beam 2.0 model.",
+    "Beam 2.0 Pre-RL Checkpoint scores 31 on the Artificial Analysis Intelligence Index, gaining +13 points over Beam 1.0.",
+    "Terminal-Bench 4.1 score increased from 3% to 36% for Beam 2.0.",
+    "Terminal-Bench-Science score reached 23%, up from under 1%."
+   ]
+  },
+  {
+   "t": "2026-12-12T04:33:02.507684+00:00",
+   "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task December 11, 2026",
+   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI released GPT-6.3 Astra, ranking #2 in the Artificial Analysis Intelligence Index with an intelligence score of 64.",
+    "It sits 1 point behind Claude Fable 5.2 while offering ~4x lower Cost per Task.",
+    "At max effort, it costs $6.13 per Intelligence Index task compared to $26.54 for Claude Fable 5.2.",
+    "It features tiered pricing of $8/$40 below 272K input tokens and $16/$60 for requests above 272K input tokens."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "visionpsy2",
-   "t": "2026-12-04T02:01:06.848710+00:00",
-   "urls": [
-    "https://huggingface.co/blog/qvac/visionpsy2-blog"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "crashtral",
-   "t": "2026-12-04T02:01:44.915085+00:00",
-   "urls": [
-    "https://mistral.ai/news/mistral-crash-dynamics/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "glm-5.4",
-   "t": "2026-12-04T02:05:20.977398+00:00",
-   "urls": [
-    "https://mistral.ai/news/glm-5-4/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "minicpm5-15b-a2.5b",
-   "t": "2026-12-04T02:09:02.168774+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/openbmb-s-minicpm5-15b-a2-5b-scores-the-highest-of-any-open-weights-model-under-4b-active-parameters"
-   ],
-   "bundled": false
-  },
   {
    "topic": "chatgpt dots",
    "t": "2026-12-04T13:39:42.834026+00:00",
@@ -4087,6 +4124,38 @@
    "t": "2026-12-11T11:38:35.821709+00:00",
    "urls": [
     "https://huggingface.co/blog/phonon-15-languages"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "gpt-6.3-astra",
+   "t": "2026-12-12T04:32:51.869761+00:00",
+   "urls": [
+    "https://openai.com/index/introducing-gpt-6-3-astra"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "canos-pst-and-canos-switch",
+   "t": "2026-12-12T04:32:54.516027+00:00",
+   "urls": [
+    "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "beam-2.0",
+   "t": "2026-12-12T04:33:01.380864+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "gpt-6.3-astra",
+   "t": "2026-12-12T04:33:02.507684+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
    ],
    "bundled": false
   }
@@ -4343,7 +4412,18 @@
   "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
   "https://www.securityweek.com/microsoft-ships-out-of-band-fix-for-another-exploited-iis-flaw/",
   "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/",
-  "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html"
+  "https://trustmebrocertificateauthority.com/doc/cs/security/2026-12-10-treginaldgibbons-isyoursonanopensourceaihacker.html",
+  "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
+  "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/",
+  "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+  "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+  "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/",
+  "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+  "https://www.securityweek.com/authorities-dismantle-chaos-ransomware-infrastructure/",
+  "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+  "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+  "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -4370,7 +4450,10 @@
   "microsoft / citrixsharepoint 0-day explo",
   "applethai opposition leader's iphone hac",
   "microsoftmicrosoft emergency patch for a",
-  "fbihack of fbi jobs portal compromises p"
+  "fbihack of fbi jobs portal compromises p",
+  "ryanairryanair data breach at payment pr",
+  "githubgithub confirms enterprise custome",
+  "avantavant data breach impacts close to "
  ],
  "repo_pool": [
   {
@@ -4755,12 +4838,13 @@
  "ft_i": 1,
  "chart_sigs": [
   "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None",
-  "dot|#def9da|#54ad47|DejaVu Sans|-|xx"
+  "dot|#def9da|#54ad47|DejaVu Sans|-|xx",
+  "hbar|#e5f9ee|#7276a9|DejaVu Serif|--|None"
  ],
  "img_reason": "off",
- "img_off_until": "2026-12-05T09:40:57.094714+00:00",
- "img_warned": "2026-12-04",
- "diag_check": "11:39 UTC official sources: 5 new posts, 1 major, 4 kept for the next batch, 0 skipped as not news",
+ "img_off_until": "2026-12-12T16:33:41.506050+00:00",
+ "img_warned": "2026-12-12",
+ "diag_check": "04:33 UTC official sources: 6 new posts, 1 major, 5 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5003,6 +5087,34 @@
   "anton beckerman": {
    "handle": "",
    "t": "2026-12-11T11:40:48.858394+00:00"
+  },
+  "artificial analysis": {
+   "handle": "",
+   "t": "2026-12-12T04:33:36.990118+00:00"
+  },
+  "ryanair": {
+   "handle": "",
+   "t": "2026-12-12T04:34:54.587272+00:00"
+  },
+  "apexx": {
+   "handle": "",
+   "t": "2026-12-12T04:34:54.587297+00:00"
+  },
+  "securityweek": {
+   "handle": "SecurityWeek",
+   "followers": 230734,
+   "verified": true,
+   "t": "2026-12-12T04:35:52.862380+00:00"
+  },
+  "eduard kovacs": {
+   "handle": "EduardKovacs",
+   "followers": 13793,
+   "verified": true,
+   "t": "2026-12-12T04:35:53.805981+00:00"
+  },
+  "avant": {
+   "handle": "",
+   "t": "2026-12-12T04:35:53.806006+00:00"
   }
  },
  "diag_digest": "11:41 UTC batch: 17 items in 17 groups -> 4 drafts queued, 9 kept for later (daily limit of 8)",
@@ -5024,9 +5136,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-11T11:42:05.364605+00:00",
- "last_dur": 214,
- "last_sent": "2026-12-11T11:42:05.364610+00:00",
+ "last_run": "2026-12-12T04:35:55.810242+00:00",
+ "last_dur": 186,
+ "last_sent": "2026-12-12T04:35:55.810247+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 16h 50m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

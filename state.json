@@ -439,145 +439,8 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [
-  {
-   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-   "text": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs | OpenAI OpenAI December 11, 2026 How Mozilla used GPT\u20116 Cyber to find 146 Firefox bugs Mozilla built an agentic GPT\u20116 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak, Codex 146 Bugs found in about 3 weeks of live testing ~8x Bugs discovered and fixed across Mozilla\u2019s security program in 2026 compared with 2025, as reported in October 17 High-severity bugs within the 146 findings Share Mozilla used GPT\u20116 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening. In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity. The team built an agentic workflow around GPT\u20116 Cyber to inspect Firefox code, test suspected vulnerabilities with Mozilla\u2019s fuzzing tools, and produce reproducible test cases and suggested fixes. Verified findings move into Mozilla\u2019s engineering review process, where browser engineers assess the evidence, develop the final patches, and have another engineer review them before they are merged into Firefox\u2019s codebase. This process turns validated findings into security improvements that protect Firefox\u2019s millions of users. \u201cEvery vulnerability we fix makes Firefox safer for our users. OpenAI cyber models, like GPT-6 Cyber, help our engineers find more bugs, fix them, and ship security updates to millions of users.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Finding and verifying vulnerabilities with GPT\u20116 Cyber Mozilla built the workflow around testing tools its security researchers already used, with a thin Python wrapper around the Codex SDK providing orchestration. The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs. Mozilla\u2019s technical documentation and threat model guide target selection, alongside file-level risk factors such as memory safety and exposure to web content. Each target goes to an agent in its own virtual machine, with access to Firefox\u2019s source code and Mozilla\u2019s fuzzing tools. The agent develops theories about potential vulnerabilities and tests them. A finding must pass a deterministic check, such as producing a test case that crashes Firefox. A second agent checks whether the finding is valid, including whether the first agent altered the code to create the crash, and assesses its severity against Mozilla\u2019s threat model. \u201cBetween those two gates, we actually have an extremely low false positive rate,\u201d Grinstead says. The pipeline also produces a suggested patch and test case. A browser engineer evaluates the evidence and checks whether the patch addresses the underlying problem, rather than only the demonstrated crash. The engineer makes any necessary changes and submits the fix for another engineer\u2019s review, which also covers code conventions and regression testing. \u201cReproducible test cases and fixed patches keep our engineers in the driver's seat, but help them get fixes out the door quickly.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Mozilla uses the feedback from that work to improve the pipeline. The team brings together comments from Bugzilla, Slack, and code review to identify recurring problems in generated patches and reports. If engineers need a test written for a particular harness, for example, the team can add that guidance to the agent\u2019s instructions. Engineers\u2019 everyday review work becomes a source of improvements to future runs. Across Mozilla\u2019s broader security program, both discovery and fixes have increased substantially. \u201cWe\u2019re finding roughly eight times as many bugs as in 2025. Just as importantly, we\u2019re fixing roughly eight times as many, too.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Mozilla\u2019s collaboration with OpenAI had already helped it ship fixes ahead of the 2026 Pwn2Own hacking competition. Shortly before the event, OpenAI\u2019s cyber team reported vulnerabilities that Mozilla fixed and moved into updated Firefox releases. According to Grinstead, some registered attacks relied on those same bugs, and no competitor successfully compromised Firefox at the event. Architectural hardening and variant scanning In addition to finding new bugs, GPT\u20116 Cyber has changed how Mozilla approaches known issues. In some cases, GPT\u20116 Cyber has found ways around existing security protections, revealing that vulnerabilities previously considered low-risk were actually high-severity. \u201cGPT\u20116 Cyber helps us prioritize the vulnerabilities that matter most and identify where we can strengthen Firefox\u2019s layered defenses,\u201d Grinstead says. Mozilla uses GPT\u20116 Cyber for variant scans as well, where the agent searches for patterns related to known security bugs across the codebase. In one run, the team used 198 targets derived from high-severity bugs fixed in 2023 and found 14 new bugs, including three rated high-severity. Across the team\u2019s scanning program, variant scans accounted for the majority of bugs found in September, making them a central part of Mozilla\u2019s approach. Mozilla is now focused on improving suggested patches and expanding commit scanning to catch vulnerabilities in newly added code. \u201cWe\u2019re working toward a future where browser security bugs are tremendously hard to find,\u201d Grinstead says. \u201cWe don\u2019t know exactly when we\u2019ll get there, but that would be a better world than the one we started with.\u201d Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading Intuit and OpenAI build NightFalcon to secure complex workflows Dec 3, 2026 How GoDaddy brings OpenAI Daybreak into everyday security work Dec 2, 2026 How iFood scales coding agents across 15,000 repositories Nov 24, 2026",
-   "facts": [
-    "Mozilla used an agentic GPT-6 Cyber workflow to find 146 Firefox bugs in about three weeks.",
-    "The findings included 17 high-severity issues.",
-    "The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs.",
-    "Each target goes to an agent in its own virtual machine with access to Firefox's source code and fuzzing tools.",
-    "A second agent checks whether the finding is valid and assesses its severity against Mozilla's threat model.",
-    "Mozilla reported discovering and fixing roughly eight times as many bugs in 2026 compared with 2025.",
-    "GPT-6 Cyber was also used for variant scans to search for patterns related to known security bugs across the codebase."
-   ],
-   "category": "Agents",
-   "topic": "gpt-6 cyber",
-   "t": "2026-12-12T04:32:52.969126+00:00"
-  },
-  {
-   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
-   "url": "https://huggingface.co/blog/training-swarms-part-2",
-   "text": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? Back to Articles Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? Published December 11, 2026 Update on GitHub Upvote 15 +9 ben burtenshaw burtenshaw Follow Kashif Rasul kashif Follow Part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1 . In this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute? In Part 1, each agent held information the others needed. Here we ask when it\u2019s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone. What do we expect from a multi-agent system? We want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer. In this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a solo agent performing the task, a slower serial solo , an improved but slower independent vote of 4 agents , and an improved faster communicating team . To measure what communication adds, compare the team with independent agents at the same token budget. To measure speed, compare how long each setup takes to reach the same solve rate. What\u2019s the baseline for a swarm? We\u2019ll use the evaluation ladder from Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems . The ladder tests when communicating agents beat independent attempts at the same cost. We compare three ways to spend the same token budget on the same questions. Serial solo gives one agent the entire budget. An independent vote splits it across four agents and takes their most common answer. A communicating team adds a message board before the vote. Here\u2019s what that looks like with 4,096 generated tokens per question. System What we buy with 4,096 tokens Serial solo (Solo) Give one solver the whole allowance to work through the problem and submit an answer. Independent vote (maj@4) Give four copies up to 1,024 tokens each. Keep their work private and take the most frequent final answer, with a tie rule fixed in advance. Communicating Team (Team@4) Give the same four copies the same total allowance. They can spend some of it writing messages, read what the others sent, then submit answers under the same voting rule. Suppose four agents answer independently to some question and give answers B, A, A, A , whilst the correct answer is B. One agent got it right on its own, but the majority vote picks A. If the agents can talk, the agent that chose B could share the evidence behind its answer. If two others switch to B, the team gets it right. We want to measure how often sharing evidence leads to a better answer than voting on independent attempts . Metric How to read it Solo accuracy (pass@1) The share of questions one independent attempt gets right. Majority vote (Maj@n) The share of questions the most common independent answer gets right. pass@n The share of questions where at least one of n independent attempts is correct. If just one of four gets it right, pass@4 counts that question as a success. Matched budget How many independent attempts the swarm\u2019s generated tokens would buy. That number sets the vote and pass@n baselines. Margin Swarm accuracy minus pass@n at the matched budget. A positive margin means the swarm solved a larger share of questions. The evaluation ladder raises the bar at each level. At level 1 , the swarm beats one ordinary independent attempt. At level 2 , it beats the vote from as many independent attempts as its tokens would buy. At level 3 , it beats pass@n at that same cost. Pass@n gives the independent group credit whenever any of its answers is correct. We can calculate it after the fact using the answer key. A team that clears this bar can do more than pick well from independent answers. The equal-budget evaluation ladder. He et al., Figure 2 . For example, a team that generates as many tokens as six ordinary solo attempts faces maj@6 and pass@6. In our practical example below, Serial solo gets the whole team\u2019s generation cap in one attempt. We calculate pass@4 from the four independent answers to see how often a correct answer was available. Select@4 is another way to use four independent attempts. A separate model call reads the four answers and chooses one. Pass@4 tells us how often a perfect selector could succeed on those same answers. The laptop experiment uses the independent vote. Select@4 is a useful baseline for future runs, especially when answers are too different to vote on. How can agents communicate? We\u2019ll use HiddenBench to explore how four agents reach a decision. They all receive clues pointing to a plausible wrong answer, and each starts with different private evidence. In one evacuation-site problem, the shared-context protocol lets agents share facts with comments. One agent reports that three agents independently picked Lunar Base. Even the agent with all the facts follows that lead, and all four answer incorrectly. When fact forwarding is added, one agent passes along a clue about the cleared landing pads, and all four answer correctly in that run. He et al., Figure 6(b) The figure below shows the accuracy margin for each communication protocol. Each protocol faces its own pass@n reference because each spends a different number of completion tokens. HiddenBench communication protocols. He et al., Figure 5(b) . Across those decisions, the ordinary blackboard, where agents send messages, scored 36.9% . That was enough to beat the independent vote. Several agents voting for the same decoy make a surprisingly easy opponent. In the fact-forwarding protocol, the agents were told the facts were split and asked to pass along their own evidence. They scored 95.9% , about 31 percentage points above independent pass@n, while spending the equivalent of 6.2 independent attempts. The ordinary board spent 8.6. For another point of comparison, a single agent given all the facts at equal budget scored 94.2%. Table 2 . HiddenBench results by communication protocol Protocol Accuracy n B Margin Level Debate: members exchange answers and reasons Blackboard 0.369 8.6 \u22120.331 2 Debate, 2 rounds 0.688 8.8 \u22120.015 2 Debate, 3 rounds + hint 0.841 11.1 +0.109 3 Evidence: members pass on their facts Shared context 0.881 7.9 +0.190 3 Fact forwarding 0.959 6.2 +0.310 3 Shared context + forwarding 0.972 6.0 +0.328 3 Full-information agent, equal budget 0.942 A facts-only blackboard enforces the rule in software. An agent can copy a line of evidence to the shared board. If it adds its recommendation, the host rejects the post. An agent might still spend tokens arguing for Lunar Base in private. The board keeps that argument out of three other agents\u2019 contexts, where each might spend more tokens following the same false lead. What changes when one agent can solve the problem? If you give multiple agents the same hard science question, the same clues are less helpful. In He et al.\u2019s tests across six benchmarks where agents all saw the same information, debate, a shared blackboard and a coordinator agent all scored at or below the token-matched vote for Qwen3.5-9B. In DocSweep, every agent could open the same documents, but the facts needed for an answer were spread across more documents than one agent could read within its limit. The team assigned different documents to different readers, then combined their findings into one answer. It beat pass@n at a matched generation budget. In other words, the team answered more questions correctly than the independent runs could cover, even if we used the answer key to pick a correct response whenever any of those runs produced one. DocSweep results and setup, Section 5.2 He et al. also trained a 9B model on turns from its own group conversations. After one generation, a solo agent scored the same. Yet on questions that both generations could solve alone, the trained team gained 17.7 percentage points when the facts were split. It got better at using the other agents. A",
-   "facts": [
-    "Part 2 of a blog series on how to build Agent Swarms from scratch by Hugging Face.",
-    "Explores when agents communicate in multi-agent systems and whether it helps versus spending more compute.",
-    "Compares serial solo, independent vote, and communicating team setups under the same token budget.",
-    "Evaluates communication protocols using HiddenBench with tasks where clues are split across agents.",
-    "Fact-forwarding protocol achieved 95.9% accuracy, scoring 31 percentage points above independent pass@n.",
-    "A facts-only blackboard enforces rules in software to keep misleading arguments out of other agents' contexts.",
-    "In benchmarks where agents all saw the same information, debate and shared blackboards scored at or below token-matched votes.",
-    "DocSweep results showed that a team dividing document-reading tasks beat pass@n at a matched generation budget."
-   ],
-   "category": "Agents",
-   "topic": "agent swarms",
-   "t": "2026-12-12T04:32:56.115387+00:00"
-  }
- ],
+ "buffer": [],
  "week_log": [
-  {
-   "t": "2026-12-04T21:38:54.830454+00:00",
-   "title": "Expanding AI access for California\u2019s public servants",
-   "url": "https://openai.com/index/expanding-ai-access-california-government",
-   "category": "Industry",
-   "facts": [
-    "OpenAI announced a partnership with the State of California to make AI tools available to state and local government employees.",
-    "The statewide agreement aims to reduce administrative tasks and improve government services for Californians.",
-    "Eligible California agencies can use ChatGPT Enterprise with no monthly platform fee per user.",
-    "Agencies receive a 50% discount on usage with no minimum seat count or spending commitment.",
-    "The initiative is part of OpenAI's broader OneGov 2.0 effort to expand AI access across various levels of government."
-   ]
-  },
-  {
-   "t": "2026-12-04T21:39:03.259527+00:00",
-   "title": "How GoDaddy brings OpenAI Daybreak into everyday security work",
-   "url": "https://openai.com/business/customer-stories/godaddy",
-   "category": "Industry",
-   "facts": [
-    "GoDaddy uses OpenAI Daybreak to accelerate code review and vulnerability triage.",
-    "GoDaddy built an AI-assisted penetration-testing platform powered by OpenAI Daybreak.",
-    "Daybreak Blue assists developers with code review and vulnerability triage.",
-    "Daybreak Red enables security teams to test for weaknesses from an attacker's perspective.",
-    "GoDaddy is extending its AI-assisted security capabilities to legacy systems."
-   ]
-  },
-  {
-   "t": "2026-12-04T21:39:13.124847+00:00",
-   "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
-   "url": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Introduced Gemini 4 Live and Gemini 4 Live Translate for real-time audio and speech translation.",
-    "Gemini 4 Live cuts audio latency by over 3x down to 0.39 seconds compared to Gemini 3.8 Live.",
-    "Gemini 4 Live Translate reduces initial translation latency nearly in half across more than 70 languages.",
-    "Added more than 2,000 preset voices and custom voice replication for developers in Google AI Studio and the Gemini Live API.",
-    "Gemini 4 Live features adjustable thinking levels for complex multi-step reasoning tasks, achieving a 79.6% Tau Voice v2 score.",
-    "Introduced proactive video support allowing Gemini 4 Live to analyze live camera or screen feeds and speak up when scenes change.",
-    "Both models are rolling out across the Gemini app, Google Translate, Google Meet, Search, and upcoming intelligent eyewear."
-   ]
-  },
-  {
-   "t": "2026-12-04T21:39:31.000905+00:00",
-   "title": "Ash: a leading Physical AI model built for the edge",
-   "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Multiverse Computing released Ash, a compact Vision-Language-Action (VLA) model built for the edge.",
-    "Ash comes in two versions: Ash-Droid (generalist) and Ash-Libero (specialist).",
-    "Ash models are about 60% smaller than the original pi0.5 model.",
-    "Ash-Droid features 1.51B parameters compared to pi0.5's 3.62B parameters.",
-    "Ash-Libero features 1.46B parameters.",
-    "Ash models were created using CompactifAI technology applied to pi0.5.",
-    "Ash-Droid scores 30.8% on MolmoSpaces and 41.8% on RoboLab.",
-    "Ash-Libero scores 58.1% on the LIBERO-PRO benchmark."
-   ]
-  },
-  {
-   "t": "2026-12-04T21:39:40.749755+00:00",
-   "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-   "url": "https://huggingface.co/blog/qwen4",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Qwen4-35B-A3B is a natively multimodal Mixture-of-Experts model with ~35B total parameters and ~3.8B active parameters per token.",
-    "It features ~20.5B Per-Layer N-gram Embedding (PLE) parameters, bringing the total to ~56B.",
-    "Supports native text, image, and video inputs with a 1M token context window.",
-    "Uses a hybrid text decoder architecture combining Gated DeltaNet and Qwen Sparse Attention (QSA).",
-    "Employs a vision transformer to encode images and video, sampling video at 2 frames per second.",
-    "Licensed under Apache-2.0.",
-    "Ships with day-0 ecosystem support across transformers, llama.cpp, vLLM, SGLang, MLX, and Inference Endpoints.",
-    "Includes adjustable reasoning_effort levels ('xhigh', 'high', 'low', 'off')."
-   ]
-  },
-  {
-   "t": "2026-12-04T21:40:15.662655+00:00",
-   "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
-   "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Tether AI Research announced VisionPsy2, a family of lightweight on-device multimodal models.",
-    "The family includes VisionPsy2-850M (flagship) and VisionPsy2-490M (ultra-compact).",
-    "VisionPsy2-850M averages 69.30 across 26 multimodal benchmarks, outperforming models up to 5.3x its size.",
-    "VisionPsy2-490M cuts 44% of parameters from the base model while scoring higher than the original.",
-    "Both models support multi-image reasoning and multi-turn conversations.",
-    "Models are released under Apache 2.0 with open weights in safetensors and GGUF formats."
-   ]
-  },
-  {
-   "t": "2026-12-05T03:04:29.695666+00:00",
-   "title": "Sierra completes 3 months of work in 2 days with Codex",
-   "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-   "category": "Agents",
-   "facts": [
-    "Startup Sierra used OpenAI's Codex to build an internal AI platform called Pinecone.",
-    "Pinecone was adopted by over 90% of Sierra's team within 3 months of its launch.",
-    "Sierra got an end-to-end cloud agent running with Codex in just one week.",
-    "Pinecone handles internal tasks, HR questions, meeting preparation, and code reviews.",
-    "Sierra built role-based access control for Pinecone in 2 days with Codex, a task estimated to take 3 months without it.",
-    "Codex helped generate over 100 pull requests and 50,000 lines of code during the platform upgrade."
-   ]
-  },
   {
    "t": "2026-12-06T00:58:18.680528+00:00",
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -1170,7 +1033,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 54,
+  "Z.ai": 55,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1182,34 +1045,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "989177351": {
-   "tweets": [
-    "F5 is reportedly warning customers to patch zero-day flaws in BIG-IP APM and its AI security tools (CVE-2026-145717 & CVE-2026-144435) that are actively being exploited in attacks. CISA has given US federal agencies 2 weeks to secure systems. Situation is developing. cc @serghei"
-   ],
-   "source": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks Home News Security F5 warns of BIG-IP APM, AI security zero-days exploited in attacks F5 warns of BIG-IP APM, AI security zero-days exploited in attacks By Sergiu Gatlan December 11, 2026 04:34 AM 0 F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. Tracked as CVE-2026-145717 , the BIG-IP APM flaw affects instances with a configured Virtual Desktop Infrastructure (VDI) profile and allows unprivileged attackers to gain remote code execution. BIG-IP APM (short for Access Policy Manager) is an access management proxy solution that helps secure access to organizations' networks, applications, cloud, and application programming interfaces (APIs). Threat actors with high-level admin access can exploit the F5 AI Guardrails and Red Team vulnerability ( CVE-2026-144435 ) to gain access to HTTP services on the local network in low-complexity Server-Side Request Forgery (SSRF) attacks. AI Guardrails and AI Red Team are F5's enterprise AI security products that help block runtime attacks and data leaks, enforce compliance policies, and stress-test AI systems against real-world exploits. F5 warned that the two vulnerabilities have been exploited in the wild before patching and advised customers to install the latest software releases that address these security issues. Internet threat watchdog Shadowserver currently tracks more than 14,600 BIG-IP APM instances exposed online, but there is no information on how many are honeypots or have already been patched. Internet-exposed F5 BIG-IP APM instances (Shadowserver) \u200b On Tuesday , the US Cybersecurity and Infrastructure Security Agency (CISA) also added CVE-2026-145717 and CVE-2026-144435 to its catalog of actively exploited vulnerabilities, ordering federal agencies to secure their systems within two weeks. F5 vulnerabilities have often been targeted and abused by cybercriminals and state-backed threat groups in recent years to breach corporate networks , map internal servers , hijack devices , deploy data-wiping malware , and steal sensitive documents . In September, F5 addressed another critical BIG-IP APM zero-day vulnerability (CVE-2026-94127) exploited in remote code execution attacks. Over the last five years, CISA has tagged 10 actively exploited F5 flaws , four of which have also been abused by ransomware gangs. F5 provides cybersecurity, application delivery networking (ADN), and other services to more than 23,000 customers worldwide, including 80% of the Fortune Global 500 and 48 of Fortune 50 companies. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: F5 releases emergency patches for critical BIG-IP RCE flaws Cisco warns of new Secure Email Gateway zero-day exploited in attacks Hackers exploit critical WordPress WP Rocket flaw to breach sites Drupal warns of new site takeover flaw exploited in attacks Hackers now exploit critical Drupal RCE flaw to hijack sites Actively Exploited BIG-IP BIG-IP APM F5 RCE Remote Code Execution Zero-Day Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days Microsoft releases emergency patch for new IIS zero-day exploited in attacks NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks S ponsor Posts How do attackers evade alerts? Learn how to hunt hidden threats with Wazuh, the open source XDR and SIEM Overdue a password health-check? Audit your Active Directory for free Join the 2026 Onion Intelligence Awards. Come for the levity. Leave the tomatoes at home. CTM360\u2019s FameBait report tracks 36,000+ scam URLs and shows how ads impersonating MrBeast, Jake Paul, and Post Malone promoted casino web apps Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. The SharePoint zero-day caught MSPs without a patch. Here's what should already be running. Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
-   "category": "Security"
-  },
-  "989189165": {
-   "tweets": [
-    "NBC News is reporting via @serghei that hackers breached US Cyber Command and accessed two internal networks. DoD also reportedly paused some software dev work after a separate supply chain attack. Story is still developing."
-   ],
-   "source": "Hackers reportedly breach US Cyber Command, target Pentagon Home News Security Hackers reportedly breach US Cyber Command, target Pentagon Hackers reportedly breach US Cyber Command, target Pentagon By Sergiu Gatlan December 11, 2026 02:04 AM 0 Unknown attackers recently breached the US Cyber Command (USCYBERCOM), which coordinates US military cyberspace operations and defends Department of Defense networks. According to sources familiar with the incident cited by NBC News , the threat actors gained access to two internal USCYBERCOM networks. While it's unclear whether the Cyber Command breach has caused any damage or disruptions, the Department of Defense has also stopped software development work in response to a separate attack targeting the Pentagon's software supply chain. \"As the department continually develops and executes plans to upgrade our systems, we are currently instituting planned, highly coordinated upgrades to modernize and strengthen different Department of War unclassified information networks,\" a Defense Department spokesperson told the NBC. \"These planned temporary downtimes of some systems have no impact on critical mission capabilities, core operational platforms, and classified communications networks. The department and all of our functions remain mission-capable and fully operational.\" BleepingComputer reached out to USCYBERCOM and the Department of Defense with questions about the incident, but a response was not immediately available. US federal systems under attack This USCYBERCOM intrusion is part of a broader wave of cyberattacks targeting US military, intelligence, and law enforcement in recent months. In late November, threat actors using the ARTEX AI-powered penetration testing framework hacked an OSINT (open-source intelligence) analysis system at the US Central Intelligence Agency (CIA), also affecting the National Geospatial-Intelligence Agency and the Office of the Director of National Intelligence (ODNI). Hours after the CIA breach was reported, the US Financial Crimes Enforcement Network (FinCEN), the Treasury Department's financial crimes unit, also took some systems offline and said that it was investigating a cybersecurity incident involving unauthorized access. Hackers have also breached the FBI's National Crime Information Center (NCIC) , but it is unclear how they gained access, when the breach occurred, or whether they stole any data from the compromised systems. One week later, Reuters reported that unknown attackers also hacked the US Air Force's Cloud One cloud computing platform , potentially exposing sensitive personnel, logistics, and tactical data. Earlier this week, NBC News also reported that a US State Department payment system handling overseas payments for American diplomats had been shut down after a November breach . 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Hackers reportedly breached CIA intelligence analysis system NRG Energy discloses data breach exposing customer information US Air Force cloud platform reportedly hacked in latest federal breach Autonomous AI agents tried to hack US, Canadian government websites Texas, Maryland confirm cyber incidents as unemployment sites go dark Breach Department of Defense Hack Pentagon US Cyber Command USA Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Popular Stories Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days Microsoft releases emergency patch for new IIS zero-day exploited in attacks NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks S ponsor Posts How do attackers evade alerts? Learn how to hunt hidden threats with Wazuh, the open source XDR and SIEM Join the 2026 Onion Intelligence Awards. Come for the levity. Leave the tomatoes at home. Overdue a password health-check? Audit your Active Directory for free The SharePoint zero-day caught MSPs without a patch. Here's what should already be running. CTM360\u2019s FameBait report tracks 36,000+ scam URLs and shows how ads impersonating MrBeast, Jake Paul, and Post Malone promoted casino web apps Hacking can start with a prompt. See how Norton Safe AI checks supported agents\u2019 actions before they run. Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Stro",
-   "category": "Security"
-  },
-  "989199734": {
-   "tweets": [
-    "An exposed ransomware server reportedly revealed stolen configs and credentials for 238 FortiGate firewalls across 27 countries, per SOCRadar. The exposed server also contained a ransomware encryptor branded as Contracon. The situation is developing."
-   ],
-   "source": "Exposed ransomware server reveals 238 compromised FortiGate firewalls Home News Security Exposed ransomware server reveals 238 compromised FortiGate firewalls Exposed ransomware server reveals 238 compromised FortiGate firewalls By Lawrence Abrams December 10, 2026 06:15 PM 0 An exposed ransomware staging server has revealed a threat actor's compromise of 238 Fortinet FortiGate firewalls across 27 countries as part of a campaign to steal credentials and breach corporate networks in ransomware attacks. Cybersecurity company SOCRadar discovered the server, which it says exposed stolen firewall configurations, administrative session cookies, corporate credentials, stolen data, and previously undocumented ransomware encryptors branded as \"Contracon.\" The researchers believe Contracon is the private ransomware brand of an affiliate who utilizes modified versions of The Gentlemen's ransomware encryptors and data theft tools associated with the Krybit ransomware operation. In a report published today , SOCRadar explains that the threat actor mistakenly exposed their working directory through an unauthenticated Python HTTP server. The exposed files, collected between October 3 and October 7, 2026, provided researchers with insight into how the threat actor maintained access to compromised firewalls and used them to infiltrate corporate networks. Backdooring FortiGate firewalls The researchers discovered stolen administrator sessions for 238 FortiGate devices and 60 exported firewall configurations on the attacker's server. However, it remains unclear how the threat actor initially gained administrative access to the devices. Faruk Sener, Senior Threat Researcher at SOCRadar, told BleepingComputer that the configurations were exported between early September and October 6, 2026, with more than half exported using rogue administrator accounts. \"The operator logged in to each FortiGate\u2019s management interface using administrator accounts and exported the full configuration,\" Sener told BleepingComputer. \"More than half of the configurations (34 of 59) were exported with planted backdoor accounts using service-impersonating names such as \"forticloud-sync\". The VPN, local-user, and directory passwords were then recovered from those configurations using a FortiOS decryption script stored on the same server.\" The researchers found that 18 of the recovered configurations contained malicious FortiOS Automation Stitches , a feature that lets administrators automate tasks based on predefined triggers. The threat actors abused this feature to automatically restore a rogue administrator account named \"forticloud-sync\" and its password every day. This allowed the attackers to regain administrative access even if the rogue account was removed or had its password changed. On one device, a different variant restored two rogue administrator accounts and re-enabled external access to management services an hour after an administrator modified the firewall's configuration. However, SOCRadar could not determine when or how the firewalls were initially compromised. \"What the files do not show is how the operator initially obtained administrator access. There is no exploit or brute-force tooling present on the server,\" Sener told BleepingComputer. \"However, the backdoor account names match those observed in public reporting on the mass exploitation of FortiOS authentication-bypass vulnerabilities (CVE-2024-55591, CVE-2025-24472).\" Fortinet patched both authentication bypass vulnerabilities in January 2025, warning at the time that threat actors were exploiting CVE-2024-55591 as a zero-day to create rogue administrator accounts, modify firewall configurations, and breach corporate networks through SSL VPN connections. Fortinet later disclosed the second authentication bypass vulnerability (CVE-2025-24472) in February 2025. Similar backdoor admin accounts, including \"forticloud-sync,\" were previously reported in a March 2025 Forescout report about attacks by a threat actor tracked as Mora_001, who deployed SuperBlack ransomware. After obtaining credentials from the exported firewall configurations, the threat actor used VPN connections to infiltrate corporate networks, targeting Windows domains, virtualization platforms, and backup infrastructure. The exposed server contained tools to steal additional credentials, access VMware vCenter servers, exploit Veeam backup infrastructure, and disable endpoint security software. SOCRadar also recovered what appeared to be the preparation for a ransomware attack targeting 14 VMware ESXi hosts belonging to a textile manufacturer. The threat actor's ransomware encryptors, branded as Contracon, were available for both Windows and VMware ESXi systems and were determined to be modified versions of The Gentlemen's ransomware. The encryptors append the \".t3zkep\" extension to encrypted files and create ransom notes named \"README-CONTRACON.txt.\" Contracon ransom note Source: SOCRadar SOCRadar says the threat ",
-   "category": "Security"
-  },
-  "989215271": {
-   "tweets": [
-    "SharePoint 0-day (CVE-2026-56164) was reportedly exploited 2 months before Microsoft patched it in July 2026. NetScaler appliances were also hit with FLASHHILL, a bootkit that survives firmware upgrades. The situation is reportedly developing."
-   ],
-   "source": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit \ue804 Ravie Lakshmanan \ue802 Dec 11, 2026 Vulnerability / Cyber Espionage A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which attributed the group to multiple months-long intrusions targeting telecommunications, aerospace, and other organizations in North America and Europe. The activity shares overlaps with a threat actor that Microsoft tracks as Storm-2562. \"In addition to exploiting a zero-day vulnerability, Plume Castle's campaigns are highly persistent; standard patching or rebooting alone will not evict the threat actor once access is established,\" the tech giant's threat intelligence and incident response teams said in a report shared with The Hacker News. \"The stealthy tradecraft, long-term access, and theft of data including intellectual property from select targets suggest that the threat group's primary motivation is intelligence gathering, rather than financially motivated cybercrime.\" Attacks mounted by Plume Castle have leveraged a combination of zero-day and N-day perimeter exploitation to deliver a firmware-upgrade-resistant bootkit dubbed FLASHHILL. This includes the abuse of external SharePoint servers using CVE-2026-56164 (CVSS score: 5.3), as well as the compromise of perimeter Citrix NetScaler gateways connected to backend Citrix StoreFront IIS servers to move into internal Windows domains. Aiding in these efforts are a number of novel malware families - FLASHHILL , a C-based bootkit targeting NetScaler appliances that intercepts the FreeBSD kernel boot sequence to patch in-memory configurations, deploy root shells and PHP web shells, and load an embedded payload known as SMOKEHILL. SMOKEHILL , a C-based trojanized 64-bit FreeBSD tar utility that retains standard archiving capabilities while keeping track of firmware upgrade processes to back up and restore FLASHHILL during NetScaler upgrades to maintain persistence. WINDHILL , a C-based Apache HTTP Server backdoor module that provides arbitrary command execution, file system manipulation, and network proxying capabilities, while suppressing access logs. PEATWIRE and FLOATWIRE , two ASP.NET key stealers that allow the threat actor to forge VIEWSTATE payloads and re-inject COLDSTART in memory. PHASEWIRE , a C#-based web shell that executes payloads via BinaryFormatter deserialization. COLDSTART , a full-featured, C# .NET post-exploitation framework that comprises nine core modules and 30 plugins. \"Both pathways converged on ASP.NET cryptographic key theft, fileless WinRM lateral movement using .NET deserialization gadgets, and in-memory execution of the COLDSTART framework,\" Google said. \"Built on a purely in-memory architecture for Microsoft IIS environments, it combines anti-forensic capabilities with modules that reassemble payloads and signal execution via encrypted HTTP request cookies.\" Interestingly, Plume Castle is believed to have exploited a suspected vulnerability affecting Microsoft SharePoint servers to execute code directly inside the web server's live memory without leaving any files on disk, and ultimately load COLDSTART in early 2026. But after Microsoft introduced stricter C# type-allowlisting controls in SharePoint in May 2026 to mitigate in-memory deserialization and VIEWSTATE exploitation, the threat actors returned, this time exploiting CVE-2026-56164 to re-establish COLDSTART in memory. The vulnerability was patched by Microsoft as part of its Patch Tuesday updates in July. Exactly how the NetScaler appliances are compromised remains unclear, although evidence points to a suspected vulnerability. In response to the discovery, Citrix has updated its Indicators of Compromise (IoC) scanner to detect the exploit. \"Customers should run the updated IoC scanner as soon as possible,\" Citrix said . Characterizing the adversary as demonstrating \"some of the most technically disciplined, low-footprint espionage tradecraft\" observed from a China-aligned actor, Google said the post-exploitation activity is notable for using a custom, cross-platform malware ecosystem that's designed to operate at the FreeBSD bootloader level on Citrix NetScaler perimeter appliances. This, in turn, allows the toolkit to bypass conventional endpoint detection and response (EDR) controls, at the same time surviving system reboots, configuration resets, application patching, and appliance firmw",
-   "category": "Security"
-  },
   "989222369": {
    "tweets": [
     "Thai opposition leader Natthaphong Ruengpanyawut\u2019s iPhone was reportedly hacked 5 times with Paragon spyware built to survive reboots and iOS updates, per Citizen Lab. Situation is developing. Keeping iOS updated remains the main defense to block entry points."
@@ -1326,24 +1161,55 @@
    ],
    "source": "Artificial Analysis evaluated a pre-RL checkpoint of Reflection's upcoming Beam 2.0 model. Beam 2.0 Pre-RL Checkpoint scores 31 on the Artificial Analysis Intelligence Index, gaining +13 points over Beam 1.0. Terminal-Bench 4.1 score increased from 3% to 36% for Beam 2.0. Terminal-Bench-Science score reached 23%, up from under 1%. AA-Briefcase Elo knowledge work score increased from 976 to 1595. Artificial Analysis Cyber Index score increased from 34 to 47. Evaluating a Beam 2.0 Pre-RL Checkpoint | Artificial Analysis Artificial Analysis K All articles December 11, 2026 Evaluating a Beam 2.0 Pre-RL checkpoint We\u2019ve evaluated a pre-RL checkpoint of Reflection\u2019s upcoming Beam 2.0 model and are seeing substantial Intelligence gains over Beam 1.0, particularly on agentic knowledge work and coding tasks. Beam 2.0 Pre-RL Checkpoint scores 31 on the Intelligence Index, +13 points over Beam 1.0. Beam 2.0 shows particular increases in agentic coding (Terminal-Bench 4.1: 3% \u2192 36%), scientific work (Terminal-Bench-Science: <1% \u2192 23%), knowledge work (AA-Briefcase Elo: 976 \u2192 1595), and cyber capability (Artificial Analysis Cyber Index: 34 \u2192 47). On agentic coding tasks, Beam 2.0 Pre-RL Checkpoint makes significant progress over Beam 1.0. Its Terminal-Bench-Science score of 23% is the second highest of any open weights model we have evaluated, behind only Kimi K3.1 Pro (34%), and its Terminal-Bench 4.1 score of 36% is second among US open weights models, behind Amazon Ergo (49%). On FrontierCode-AA 2.0 it scores 19%, up from 5%. Beam 2.0 Pre-RL Checkpoint also gains over Beam 1.0 in cyber defense capabilities. It scores 47 on the Artificial Analysis Cyber Index, up from 34, with gains on all three component evaluations: CWE-Bench-AA (49% \u2192 60%), CyberGym-E2E-AA (45% \u2192 64%), and DeepsecBench-AA (7% \u2192 16%). Beam 2.0 Pre-RL Checkpoint also makes gains on knowledge work performance with a gain of 976 \u2192 1595 in AA-Briefcase Elo. That places it third among open weights models, behind Kimi K3.1 Pro (1667) and Amazon Ergo (1630) and ahead of DeepSeek V4.1 Flash 1017 (1570). Read the latest OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task OpenAI's GPT-6.3 Astra is the #2 model in the Artificial Analysis Intelligence Index December 11, 2026 Can a model run a calendar consistently: Announcing AA-CalendarBench v0.1 AA-CalendarBench gives a model one working day as an executive's assistant: clashing meetings, facts it has to find, a calendar to change and emails to write. We run each scenario five times and count it only when all five runs pass. December 10, 2026 The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word The Artificial Analysis Diarization Index ranks Speech to Text APIs on Word Diarization Error Rate (WDER), the share of words given to the wrong speaker or to no speaker. December 10, 2026",
    "category": "Models & benchmarks"
+  },
+  "150866996": {
+   "tweets": [
+    "Mozilla ran an agentic GPT-6 Cyber workflow provided by OpenAI on Firefox and found 146 bugs in about 3 weeks, including 17 high-severity issues. They reported discovering and fixing roughly 8x as many bugs in 2026 compared with 2025.",
+    "The setup is pretty neat:\n- Target goes to an agent in its own VM with Firefox source code and fuzzing tools\n- A second agent verifies the bug and checks severity against their threat model\n- Runs variant scans across the codebase for patterns related to known bugs"
+   ],
+   "source": "Mozilla used an agentic GPT-6 Cyber workflow to find 146 Firefox bugs in about three weeks. The findings included 17 high-severity issues. The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs. Each target goes to an agent in its own virtual machine with access to Firefox's source code and fuzzing tools. A second agent checks whether the finding is valid and assesses its severity against Mozilla's threat model. Mozilla reported discovering and fixing roughly eight times as many bugs in 2026 compared with 2025. GPT-6 Cyber was also used for variant scans to search for patterns related to known security bugs across the codebase. How Mozilla used GPT-6 Cyber to find 146 Firefox bugs | OpenAI OpenAI December 11, 2026 How Mozilla used GPT\u20116 Cyber to find 146 Firefox bugs Mozilla built an agentic GPT\u20116 Cyber workflow that found 146 Firefox bugs in about three weeks, including 17 high-severity issues. Contact sales Company size: Enterprise Region: North America Industry: Technology Products: Daybreak, Codex 146 Bugs found in about 3 weeks of live testing ~8x Bugs discovered and fixed across Mozilla\u2019s security program in 2026 compared with 2025, as reported in October 17 High-severity bugs within the 146 findings Share Mozilla used GPT\u20116 Cyber to identify new vulnerabilities in Firefox, a browser it had spent decades hardening. In about three weeks of testing on current Firefox code, Mozilla reported finding 146 bugs, 17 of which were high-severity. The team built an agentic workflow around GPT\u20116 Cyber to inspect Firefox code, test suspected vulnerabilities with Mozilla\u2019s fuzzing tools, and produce reproducible test cases and suggested fixes. Verified findings move into Mozilla\u2019s engineering review process, where browser engineers assess the evidence, develop the final patches, and have another engineer review them before they are merged into Firefox\u2019s codebase. This process turns validated findings into security improvements that protect Firefox\u2019s millions of users. \u201cEvery vulnerability we fix makes Firefox safer for our users. OpenAI cyber models, like GPT-6 Cyber, help our engineers find more bugs, fix them, and ship security updates to millions of users.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Finding and verifying vulnerabilities with GPT\u20116 Cyber Mozilla built the workflow around testing tools its security researchers already used, with a thin Python wrapper around the Codex SDK providing orchestration. The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs. Mozilla\u2019s technical documentation and threat model guide target selection, alongside file-level risk factors such as memory safety and exposure to web content. Each target goes to an agent in its own virtual machine, with access to Firefox\u2019s source code and Mozilla\u2019s fuzzing tools. The agent develops theories about potential vulnerabilities and tests them. A finding must pass a deterministic check, such as producing a test case that crashes Firefox. A second agent checks whether the finding is valid, including whether the first agent altered the code to create the crash, and assesses its severity against Mozilla\u2019s threat model. \u201cBetween those two gates, we actually have an extremely low false positive rate,\u201d Grinstead says. The pipeline also produces a suggested patch and test case. A browser engineer evaluates the evidence and checks whether the patch addresses the underlying problem, rather than only the demonstrated crash. The engineer makes any necessary changes and submits the fix for another engineer\u2019s review, which also covers code conventions and regression testing. \u201cReproducible test cases and fixed patches keep our engineers in the driver's seat, but help them get fixes out the door quickly.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Mozilla uses the feedback from that work to improve the pipeline. The team brings together comments from Bugzilla, Slack, and code review to identify recurring problems in generated patches and reports. If engineers need a test written for a particular harness, for example, the team can add that guidance to the agent\u2019s instructions. Engineers\u2019 everyday review work becomes a source of improvements to future runs. Across Mozilla\u2019s broader security program, both discovery and fixes have increased substantially. \u201cWe\u2019re finding roughly eight times as many bugs as in 2025. Just as importantly, we\u2019re fixing roughly eight times as many, too.\u201d \u2014 Brian Grinstead, Distinguished Engineer at Mozilla Mozilla\u2019s collaboration with OpenAI had already helped it ship fixes ahead of the 2026 Pwn2Own hacking competition. Shortly before the event, OpenAI\u2019s cyber team reported vulnerabilities that Mozilla fixed and moved into updated Firefox releases. According to Grinstead, some registered attacks relied on those same bugs, and no competitor successfully compromised Firefox at the event. Architectural h",
+   "category": "Agents"
+  },
+  "150895235": {
+   "tweets": [
+    "Hugging Face dropped part 2 of their agent swarms series and the benchmark results are a great reality check.\n\nIf agents all see the same info, having them debate scores at or below a simple token-matched vote. Talking only helps when clues are actually split across the team.",
+    "Under matched token budgets:\n- Fact-forwarding hit 95.9% on HiddenBench (+31 points over independent pass@n)\n- DocSweep dividing doc reading beat pass@n\n- Facts-only blackboards worked best by using software rules to keep misleading arguments out of context"
+   ],
+   "source": "Part 2 of a blog series on how to build Agent Swarms from scratch by Hugging Face. Explores when agents communicate in multi-agent systems and whether it helps versus spending more compute. Compares serial solo, independent vote, and communicating team setups under the same token budget. Evaluates communication protocols using HiddenBench with tasks where clues are split across agents. Fact-forwarding protocol achieved 95.9% accuracy, scoring 31 percentage points above independent pass@n. A facts-only blackboard enforces rules in software to keep misleading arguments out of other agents' contexts. In benchmarks where agents all saw the same information, debate and shared blackboards scored at or below token-matched votes. DocSweep results showed that a team dividing document-reading tasks beat pass@n at a matched generation budget. Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? Back to Articles Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk? Published December 11, 2026 Update on GitHub Upvote 15 +9 ben burtenshaw burtenshaw Follow Kashif Rasul kashif Follow Part 2 of a blog series on how to build Agent Swarms from scratch. Read part 1 . In this series, we want to train agents to collaborate in multi-agent systems. We want to do it locally, and we want to do it cheaply, so that it can be fun! In Part 1, each of four small agents received one number, and training helped them share their numbers and return a sorted list. That shows a small model can learn to communicate, but the task is somewhat contrived. No single agent could see all four numbers, so there was no single-agent baseline to measure the team against. That leaves the question this series keeps asking: when agents communicate, does it help, or did we only spend more compute? In Part 1, each agent held information the others needed. Here we ask when it\u2019s worth spending tokens on communication. At the same generation budget, does sharing lead to better answers? At the same answer quality, does it get us there sooner? We start with the first question on a laptop. We run the same questions with clues split across agents and with every clue visible to everyone. What do we expect from a multi-agent system? We want agents to solve harder tasks together or solve the same tasks faster. The sketch shows what that could look like using the same model in every setup. Higher means more tasks solved. Farther left means less time to answer. In this sketch, the team moves up by sharing useful clues and left by doing work in parallel. In practice, the time saved has to outweigh the time spent coordinating. We have a solo agent performing the task, a slower serial solo , an improved but slower independent vote of 4 agents , and an improved faster communicating team . To measure what communication adds, compare the team with independent agents at the same token budget. To measure speed, compare how long each setup takes to reach the same solve rate. What\u2019s the baseline for a swarm? We\u2019ll use the evaluation ladder from Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems . The ladder tests when communicating agents beat independent attempts at the same cost. We compare three ways to spend the same token budget on the same questions. Serial solo gives one agent the entire budget. An independent vote splits it across four agents and takes their most common answer. A communicating team adds a message board before the vote. Here\u2019s what that looks like with 4,096 generated tokens per question. System What we buy with 4,096 tokens Serial solo (Solo) Give one solver the whole allowance to work through the problem and submit an answer. Independent vote (maj@4) Give four copies up to 1,024 tokens each. Keep their work private and take the most frequent final answer, with a tie rule fixed in advance. Communicating Team (Team@4) Give the same four copies the same total allowance. They can spend some of it writing messages, read what the others sent, then submit answers under the same voting rule. Suppose four agents answer independently to some question and give answers B, A, A, A , whilst the correct answer is B. One agent got it right on its own, but the majority vote picks A. If the agents can talk, the agent that chose B could share the evidence behind its answer. If two others switch to B, the team gets it right. We want to measure how often sharing evidence leads to a better answer than voting on independent attempts . Metric How to read it Solo accuracy (pass@1) The share of questions one independent attempt gets right. Majority vote (Maj@n) The share of questions the most common independent answer gets right. pass@n The share of questions where at least one of n independent attempts is correct. If just one of four gets it right, pass@4 counts that question as a success. Matched budget How many independent attempts the swarm\u2019s generated tokens would b",
+   "category": "Agents"
+  },
+  "150991914": {
+   "tweets": [
+    "WSJ reporting that OpenAI is seeing a major revenue slowdown. Looks like their financials show just how much they have riding on new model launches right now.",
+    "OpenAI reportedly seeing a major revenue slowdown per WSJ. Their financials show there is a ton riding on new model launches."
+   ],
+   "source": "OpenAI reportedly sees major revenue slowdown ",
+   "category": "news"
+  },
+  "151007368": {
+   "tweets": [
+    "Anthropic added an Ultra tier for $200/mo. You get 10x Pro weekly usage, no 5-hour limit for verified accounts, and $200/month in API credits back. There is also a $100/mo Max plan for 5x Pro usage. Paying $200 for the sub with full API credits included is wild ngl",
+    "Claude pricing page just updated with Max ($100/mo) and Ultra ($200/mo). Ultra gives 10x Pro weekly usage, removes the 5-hour limit for verified accounts, and includes $200/mo in API credits. Basically buying API credits and getting 10x web usage bundled in."
+   ],
+   "source": "Claude Ultra Plan now only 10x Pro  Plans & pricing | Claude by Anthropic Skip to main content Pricing Individual Team & Enterprise API Free Try Claude $0 Free for everyone Try Claude Limited usage every 5 hours and every week * Chat on web, desktop, and mobile Search the web, create files, and run code Memory across conversations Connect your apps and tools Create Artifacts Claude Design, Slides, Docs Pro For everyday work $17 Per month with annual subscription discount ( $200 billed up front). $20 if billed monthly. Try Claude Everything in Free, plus: More usage than Free , every 5 hours and every week * Fable, paid with usage credits New Hand off and schedule tasks Claude Data, plus Sheets and Whiteboards (beta) Claude Code Claude Duet \u00a7 Claude Science Projects More Claude models Claude in Chrome and Microsoft 365 Max For all-day work $100 Per month Try Claude Everything in Pro, plus: 5x Pro usage every 5 hours and every week* Fable included, up to half your weekly limit New $100 a month in API credits to build on the Claude Platform \u2020 New Early access to advanced Claude features Priority access at high traffic times Ultra For your longest tasks $200 Per month Try Claude Everything in Max, plus: No 5-hour limit \u2021 10x Pro usage every week* $200 a month in API credits, up from $100 on Max \u2020 New * Usage limits apply. How fast you reach a limit depends on the model you use, how long your chats are, and how large your files are. \u2021 No 5-hour limit for verified accounts . \u00a7 Claude Duet availability depends on your billing country. Prices shown don\u2019t include applicable tax. Price and plans are subject to change at Anthropic's discretion. Price and plans are subject to change at Anthropic's discretion. Compare features across plans Search Free Try Claude Pro Try Claude Max Try Claude Ultra Try Claude Features and capabilities Features Free Pro Max Ultra Chat on web, iOS, Android and Desktop Yes Yes Yes Yes Hand off and schedule tasks No Yes Yes Yes Create Artifacts More information Yes Yes Yes Yes Claude Data No Yes Yes Yes Claude Design Yes Yes Yes Yes Claude Docs Yes Yes Yes Yes Claude Motion (beta) More information No No No No New Claude Sheets (beta) No Yes Yes Yes Claude Slides Yes Yes Yes Yes New Claude Whiteboards (beta) No Yes Yes Yes Claude Code No Yes Yes Yes New Claude Duet More information No Yes Yes Yes Claude for Google Workspace (beta) No Yes Yes Yes Claude for Microsoft 365 No Yes Yes Yes Claude for Microsoft Outlook No Yes Yes Yes Claude in Chrome No Yes Yes Yes Claude Science No Yes Yes Yes Claude Tag More information No No No No Connectors More information Yes Yes Yes Yes Create and edit files with code execution More information Yes Yes Yes Yes Desktop extensions Yes Yes Yes Yes Enterprise search More information No No No No Incognito chats More information Yes Yes Yes Yes Memory Yes Yes Yes Yes Project sharing and collaboration More information No No No No Projects Up to 5 Yes Yes Yes Research No Yes Yes Yes Skills More information Yes Yes Yes Yes User preferences Yes Yes Yes Yes Voice mode Yes Yes Yes Yes Web search Yes Yes Yes Yes Models and usage Features Free Pro Max Ultra Limit every 5 hours Limited 1x 5x No 5-hour limit \u2021 Limit every week Limited 1x 5x 10x Fable More information No Usage credits 50% of weekly limits* 50% of weekly limits* Opus No Yes Yes Yes Sonnet Yes Yes Yes Yes Haiku Yes Yes Yes Yes Context window More information Up to 1M varies by model Up to 1M varies by model Up to 1M varies by model Up to 1M varies by model Usage credits More information No Yes Yes Yes New Monthly API credits \u2020 No No $100/month $200/month Priority access at high traffic times No No Yes Yes Organizational level spend controls More information No No No No Model training More information Opt-out Opt-out Opt-out Opt-out Security and administration Features Free Pro Max Ultra Single sign-on (SSO) and domain capture More information No No No No Central billing and administration More information No No No No Admin controls for remote and local connectors More information No No No No Enterprise deployment for the Claude desktop app More information No No No No Role-based access More information No No No No System for Cross-domain Identity Management (SCIM) More information No No No No Audit logs More information No No No No Usage analytics More information No No No No Compliance API More information No No No No HIPAA-ready offering More information No No No No Custom data retention controls More information No No No No Organization wide skills deployment More information No No No No Payment options Features Free Pro Max Ultra Credit card n/a Yes Yes Yes ACH More information No No No No Invoicing / net terms More information No No No No Billing cycle n/a Monthly and annual Monthly Monthly Adding seats midterm n/a n/a n/a n/a Team For teams of 2 to 150 Get Team plan Standard seat All Claude features, plus more usage than Pro* $20 Per seat / month if billed annually. $25 if billed monthly. Premium seat 5x",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 9,
+  "drafts": 11,
   "majors": 29,
-  "quotes": 0,
+  "quotes": 5,
   "chats": 0
  },
  "cool": {
-  "gemini-3.5-flash-lite|0": "2026-12-12T20:09:48.659635+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-12T20:08:28.584587+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-12T20:08:28.682137+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-12T20:08:28.765082+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-12T20:08:28.854133+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-12T20:08:28.941618+00:00",
-  "search|gemini-2.5-flash|0": "2026-12-13T08:05:00+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-13T08:38:47.453642+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-13T08:38:47.542272+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-13T08:38:47.622518+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-13T08:38:47.700459+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-13T08:38:47.778627+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-14T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1396,12 +1262,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-12T20:06:30.133585+00:00",
- "last_scan": "2026-12-11T11:41:25.308276+00:00",
+ "last_digest": "2026-12-13T08:33:26.320537+00:00",
+ "last_scan": "2026-12-13T08:34:57.308678+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   280
+   323
   ],
   "alerted": []
  },
@@ -1457,7 +1323,10 @@
   "2128932614069444731",
   "2129264898932899987",
   "2129174100577063003",
-  "2129078536250024196"
+  "2129078536250024196",
+  "2131870791688175710",
+  "2131779023445594551",
+  "2131806015339233548"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1468,17 +1337,15 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-12",
-  "n": 3,
-  "min_done": false,
-  "night_major": 1,
-  "sec_calls": 2
+  "day": "2026-12-13",
+  "n": 4,
+  "min_done": false
  },
- "last_release_watch": "2026-12-11",
- "web_note": "Last web scan: Hacker News: 18 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a",
- "last_rumor": "2026-12-11",
- "q_idx": 1,
- "last_web": "2026-12-11T11:41:41.326004+00:00",
+ "last_release_watch": "2026-12-13",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 13 | free deals failed: no search-capable Gemini model is available right now (gemin",
+ "last_rumor": "2026-12-13",
+ "q_idx": 3,
+ "last_web": "2026-12-13T08:36:23.964693+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1755,7 +1622,20 @@
   "https://www.theregister.com/ai-and-ml/2026/12/07/claude-likes-to-silently-change-your-contracts/5315165",
   "https://institute.anthropic.com/your-thoughts-on-ai/",
   "https://whyileftgoogle.ai/",
-  "https://news.ycombinator.com/item?id=50840628"
+  "https://news.ycombinator.com/item?id=50840628",
+  "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+  "https://github.com/McFredward/TableTop-Beamer",
+  "https://github.com/plainprince/pwb",
+  "https://no-slop-ui.dev/",
+  "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+  "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+  "https://github.com/dadanobel/ptolemy",
+  "https://github.com/tuct/alpstuga-esphome",
+  "https://safe-c-project.github.io/",
+  "https://github.com/Pauli1Go/a12z-linux",
+  "https://github.com/Azzurriii/egron",
+  "https://github.com/jthwho/bmds",
+  "https://claude.com/pricing"
  ],
  "styles": [
   {
@@ -1799,26 +1679,26 @@
    "notes": "Title line 'A vs B vs C vs D.' then two or three lines starting with '>' giving short takes on the matchup that mattered and what stood out; paired with a side-by-side grid video of the same prompt's outputs."
   },
   {
+   "label": "@jony_palino (auto)",
+   "sections": [
+    "comparison"
+   ],
+   "notes": "The writer uses an urgent, analytical, and direct tone featuring punchy bullet points, frequent model comparisons, and technical terminology. Openers often rely on breaking news alerts, platform tags, or multi-model matchup lists, while structure favors short paragraphs ending in natural cliffhangers or link attachments. Types: Model benchmarks and"
+  },
+  {
    "label": "@Octoberry (auto)",
-   "notes": "High-energy and hype-focused, blending technical benchmarks with aggressive comparisons and provocative industry commentary. The writing uses punchy, short-form sentences and repetitive lists to emphasize strong opinions on model performance. Types: Model comparisons; Industry rumors; Technical showcases; Provocative claims; Listicles; News comment",
    "sections": [
     "news",
     "web",
     "quote",
     "takes",
     "general"
-   ]
-  },
-  {
-   "label": "@jony_palino (auto)",
-   "sections": [
-    "comparison"
    ],
-   "notes": "The writer uses an urgent, analytical, and direct tone featuring punchy bullet points, frequent model comparisons, and technical terminology. Openers often rely on breaking news alerts, platform tags, or multi-model matchup lists, while structure favors short paragraphs ending in natural cliffhangers or link attachments. Types: Model benchmarks and"
+   "notes": "High-energy and hype-driven, relying on all-caps opening hooks, spaced single-sentence paragraphs, and casual internet shorthand to share immediate reactions. Emoji use is almost nonexistent, focusing instead on stark speed metrics, critical performance evaluations, and direct model face-offs. Types: Creation speed showcases; Model head-to-head com"
   }
  ],
  "style_refresh": {
-  "Octoberry": "2026-12-05T11:41:55.212819+00:00",
+  "Octoberry": "2026-12-13T08:37:57.775316+00:00",
   "e1genqq": "2026-11-30T08:47:52.162675+00:00",
   "jony_palino": "2026-12-01T06:15:02.291821+00:00"
  },
@@ -3766,7 +3646,7 @@
  "job_err": {
   "top picks": "2026-12-11",
   "comparison ideas": "2026-12-11",
-  "free deals": "2026-12-11",
+  "free deals": "2026-12-13",
   "security watch": "2026-12-10"
  },
  "avail": {
@@ -4348,9 +4228,51 @@
    "desc": "Self-hosted personal AI workspace \u2014 coordinate Claude Code, Codex & 28+ local/SSH coding agents, live Markdown vault, and proactive inbox across desktop, web & ",
    "stars": 84,
    "t": "2026-12-11T11:41:43.470880+00:00"
+  },
+  {
+   "name": "51bodila/awesome-chatgpt-trading",
+   "url": "https://github.com/51bodila/awesome-chatgpt-trading",
+   "desc": "Two paths in one repo: learn quant trading from zero, or trade now with a team of AI trading agents (Vibe-Trading, TradingAgents, OpenAI Agents SDK) and GPT-6.3",
+   "stars": 923,
+   "t": "2026-12-13T08:36:26.086566+00:00"
+  },
+  {
+   "name": "51bodila/jailbreak-ai",
+   "url": "https://github.com/51bodila/jailbreak-ai",
+   "desc": "Remove refusals, AI slop, or sycophancy from Claude & GPT & Gemini (currently working, but please read README) + any open weight model in one command & prompt.",
+   "stars": 234,
+   "t": "2026-12-13T08:36:26.086595+00:00"
+  },
+  {
+   "name": "iamaanahmad/everything-muse",
+   "url": "https://github.com/iamaanahmad/everything-muse",
+   "desc": "Guide to Meta Muse AI agent: how to use Muse, Muse Code CLI, Meta Model API (Muse Spark, Wonder, Image), connectors, MCP, Chrome extension, Poppy protocol, prom",
+   "stars": 59,
+   "t": "2026-12-13T08:36:26.086631+00:00"
+  },
+  {
+   "name": "Ssbullock/kicad-pilot",
+   "url": "https://github.com/Ssbullock/kicad-pilot",
+   "desc": "99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB & Schematic editors \u2014 Plan Mode floorplanning, Rust A* & diff-pair routing, da",
+   "stars": 58,
+   "t": "2026-12-13T08:36:26.086646+00:00"
+  },
+  {
+   "name": "daugf2527/maiyulao-cad",
+   "url": "https://github.com/daugf2527/maiyulao-cad",
+   "desc": "CAD DWG/DXF Viewer, BOM Takeoff & Audit (Maiyulao CAD / \u5356\u9c7c\u4f6c\u770b\u56fe\u738b) \u2014 Zero-AutoCAD/ODA ~21MB Pure-Rust MCP Server & CLI for Claude Code/Cursor/Codex/Gemini. Exact a",
+   "stars": 50,
+   "t": "2026-12-13T08:36:26.086660+00:00"
+  },
+  {
+   "name": "HyunSeob/droidpod",
+   "url": "https://github.com/HyunSeob/droidpod",
+   "desc": "Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput",
+   "stars": 39,
+   "t": "2026-12-13T08:36:26.086675+00:00"
   }
  ],
- "last_deals": "2026-12-11",
+ "last_deals": "2026-12-13",
  "models_cache": {
   "t": "2026-12-08T17:02:03.737150+00:00",
   "names": [
@@ -4574,6 +4496,122 @@
     "topic": "beam-2.0"
    },
    "img": null
+  },
+  {
+   "t": "2026-12-13T08:34:29.424972+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/business/customer-stories/mozilla-firefox-security\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, source agency or outlet)\n\n\u27e6T\u27e7Mozilla ran an agentic GPT-6 Cyber workflow provided by OpenAI on Firefox and found 146 bugs in about 3 weeks, including 17 high-severity issues. They reported discovering and fixing roughly 8x as many bugs in 2026 compared with 2025.\u27e6/T\u27e7\n\n\u27e6T\u27e7The setup is pretty neat:\n- Target goes to an agent in its own VM with Firefox source code and fuzzing tools\n- A second agent verifies the bug and checks severity against their threat model\n- Runs variant scans across the codebase for patterns related to known bugs\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7Mozilla ran an agentic GPT-6 Cyber workflow on Firefox and found 146 bugs in about 3 weeks, including 17 high-severity issues.\n\nThey reported discovering and fixing roughly 8x as many bugs in 2026 compared with 2025.\u27e6/T\u27e7\n\n\u27e6T\u27e7The setup is pretty neat:\n- Target goes to an agent in its own VM with Firefox source code and fuzzing tools\n- A second agent verifies the bug and checks severity against their threat model\n- Runs variant scans across the codebase for patterns related to known bugs\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/business/customer-stories/mozilla-firefox-security\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:150866996"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:150866996"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:150866996"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:150866996"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-13T08:34:56.308255+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://huggingface.co/blog/training-swarms-part-2\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGS: no verified official accounts found, so nobody is tagged\n\n\u27e6T\u27e7Hugging Face dropped part 2 of their agent swarms series and the benchmark results are a great reality check.\n\nIf agents all see the same info, having them debate scores at or below a simple token-matched vote. Talking only helps when clues are actually split across the team.\u27e6/T\u27e7\n\n\u27e6T\u27e7Under matched token budgets:\n- Fact-forwarding hit 95.9% on HiddenBench (+31 points over independent pass@n)\n- DocSweep dividing doc reading beat pass@n\n- Facts-only blackboards worked best by using software rules to keep misleading arguments out of context\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/training-swarms-part-2\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:150895235"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:150895235"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:150895235"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:150895235"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-13T08:36:31.914955+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 161 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98\n\nOpenAI reportedly sees major revenue slowdown\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: OpenAI's reported revenue slowdown highlights the massive financial pressure riding on their upcoming model releases.\n\n1)\n\u27e6T\u27e7WSJ reporting that OpenAI is seeing a major revenue slowdown. Looks like their financials show just how much they have riding on new model launches right now.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7OpenAI reportedly seeing a major revenue slowdown per WSJ. Their financials show there is a ton riding on new model launches.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:150991914"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:150991914"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:150991914"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:150991914"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-13T08:36:47.369124+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 61 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://claude.com/pricing\n\nClaude Ultra Plan now only 10x Pro\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Anthropic introduced high-tier Max and Ultra subscription plans with massive usage bumps and included API credits.\n\n1)\n\u27e6T\u27e7Anthropic added an Ultra tier for $200/mo. You get 10x Pro weekly usage, no 5-hour limit for verified accounts, and $200/month in API credits back. There is also a $100/mo Max plan for 5x Pro usage. Paying $200 for the sub with full API credits included is wild ngl\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Claude pricing page just updated with Max ($100/mo) and Ultra ($200/mo). Ultra gives 10x Pro weekly usage, removes the 5-hour limit for verified accounts, and includes $200/mo in API credits. Basically buying API credits and getting 10x web usage bundled in.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:151007368"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:151007368"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:151007368"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:151007368"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -4585,7 +4623,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-12T16:33:41.506050+00:00",
  "img_warned": "2026-12-12",
- "diag_check": "20:04 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "08:33 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -4862,9 +4900,29 @@
    "followers": 1666104,
    "verified": true,
    "t": "2026-12-12T20:07:39.708811+00:00"
+  },
+  "mozilla": {
+   "handle": "",
+   "t": "2026-12-13T08:34:28.719041+00:00"
+  },
+  "brian grinstead": {
+   "handle": "",
+   "t": "2026-12-13T08:34:28.719058+00:00"
+  },
+  "hugging face": {
+   "handle": "",
+   "t": "2026-12-13T08:34:56.308028+00:00"
+  },
+  "ben burtenshaw": {
+   "handle": "",
+   "t": "2026-12-13T08:34:56.308044+00:00"
+  },
+  "kashif rasul": {
+   "handle": "",
+   "t": "2026-12-13T08:34:56.308048+00:00"
   }
  },
- "diag_digest": "20:09 UTC batch: 5 items in 5 groups -> 3 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "08:34 UTC batch: 2 items in 2 groups -> 2 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -4883,9 +4941,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-12T20:09:25.453962+00:00",
- "last_dur": 286,
- "last_sent": "2026-12-12T20:09:25.453966+00:00",
+ "last_run": "2026-12-13T08:37:57.775373+00:00",
+ "last_dur": 280,
+ "last_sent": "2026-12-13T08:37:57.775378+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 4 fresh | 'same prompt two AI models side by side': 8 found, 1 fresh | watchlist: 8 found, 7 fresh"
 }

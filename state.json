@@ -442,33 +442,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-06T00:58:18.680528+00:00",
-   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-   "category": "Industry",
-   "facts": [
-    "OpenAI and Anthropic jointly stated they found weaknesses in internet cryptography while testing unreleased models",
-    "The weaknesses are in underlying mathematics and do not affect NIST's post-quantum standards",
-    "The findings were promptly reported to the US government",
-    "OpenAI and Anthropic are accelerating their migration to post-quantum cryptography to the first half of 2027",
-    "Access to the findings has been restricted and security around capable models has been tightened"
-   ]
-  },
-  {
-   "t": "2026-12-06T00:58:20.443762+00:00",
-   "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
-   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
-   "category": "Industry",
-   "facts": [
-    "Anthropic and OpenAI researchers separately found weaknesses in internet cryptography while testing unreleased models.",
-    "The weaknesses exist in underlying mathematics and are not an immediate threat to the public.",
-    "Both companies reported the weaknesses to the US government.",
-    "The findings do not affect NIST's post-quantum standards.",
-    "Anthropic and OpenAI are accelerating their own systems' migration to post-quantum cryptography to the first half of 2027.",
-    "Access to the findings has been restricted and security around capable models has been tightened."
-   ]
-  },
-  {
    "t": "2026-12-08T05:19:02.700498+00:00",
    "title": "Harness Adapters for All, Now!",
    "url": "https://huggingface.co/blog/harness-adapters-for-all",
@@ -1203,9 +1176,7 @@
   "quotes": 5,
   "chats": 0
  },
- "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-14T08:05:00+00:00"
- },
+ "cool": {},
  "tg_offset": 694012140,
  "chat": [
   {
@@ -4936,10 +4907,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-14T00:07:55.088410+00:00",
- "last_dur": 8,
- "last_sent": "2026-12-13T08:37:57.775378+00:00",
+ "last_run": "2026-12-14T14:04:51.750669+00:00",
+ "last_dur": 2,
+ "last_sent": "2026-12-14T14:04:51.750674+00:00",
  "paused": false,
  "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 4 fresh | 'same prompt two AI models side by side': 8 found, 1 fresh | watchlist: 8 found, 7 fresh",
- "gap_pending": "\u26a0\ufe0f I was not running for about 15h 29m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "gap_pending": "\u26a0\ufe0f I was not running for about 13h 56m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

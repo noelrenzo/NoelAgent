@@ -452,7 +452,12 @@
   "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
   "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
   "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-  "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+  "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+  "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+  "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+  "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+  "https://huggingface.co/blog/tokenizers-v1-release",
+  "https://www.anthropic.com/news/model-hardware-standard-arm"
  ],
  "init": [
   "OpenAI",
@@ -837,22 +842,91 @@
    "category": "Models & benchmarks",
    "topic": "rad-tfm",
    "t": "2026-12-16T05:11:27.480540+00:00"
+  },
+  {
+   "title": "How Brex is testing Daybreak to speed up security reviews",
+   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+   "text": "How Brex is testing Daybreak to speed up security reviews | OpenAI OpenAI December 16, 2026 How Brex is testing Daybreak to speed up security reviews Brex Head of Trust Eileen Filmus saw experienced engineers handle fewer false alarms and spend more time on complex investigations. Explore Daybreak Company size: Enterprise Region: North America Industry: Finance Products: Daybreak Share Tens of thousands of companies \u2060 (opens in a new window) use Brex to move money and manage their spending. For Eileen Filmus, Brex\u2019s Head of Trust, protecting those transactions means reviewing changes to the software as fast as developers can ship them. \u201cIt\u2019s really important for us to keep up with the speed that developers are shipping at, let alone attackers.\u201d \u2014Eileen Filmus, Head of Trust, Brex Why Brex started with application security Brex chose application security for its first tests of Daybreak, OpenAI\u2019s suite of cybersecurity tools. That\u2019s where Filmus sees the widest gap between writing code and reviewing it. She said OpenAI\u2019s ability to meet Brex\u2019s enterprise data controls around retention and no training on Brex\u2019s data out of the box helped her team decide to try Daybreak. One proposed test would start with a known issue in a single code repository. A Brex engineer would use Daybreak\u2019s findings to decide whether the code needed a fix, then check that the fix worked. As Filmus puts it, \u201cThe AI proposes, and a human decides.\u201d \u201cThe first thing we noticed was how quickly engineers could tell what mattered\u201d \u2014Eileen Filmus, Head of Trust, Brex Which alerts need an engineer\u2019s attention? \u201cSecurity teams have no shortage of tools, but they can only pay so much attention,\u201d Filmus said. Filmus said she was surprised by the accuracy of the findings. With fewer false alarms to check, experienced engineers could spend more time on complex investigations. Brex\u2019s goal with Daybreak is to catch and fix security flaws before they affect how customers pay bills or move money. Join the new era of work More than 1 million businesses around the world are achieving meaningful results with OpenAI. Contact sales Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading How Mozilla used GPT-6 Cyber to find 146 Firefox bugs Dec 11, 2026 Intuit and OpenAI build NightFalcon to secure complex workflows Dec 3, 2026 Results at a glance Mar 14, 2023",
+   "facts": [
+    "Brex is testing OpenAI's Daybreak cybersecurity tool suite for application security reviews.",
+    "Brex Head of Trust Eileen Filmus noted that Daybreak helps engineers handle fewer false alarms.",
+    "Daybreak met Brex's enterprise data controls regarding data retention and no training on their data.",
+    "The AI proposes findings and a human decides whether a code fix is needed."
+   ],
+   "category": "Industry",
+   "topic": "daybreak",
+   "t": "2026-12-16T23:01:50.428793+00:00"
+  },
+  {
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+   "text": "Gemini Live 1 and Gemini Live Duplex 1 Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we\u2019re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debuts as our full-duplex model that can see, listen, and talk at once, while Gemini Live 1 upgrades our production engine for global scale. Slav Petrov Vice President, Research at Google DeepMind Tara Sainath Distinguished Research Scientist, On behalf of Gemini Audio and Vision Areas Share x.com Facebook LinkedIn Mail Copy link Read AI-generated summary We're introducing Gemini Live 1 and Gemini Live Duplex 1, our new models for real-time audio and video conversation. Gemini Live Duplex 1 can see, listen, and speak at the same time so you can collaborate naturally without waiting your turn to talk. You can try both models today in Google AI Studio or use Gemini Live 1 on mobile in the Gemini app. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Gemini Live 1 and Gemini Live Duplex 1, our newest AI models built for natural spoken conversations. Instead of waiting for awkward pauses, Gemini Live Duplex 1 can talk, listen, and see through your camera at the same time. You can brainstorm out loud, show what you're looking at, and interrupt naturally just like talking with a friend. You can try Gemini Live 1 today in the Gemini app. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: General summary Basic explainer Today, we\u2019re introducing Gemini Live 1 and Gemini Live Duplex 1 , pushing the frontier of natural, real-time audio and video conversation. Both models share an upgraded foundation from our Gemini 4 Live model \u2014 with warmer, more natural, expressive voices and real-time video and screen understanding. They also adopt the new naming system introduced in our Gemini Transcribe 1 release to mark a new era of audio models. Each model is designed for a distinct role: Gemini Live 1: The next generation of our production-grade real-time dialogue model to power voice agents at global scale across 70+ languages and 2000+ voices, upgraded with stronger multilingual task completion and smoother narration while thinking and executing multi-step tool calls. Gemini Live Duplex 1: Our first full-duplex model that can see, listen, and talk at the same time \u2014 built as a real-time collaborator that actively listens, chimes in, and reacts live to what you show it. Primarily optimized for English, it also supports 2000+ voices. Starting today, you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio and build with them via the Live Interactions API . Gemini Live 1 is available today across Gemini Live on mobile in the Gemini app. Frontier-level real-time conversation models On the Artificial Analysis Speech-to-Speech Index , which measures audio dialogue models across task completion, reasoning, and human preference, Gemini Live Duplex 1 debuts at #1 overall while Gemini Live 1 climbs to #3. Gemini Live Duplex 1 also sets a new bar on the Pareto frontier of conversational quality and task completion, pairing top human preference with strong task accuracy. Both models also lead on Hume\u2019s overall Real World VoiceEQ leaderboard , which measures a model's ability to maintain naturalness of voice and conversation quality under challenging and adversarial conditions. Implicit context caching is now supported on both models with a 95% discount on cached input tokens, helping lower costs for long, multi-turn voice agent sessions. Artificial Analysis Speech-to-Speech Index measures reasoning, task completion, and user preference for audio conversation models Tau 2.0 (EN) task accuracy vs. Arena Elo human preference (top-right is better) Human evaluation on Hume Real World VoiceEQ benchmark (overall mean on a 1 to 5 scale across five conversational factors: voice naturalness, expressive robustness, problem redirecting, emotion understanding, and emotion alignment). Powering natural, real-time audio-visual conversations with Gemini Live Duplex 1 Moving beyond turn-taking changes how you work with AI. You can think out loud, show what you're looking at, and riff on ideas in real time instead of waiting your turn to speak. Sharing the conversational floor Real human collaboration can be messy, half-formed, and overlapping. Even fast voice AI still relies on rigid turn-taking: you finish a request, wait for a reply, and if you drop in a quick \"yeah\" or \"got it\" while the model is talking, it abruptly cuts off and forces a pause. Gemini Live Duplex 1 takes a different approach, acting as a real-time collaborator that shares the conversational floor with you: Natural conversational flow: You can think out loud, pause mid-sentence, or drop in quick acknowledgements without halting Gemini\u2019s train of thought, and still redirect the conversation quickly whenever you want to steer. Active listening: Gemini stays engaged while you speak, offering brief cues like \"mm-hmm,\" \"right,\" or a quick laugh so you know it\u2019s following along, and chiming in naturally when there\u2019s an opening. Proactive, bidirectional interruption: Gemini Live Duplex 1 can also interject mid-thought to catch a mistake, push back in a live debate, or react in the moment while you brainstorm and critique ideas together. Critique: Gemini Live Duplex 1 follows along with brief listening cues as the user speaks, then jumps in with live critique and pushback on the fly. Debate: Gemini Live Duplex 1 keeps up with rapid turn-taking, offers brief listening cues while the user argues, and stays in flow through their quick reactions. This fluidity also shows up in the benchmarks: Gemini Live Duplex 1 leads Full-Duplex-Bench v1.5 \u2014 which measures how models handle interruptions, listening cues, and background chatter\u2014with an 88.4% average. Full-Duplex-Bench v1.5 four-task average (user interruption, listener cues, background speech, and side conversations. Seeing, listening, and talking all at once While both Gemini Live models can see your camera and screen when granted access, Gemini Live Duplex 1 keeps watching even while it speaks, so you can share what\u2019s in front of you and react together in real time. Turning the video on keeps the conversation fast and fluid with sharp real-time visual understanding. Gemini Live Duplex 1 plays a live guessing game, watching a pirate ship sketch take shape while it speaks and updating its guesses in real time. Gemini Live Duplex 1 watches a sketch of a person under an apple tree unfold while speaking, connecting the clues in real time to guess Isaac Newton. Under the hood, Gemini Live Duplex 1 weaves incoming audio, live video, and its own speech into a single continuous stream, so it keeps watching while it speaks without slowing down. What full-duplex with video looks like: three continuous tracks\u2014your video, your audio, and Gemini\u2019s audio\u2014running in parallel rather than taking turns. Because none of the streams have to pause, Gemini Live Duplex 1 keeps watching and listening even while it speaks\u2014catching a visual mistake, offering cues, and yielding the moment you redirect. Introducing LiveAV-Bench: A new way to benchmark real-time audio-visual models Most existing full-duplex benchmarks test audio in isolation, leaving live video largely unmeasured. To test Gemini Live Duplex 1's real-time audio-visual capabilities, we're also introducing LiveAV-Bench, a new benchmark built to evaluate real-time audio and video conversation together. LiveAV-Bench tests whether spoken turn-taking and interruption handling hold up while live video is streaming. It also measures real-time visual Q&A, screen understanding, and how well models avoid visual hallucinations as scenes change. By sharing this work, we want to give researchers and developers a shared standard for measuring and advancing full-duplex audio-visual AI. Read the research paper for the full methodology and results. LiveAV-Bench results measuring conversational naturalness, response speed, and visual intelligence while live video is streaming. Scaling voice agents with Gemini Live 1 Beyond Gemini Live Duplex 1, we\u2019re also introducing Gemini Live 1, built for voice agents running in production at global scale. The model addresses the most pressing developer feedback: better voice quality, caching for more scalable pricing, and stronger task completion across languages. Higher voice quality: Similar to Gemini Live Duplex 1, Gemini Live 1 brings real-time dialogue voice quality comparable to our text-to-speech models, delivering warmer, clearer, and more consistent speech through long conversations. The model is also able to maintain naturalness of voice and conversational fluency as seen in Hume\u2019s Real-World VoiceEQ eval . Smoother narration while reasoning: Gemini Live 1 speaks more naturally an",
+   "facts": [
+    "Google announced Gemini Live 1 and Gemini Live Duplex 1.",
+    "Gemini Live Duplex 1 is a full-duplex model that can see, listen, and talk at the same time.",
+    "Gemini Live 1 is upgraded for global scale, supporting 70+ languages and 2000+ voices.",
+    "Both models are available to try in Google AI Studio and via the Live Interactions API.",
+    "Gemini Live 1 is available in the Gemini mobile app.",
+    "Implicit context caching is supported on both models with a 95% discount on cached input tokens.",
+    "Google introduced LiveAV-Bench to evaluate real-time audio-visual conversation capabilities."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "gemini live",
+   "t": "2026-12-16T23:01:57.497311+00:00"
+  },
+  {
+   "title": "Hugging Face Memo Series",
+   "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+   "text": "Hugging Face Memo Series Back to Articles Hugging Face Memo Series Team Article Published December 16, 2026 Upvote 12 +6 Ian Reynolds IJ-Reynolds Follow huggingface Irene Solaiman irenesolaiman Follow huggingface Avijit Ghosh evijit Follow huggingface Brigitte Tousignant BrigitteTousi Follow huggingface Given high interest among policy and decisionmakers, researchers, and community members around popular policy topics, we are launching a memo series that provides concise explanations, open source insights, and policy recommendations. The open source community historically is decentralized, with a plurality of contributors, opinions, and voices. This often means that perspectives from open source angles are not shared with large-scale coordination and are difficult to surface among high level decisionmakers. Based on feedback and our internal expertise, we are sharing an open source perspective on core policy discussion areas. We will be kicking off the series with a memo on open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident. The text of the first memo is printed below. Benefits and Risks Across Open and Closed Models for Security High capability open and closed models carry comparable risks and benefits. For both, performance and accessibility via easy to use and broadly distributed interfaces are key determining vectors. In this context, decisions along development and deployment chains shape downstream beneficial development along with risk mitigation. This includes factors ranging from availability of model weights and datasets, development conditions, and deployment infrastructure. A balanced approach to the open vs. closed model debate with respect to issues of security should consider both the potential for misuse, the risks and benefits, and limitations of each approach. Open weights have historically catalyzed innovation and research, with the vast majority of published research , including on security related topics, currently relying on open weight models. Additionally, open model performance on cyber related tasks has continued to improve . Closed weights continue to boast leading-edge performance and defensive capabilities. Given necessity for both access to frontier-level capabilities for security and when weighing ecosystem security needs, there are recent lessons relevant to analyses between open and closed systems: Access to frontier defense: Determining access levels for defenders is difficult and requires guidance. Agentic cyber incidents occurring over the course of 2026 were largely driven by proprietary systems. At the same time, open models have proven critical for defensive response . Such events serve as a reminder that a level of transparency and control lets the wider community detect problems and respond accordingly. API Security: APIs are needed for actors who do not have large amounts of hardware infrastructure available for compute intensive models. They can make large open frontier models accessible but also can be misused or leveraged for harm for both open and closed systems. For instance, guardrails implemented on closed systems can be jailbroken or fail in ways that external audiences cannot adequately detect and examine due to the system's proprietary nature. This makes effective public remediation more difficult because human response requires effective monitoring and awareness when an incident occurs. Security ideologies: Approaches to security tend to rely on either security through obscurity or through broad community scrutiny. Open source enables experts across fields to study security issues and address possible risks while closed approaches hope to manage security through gated access and control. Openness enables security benefits of its own, including independent testing, broader and faster discovery of vulnerabilities \u2014 as we saw this year with the Hugging Face-OpenAI incident \u2014 while proprietary systems carry their own distinct risks. Openness for Managing Risks While open and closed systems present their own benefits and limitations, open systems bring distinct strengths to managing and responding to risk that the policy community should be aware of. Securing information infrastructure requires access to capable AI defensive tools, particularly for resource-constrained organizations like small businesses and critical infrastructure maintainers. The open ecosystem can provide significant cost advantages, making AI enabled cyber defense more accessible. Also, the open ecosystem allows organizations to customize their defensive system based on their own internal data and processes, while maintaining control over sensitive information. Openness spreads governance, risk mitigation and incident response across a broad community of developers, researchers and institutions. This builds resilience into the ecosystem and reduces the risks of concentration of power within the hands of only a few actors. Our collective understanding of risk grows stronger when many stakeholders take part in the evaluation ecosystem. Openness advances the science of AI evaluations and safety benchmarks by providing external researchers and red teamers with artifacts they can inspect, audit, and build on. Policies for Balancing Security Needs Access to defensive tools is currently inequitable and largely determined by private organizations. In addition to outlining guidance for better mechanisms to determine who should be able to access powerful defensive and dual use systems, openness can offer a path to better safety and security. We recommend the broader policy community pursue a few key trajectories: Enable access to and support the development of tailored defensive cyber assets. The goal is to build digital resilience, provide access for everyone, and ensure the offense-defense balance in cybersecurity favors the defender over the long-term. This can be accomplished through publicly supported hackathons to create more defensive tools such as tailored harnesses for intraorganizational vulnerability discovery in addition to creating new government partnerships with industry organizations and labs to accelerate access to available defensive capabilities. This includes compute for leveraging high-capability tools during cyber incident response. Create funding pools for accelerating transparent, safety-oriented research directed towards the frontier of open models that can build resilience and understanding of risk. This includes incentivizing more standardized evaluations, processes, and technical governance tools for recording and communicating evidence of new risks. Support the industry and research communities in building an AI-ready flaw and incident disclosure ecosystem to establish clearer guidelines and processes for information sharing and response. Improve transparency mandates around sharing agent traces from agent-driven incidents to give the broader community insight into lessons and behavioral profiles of attacks. The memo is also available for .pdf download here . We will publish memos starting at a monthly cadence based on pertinent topics in the AI and Hugging Face community ecosystem. Do you have a topic or contribution? Comment on topics you\u2019d like to see covered. Datasets mentioned in this article 1 Spaces mentioned in this article 1 More from this author Forecasting weather with \ud83e\udd17 Transformers 32 December 14, 2026 Is your GPU hungry? Finding idle time in Transformers using noiseless VMs 3 December 13, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 12 Datasets mentioned in this article 1 Spaces mentioned in this article 1",
+   "facts": [
+    "Hugging Face launched a new memo series focusing on AI policy topics.",
+    "The first memo covers open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident.",
+    "The memo discusses the benefits and risks of open and closed models for cybersecurity.",
+    "It highlights that open models have proven critical for defensive response during agentic cyber incidents in 2026.",
+    "Openness enables independent testing and broader, faster discovery of vulnerabilities.",
+    "Hugging Face recommends policies to enable access to tailored defensive cyber assets and support transparent safety-oriented research."
+   ],
+   "category": "Industry",
+   "topic": "hugging face memo series",
+   "t": "2026-12-16T23:02:04.697596+00:00"
+  },
+  {
+   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+   "url": "https://huggingface.co/blog/tokenizers-v1-release",
+   "text": "tokenizers v1.0.0: Faster. Correct. Everywhere. Back to Articles tokenizers v1.0.0: Faster. Correct. Everywhere. Published December 16, 2026 Update on GitHub Upvote 38 +32 Simon Brandeis sbrandeis Follow Arthur Zucker ArthurZ Follow Luc Georges mcpotato Follow Lysandre lysandre Follow This post looks best in dark mode: switch the theme at the bottom of the page. Three months after the first release candidate, we're excited to announce we have released version 1.0.0 of the tokenizers library: up to 50\u00d7 faster than 0.23 , with the same token ids in 99.99% of encodes. Our pledge: making huggingface tokenizers the open reference for tokenization, fast enough for production and most flexible for research. We are committed to pushing the boundaries of performance for both inference and training of tokenizers. This release is the materialization of a year of innovation and improvement in the tokenization ecosystem, done in the open alongside the projects that empowered the field. Quick start Get started in Python , Rust or JavaScript . Upgrading from 0.x? See the migration guide . Faster: a year of improving tokenizers performance 2026 has seen an epic push towards making open-source tokenizers fast and efficient. Inspired by each other, the whole ecosystem got better and faster. Figure 1: Single-thread encode throughput of each library's releases, by release date. Code and command , results . With the v1.0.0 release, huggingface tokenizers got up to 50x faster than the previous stable release (0.23). Dive into the details at the end of this post. We drew inspiration from others' work: our SIMD pre-tokenizer follows Parabix (Cameron et al.) and Interleaved Bitstream Execution for Multi-Pattern Regex Matching on GPUs (MICRO'25) ( source ); our word cache borrows from Swiss Tables and gigatoken 's pre-token cache ( source ); our vocabulary lookups use PtrHash perfect hashing ( source ). fastokens and tokie in turn build on code and ideas from tokenizers ( 1 , 2 ). This is how open source moves the whole field forward. Correct tokenizers was first released in December 2019 , already 7 years ago! Since then, maintainers took extra care to preserve behavior from version to version, effectively making tokenizers the reference for how a given text is tokenized . We took the opportunity of the v1 release to ship some pragmatic modernization, which changes ids in a few deliberate places: newer Unicode tables , and matching 0.22 where 0.23 had regressed . To make sure upgrading to v1 does not silently degrade your model's quality, we ran a thorough parity survey against 0.23. We took every distinct tokenizer among the 50,000 most downloaded models on the Hub (3,611 tokenizers, 1.4 billion monthly downloads) and compared v1 against 0.23.3: the 143 most used, covering 90% of tokenizer downloads, on 4 million FineWeb and FineWeb 2 documents in 1,914 languages; every tokenizer with a chat template (about 1,500) on 120,677 chat and agent conversations; all 3,611 on a 64,000-document sample plus Unicode edge cases. Figure 2: Share of encodes where tokenizers v1 gives the same ids as 0.23.3. Code , results . v1 gives exactly the same ids as 0.23 in 99.99% of encodes (one encode is one document through one tokenizer), on FineWeb and on the conversations alike. The differences are concentrated in rare scripts only on BERT-style tokenizers: Newa, Cree and Canadian Syllabics, Telugu, Tamil, Balinese, Thai, Kannada, Linear A, Braille, Myanmar and Hebrew. They come from punctuation and Unicode tables which were updated in v1, and are tracked in #2728 , #2729 and #2730 . The data and code to reproduce this are in the appendix . Everywhere On every device tokenizers should run everywhere your model does. v1 includes WebAssembly bindings and reduces the library size and memory use, to make it easier to run tokenizers in the browser and on edge devices. The demo below runs entirely in your browser, with tokenizers compiled to WebAssembly. Give it a spin with any tokenizer from the Hub and your own text! Beyond this demo, tokenizers ships precompiled for every major target: Python wheels, precompiled for Linux, macOS and Windows and all major hardware architectures, 16 platforms overall. Node.js bindings ( tokenizers on npm) for servers, on Linux, macOS, Windows and Android; new: WebAssembly bindings ( tokenizers-wasm on npm) for browsers and edge runtimes, under 2 MB unpacked. Smaller footprint On phones and edge devices, every megabyte counts. v1 lets each use case build only the features it needs, and stores its vocabulary in a compact perfect-hash table : 2.1\u00d7 smaller native library in the Python wheel on Linux and macOS (1.7\u00d7 on Windows, 5\u00d7 on musl); 2.7\u00d7 less memory in the Rust API: Llama 3's tokenizer keeps 9.8 MiB, down from 27.1 MiB in 0.23. In every language We take extra care about making tokenizers faster on all Unicode scripts, covering most of humanity's written languages. Figure 3: Single-thread encode speedup of tokenizers 1.0 over 0.23. Code and command , results . What's next This release is only a beginning. Here's what you should expect next: Improved training API: 1.0.0 does not expose a training API yet. We're reworking the training API to make it faster and more correct. Follow the backlog on GitHub . Missing features: Some features of 0.23 were not ported (windowing and token byte offsets for example). We have a roadmap here . Integration with transformers: \ud83e\udd17 transformers still uses 0.23, because it relies on some of those missing features. We're adding what it needs so it can switch to v1: follow along in #2528 . C bindings: load, encode and decode from any language that can call C. Speed: other libraries are still ahead on some benchmarks (see Figure 1 ). We intend to close that gap. Come and contribute to pushing the open frontier further on GitHub ! Acknowledgements This project would not be what it is without the community. Many thanks to all the contributors. Special mention to the other open-source tokenization projects we learned from: gigatoken , fastokens , tokie , tiktoken and tiktoken-rs , kitoken , wordchipper , ai-tokenizer and GitHub's rust-gems . Open-source is not a zero-sum game! Building on the shoulders of giants: PtrHash for perfect hashing, Parabix and the MICRO'25 interleaved bitstream paper for SIMD parsing. Technical deep dive In this section, we give more details about the optimizations behind the up to 50\u00d7 speedup of tokenizers v1: SIMD pre-tokenization ( bitcannon ) splits text into words without a regex engine. Compact vocabulary lookups : perfect-hash tables for the vocabulary and the merges. Fast added-token matching : a SIMD scan that skips text where no added token can start. Caching in front of the BPE merge : words known to be a single token, or already seen, skip the BPE merges entirely. Faster BPE merges : cheaper pair lookups, and the right merge algorithm for each word length. No allocations on the hot path, thanks to reusable scratch buffers. Multi-threading : how batches and long inputs are split across threads. Here is how they stack up, from the input text to the token ids: Figure 4: How the optimizations stack up. Each box is explained in one of the sections below. 1. SIMD bitstreams ( bitcannon ) & dropping the Unicode dependency Most tokenizers have a step called \"pre-tokenization\", where the input text is split into smaller words, easier and faster to process with tokenization algorithms. Pre-tokenization is traditionally expressed as a regular expression, or \"regex\": a small language for describing text patterns. Regexes are easy to write and very flexible, which gives model authors a lot of freedom in how they pre-tokenize text. However, the programs that run these patterns, called \"regex engines\", are slow. They have to support everything the regex language can express, even when a pattern only uses a small part of it. Most LLM tokenizers build on each other and reuse each other's pre-tokenization regex, meaning that generality is not needed in practice in tokenizers. We replaced the regex engine with custom-made, SIMD splitters for the main families of tokenizers regex: the splitters cover the patterns of GPT-2, the Llama 3 family ( cl100k ), gpt-oss ( o200k ), Mistral's Tekken and Kimi K2. While a regex engine reads the text one character at a time updating its state at each step, our pre-tokenizer, bitcannon , works on 64 bytes at a time instead: Classify. A SIMD pass sorts every byte into a class: letter, space, punctuation, ... Build bitstreams. Each class becomes a stream of bits, one bit per byte, so a single machine word covers 64 bytes. Apply the regex rules. The splitting rules are written as boolean algebra on those streams (AND, NOT, shifts). Each instruction operates on 64 bytes at once, without branching on each character. Read the result. The output is a single bitmap with a 1 wherever a new word starts. The approach builds on Parabix , which parses text with bitstreams, and ",
+   "facts": [
+    "Hugging Face released version 1.0.0 of the tokenizers library.",
+    "The new version is up to 50x faster than version 0.23 with the same token IDs in 99.99% of encodes.",
+    "Includes SIMD pre-tokenizer following Parabix and Interleaved Bitstream Execution.",
+    "Vocabulary lookups use PtrHash perfect hashing.",
+    "Adds WebAssembly bindings for browsers and edge runtimes under 2 MB unpacked.",
+    "Native library in the Python wheel is 2.1x smaller on Linux and macOS.",
+    "Llama 3's tokenizer keeps 9.8 MiB of memory, down from 27.1 MiB in version 0.23."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "tokenizers",
+   "t": "2026-12-16T23:02:09.540180+00:00"
+  },
+  {
+   "title": "Advancing the Model Hardware Standard with Arm",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+   "text": "Advancing the Model Hardware Standard with Arm \\ Anthropic Skip to main content 01 Making physical devices accessible to AI agents Related articles Genentech: Implementing MHS for lab automation View more For the past year, Anthropic and HHMI Janelia Research Campus have been working with the compute platform company Arm to bring the Model Hardware Standard (MHS) to a wider range of equipment, from sensors to robots. MHS is a specification that allows AI agents to safely operate physical devices. As a leading co-developer of MHS, Arm has also helped build the standard\u2019s networking features and is working with its hardware and cloud partners as they adopt MHS. Making physical devices accessible to AI agents MHS, currently in research preview, lets agents control different devices from a single interface, with safety limits set for each device. Companies across the life sciences, advanced manufacturing, robotics, aerospace, and more use it to let AI agents connect to and operate their equipment. Arm has helped take MHS from single devices to large fleets, so authorized agents can find and operate many devices across a network. On a factory floor, for instance, an agent can coordinate robots and cameras from different manufacturers. Arm\u2019s work also extends to devices with limited memory and power. For example, MHS can run on the chip inside a temperature sensor so an agent can take readings without needing a separate computer to relay them. Expanding the types of devices agents can operate Over the past several months, Anthropic and Arm have been working with hardware vendors and cloud providers to integrate MHS into their products. Here are a few examples: Chips: Infineon is making its chips compatible with MHS, and NXP Semiconductors is exploring how to build the standard into the AI software it provides to device makers. Robots: Universal Robots, a maker of collaborative robot arms used in factories, has used MHS to let AI agents program its robots, with each robot\u2019s own safety limits in place. It is working toward making MHS available in the software its customers use to run their robots. Cloud computing: AWS is adding MHS support to Strands Agents, its open-source toolkit for building AI agents, so businesses can connect their agents to robots and factory machines. Oracle is exploring how MHS could let agents running on its cloud platform coordinate robots in data centers and automated labs. To get a sense of what agents can do with MHS, read our case studies , where researchers share how they worked with Claude on projects in fields such as drug discovery, neuroscience, and quantum computing. You can also learn about the companies bringing MHS to their products in Arm\u2019s announcement . Going forward During the research preview, we\u2019re testing and refining MHS with partners. Together with Arm and HHMI Janelia, we\u2019re preparing to make the standard open source so anyone building hardware can connect their devices to AI agents. We\u2019ll have more to share soon.",
+   "facts": [
+    "Anthropic and Arm are collaborating to bring the Model Hardware Standard (MHS) to a wider range of equipment.",
+    "MHS is a specification that allows AI agents to safely operate physical devices.",
+    "Arm helped build MHS networking features and scale it to large fleets of devices.",
+    "Infineon and NXP Semiconductors are working on MHS chip compatibility.",
+    "Universal Robots is using MHS to let AI agents program collaborative robot arms.",
+    "AWS is adding MHS support to its Strands Agents open-source toolkit.",
+    "Oracle is exploring MHS for agents coordinating robots in data centers and automated labs.",
+    "MHS is currently in research preview and will be made open source in the future."
+   ],
+   "category": "Agents",
+   "topic": "model hardware standard",
+   "t": "2026-12-16T23:02:11.318285+00:00"
   }
  ],
  "week_log": [
-  {
-   "t": "2026-12-08T16:58:39.508171+00:00",
-   "title": "Millennium expands access to OpenAI models and expertise",
-   "url": "https://openai.com/index/millennium-expands-openai-access",
-   "category": "Industry",
-   "facts": [
-    "Millennium expands collaboration with OpenAI through a multiyear agreement",
-    "Agreement expands access to ChatGPT, Codex, and OpenAI expertise",
-    "Millennium uses OpenAI models for research, analysis, and complex workflows",
-    "OpenAI applied AI engineers will work with Millennium's technology and business leaders",
-    "OpenAI has similar partnerships with JPMorgan Chase, Morgan Stanley, and other financial institutions"
-   ]
-  },
   {
    "t": "2026-12-09T02:30:01.622764+00:00",
    "title": "Scaling a coordinated response to critical vulnerabilities",
@@ -1754,6 +1828,78 @@
     "Mandiant used the model to match senior red-team performance in privilege escalation tasks.",
     "Titanium excels at seven foundational cyber defense capabilities including reverse engineering and threat investigation."
    ]
+  },
+  {
+   "t": "2026-12-16T23:01:50.428793+00:00",
+   "title": "How Brex is testing Daybreak to speed up security reviews",
+   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+   "category": "Industry",
+   "facts": [
+    "Brex is testing OpenAI's Daybreak cybersecurity tool suite for application security reviews.",
+    "Brex Head of Trust Eileen Filmus noted that Daybreak helps engineers handle fewer false alarms.",
+    "Daybreak met Brex's enterprise data controls regarding data retention and no training on their data.",
+    "The AI proposes findings and a human decides whether a code fix is needed."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:01:57.497311+00:00",
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google announced Gemini Live 1 and Gemini Live Duplex 1.",
+    "Gemini Live Duplex 1 is a full-duplex model that can see, listen, and talk at the same time.",
+    "Gemini Live 1 is upgraded for global scale, supporting 70+ languages and 2000+ voices.",
+    "Both models are available to try in Google AI Studio and via the Live Interactions API.",
+    "Gemini Live 1 is available in the Gemini mobile app.",
+    "Implicit context caching is supported on both models with a 95% discount on cached input tokens.",
+    "Google introduced LiveAV-Bench to evaluate real-time audio-visual conversation capabilities."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:02:04.697596+00:00",
+   "title": "Hugging Face Memo Series",
+   "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+   "category": "Industry",
+   "facts": [
+    "Hugging Face launched a new memo series focusing on AI policy topics.",
+    "The first memo covers open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident.",
+    "The memo discusses the benefits and risks of open and closed models for cybersecurity.",
+    "It highlights that open models have proven critical for defensive response during agentic cyber incidents in 2026.",
+    "Openness enables independent testing and broader, faster discovery of vulnerabilities.",
+    "Hugging Face recommends policies to enable access to tailored defensive cyber assets and support transparent safety-oriented research."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:02:09.540180+00:00",
+   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+   "url": "https://huggingface.co/blog/tokenizers-v1-release",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Hugging Face released version 1.0.0 of the tokenizers library.",
+    "The new version is up to 50x faster than version 0.23 with the same token IDs in 99.99% of encodes.",
+    "Includes SIMD pre-tokenizer following Parabix and Interleaved Bitstream Execution.",
+    "Vocabulary lookups use PtrHash perfect hashing.",
+    "Adds WebAssembly bindings for browsers and edge runtimes under 2 MB unpacked.",
+    "Native library in the Python wheel is 2.1x smaller on Linux and macOS.",
+    "Llama 3's tokenizer keeps 9.8 MiB of memory, down from 27.1 MiB in version 0.23."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:02:11.318285+00:00",
+   "title": "Advancing the Model Hardware Standard with Arm",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+   "category": "Agents",
+   "facts": [
+    "Anthropic and Arm are collaborating to bring the Model Hardware Standard (MHS) to a wider range of equipment.",
+    "MHS is a specification that allows AI agents to safely operate physical devices.",
+    "Arm helped build MHS networking features and scale it to large fleets of devices.",
+    "Infineon and NXP Semiconductors are working on MHS chip compatibility.",
+    "Universal Robots is using MHS to let AI agents program collaborative robot arms.",
+    "AWS is adding MHS support to its Strands Agents open-source toolkit.",
+    "Oracle is exploring MHS for agents coordinating robots in data centers and automated labs.",
+    "MHS is currently in research preview and will be made open source in the future."
+   ]
   }
  ],
  "fail": {
@@ -1766,7 +1912,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 58,
+  "Z.ai": 59,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1778,20 +1924,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "050121261": {
-   "tweets": [
-    "GitHub confirmed about 4,300 internal repos were copied in the May supply chain attack, exposing some enterprise customer support and operational data.\n\nThey noted no data hosted in customer accounts or repos was impacted, and affected orgs have been notified directly."
-   ],
-   "source": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories \ue804 Swati Khandelwal \ue802 Dec 11, 2026 Data Breach / Software Security The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers were notified yesterday, when the Microsoft-owned developer platform published the findings of its completed review. That information sat in the company's own repositories, not in customer accounts. \"No data hosted within customer enterprises, organizations, or repositories was impacted,\" it said in the update. The exposed data is mainly operational and administrative, covering account setup, support, platform administration and configuration. Some records include names and business contact details. The company describes the amount as limited and has not said how many customers are affected. Notices went to each affected organization's designated security contact. An organization that was not contacted had no customer information tied to its account in the review, according to the company. In May, the company acknowledged that some of its internal repositories hold customer information, such as excerpts of support interactions, and promised to notify customers if it found any impact. At the time it said the attacker's claim of roughly 3,800 stolen repositories was \"directionally consistent\" with its investigation, without confirming a number. Yesterday's incident update settles both points: the content review of the copied repositories found customer-provided information, and further forensic analysis produced the higher count. One copied repository held the private key used to sign GitHub Enterprise Server update packages. That signature lets customers confirm, during a manually initiated update, that the software really came from the company. The key was replaced in May, outside the normal patch cycle, and the rotation instructions for administrators were issued on May 26. The company reports no misuse of the key, and said in May that all binaries it hosts are valid. Administrators of self-hosted instances who have not completed the key swap should run it now using those instructions. The May intrusion traced back to another supply chain attack. On May 11, malicious versions of 42 @tanstack/* npm packages carried a credential stealer onto the machines that installed them before being pulled the same day, the TanStack project said in a detailed postmortem . One of the tokens stolen in that campaign belonged to a contributor to Nx Console, an extension for Visual Studio Code, according to its maintainer Nx. On May 18, the attacker used that token to publish a malicious build of the extension, version 18.95.0. The build was pulled from both marketplaces within the hour, and the maintainer documented the compromise in a security advisory and an incident postmortem . Auto-update then put the malicious build on a GitHub employee's laptop, where it stole the employee's GitHub CLI OAuth token. With that token and compromised bot credentials, the attacker copied the internal repositories and ran workflows in 11 of them that printed the repository and organization secrets available to those workflows. The malicious extension is tracked as CVE-2026-48027 (CVSS score: 9.3) and has been in CISA's Known Exploited Vulnerabilities catalog since May 27, per its CVE record . The first clean release is 18.100.0, and anyone who had 18.95.0 installed should also rotate every credential that machine could reach. The company says the intrusion was contained as of May 23. Since then it has rotated and revoked credentials, isolated and reimaged the affected laptops, reviewed the exposed code and fixed a limited number of flaws it found there, and pinned third-party GitHub Actions to full commit SHAs across about 1,950 internal repositories, a policy enforced since June 10. Other changes are still in progress, including an allowlist for VS Code extensions, automatic revocation of tokens that behave unusually, workflow logs that cannot be erased, and limits on its Slack integrations. CISA's May supply chain bulletin lists mitigation steps for organizations that may have been exposed. A group calling itself TeamPCP claimed responsibility for the breach and posted excerpts from file listings to back its claim, according to a technical analysis by security vendor OX Security. GitHub has not named the attacker. It says it does not expect further impact and will notify customers directly if that changes. Found this article in",
-   "category": "Security"
-  },
-  "050150433": {
-   "tweets": [
-    "Online lender Avant has reportedly disclosed a data breach affecting nearly 11 million people after hackers accessed data using a third-party vendor's credentials. Compromised info includes SSNs, government IDs, and bank account details. Developing. cc @SecurityWeek"
-   ],
-   "source": "Avant Data Breach Impacts Close to 11 Million People - SecurityWeek Virtual Event: Cyber AI & Automation Summit - View All Sessions SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Online lender Avant has disclosed a data breach affecting the personal information of nearly 11 million people. Chicago-based Avant runs an online lending platform that offers US consumers personal loans and credit cards through partner banks. The first signs of an intrusion came to light on October 27. An investigation showed that hackers accessed data stored by Avant starting on April 8 using a third-party vendor\u2019s credentials. According to Avant , the affected information varies by individual but could include names, dates of birth, SSNs, phone numbers, email addresses, postal addresses, government-issued IDs, and bank account and/or bank routing numbers. For a \u201climited subset\u201d of impacted people, information on Avant-branded credit cards was also exposed. Avant\u2019s notice does not name an attacker, but the N0n extortion group listed the company on its leak site on December 2. The cybercriminals say the company refused to pay a ransom and they have made public data allegedly stolen from its systems. Advertisement. Scroll to continue reading. N0n is a data extortion group that surfaced in September 2026 and has since named hundreds of alleged victims on its Tor-based leak site. The group recently took credit for data leaks affecting JPMorgan, Visa, and Mastercard , which the companies attributed to incidents at third-party providers. Avant said in a filing with the Oregon Justice Department that the incident affects 10,986,148 people. Approximately 1.2 million of the total are Texas residents, according to a filing with the Texas Attorney General. With nearly 11 million people affected, the incident ranks among the largest data breaches disclosed in 2026, behind the DentaQuest breach , which affected up to 29 million people, but ahead of the Aesto Health incident , which impacted 9.5 million. Related : Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says Related : Nestle Confirms Hackers Accessed Employee and Consumer Data Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Nestle Confirms Hackers Accessed Employee and Consumer Data 10th Known ICS Malware \u2018Turntag\u2019 Hit Hundreds of PLCs Cisco Warns of Another Exploited Secure Email Gateway Vulnerability Hackers Target Ivanti ITSM a Day After Max-Severity Flaw Comes to Light ICS Patch Tuesday: Siemens, Schneider Close Out the Year Cobalt Strike Licenses Revoked After Mysterious Fortra Security Incident Cyberattacks Hit Several Munich Re Group Companies Microsoft\u2019s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day Latest News In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? IBM Eyes $30 Billion Quantum Business as Pressure Mounts to Modernize Encryption GitHub Confirms Customer Data Stolen in May Cyberattack Authorities Dismantle Chaos Ransomware Infrastructure Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability Intel\u2019s Etherscape Attack Turns Network Cards Into a VM Escape Route Microsoft Ships Out-of-Band Fix for Another Exploited IIS Flaw Trending Microsoft \u2018NemesIIS\u2019 Vulnerability Exploited Within Hours of Disclosure Exploitation of NemesIIS .NET Framework Flaw Surges AI Attacks Hit at Least 17 States\u2019 Unemployment Systems and 7 Take Portals Offline, AP Source Says Hackers Target Ivanti ITSM a Day After Max-Severity Flaw Comes to Light Microsoft\u2019s December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day Linux Kernel Flaw Targeted in LLM-Assisted Attacks Added to CISA KEV HashiCorp Restricts Software Releases Following Cyberattack Cyberattacks Hit Several Munich Re Group Companies Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. NOW LIVE: Cyber AI & Automation Virtual Summit Through December 9, 2026 SecurityWeek\u2019s Cyber AI & Automation Summit pushes the boundaries of security discussions by exploring the implications and applications of predictive AI, machine learning, and automation in modern cybersecurity programs. Register Webinar: Inside a SOC 2 + AIUC-1 Examination December 15, 2026 How do you show that an agent behaves the way yo",
-   "category": "Security"
-  },
   "105937907": {
    "tweets": [
     "HCP Terraform has reportedly confirmed a breach affecting a small subset of customers, who were notified directly. The service remains offline following unauthorized access earlier this week, though self-managed software isn't affected. Developing story."
@@ -1928,28 +2060,35 @@
    ],
    "source": "Google announced Lyria 4, its newest music generation and co-production model. Lyria 4 features song planning, timestamped section understanding, and structure mapping before generating audio. It allows users to upload audio references, such as drum loops, vocal takes, or hummed melodies, as starting points. The model supports section editing, prompt-controlled stem editing, and full genre flips while keeping original vocals intact. It generates 48kHz audio for tracks up to five minutes long with multi-language lyric translation capabilities. Lyria 4 is rolling out in Google Flow Music, Google AI Studio, the Gemini API, and the Gemini app for eligible subscribers. Generated and edited tracks include an imperceptible SynthID audio watermark for transparency. Limitations include ongoing improvements needed for dense mix local tweaks, time-signature shifts, and certain language pronunciations. Lyria 4: AI music generation and co-production Lyria 4: Evolving music generation into co-production Dec 15, 2026 | x.com Facebook LinkedIn Mail Copy link Deep musical understanding, exceptional editing, and studio-grade sound \u2014 built to collaborate with musicians from first spark to finished track. The Lyria Team Share x.com Facebook LinkedIn Mail Copy link Read AI-generated summary We're introducing Lyria 4, our newest music model designed to work like a collaborator in the studio. You can build songs around your own audio recordings, rewrite specific sections, and swap instrument stems without starting from scratch. Try Lyria 4 today in Google Flow Music, Google AI Studio, the Gemini API, and the Gemini app. Summaries were generated by Google AI. Generative AI is experimental. Today, we're introducing Lyria 4, our newest music model, built to work like a collaborator in the studio. A song rarely arrives in one take. It takes shape through a back-and-forth creative process: a hummed hook, a drum groove, a rewritten verse, an arrangement you adjust until it locks in. Early AI music models skipped all of that. You typed a prompt, got a clip, and started over if anything was off. Lyria 4 changes that. It plans a song before it generates, builds around your own recordings, and lets you change a single section or instrument while keeping everything that already works. Starting today, it's rolling out in Google Flow Music , the Gemini API , Google AI Studio , and the Gemini app for eligible Google AI Ultra subscribers (broader access and feature availability coming). It\u2019s also in private preview in Gemini for business via the API. A song plan before the first note To edit a song without breaking what already works, a model first needs to understand how music is put together. We developed Lyria 4 with strong music understanding. When it analyzes audio, it breaks the track into timestamped sections and identifies the instruments, transitions, tempo (BPM), styling, and lyrics in each part. Before creating a single note, Lyria 4 uses that understanding to help map out a structured song outline: sections from intro and build-up to verse, chorus, bridge, and outro, alongside BPM, instrumentation, styling, and lyrics for tracks from 45 seconds up to five minutes. Because that underlying plan stays structured and timestamped, you can steer the direction conversationally and revise specific sections, instruments, or lyrics after you listen. Before generating audio, Lyria 4 maps out a structured, timestamped song plan \u2014 defining BPM, instrumentation, transitions, and lyrics for every section. Your own recordings as a starting point Songs rarely start as a paragraph of text. They usually start with a sound: a drum pattern you programmed, a guitar riff recorded on your phone, or a melody stuck in your head. With audio references, you can bring those recordings directly into Lyria 4. Upload a single stem \u2014 like a drum beat, guitar loop, synth line, or vocal take 1 \u2014 and layer new instruments or vocals around it one by one, or generate a full track anchored to that clip. You can also use a hummed melody 2 or 5-to-20-second style clip as an anchor, transform a hummed melody or vocal riff into an instrument, or start from a voice recording to generate an original song in that vocal style 3 . Reference to audio: Start with your own recording \u2014 like a vocal riff, drum pattern, or loop \u2014 and let Lyria 4 build a full arrangement anchored to it. Section editing, stem editing, and genre swap By working closely with musicians, we gained a deeper understanding of what they want when iterating on a song. Lyria 4 makes editing native to the model itself, tying generation to a timestamped outline so you can rework specific moments instead of regenerating from scratch. When a track is close to what you want, you can rework a specific window \u2014 rewriting a section's lyrics or reshaping an instrumental passage \u2014 while keeping the rest of the song unchanged. With prompt-controlled stem editing, you can extract, swap, or re-orchestrate instruments around vo",
    "category": "Models & benchmarks"
+  },
+  "462348657": {
+   "tweets": [
+    "Cisco is warning of a CVSS 10.0 remote code execution flaw in Secure Firewall ASA and FTD software (CVE-2026-131524) that's being actively exploited.\n\nIt affects devices with SSL VPN or IKEv2 RA VPN enabled. There are no workarounds\u2014Cisco strongly recommends upgrading."
+   ],
+   "source": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks Home News Security Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks By Lawrence Abrams December 16, 2026 02:04 PM 0 Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. Tracked as CVE-2026-131524, the vulnerability has a CVSS score of 10.0 and stems from improper handling of an internal buffer in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) software. Remote, unauthenticated attackers can exploit the vulnerability by sending specially crafted HTTP requests to an affected device. \"A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device,\" reads a Cisco security advisory published today. Cisco says the vulnerability affects devices running vulnerable software releases with either IKEv2 Remote Access VPN with client services or SSL VPN enabled. Administrators can check for potentially vulnerable configurations by running the ' show running-config ' command in the CLI and looking for the following configuration settings: IKEv2 Remote Access VPN (with client services): crypto ikev2 enable <interface name> client-services port <port_numbers> SSL VPN: webvpn enable <interface_name> Cisco confirmed that its Secure Firewall Management Center (FMC) software is not affected by the vulnerability. Actively exploited in attacks Cisco says it discovered the vulnerability while resolving a Technical Assistance Center (TAC) support case and learned it was actively exploited in November 2026. However, Cisco says CVE-2026-131524 is already addressed in software releases in its September 2026 security hardening advisory, despite publicly disclosing the vulnerability only today. However, it is unclear when Cisco first discovered the vulnerability or whether the September security hardening updates intentionally addressed the flaw. Cisco has also not shared any details about the attacks exploiting the vulnerability, including when they began, who is behind them, or whether the attackers successfully compromised affected firewalls. While the software releases listed in the September advisory address CVE-2026-131524, Cisco warns that they do not include fixes for other SSL VPN vulnerabilities disclosed in a separate security advisory. Therefore, Cisco recommends upgrading to the fixed software releases listed in the SSL VPN vulnerabilities advisory for the most complete protection. Administrators can also use the Cisco Software Checker to determine whether their devices are running vulnerable software releases and which security updates need to be installed. There are no workarounds for CVE-2026-131524, and Cisco strongly recommends that customers upgrade to a fixed software release. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: New Cisco firewall zero-day exploited to crash SSL VPN devices CISA warns feds to fully patch actively exploited Cisco flaws New Palo Alto Networks PAN-OS flaw actively targeted in attacks Cisco warns of new Secure Email Gateway zero-day exploited in attacks Palo Alto Networks warns of Fragnesia flaw exploited in PAN-OS attacks Actively Exploited Cisco Cisco ASA Cisco FTD CVE-2026-13152 Firewall Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Hackers automate NemesIIS exploitation with self-spreading malware Trend Micro discloses data breach after NemesIIS attacks Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks S ponsor Posts Secure your organization\u2019s mobile service with Cape, America\u2019s secure-by-design mobile carrier. How do attackers evade alerts? Learn how to hunt hidden threats with Wazuh, the open source XDR and SIEM Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. Huma",
+   "category": "Security"
+  },
+  "462390627": {
+   "tweets": [
+    "NEW: A Linux kernel vulnerability called 'Dirty Wrap' (CVE-2026-145930) reportedly allows unprivileged local users to gain root access and escape Docker containers to the host. Fixes released for stable kernels on Dec 14, but distro package availability is developing."
+   ],
+   "source": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions \ue804 Swati Khandelwal \ue802 Dec 16, 2026 Linux / Vulnerability A newly disclosed flaw in the Linux kernel, called Dirty Wrap , lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to December 2018. The Linux kernel project published the CVE yesterday, after fixes reached all supported stable kernels earlier this week, and a public exploit is now available. Security researcher Juan Agustin Niccolini , who released the exploit, reported that it gained root access on 6 major Linux distribution families in their default configurations, including Ubuntu, Debian, Red Hat Enterprise Linux, and Fedora. Reaching root this way needs an attacker who can already run code on the machine, so it is not a remote, internet-based attack. The bug matters most where people who are not fully trusted can run code: shared servers, build runners, and the hosts behind containers and Kubernetes nodes. No attacks using it have been reported in public sources as of publication. In his oss-sec disclosure , Niccolini put the container risk at \"host root at most, lateral movement between containers at least.\" The escape worked only where the host had already loaded the kTLS module, which some systems do on their own, and he reported as host root from a default Docker container with no added permissions on Ubuntu 22.04 and 24.04. kTLS lets a program hand its TLS encryption to the kernel. The flaw, as set out in the researcher's technical analysis , allows a program that can only read a file to make the kernel overwrite that file's page cache, the shared in-memory copy that every program reads and runs from. Writing over the cached copy of /bin/su, which runs as root, lets an unprivileged user turn the next use of su into a root shell. The change happens only in memory, so the file on disk is untouched, and a reboot or clearing the cache restores the original su. That also means disk-based integrity checks will not see the change on their own. The proof-of-concept code is public. A related problem in the same kTLS code, tracked as CVE-2024-0646 and fixed in January 2024, was patched in a way that left the deeper flaw in place. The fix commit for Dirty Wrap names both the original 2018 code and that earlier, incomplete fix. Public kernel patches for the bug were posted starting on October 30, so it had not stayed hidden for eight years. Niccolini wrote the fix. Two others, Kyle Zeng and Eddy Tsalolikhin, are credited with independently reporting the bug, and he has said he found it during an audit helped by a large language model. Dirty Wrap is the latest of several page-cache-write flaws found in the Linux kernel this year, after Copy Fail and the Dirty Frag chain . Because this one sits in the kernel's TLS code, the mitigations for those earlier flaws do not stop it, and its own mitigation does not stop them. Patching and Mitigation The fix is in the mainline kernel and in stable releases that shipped earlier this week. The CVE record lists the affected range as every kernel from 4.20 up to the fixed versions below, though whether a given machine is exposed also depends on its build and on backported code. Branch First fixed version Released 6.1.y 6.1.195 Dec 14, 2026 6.6.y 6.6.165 Dec 14, 2026 6.12.y 6.12.122 Dec 14, 2026 6.18.y 6.18.68 Dec 14, 2026 7.3.y 7.3.9 Dec 14, 2026 7.4 (mainline) 7.4-rc6 Dec 6, 2026 The 7.4-rc6 fix is in a development release. Production systems should move to a fixed stable kernel from their distributor. Distributions ship the fix in their own kernel packages, and availability varies. The Debian tracker shows the fix in the unstable branch and in a trixie security update, while its bookworm packages are still marked vulnerable as of publication. Red Hat rates the flaw Important and gave it a preliminary severity score of 7.8. It had not listed fixed packages when this article was published, and Ubuntu had not yet published a page for the CVE. Until a fixed kernel is in place, the researcher's advice is to stop the kTLS module from loading, with a configuration entry and by then unloading it: echo \"install tls /bin/false\" | sudo tee /etc/modprobe.d/dirtywrap.conf sudo modprobe -r bonding tls Blocking the module with a blacklist is not enough, because the bonding module pulls it in, and limiting unprivileged user namespaces does not help on host",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 14,
-  "majors": 35,
+  "majors": 37,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
-  "gemini-3.5-flash-lite|0": "2026-12-16T16:07:17.052142+00:00",
-  "gemini-3.8-flash|0": "2026-12-16T16:07:30.444469+00:00",
-  "gemini-3.7-flash|0": "2026-12-16T16:06:45.485686+00:00",
-  "gemini-3.6-flash|0": "2026-12-16T16:08:00.559860+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-16T16:07:45.440912+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-16T16:07:45.517196+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-16T16:07:45.594235+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-16T16:07:45.676225+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-16T16:07:45.757258+00:00",
   "search|gemini-2.5-flash|0": "2026-12-17T08:05:00+00:00",
-  "gemini-3.5-flash|0": "2026-12-16T16:11:22.163571+00:00"
+  "gemini-3.8-flash|0": "2026-12-16T23:07:30.903084+00:00",
+  "gemini-3.7-flash|0": "2026-12-16T23:06:46.004945+00:00",
+  "gemini-3.6-flash|0": "2026-12-16T23:08:01.107249+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -2077,13 +2216,13 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-16",
-  "n": 3,
+  "day": "2026-12-17",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 2
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-13",
- "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 13 | free deals failed: no search-capable Gemini model is available right now (gemin | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 13 | free deals failed: no search-capable Gemini model is available right now (gemin | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-13",
  "q_idx": 3,
  "last_web": "2026-12-13T08:36:23.964693+00:00",
@@ -4449,25 +4588,69 @@
     "The model demonstrated state-of-the-art performance in vulnerability discovery and patching.",
     "Chrome security team used Titanium to discover 140 previously unknown vulnerabilities."
    ]
+  },
+  {
+   "t": "2026-12-16T23:01:50.428793+00:00",
+   "title": "How Brex is testing Daybreak to speed up security reviews",
+   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+   "category": "Industry",
+   "facts": [
+    "Brex is testing OpenAI's Daybreak cybersecurity tool suite for application security reviews.",
+    "Brex Head of Trust Eileen Filmus noted that Daybreak helps engineers handle fewer false alarms.",
+    "Daybreak met Brex's enterprise data controls regarding data retention and no training on their data.",
+    "The AI proposes findings and a human decides whether a code fix is needed."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:01:57.497311+00:00",
+   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google announced Gemini Live 1 and Gemini Live Duplex 1.",
+    "Gemini Live Duplex 1 is a full-duplex model that can see, listen, and talk at the same time.",
+    "Gemini Live 1 is upgraded for global scale, supporting 70+ languages and 2000+ voices.",
+    "Both models are available to try in Google AI Studio and via the Live Interactions API."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:02:04.697596+00:00",
+   "title": "Hugging Face Memo Series",
+   "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+   "category": "Industry",
+   "facts": [
+    "Hugging Face launched a new memo series focusing on AI policy topics.",
+    "The first memo covers open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident.",
+    "The memo discusses the benefits and risks of open and closed models for cybersecurity.",
+    "It highlights that open models have proven critical for defensive response during agentic cyber incidents in 2026."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:02:09.540180+00:00",
+   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+   "url": "https://huggingface.co/blog/tokenizers-v1-release",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Hugging Face released version 1.0.0 of the tokenizers library.",
+    "The new version is up to 50x faster than version 0.23 with the same token IDs in 99.99% of encodes.",
+    "Includes SIMD pre-tokenizer following Parabix and Interleaved Bitstream Execution.",
+    "Vocabulary lookups use PtrHash perfect hashing."
+   ]
+  },
+  {
+   "t": "2026-12-16T23:02:11.318285+00:00",
+   "title": "Advancing the Model Hardware Standard with Arm",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+   "category": "Agents",
+   "facts": [
+    "Anthropic and Arm are collaborating to bring the Model Hardware Standard (MHS) to a wider range of equipment.",
+    "MHS is a specification that allows AI agents to safely operate physical devices.",
+    "Arm helped build MHS networking features and scale it to large fleets of devices.",
+    "Infineon and NXP Semiconductors are working on MHS chip compatibility."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "nano banana 3",
-   "t": "2026-12-09T02:30:04.960198+00:00",
-   "urls": [
-    "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "specter3",
-   "t": "2026-12-09T02:30:06.573088+00:00",
-   "urls": [
-    "https://huggingface.co/blog/allenai/specter3"
-   ],
-   "bundled": false
-  },
   {
    "topic": "muse-ember-1.1",
    "t": "2026-12-09T02:30:18.078918+00:00",
@@ -4691,6 +4874,22 @@
     "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
    ],
    "bundled": false
+  },
+  {
+   "topic": "gemini live",
+   "t": "2026-12-16T23:01:57.497311+00:00",
+   "urls": [
+    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "tokenizers",
+   "t": "2026-12-16T23:02:09.540180+00:00",
+   "urls": [
+    "https://huggingface.co/blog/tokenizers-v1-release"
+   ],
+   "bundled": false
   }
  ],
  "gem_fail": 0,
@@ -4700,7 +4899,7 @@
   "top picks": "2026-12-11",
   "comparison ideas": "2026-12-11",
   "free deals": "2026-12-13",
-  "security watch": "2026-12-16"
+  "security watch": "2026-12-17"
  },
  "avail": {
   "t": "2026-12-16T16:02:13.385506+00:00",
@@ -5005,7 +5204,18 @@
   "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/",
   "https://www.securityweek.com/governors-of-missouri-and-virginia-announce-actions-over-cyberattacks-on-unemployment-systems/",
   "https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/",
-  "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/"
+  "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+  "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+  "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+  "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+  "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+  "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html",
+  "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+  "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+  "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
+  "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
+  "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+  "https://redis.io/blog/security-incident-redis-development-systems-122026/"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -5042,7 +5252,9 @@
   "citrixcitrix netscaler exploitation by a",
   "vmwarecritical vmware vcenter server vul",
   "allstate, metlife, athenecyberattack wav",
-  "sapexploitation of critical sap netweave"
+  "sapexploitation of critical sap netweave",
+  "ciscocisco asa and ftd firewall cvss 10.",
+  "linuxlinux 'dirty wrap' exploit allows r"
  ],
  "repo_pool": [
   {
@@ -5857,7 +6069,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-12T16:33:41.506050+00:00",
  "img_warned": "2026-12-12",
- "diag_check": "16:05 UTC official sources: 3 new posts, 1 major, 2 kept for the next batch, 0 skipped as not news",
+ "diag_check": "23:02 UTC official sources: 5 new posts, 0 major, 5 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6187,9 +6399,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-16T16:06:44.145612+00:00",
- "last_dur": 270,
- "last_sent": "2026-12-16T16:06:44.145617+00:00",
+ "last_run": "2026-12-16T23:06:31.936549+00:00",
+ "last_dur": 288,
+ "last_sent": "2026-12-16T23:06:31.936555+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 4 fresh | 'same prompt two AI models side by side': 8 found, 1 fresh | watchlist: 8 found, 7 fresh"
+ "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 4 fresh | 'same prompt two AI models side by side': 8 found, 1 fresh | watchlist: 8 found, 7 fresh",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 6h 54m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

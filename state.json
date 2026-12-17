@@ -928,109 +928,6 @@
  ],
  "week_log": [
   {
-   "t": "2026-12-09T02:30:01.622764+00:00",
-   "title": "Scaling a coordinated response to critical vulnerabilities",
-   "url": "https://openai.com/index/vulnerability-response-with-ai",
-   "category": "Industry",
-   "facts": [
-    "OpenAI used Codex and Daybreak models to help trace and assess critical software vulnerabilities like NemesIIS.",
-    "The NemesIIS vulnerability was discovered in .NET on Windows by Searchlight Cyber using OpenAI models.",
-    "OpenAI collaborated with Searchlight Cyber, Microsoft, and CISA to analyze and coordinate the response.",
-    "OpenAI expanded Daybreak model access to trusted security researchers, maintainers, and organizations.",
-    "The initiative aims to scale coordinated responses and accelerate patch deployment for critical internet infrastructure."
-   ]
-  },
-  {
-   "t": "2026-12-09T02:30:02.823353+00:00",
-   "title": "Perplexity builds and secures AI search with Codex and Daybreak",
-   "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
-   "category": "Industry",
-   "facts": [
-    "Perplexity builds and secures AI search using Codex and Daybreak.",
-    "Perplexity's agentic platform 'Computer' coordinates models including GPT-6 Astra and GPT-6 Sol.",
-    "Engineers use Codex and GPT-6 models for software development, code reviews, and testing.",
-    "Perplexity utilizes Daybreak and Cyber models for platform security reviews and connecting security data across systems."
-   ]
-  },
-  {
-   "t": "2026-12-09T02:30:04.960198+00:00",
-   "title": "Nano Banana 3 brings precise creative control to your images",
-   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
-   "category": "Creative AI (3D, animation, design)",
-   "facts": [
-    "Google DeepMind announced Nano Banana 3, its most precise image generation and editing model yet.",
-    "Features include isolating objects, splitting images into editable layers, and transparent backgrounds.",
-    "Provides multi-turn consistency, subject consistency, and text rendering and localization.",
-    "Supports native 1K and 2K outputs with upscaling up to 4K and 8K.",
-    "Integrates into platforms like Adobe, Figma Weave, Comfy, and Unreal Engine.",
-    "Available starting today in the Gemini app, Google AI Studio, Google Flow, and the Gemini API.",
-    "Includes SynthID watermark and C2PA Content Credentials for verifying AI origin and edit history."
-   ]
-  },
-  {
-   "t": "2026-12-09T02:30:06.573088+00:00",
-   "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
-   "url": "https://huggingface.co/blog/allenai/specter3",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Allen Institute for AI (Ai2) released SPECTER3, a family of embedding models for scientific papers and patents.",
-    "The SPECTER3 release includes four embedding models of varying sizes, ranging from 270 million to 4 billion parameters.",
-    "SPECTER3 supports reading whole papers of up to 32,000 tokens, compared to SPECTER2's 512 token limit.",
-    "The models are trained using task instructions instead of task-specific adapters used in SPECTER2.",
-    "SPECTER3 includes models such as SPECTER3-small, SPECTER3-base, SPECTER3-large, and SPECTER3-late.",
-    "Ai2 also released SPECTER-Bench, a collection of datasets and tasks for training and evaluating scientific search and patent retrieval systems.",
-    "The training methodology incorporated contrastive learning via InfoNCE, long-context processing, and distillation from rerankers."
-   ]
-  },
-  {
-   "t": "2026-12-09T02:30:08.602984+00:00",
-   "title": "Post-quantum SSH on the Hub",
-   "url": "https://huggingface.co/blog/ssh-post-quantum",
-   "category": "Industry",
-   "facts": [
-    "Hugging Face is rotating SSH host keys for hf.co, ssh.hf.space, and ssh.hf.jobs on December 9, 2026.",
-    "New host keys will include post-quantum cryptography support (mlkem768x25519-sha256).",
-    "RSA signatures with SHA-1 (ssh-rsa) will no longer be accepted.",
-    "DSA (ssh-dss) keys are no longer accepted.",
-    "Users can now add ssh-mldsa44-ed25519 keys to their account settings.",
-    "The rotation requires users to update their ~/.ssh/known_hosts files.",
-    "Hugging Face servers do not support the OpenSSH UpdateHostKeys extension.",
-    "Tokens and HTTPS access remain unaffected by these changes."
-   ]
-  },
-  {
-   "t": "2026-12-09T02:30:18.078918+00:00",
-   "title": "Meta's Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task December 8, 20",
-   "url": "https://artificialanalysis.ai/articles/muse-ember-1-1",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Meta released Muse Ember 1.1, an efficient-tier model",
-    "Model scores 41 on the Artificial Analysis Intelligence Index",
-    "Performance is 5 points higher than the original Muse Ember",
-    "Input and output token prices are 30% lower than the predecessor",
-    "Costs $0.08 per task",
-    "Scores 46 on the Artificial Analysis Coding Agent Index v2.1",
-    "Hallucination rate increased from 17.4% to 24.2%",
-    "AA-Omniscience accuracy improved from 21.1% to 25.0%"
-   ]
-  },
-  {
-   "t": "2026-12-09T02:30:27.647258+00:00",
-   "title": "Browser-based office work for AI agents is solved December 8, 2026",
-   "url": "https://artificialanalysis.ai/articles/ai-agents-office-work-browser",
-   "category": "Agents",
-   "facts": [
-    "Artificial Analysis benchmark shows top models saturate browser-based office work tasks.",
-    "GPT-6 Astra, GPT-6.1 Terra, and Claude Opus 5.5 score 98% on 52 office tasks.",
-    "Models perform office tasks using only screenshots, clicks, and keystrokes.",
-    "Using code tools instead of browser interactions costs 50% to 66% less for top models.",
-    "Reading errors on the screen account for 48% to 100% of points lost by models.",
-    "Agents often fail to calibrate when a task is finished, reporting completion despite errors.",
-    "Browser-based office work is considered largely solved for leading frontier models.",
-    "Performance gaps between browser and code tools are significantly larger for weaker models."
-   ]
-  },
-  {
    "t": "2026-12-09T15:26:35.353716+00:00",
    "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
    "url": "https://huggingface.co/blog/recall-eval",
@@ -1912,7 +1809,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 59,
+  "Z.ai": 60,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1924,13 +1821,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "105937907": {
-   "tweets": [
-    "HCP Terraform has reportedly confirmed a breach affecting a small subset of customers, who were notified directly. The service remains offline following unauthorized access earlier this week, though self-managed software isn't affected. Developing story."
-   ],
-   "source": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline \ue804 Swati Khandelwal \ue802 Dec 12, 2026 Incident Response / Cloud Security A breach of HashiCorp's HCP Terraform service affected some customers, the IBM-owned company said yesterday. It called them a \"small subset\" and said it has told them directly. HCP Terraform is the company's hosted Terraform service. It has been offline since Wednesday, when the company reported unauthorized access to it. The incident page still listed a full outage today, with no date for its return. The service was previously known as Terraform Cloud . The company suspended it to contain the unauthorized activity and is hardening security before bringing the service back. When it disclosed the access, the company said it would notify any clients if it found an impact on them or their data. Yesterday's update to its security bulletin is the first to report that customers were affected. HCP Terraform can hold sensitive data, including Terraform state files, variables, provider credentials, and user, team, and organization tokens, according to the company's data security documentation . The bulletin does not say whether any of it was accessed. The incident page lists a second service, HCP Waypoint, as part of the outage, and the company's EU status page shows the same incident. The bulletin reports unauthorized access only within the HCP Terraform environment. Software that customers run themselves is not affected by the unauthorized access, according to the company. That covers the self-managed and on-premises versions of Vault, Terraform, Packer, Boundary, Consul and Nomad. The company's own checks verified the authenticity of the published releases of those six products, as well as the integrity of the Terraform providers and Vault plugins it maintains. The company first published the bulletin on Monday, after an attack late last week on its continuous integration (CI) systems. In that CI attack , two of its automation accounts were used to push secret-stealing code to 12 of its GitHub repositories, according to a technical analysis by application security firm Aikido. The researchers found none of that code on a default branch or in a release. The bulletin covers both incidents but does not say whether they are connected. On the CI attack, HashiCorp said earlier this week that it found no evidence its Signore1 signing key was compromised or stolen. Its review of five days of release-signing records found no successful unauthorized signing. What HashiCorp Customers Can Do Now The company says it notified the affected customers directly, so the first check for any HCP Terraform customer is whether they received such a notice. Its investigation is still running. The precautions the company issued on Monday for customers and users remain in place. One is to check activity logs for suspicious activity and for the indicators of compromise listed in the bulletin. The others are to pin Terraform dependencies with lock files, get Terraform providers from official channels such as the Terraform Registry, and pause automated upgrades of Terraform, providers and the company's other software for now. Before yesterday's update, the Aikido researchers published readiness steps for HCP Terraform customers. They advise making a list of the credentials stored in workspace variables and variable sets, looking for secrets in Terraform state, and noting which user, team, organization, and agent tokens are in use. A further step is to review cloud audit logs for actions that do not match the customer's own runs. The steps are preparation: they let a customer rotate credentials quickly if the company confirms that customer secrets were taken. The bulletin does not say how or when the unauthorized access began. The company has promised updates there, including on the restoration of the service. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Cloud security , Incident response , Infrastructure as Code \u26a1 Top Stories This Week How to Keep Your Security Picture Current When Attackers Move at AI Speed Foundational Doesn't Mean Easy: The Security Questions Business Leaders Should Ask About AI OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing ThreatsDay: AI Attacks Hit 100+ Firms, GPU Root Exploit, Hackers Hack Hackers + 17 More ",
-   "category": "Security"
-  },
   "105987490": {
    "tweets": [
     "Microsoft has reportedly detailed a Windows backdoor called ShadowWraith that compiles and runs C# code directly in memory, targeting networks in Asia, the Middle East, and Ukraine. This is a developing story."
@@ -2074,21 +1964,30 @@
    ],
    "source": "New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions \ue804 Swati Khandelwal \ue802 Dec 16, 2026 Linux / Vulnerability A newly disclosed flaw in the Linux kernel, called Dirty Wrap , lets an unprivileged local user gain root on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions. The flaw is tracked as CVE-2026-145930 and sits in kTLS, the part of the kernel that handles TLS encryption for programs. Its vulnerable code dates back to December 2018. The Linux kernel project published the CVE yesterday, after fixes reached all supported stable kernels earlier this week, and a public exploit is now available. Security researcher Juan Agustin Niccolini , who released the exploit, reported that it gained root access on 6 major Linux distribution families in their default configurations, including Ubuntu, Debian, Red Hat Enterprise Linux, and Fedora. Reaching root this way needs an attacker who can already run code on the machine, so it is not a remote, internet-based attack. The bug matters most where people who are not fully trusted can run code: shared servers, build runners, and the hosts behind containers and Kubernetes nodes. No attacks using it have been reported in public sources as of publication. In his oss-sec disclosure , Niccolini put the container risk at \"host root at most, lateral movement between containers at least.\" The escape worked only where the host had already loaded the kTLS module, which some systems do on their own, and he reported as host root from a default Docker container with no added permissions on Ubuntu 22.04 and 24.04. kTLS lets a program hand its TLS encryption to the kernel. The flaw, as set out in the researcher's technical analysis , allows a program that can only read a file to make the kernel overwrite that file's page cache, the shared in-memory copy that every program reads and runs from. Writing over the cached copy of /bin/su, which runs as root, lets an unprivileged user turn the next use of su into a root shell. The change happens only in memory, so the file on disk is untouched, and a reboot or clearing the cache restores the original su. That also means disk-based integrity checks will not see the change on their own. The proof-of-concept code is public. A related problem in the same kTLS code, tracked as CVE-2024-0646 and fixed in January 2024, was patched in a way that left the deeper flaw in place. The fix commit for Dirty Wrap names both the original 2018 code and that earlier, incomplete fix. Public kernel patches for the bug were posted starting on October 30, so it had not stayed hidden for eight years. Niccolini wrote the fix. Two others, Kyle Zeng and Eddy Tsalolikhin, are credited with independently reporting the bug, and he has said he found it during an audit helped by a large language model. Dirty Wrap is the latest of several page-cache-write flaws found in the Linux kernel this year, after Copy Fail and the Dirty Frag chain . Because this one sits in the kernel's TLS code, the mitigations for those earlier flaws do not stop it, and its own mitigation does not stop them. Patching and Mitigation The fix is in the mainline kernel and in stable releases that shipped earlier this week. The CVE record lists the affected range as every kernel from 4.20 up to the fixed versions below, though whether a given machine is exposed also depends on its build and on backported code. Branch First fixed version Released 6.1.y 6.1.195 Dec 14, 2026 6.6.y 6.6.165 Dec 14, 2026 6.12.y 6.12.122 Dec 14, 2026 6.18.y 6.18.68 Dec 14, 2026 7.3.y 7.3.9 Dec 14, 2026 7.4 (mainline) 7.4-rc6 Dec 6, 2026 The 7.4-rc6 fix is in a development release. Production systems should move to a fixed stable kernel from their distributor. Distributions ship the fix in their own kernel packages, and availability varies. The Debian tracker shows the fix in the unstable branch and in a trixie security update, while its bookworm packages are still marked vulnerable as of publication. Red Hat rates the flaw Important and gave it a preliminary severity score of 7.8. It had not listed fixed packages when this article was published, and Ubuntu had not yet published a page for the CVE. Until a fixed kernel is in place, the researcher's advice is to stop the kTLS module from loading, with a configuration entry and by then unloading it: echo \"install tls /bin/false\" | sudo tee /etc/modprobe.d/dirtywrap.conf sudo modprobe -r bonding tls Blocking the module with a blacklist is not enough, because the bonding module pulls it in, and limiting unprivileged user namespaces does not help on host",
    "category": "Security"
+  },
+  "477238420": {
+   "tweets": [
+    "The US Justice Department is reportedly investigating a data breach after hackers compromised an emergency communications system via the NemesIIS vulnerability. The legacy system has been taken offline, with no major disruptions reported. Developing."
+   ],
+   "source": "US Justice Department confirms cyberattack amid AI hacking wave Home News Security US Justice Department confirms cyberattack amid AI hacking wave US Justice Department confirms cyberattack amid AI hacking wave By Lawrence Abrams December 16, 2026 08:34 PM 0 The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. NemesIIS , tracked as CVE-2026-142748, is a critical remote code execution vulnerability in classic ASP.NET on Microsoft IIS that allows unauthenticated attackers to execute code on vulnerable servers using a single malicious HTTP request. Microsoft patched the vulnerability on December 8, but threat actors have since exploited it in widespread attacks. As first reported by Forbes , researchers at cybersecurity firm Gambit Security discovered the breach after the threat actors mistakenly exposed logs from ARTEX, an AI-powered penetration testing framework increasingly used in cyberattacks. The compromised system is used to notify Justice Department personnel during emergencies, with the attackers' logs indicating they accessed databases believed to contain government employees' phone numbers and text communications. A source familiar with the incident told Forbes that there was evidence the hackers had stolen data on federal law enforcement personnel. Gambit Security reportedly notified the DOJ late last week, with the affected system taken offline. In a statement to Reuters on Wednesday, the Justice Department confirmed that the incident affected a legacy system that was already being decommissioned. \"It has been taken offline. The matter is under investigation, and there are no significant service disruptions to report at this time,\" a DOJ spokesperson told Reuters. In a report published earlier this month , Gambit Security said it had investigated hundreds of AI-assisted and fully autonomous cyberattacks over the past year. The researchers found that AI agents could independently exploit vulnerabilities, develop custom attack tools, and adapt to organizations' defensive measures with minimal human intervention. A wave of AI-powered cyberattacks The reported Justice Department breach follows a wave of AI-assisted cyberattacks targeting numerous U.S. government agencies over the past two weeks. In a report published last week , cybersecurity firm SOCRadar said it discovered attacker logs exposed online that documented successful exploitation of NemesIIS (CVE-2026-142748) at 96 organizations, predominantly U.S. federal, state, and local government entities. The logs indicated the deployment of 150 webshells across 92 servers at 78 organizations, with the attackers gaining SYSTEM-level privileges on 38 hosts. While SOCRadar found evidence to the of an AI-powered offensive security framework in these attacks, the researchers also discovered other attackers using ARTEX to exploit the same vulnerability. On December 12, managed detection and response (MDR) company Huntress reported that attacks exploiting NemesIIS had impacted at least 3,395 servers across 3,066 organizations. Cybersecurity firm Infrawatch also reported that a threat actor believed to be using the ARTEX AI-powered penetration testing framework compromised 81 U.S. government servers in less than 13 hours. On Monday, Reuters reported that data from hackers exploiting NemesIIS identified approximately 80 U.S. government entities as victims, including NASA, the Department of Energy, the National Park Service, and the U.S. Patent and Trademark Office. Maryland Governor Wes Moore also declared a state of emergency on Friday after a cyberattack forced the state's unemployment insurance portal offline, describing a coordinated AI-driven campaign targeting unemployment systems in at least 17 states. Last week, it was also reported that hackers had breached U.S. Cyber Command and separately targeted the Pentagon's software supply chain. The attacks come amid a surge in cybersecurity incidents affecting the U.S. insurance industry, with Principal Financial Group , MetLife , and Liberty Mutual recently disclosing security incidents. On Tuesday, insurance giant Allstate disclosed that it believes widespread service disruptions that began in mid-November were caused by AI-driven cyberattacks. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Deloitte discloses data breach affecting employee payroll info Nestl\u00e9 confirms cyberattack impacting customer, partner data Australia Post discloses data breach affecting 5 million customers DoorDash discloses data breach caused by AI-powered cybe",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 14,
-  "majors": 37,
+  "majors": 38,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-17T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-16T23:07:30.903084+00:00",
-  "gemini-3.7-flash|0": "2026-12-16T23:06:46.004945+00:00",
-  "gemini-3.6-flash|0": "2026-12-16T23:08:01.107249+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-17T03:16:03.290026+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-17T03:16:03.386532+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-17T03:16:03.477503+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-17T03:16:03.562379+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-17T03:16:03.635582+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -2219,7 +2118,7 @@
   "day": "2026-12-17",
   "n": 0,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2
  },
  "last_release_watch": "2026-12-13",
  "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 13 | free deals failed: no search-capable Gemini model is available right now (gemin | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
@@ -5215,7 +5114,8 @@
   "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html",
   "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
   "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
-  "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+  "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+  "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -5254,7 +5154,8 @@
   "allstate, metlife, athenecyberattack wav",
   "sapexploitation of critical sap netweave",
   "ciscocisco asa and ftd firewall cvss 10.",
-  "linuxlinux 'dirty wrap' exploit allows r"
+  "linuxlinux 'dirty wrap' exploit allows r",
+  "us justice departmentus justice departme"
  ],
  "repo_pool": [
   {
@@ -6069,7 +5970,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-12T16:33:41.506050+00:00",
  "img_warned": "2026-12-12",
- "diag_check": "23:02 UTC official sources: 5 new posts, 0 major, 5 kept for the next batch, 0 skipped as not news",
+ "diag_check": "03:12 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6378,6 +6279,18 @@
   "wiz": {
    "handle": "",
    "t": "2026-12-16T16:05:48.740620+00:00"
+  },
+  "u.s. department of justice": {
+   "handle": "",
+   "t": "2026-12-17T03:14:04.669833+00:00"
+  },
+  "forbes": {
+   "handle": "",
+   "t": "2026-12-17T03:14:04.669851+00:00"
+  },
+  "gambit security": {
+   "handle": "",
+   "t": "2026-12-17T03:14:04.669854+00:00"
   }
  },
  "diag_digest": "16:06 UTC batch: 25 items in 25 groups -> 3 drafts queued, 17 kept for later (daily limit of 8)",
@@ -6399,10 +6312,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-16T23:06:31.936549+00:00",
- "last_dur": 288,
- "last_sent": "2026-12-16T23:06:31.936555+00:00",
+ "last_run": "2026-12-17T03:14:05.090199+00:00",
+ "last_dur": 85,
+ "last_sent": "2026-12-17T03:14:05.090205+00:00",
  "paused": false,
  "scan_note": "Last scan: 'AI model benchmark comparison': 8 found, 4 fresh | 'same prompt two AI models side by side': 8 found, 1 fresh | watchlist: 8 found, 7 fresh",
- "gap_pending": "\u26a0\ufe0f I was not running for about 6h 54m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 6m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

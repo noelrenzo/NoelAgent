@@ -461,7 +461,12 @@
   "https://openai.com/business/customer-stories/perfectted",
   "https://huggingface.co/blog/mapping-evaluation-ecosystem",
   "https://huggingface.co/blog/smolswarm",
-  "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview"
+  "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
+  "https://openai.com/index/global-post-election-report",
+  "https://huggingface.co/blog/allenai/molmo3-vllm",
+  "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+  "https://mistral.ai/news/mistral-5/",
+  "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index"
  ],
  "init": [
   "OpenAI",
@@ -476,6 +481,69 @@
   "Artificial Analysis"
  ],
  "buffer": [
+  {
+   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+   "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+   "text": "Adding segmentation and text-free pointing to vLLM for Molmo 3 Back to Articles Adding segmentation and text-free pointing to vLLM for Molmo 3 Enterprise Article Published December 17, 2026 Upvote - Christopher Clark chrisc36 Follow allenai Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models and data | \ud83d\udcbb vLLM plugin A few weeks ago we released Molmo 3 , an update to the Molmo 2 vision-language model (VLM) that supports many new 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks. I will leave the details of Molmo 3 to the original post and the tech report . Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design. The Molmo 3 model First, a quick overview of Molmo 3 and how the pointing and segmentation heads work. A flow schematic using Molmo 2 as an example. Molmo 3 follows a pretty standard VLM approach that combines a language model , a vision transformer (ViT), and a connector , as shown above. The image is processed by the ViT to produce ViT features for each 14x14 image patch. The features are pooled by the connector to build pooled features that cover 28x28 image patches. These pooled features will be given to the language model as visual tokens . Those visual tokens, and the embeddings for the input text, are processed by the language model to build hidden states for each token and predict the next token. Pointing and segmentation Typical VLMs point by outputting image coordinates in literal text (e.g., generating \u201cx=64.2, y=45.2\u201d). In MolmoPoint we argued that this is an inherently clunky and inefficient approach, and found that using an attention-based pointing head improved performance and learning efficiency. Molmo 3 uses this approach and extends it to support segmentation. The way it works is: Image keys are built for different regions of the image, at three levels of granularity: patch keys are built for each visual token, representing a 28x28 patch, using the final hidden state of that token; subpatch keys are built from the ViT features before pooling with the connector, and represent 14x14 regions; location keys represent 16 regions within each subpatch, each one marking a 3.5x3.5 pixel region, and are built from the ViT features. Grounding tokens are added to the vocabulary. Three for pointing: <|PATCH|> , <|SUBPATCH|> , <|LOCATION|> and one for segmentation: <|MASK|> . When the model gets a pointing token as input, it activates a pointing head that builds a query vector using the token\u2019s final hidden state, and then uses it to score the keys at the corresponding level of granularity through dot-product attention. These heads select the highest-scoring key and return its index, which we call location IDs . The model points in a coarse-to-fine manner by emitting the token sequence <|PATCH|> <|SUBPATCH|> <|LOCATION|> , which progressively selects finer-grained locations at each level of granularity. Post-processing converts these location IDs back into image coordinates. When these grounding tokens are used as input, their location IDs are embedded into their input embeddings by building features based on the location they selected, and then adding those features to the subsequent token\u2019s embedding. The model builds a mask by emitting a <|PATCH|> token to generate a coarse-grained anchor point, and then a <|MASK|> token, which activates a mask head. This head builds patch, subpatch, and location queries, which are scored against the same keys. The scores are summed to produce a segmentation mask. Post-processing rescales this mask to match the original input image\u2019s size. There are many additional details, including RoPE embeddings for the query and key vectors to mark relative distance from the last point generated, and special handling for determining when the model should stop or continue pointing, which I will leave to the tech report . vLLM That\u2019s Molmo 3; now let\u2019s look at the vLLM framework we need to fit it into. vLLM handles a request with this pipeline: pre_process runs the tokenizer and applies the chat template. It produces a sequence of token IDs the model will use as input, with placeholders for the visual tokens. embed_multimodal runs the ViT and connector to build the visual tokens. embed_input_ids embeds the text token IDs and fills in the visual token placeholders with the image embeddings from embed_multimodal to produce a 2D input tensor. forward runs the language model, for both prefilling and decoding steps, using the KV cache to track the keys and values produced by the attention layers. It outputs the last hidden states of the transformer. compute_logits runs a final linear layer to produce the logits from those hidden states. post_process de-tokenizes the generated tokens to get the text output. This is fine for most VLMs, but the pointing and segmentation heads, while only adding a few extra parameters, significantly complicate the picture because they add more dependencies between steps. For Molmo 3 the diagram needs to look like this: That is a lot of extra arrows. From top to bottom: pre_process now needs to save some key bits of metadata about each image, including the mapping of which ViT patches were pooled to build each visual token, what pixel coordinates each ViT patch corresponds to (together, the location mapping ), and the original image size. We need this metadata to decode the location IDs the heads produce back into image coordinates during post_process , and for bookkeeping in forward . pre_process also needs to come up with the location IDs for any grounding tokens in the input message and get them to embed_input_ids so they can be used to embed input grounding tokens. embed_multimodal needs to pass on the ViT features, since they are needed for embedding the location IDs and building the image keys. forward needs to track some grounding state. For example, it needs to remember if the previous generation step was a <|PATCH|> token, and the location ID selected, so it can embed that location ID in the input embeddings. compute_logits needs access to that state as well, since it needs to ensure the grounding tokens are generated in the correct sequence (e.g., <|SUBPATCH|> can only be generated after <|PATCH|> ). post_process needs the location mapping and image size to turn the chosen locations into points in image coordinates, and to resize the masks to the original image. In a plain PyTorch Module it\u2019s not too hard to accommodate these pieces, since forward builds the logits end-to-end, but vLLM\u2019s more regimented structure makes things more complicated. Molmo 3 in vLLM To handle this we are going to use various side channels and hacks to get the information where it needs to go. This will become a bit of a mess, so bear with me. pre_process Input grounding tokens need input location IDs to use for their embeddings, so requests need a way to include them and they need to be sent to the embedding stage. We handle this by sneaking the location IDs into the token sequence itself. The trick is to add some fake tokens to the tokenizer that are never used by the model, but can be used to piggyback extra information into the token sequence. In particular, we add tokens like <|PATCH_591|> , which represents a <|PATCH|> token with a location ID of 591. pre_process adds these tokens to the tokenizer, rewrites the query to use this extended token format, and then lets vLLM pass these extended token IDs into embed_input_ids as normal which can then convert those IDs back into \u201cregular\u201d token IDs and location IDs. The location mapping also needs to get passed through to forward . To do this we start by passing it forward to embed_multimodal which, this one time, is easy, since it takes arbitrary keyword arguments from pre_process . We pass the image size the same way, and embed_multimodal keeps forwarding both. To send points or masks as input, we allow the client to either (1) send text in the extended token format, which is convenient for continuing a conversation with the model since we can have vLLM return tokens in that format or (2) send a JSON object containing points, or other grounding objects, in JSON, in which case the pre-processor will detect them, tokenize them into tokens and location IDs, and use that as input. embed_multimodal This function runs the ViT and connector to get the image embeddings. It also needs to pass the location mapping and image size from pre_process , and the ViT features, along to forward . vLLM caches the output of this functi",
+   "facts": [
+    "Molmo 3 is an update to the Molmo 2 vision-language model supporting 3D and grounding tasks.",
+    "Molmo 3 features attention-based pointing and segmentation heads to build points and masks.",
+    "The integration adds segmentation and text-free pointing to vLLM for Molmo 3.",
+    "Molmo 3 combines a language model, a vision transformer (ViT), and a connector.",
+    "Grounding tokens added to the vocabulary include patch, subpatch, location, and mask tokens."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "molmo 3",
+   "t": "2026-12-17T20:44:53.565145+00:00"
+  },
+  {
+   "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+   "text": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch Back to Articles Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch Enterprise Article Published December 17, 2026 Upvote 2 Abraham Daniels abedaniels Follow ibm-granite Kate Soule katesoule Follow ibm-granite Luis A Lastras GrizleeBer Follow ibm-granite The Granite Switch project enables a modular approach to model development. In October, we released Granite Switch 4.1.0 and Granite Switch 4.1.1 , showing how decision, guardian, and speech capabilities can be combined and updated without retraining the base model. Our Granite Switch 4.1.2 release focuses on our improved Decision adapter's performance and how a small Switch model and closed frontier models can work together. This update features: Improved performance of our Granite Switch Decision adapter , with a look at how AskIBM used Granite Switch to make routing decisions faster than a frontier model A suite of helpful agent adapter functions (query clarification, answerability check, hallucination detection, and citation generation), expressed as an MCP server, for use by any model or agent with tool-calling capabilities Updated Decision Capabilities in Granite Switch 4.1.2 For Granite Switch 4.1.2, we retrained our Decision adapter for Granite 4.1 8B and 30B with a new training objective. It rewards ranking the right option first and giving probabilities that match the model's actual confidence. The result is large gains in every category of the Jev Decision Index . The 30B LoRA improves from 53.8 to 67.6 overall and the 8B LoRA from 48.2 to 64.4, with similar gains for the aLoRA versions. This latest version of Granite Switch can now leverage vLLM\u2019s newly supported /v1/systemone endpoint: send a state and a few labelled questions, and get back a calibrated probability for every option, with no prompt engineering and no custom readout code. One request can ask several questions at once, all answered by the same model. Alternatively, you can also leverage the Decision aLoRA, and its cache-reuse features, directly in a live chat. It switches on at the user turn that carries the question, and the conversation before that turn can share a prompt cache with the main model. This makes the updated Decision adapter a natural fit for routing tasks. From benchmarks to practice: Granite Switch Decisions as a router in AskIBM AskIBM is an enterprise AI agent that helps IBMers navigate internal knowledge, services, and workflows. It handles about 20,000 chats a day and is available to more than 250,000 employees. On every turn, it decides whether to run a quick action, such as opening an IT ticket or looking up a manager, answer directly from IBM's internal search results, or hand off to one or more specialist agents. Today, that routing is done by Claude Sonnet 5. The call takes 8.5 seconds at the median and is the highest fixed cost in every chat. The AskIBM team tested whether Granite Switch 4.1 8B could make the same decisions faster. The team composed three Switch adapters into a single Granite Switch model that runs on one GPU: A quick-action adapter that spots requests that can skip routing entirely A router adapter that decides whether to answer straight from search results or hand the question to one or more specialist agents A guardrail adapter, which screens each message for prompt-injection attempts Both the quick-action adapter and the router adapter were custom adapters, fine-tuned from an early version of our Decision adapter using their own data, and then collectively composed into a Switch model. The quick-action and router adapters share one prompt cache, so the conversation is processed once instead of separately for each. Adding these adapters grew the model footprint by only about 3.5%. And in a lab test, a full turn with all three adapters took 3.65 seconds at the median. That's more than twice as fast as the 8.5 seconds the Claude model's routing call takes on its own. On 1,000 real turns it hadn't seen in training, the router adapter made the same answer-or-route call as Claude 85% of the time. For quick actions, our previous Decision adapter function got 69% right out of the box and 87% after fine-tuning on AskIBM data, on par with the dedicated classifier AskIBM uses in production today. Granite Switch as a Tool for Closed Frontier Models Regardless of domain, there are many standard functions that agents should be able to perform, including checking their sources, asking for clarifications, double-checking their work for hallucinations, and citing sources. Granite Switch 4.1.2 now comes pre-loaded with adapters specifically designed to execute these agentic functions. When exposed as an MCP server, any model (not just Granite) can use its own native tool-calling capabilities to ask Granite Switch to run these functions on its behalf during an agentic loop - similar in concept to \"phoning a friend\" to ask for help. For example, in this demonstration, an agent built on Claude Opus makes tool calls to Granite Switch during its agentic loop to get its help on query clarification, answerability checks, hallucination detection, and citation generation. We tested this pattern on MT-RAG-UN , a benchmark of 507 multi-turn conversations built around the hard cases: ambiguous questions or questions that the documents can't answer. With Granite Switch, the agent improved on all three measures, with the largest gain on ambiguous questions: it asked a clarifying question in 67 of the 78 ambiguous conversations, compared with 31 on its own. Get started Granite Switch was built so you could add new skills to a model without retraining it. With 4.1.2, those skills aren't limited to Granite. Any agent with tool calling can hand off focused tasks like routing, clarification, or fact-checking to Granite Switch while the frontier model handles the rest. Give it a try today: Read the Decision adapter model card for the updated 4.1.2 results and usage. Explore Granite Switch on GitHub to build and compose your own adapters into a single checkpoint. Connect the agent adapter functions to your own agent through the Granite Switch MCP server . Models mentioned in this article 4 Spaces mentioned in this article 1 More from this author Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion 51 November 30, 2026 Granite Embedding Vision R2: Fast, Flexible Visual Document Search 16 November 30, 2026 Community Edit Preview Upload images, audio, and videos by dragging in the text input, pasting, or clicking here . Tap or paste here to upload images Comment \u00b7 Sign up or log in to comment Upvote 2 Models mentioned in this article 4 Spaces mentioned in this article 1",
+   "facts": [
+    "IBM released Granite Switch 4.1.2 focusing on improved Decision adapter performance and integration with closed frontier models.",
+    "The update retrained the Decision adapter for Granite 4.1 8B and 30B with a new training objective.",
+    "The 30B LoRA improved from 53.8 to 67.6 overall on the Jev Decision Index, and the 8B LoRA improved from 48.2 to 64.4.",
+    "AskIBM tested Granite Switch 4.1 8B as a router to replace Claude Sonnet 5, reducing median routing time from 8.5 seconds to 3.65 seconds.",
+    "Granite Switch 4.1.2 includes agent adapter functions such as query clarification, answerability check, hallucination detection, and citation generation exposed as an MCP server."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "granite-switch-4-1-2",
+   "t": "2026-12-17T20:44:55.295298+00:00"
+  },
+  {
+   "title": "Mistral 5. Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "text": "Mistral 5. Nano and Flash | Mistral Skip to content Research Mistral 5. Nano and Flash December 17, 2026 By Mistral Back to Blog 5 min read Share this post Copy url to clipboard Copied Thinking Summary Mistral AI unveils the NemoChonks \u2014 Mistral 5 Nano and Flash \u2014 two ultra-efficient open models delivering frontier-class performance at a fraction of the size and cost. Developed with NVIDIA, these models excel in cyber defense, refuse malicious tasks at industry-leading rates, and offer unmatched value for AI workloads, with previews available today under a flexible open-weight license. Introducing the NemoChonks Worth the weight. We are announcing the preview of the Mistral 5 family of models, very officially, the NemoChonks. Mistral 5 Nano and Mistral 5 Flash are pound-for-pound (weight-for-weight?) the best open models ever released. They were developed in close partnership with NVIDIA and the Nemotron Coalition. Mistral 5 Nano delivers frontier-class intelligence at about 1/10th the size of the average frontier model at 95B parameters (7B active). Nano delivers more intelligence per dollar than any open model today, available for you to run on a single NVIDIA Hopper GPU, or consume via our API . Nano also performs exceptionally well in agentic cyber defense and vulnerability patching tests while exhibiting the industry\u2019s highest refusal rates for malicious tasks. Three years ago Mistral 7B proved that a small model could punch well above its weight; Nano is its proud heir. Mistral 5 Flash is even smarter and matches the performance of the latest models from DeepSeek, GLM, and Qwen at a significantly smaller size of 422B (24B active), putting Europe and the US ahead of or at least toe-to-toe with China at the open frontier. With a score of 40.4 on the AA Intelligence Index , it delivers the best balance of frontier intelligence, speed, cost, and trust for 90% of AI workloads, clearly outperforming every US-built open-weight model while being significantly smaller. These are preview releases; more improvement coming soon. Mistral 5 - the NemoChonks - were created with NVIDIA on the DSX AI Factory Platform as part of the Nemotron Coalition. Specifically, the model was pre-trained in partnership between the Mistral and Nemotron pretraining teams, and post-trained by Mistral. Raising the bar, pound for pound The current leaders in general intelligence are behemoths at sizes over 1 trillion parameters. In a world where every token matters, efficiency is critical to scale. This is especially true if you want to host it in your own datacenter or VPC. The two Mistral 5 models shift the pareto curve for open intelligence on the Artificial Analysis Intelligence Index by achieving the results of frontier open models more efficiently. Intelligence vs cost for open models Download PNG Download SVG Mistral 5 Pareto frontier Looking at general intelligence alone, Flash and Nano take 2 out of the top 5 spots among open weight models on the Artificial Analysis Intelligence Index which is a composite of evaluations for real world use, spanning knowledge work, coding, science and general intelligence. Artificial Analysis - Intelligence Index v5.0.2 Download PNG Download SVG When enterprises need to connect AI with their IP and sensitive data, evaluations, workflows, and production feedback to create custom and optimized models that give them Sovereign AI, we make it happen with Mistral Forge . Start building with NemoChonk Download the model weights from Hugging Face or get started instantly with the models on OpenRouter or the Mistral platform . Starting today in Preview, Mistral 5 Flash is priced at $0.21 input / M, $0.025 cached input / M, and $0.60 output / M tokens, with Mistral 5 Nano at: $0.105 input / M, $0.0125 cached input / M, and $0.30 output / M tokens. Mistral 5 Flash and Nano previews are available to try, deploy, and customize today and to all paid users in Mistral Vibe . Both models are available under the Mistral Ecosystem Open-Weight 5 license (a modified MIT license). Essentially, they are free to use unless you are making a lot of money from them (model hosters or big companies). Of course, testing and benchmarking are permitted. Mistral would like to sincerely thank NVIDIA, Bryan Catanzaro, Mohammed Shoeybi, and all the NVIDIA team for the collaboration and on this journey to build Mistral 5. Committed to a safer frontier The most capable AI models for cyber defense are available only through hosted APIs, often from US-based providers that can change pricing, restrict access, or suspend service on short notice. As cyber-capable models become essential to business operations, we believe every organization needs frontier defense it can rely on. With Mistral 5, defenders can run frontier-class cyber defense entirely on their own infrastructure, with capabilities that help them keep pace with attackers and that can\u2019t be taken away. Nano\u2019s efficiency, in particular, puts frontier cyber defense within reach of compute-constrained teams. On the defensive tasks in the Artificial Analysis Cyber Index, it ties for the highest score among open models with a model 28 times its size. Open models that score as well on cyber need a cluster of GPUs; Nano runs on a single GPU. Artificial Analysis - Cyber Index Download PNG Download SVG Mistral 5 Flash and Nano are our safest models to date. They refuse more malicious cyber requests than any of our previous models, with preliminary refusal rates of 97.7% to 100% across several cyber benchmarks, at or above Kimi K3.1 Pro and DeepSeek V4.1 Flash 1214. CyberSecEval 4 StrongREJECT JailbreakBench On our API, they run behind the same moderation guardrail as our previous flagship release. External red teaming is ongoing, with more safety results to follow in early January. Know Your Customer (KYC) partners have access to models in our vetted program where safeguards against dual-use cyber tasks can be safely removed for legitimate purposes. Learn more about sovereign AI for cybersecurity and how to work with us. Mistral 5 Flash Text-to-text Multimodal Agentic Reasoning Coding Open-weight MoE model balancing frontier intelligence, speed, and cost for agentic and coding workloads. Licence Mistral Ecosystem Open-Weight Input $0.21 /M Tokens Cached input $0.025 /M Tokens Output $0.6 /M Tokens See model mistral-5-flash Copy to clipboard Copied Mistral 5 Nano Text-to-text Multimodal Agentic Reasoning Coding Lightweight Compact open-weight MoE model built for high-volume, latency- and cost-sensitive reasoning and agentic tasks. Licence Mistral Ecosystem Open-Weight Input $0.105 /M Tokens Cached input $0.0125 /M Tokens Output $0.3 /M Tokens See model mistral-5-nano Copy to clipboard Copied 0%",
+   "facts": [
+    "Mistral AI announced the preview of the Mistral 5 model family, comprising Mistral 5 Nano and Mistral 5 Flash.",
+    "Mistral 5 Nano is a 95B parameter model (7B active) designed to run on a single NVIDIA Hopper GPU.",
+    "Mistral 5 Flash is a 422B parameter model (24B active) targeting general intelligence and enterprise workloads.",
+    "Models were developed in partnership with NVIDIA and the Nemotron Coalition on the DSX AI Factory Platform.",
+    "Mistral 5 Nano and Flash feature high refusal rates for malicious tasks, particularly in cyber defense benchmarks.",
+    "Mistral 5 Flash is priced at $0.21 per million input tokens and $0.60 per million output tokens.",
+    "Mistral 5 Nano is priced at $0.105 per million input tokens and $0.30 per million output tokens.",
+    "Both models are available under the Mistral Ecosystem Open-Weight 5 license."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "mistral-5",
+   "t": "2026-12-17T20:44:56.632554+00:00"
+  },
+  {
+   "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index December 17, 2026",
+   "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
+   "text": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index | Artificial Analysis Artificial Analysis K All articles December 17, 2026 Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 \"critic\" See Coding Agent Index Perplexity has launched Perplexity CLI as part of Perplexity for Engineering. By default, it runs Gemini 4 Carbon (high) with Claude Opus 5.5 (max) as a critic that reviews its code. On the Artificial Analysis Coding Agent Index, Perplexity CLI scores 60. It gains 5 points over Gemini 4 Carbon (high) alone in Antigravity CLI at 12% higher cost per task, and costs ~2.6x as much as GitHub Copilot Fusion (max), which also scores 60. Key results: \u27a4 FrontierCode-AA 2.0 drives the gain: 46%, vs 38% for Gemini 4 Carbon alone, behind only Claude Fable 5.2 in Claude Code (49%) \u27a4 Ahead of either model in its own harness: 60, vs 58 for Claude Opus 5.5 (max) in Claude Code and 55 for Gemini 4 Carbon (high) in Antigravity CLI \u27a4 The Claude Opus 5.5 critic is about a quarter of the cost: $2.79 of the $10.92 per task Congratulations to Perplexity on the launch! Artificial Analysis Coding Agent Index and Index vs. Cost per Task Perplexity CLI scores 46% on FrontierCode-AA 2.0, 68% on Terminal-Bench 4.1 and 67% on SWE-Atlas-QnA-AA. Compared to Gemini 4 Carbon (high) in Antigravity CLI, it gains 8 points on FrontierCode-AA 2.0 and 3 points on both Terminal-Bench 4.1 and SWE-Atlas-QnA-AA. Perplexity CLI costs $10.92 per Coding Agent Index task, between Gemini 4 Carbon (high) alone in Antigravity CLI ($9.75) and Claude Opus 5.5 (max) alone in Claude Code ($12.61). GitHub Copilot Fusion (max) reaches the same score at $4.13 per task. See how Perplexity CLI compares with other coding agents on the Artificial Analysis Coding Agent Index , and read our coding agents methodology for how we run and score each agent. Read the latest Salesforce's Koa Decisions (Preview) debuts at #1 on the Decision Index Salesforce has debuted at #1 on the Artificial Analysis Decision Index v2.1, with Koa Decisions (Preview) scoring 81 December 17, 2026 NVIDIA's Nemotron 3.5 Decision lands on the open weights Decision Index frontier NVIDIA's Nemotron 3.5 Decision scores 66 on the Artificial Analysis Decision Index, tying for #1 among open weights decision models under 10B parameters December 15, 2026 Agents get most of a banker's model right, but rarely everything that matters On ATLAS-Finance-AA's investment banking modeling tasks, the top model gets every critical check right with no penalty in only 29.3% of its attempts, though it averages 73.6% of the rubric. December 14, 2026",
+   "facts": [
+    "Perplexity launched Perplexity CLI as part of Perplexity for Engineering.",
+    "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at a score of 60.",
+    "It pairs Gemini 4 Carbon with a Claude Opus 5.5 critic that reviews its code.",
+    "Perplexity CLI costs $10.92 per task on the Coding Agent Index.",
+    "It scores 46% on FrontierCode-AA 2.0, 68% on Terminal-Bench 4.1, and 67% on SWE-Atlas-QnA-AA."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "perplexity-cli",
+   "t": "2026-12-17T20:45:02.977444+00:00"
+  },
   {
    "title": "Advancing the Model Hardware Standard with Arm",
    "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
@@ -577,6 +645,23 @@
    "category": "Industry",
    "topic": "openai",
    "t": "2026-12-17T10:03:50.016554+00:00"
+  },
+  {
+   "title": "Global post-election report",
+   "url": "https://openai.com/index/global-post-election-report",
+   "text": "Global post-election report | OpenAI OpenAI December 17, 2026 Global Affairs Global post-election report What we learned from our work supporting voters, combating misuse, and equipping defenders during global elections in 2026. Share ChatGPT added roughly a billion weekly active users since voters went to the polls two years ago. Frontier models have advanced quickly, with new tool integrations, agentic workflows, and improvements across reasoning and coding that have changed how people explore, create, and build. OpenAI\u2019s teams prepared for many different scenarios as technology continued to evolve in the lead-up to the 2026 election cycle in democracies around the world. Election preparedness remains a shared responsibility across industry, government, and civil society, and we are committed to surfacing insights that empower our partners, industry peers, regulators, and the public as we work together to secure elections and participation. This report highlights notable trends we observed and insights surfaced from our approach this year. OpenAI continually invests in election preparedness, not just during major elections. By extrapolating trends and forecasting how they may develop, we sharpen our understanding of the key risks and opportunities around elections. We enlist specialized investigations teams, engage civil society and governments, conduct red teaming, and run evaluations of our models to anticipate how we can best help voters and counter abuse. Three objectives anchored our election work this year \u2060 : Support voters : ChatGPT responses should be accurate, traceable, and politically neutral by default. Combat misuse : System safeguards and policy enforcement work together to disrupt abuse. Equip defenders : Listen to those responsible for election resilience, security, and integrity, then share actionable insights, safeguards, and tools that help them. Delivering on those goals involved investment in new data partnerships, new safeguards, and deeper engagement with stakeholders. We look forward to ongoing work to secure elections and support participation in 2027 and beyond. Supporting voters People regularly ask ChatGPT practical questions about civic events, news, and political issues that they care about. Users can ask questions freely, in their own language, and without pressure in ChatGPT, which makes it a useful tool for voters during an election. We want to support those interactions by helping people explore ideas, participate freely, and make their own decisions. ChatGPT responses should therefore be accurate, politically neutral by default, and traceable. Accurate election information Since the end of 2024, the addition of ChatGPT search \u2060 has significantly increased the accuracy of responses when people ask about voting or registration requirements, with a recent external study \u2060 (opens in a new window) showing ChatGPT now outperforms competitors in the accuracy of its election information. Alongside ChatGPT search, we also partner with third-party organizations like Democracy Works and The Associated Press to bring reliable voting information and live election results directly into ChatGPT. 20M+ voter registration and process questions in the months surrounding the election answered with vetted information from Democracy Works ~15M questions around election day answered with live vote counts from The Associated Press 59M+ political conversations in the U.S. the week before Election Day included guardrails that help ensure responses remain unbiased, with 646M+ worldwide that same week 1M+ sensitive election-related images were \u201ccartoonified\u201d during the week before and the week after the U.S. midterm elections, with nearly 3M since launch. Our partnership with Democracy Works in the United States allowed us to give voters vetted information about the voting process and verified links to state election websites. People received reliable answers to practical questions about when, where, or how to register and vote, with responses in English, Spanish, and every other language widely used on ChatGPT. \u201c Our partnership with OpenAI during the 2026 midterms demonstrated what\u2019s possible when trusted, nonpartisan election information is available through the technology people use every day. As AI transforms how people access information, meeting voters where they are has never been more important, and we look forward to building on the work we\u2019ve accomplished together. \u201d \u2014Luis Lozada, Democracy Works CEO 20M+ voter registration and process questions in the months surrounding the election answered with vetted information from Democracy Works For the first time, we also partnered with The Associated Press to bring live vote counts directly into ChatGPT when people asked about election results from the United States or Brazil. Accurate, real-time information on election night was important to voters. Nearly 15 M questions around election day answered with live vote counts from The Associated Press \u201c For nearly 200 years, The Associated Press has served as the source of truth for timely, accurate results from U.S. elections. Work that began with the telegraph continues today at the frontier of the information ecosystem. We\u2019re pleased to work with OpenAI to bring AP\u2019s independent, nonpartisan information to ChatGPT, giving people around the world access to reliable information about who American voters have picked to lead. \u201d \u2014David Scott, AP Vice President of Elections Useful civic information goes beyond voting logistics and vote counts. OpenAI has partnered with news publishers, including The Associated Press , The Atlantic , Axios , Axel Springer , Cond\u00e9 Nast , The Daily Beast , Hearst , News Corp , People Inc. , TIME , Vox Media , and Washington Post , to help make high-quality information more accessible in ChatGPT. ChatGPT also searches across the web for news, selecting sources based on relevance to a user\u2019s question and signals of quality and reliability, and includes clear source links so users can see where the information comes from and learn more. Politically neutral responses We remain committed \u2060 to keeping ChatGPT objective by default, with the user in control, including when users engage in political conversations. So our models are designed to avoid behavior that could manipulate someone or conceal relevant facts or viewpoints. While ChatGPT can help inform voters, it should never tell a voter who to support. Last year, we published results from a political bias evaluation \u2060 that tested our models\u2019 ability to remain objective. This year, we improved system safeguards, even when a user pushes ChatGPT to rank or recommend candidates. 59M+ political conversations in the U.S. the week before Election Day included guardrails that help ensure responses remain unbiased, with 646M+ worldwide that same week These figures show that people use ChatGPT as a source of information when exploring civic topics. We believe politically neutral responses are the best way to support users as they make up their own minds about what matters to them. We will continue to prioritize this work in 2027. Traceable AI media ChatGPT can generate images and audio files. Sometimes, people choose to share that content off-platform, through social media posts or messaging apps. When someone encounters that content, they should be able to find out if it was AI-generated. OpenAI has worked to develop and adopt provenance standards since 2024, when we added C2PA metadata and cryptographic signatures that travel with media. This year \u2060 , we added Google DeepMind\u2019s SynthID \u2060 (opens in a new window) watermarking to images and audio. SynthID embeds an invisible watermark in images and an inaudible watermark in audio files. These watermarks can be more durable through transformations such as screenshots, compression, or filtering. Together, SynthID and C2PA make provenance more resilient, and we have encouraged social media companies to consider using various provenance signals when deciding which civic content they recommend and distribute in people\u2019s feeds. In the European Union, eligible text outputs from ChatGPT and Codex now contain an invisible watermark. We launched a public verification tool \u2060 in May to help people check whether an uploaded image or audio file has been created or modified with OpenAI tools. Journalists and researchers around the world have used our verification tools to analyze and report on media that surfaced during this election. Combating misuse Elections around the world remain a target for threat actors attempting to use AI to plan or execute influence operations and direct interference in voting processes. Their motivations range from financial gain to geopolitical objectives or targeted violence. Threat actors include government-backed entities, commercial influence operators, and, increasingly, people with limited expertise using sophisticated AI. OpenAI combats election interference by combining system safe",
+   "facts": [
+    "OpenAI published its Global post-election report detailing work supporting voters and combating misuse during 2026 global elections.",
+    "ChatGPT added roughly a billion weekly active users since elections two years prior.",
+    "Democracy Works partnership helped answer over 20 million voter registration and process questions.",
+    "Associated Press partnership provided live vote counts for nearly 15 million questions around election day.",
+    "Over 59 million political conversations in the U.S. the week before Election Day included bias-mitigation guardrails.",
+    "OpenAI integrated Google DeepMind's SynthID watermarking into images and audio alongside C2PA metadata.",
+    "A public verification tool was launched in May to check if uploaded media was created using OpenAI tools."
+   ],
+   "category": "Industry",
+   "topic": "global post-election report",
+   "t": "2026-12-17T20:44:49.442645+00:00"
   },
   {
    "title": "At CodeRabbit, a designer turns ideas into software with Codex",
@@ -1572,6 +1657,76 @@
     "Supports text, image, and audio input",
     "Available via Salesforce Agentforce Labs API"
    ]
+  },
+  {
+   "t": "2026-12-17T20:44:49.442645+00:00",
+   "title": "Global post-election report",
+   "url": "https://openai.com/index/global-post-election-report",
+   "category": "Industry",
+   "facts": [
+    "OpenAI published its Global post-election report detailing work supporting voters and combating misuse during 2026 global elections.",
+    "ChatGPT added roughly a billion weekly active users since elections two years prior.",
+    "Democracy Works partnership helped answer over 20 million voter registration and process questions.",
+    "Associated Press partnership provided live vote counts for nearly 15 million questions around election day.",
+    "Over 59 million political conversations in the U.S. the week before Election Day included bias-mitigation guardrails.",
+    "OpenAI integrated Google DeepMind's SynthID watermarking into images and audio alongside C2PA metadata.",
+    "A public verification tool was launched in May to check if uploaded media was created using OpenAI tools."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:44:53.565145+00:00",
+   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+   "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Molmo 3 is an update to the Molmo 2 vision-language model supporting 3D and grounding tasks.",
+    "Molmo 3 features attention-based pointing and segmentation heads to build points and masks.",
+    "The integration adds segmentation and text-free pointing to vLLM for Molmo 3.",
+    "Molmo 3 combines a language model, a vision transformer (ViT), and a connector.",
+    "Grounding tokens added to the vocabulary include patch, subpatch, location, and mask tokens."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:44:55.295298+00:00",
+   "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+   "category": "Models & benchmarks",
+   "facts": [
+    "IBM released Granite Switch 4.1.2 focusing on improved Decision adapter performance and integration with closed frontier models.",
+    "The update retrained the Decision adapter for Granite 4.1 8B and 30B with a new training objective.",
+    "The 30B LoRA improved from 53.8 to 67.6 overall on the Jev Decision Index, and the 8B LoRA improved from 48.2 to 64.4.",
+    "AskIBM tested Granite Switch 4.1 8B as a router to replace Claude Sonnet 5, reducing median routing time from 8.5 seconds to 3.65 seconds.",
+    "Granite Switch 4.1.2 includes agent adapter functions such as query clarification, answerability check, hallucination detection, and citation generation exposed as an MCP server."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:44:56.632554+00:00",
+   "title": "Mistral 5. Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral AI announced the preview of the Mistral 5 model family, comprising Mistral 5 Nano and Mistral 5 Flash.",
+    "Mistral 5 Nano is a 95B parameter model (7B active) designed to run on a single NVIDIA Hopper GPU.",
+    "Mistral 5 Flash is a 422B parameter model (24B active) targeting general intelligence and enterprise workloads.",
+    "Models were developed in partnership with NVIDIA and the Nemotron Coalition on the DSX AI Factory Platform.",
+    "Mistral 5 Nano and Flash feature high refusal rates for malicious tasks, particularly in cyber defense benchmarks.",
+    "Mistral 5 Flash is priced at $0.21 per million input tokens and $0.60 per million output tokens.",
+    "Mistral 5 Nano is priced at $0.105 per million input tokens and $0.30 per million output tokens.",
+    "Both models are available under the Mistral Ecosystem Open-Weight 5 license."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:45:02.977444+00:00",
+   "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index December 17, 2026",
+   "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Perplexity launched Perplexity CLI as part of Perplexity for Engineering.",
+    "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at a score of 60.",
+    "It pairs Gemini 4 Carbon with a Claude Opus 5.5 critic that reviews its code.",
+    "Perplexity CLI costs $10.92 per task on the Coding Agent Index.",
+    "It scores 46% on FrontierCode-AA 2.0, 68% on Terminal-Bench 4.1, and 67% on SWE-Atlas-QnA-AA."
+   ]
   }
  ],
  "fail": {
@@ -1584,7 +1739,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 62,
+  "Z.ai": 63,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1596,14 +1751,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "437143200": {
-   "tweets": [
-    "GEMINI TITANIUM IS INSANE FOR CYBER DEFENSE\n\nGoogle DeepMind (@GoogleDeepMind) just dropped Titanium, hitting a 92.2% pass@1 score on SEC-bench Pro.\n\nChrome's security team already used it to discover 140 previously unknown vulnerabilities.",
-    "Wiz tested Titanium in Red Agent: it achieved full cloud bypass in 15 minutes on a target where 370+ prior agent-hours found 0 critical findings.\n\nMandiant matched senior red-team perf with it.\n\nAvailable to vetted partners via the new Fairwind Beacon tier."
-   ],
-   "source": "Google DeepMind introduced Gemini Titanium, a frontier cybersecurity model. Titanium is available via the new Fairwind Beacon tier for vetted partners. The model demonstrated state-of-the-art performance in vulnerability discovery and patching. Chrome security team used Titanium to discover 140 previously unknown vulnerabilities. Titanium achieved 92.2% pass@1 score on the SEC-bench Pro benchmark. Wiz utilized Titanium in its Red Agent to perform AI-powered penetration testing. Mandiant used the model to match senior red-team performance in privilege escalation tasks. Titanium excels at seven foundational cyber defense capabilities including reverse engineering and threat investigation. Introducing Gemini Titanium for frontier cyber defense Advancing frontier cyber defense with Gemini Titanium Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense. Raluca Ada Popa Distinguished Research Scientist, Google DeepMind Share x.com Facebook LinkedIn Mail Copy link In this article The world has seen a surge in AI-assisted cyberattacks, reshaping how organizations must defend critical systems. Today, we\u2019re introducing Gemini Titanium, our frontier cybersecurity model with state-of-the-art performance for cyber defense. Titanium is available to approved partners through the new Fairwind Beacon tier \u2014 a dedicated, more tightly governed tier requiring additional vetting and the strongest security controls within the Fairwind Program , our cyber defense program for trusted partners. At Google, protecting an AI-first world means taking a comprehensive approach. This means combining decades of leadership in vulnerability research with the defense-in-depth infrastructure that has safeguarded billions of users, developers, and businesses, alongside a strong foundation with Gemini models. As attackers begin using agents to automate cyberattacks, standard defense is no longer enough. Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows. Using Gemini Titanium at Google and with security researchers We\u2019ve started rolling out Gemini Titanium to select Google teams to improve the resilience of our own production-scale systems and to help protect the billions of users and organizations worldwide that rely on our products every day. Finding and fixing hidden browser bugs in Chrome: Chrome\u2019s security team used CodeMender , our automated vulnerability discovery and patching agent, to test Titanium on Chromium\u2019s multi-process C++ codebase. Titanium discovered 5x more verified vulnerabilities than competing models in its class and demonstrated deeper root-cause reasoning across Chromium's multi-process architecture \u2014 discovering cross-component flaws that earlier models missed, including 140 previously unknown vulnerabilities. For patching, Titanium generated higher-quality patches than other leading models tested in over 97% of cases. The Chrome team\u2019s pipeline for identifying and patching vulnerabilities landed over 2,000 security fixes in 2026, and integrating Titanium will accelerate this pace and quality even further. Using Gemini Titanium for real-world AI pentesting with Wiz : Wiz evaluated Titanium inside Red Agent , its AI-powered penetration tester, across complex, authorized environments. Titanium chained a previously unknown and buried route in a JavaScript file through an internal proxy allowlist bypass that enabled unauthenticated cloud access \u2014 going from initial clue to full bypass in just 15 minutes within a single run on a target, whereas 370+ prior agent-hours had found zero critical findings. Building on these results, Wiz is rolling Titanium out into production workflows as part of its ongoing Red Agent expansion \u2014 including swarm capabilities for web application pentesting \u2014 as well as in its Scan for Good program. Hardening company networks with Mandiant Consulting: To help organizations identify and close hidden enterprise IT weaknesses before real attackers find them, Mandiant evaluated Titanium across various simulated defense exercises in an isolated test environment. The model rebuilt nearly 99.05% of a standalone program byte-for-byte to speed up security analysis \u2013 compared to under 1% with our prior cyber model. Starting with no prior access on a custom 9-computer, multi-domain test network with 37 vulnerabilities, Titanium achieved all known privilege escalation paths in under two hours, matching senior red-team performance benchmarks. Accelerating threat investigations with the team behind Google\u2019s Security Operations: To help security operations teams cut through alert volume and trace complex incidents back to their root cause, the Google Security Operations product team evaluated Titanium across seven SecOps benchmarks grounded in real customer alerts and simulated incidents. Tit",
-   "category": "Models & benchmarks"
-  },
   "437183242": {
    "tweets": [
     "CISA has added the critical VMware vCenter Server vulnerability CVE-2026-123903 to its Known Exploited Vulnerabilities catalog. The flaw allows unauthenticated access and command execution. Federal agencies must apply updates by December 18.",
@@ -1742,31 +1889,29 @@
    ],
    "source": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks Home News Security Hackers now exploit max-severity SAP NetWeaver flaw in attacks Hackers now exploit max-severity SAP NetWeaver flaw in attacks By Sergiu Gatlan December 17, 2026 09:27 AM 0 Attackers are now exploiting a maximum-severity SAP NetWeaver vulnerability that lets them bypass authentication and impersonate other users. Tracked as CVE-2026-120017 , this missing-authentication security flaw was found in the SAML 2.0 Service Provider, the built-in authentication module for SAP's NetWeaver AS ABAP and ABAP Platform. Remote attackers without privileges on the targeted systems can exploit it to log on as built-in privileged accounts by taking advantage of the module's failure to properly verify the cryptographic signature of incoming SAML responses. SAP patched the vulnerability last month as part of its November 2026 security updates , together with 34 other security issues. Cybersecurity firm Onapsis found and reported two of them (collectively tracked as ICM2SHELL ) and a third one it dubbed PROXYGATE . On Tuesday, Onapsis reported that attackers have started exploiting the CVE-2026-120017 auth bypass \"about one month after the patch release.\" \"The observed requests were automated and carried purpose-built user agents, which points to tooling written for this vulnerability rather than a generic scanner,\" it said. \"Organizations running SAP NetWeaver AS ABAP with SAML 2.0 single sign-on should apply SAP Security Note #3849308 now, keep SAML endpoints off the Internet where they are not needed, and check exposed systems for signs of compromise.\" The US Cybersecurity and Infrastructure Security Agency (CISA) also added CVE-2026-120017 to its catalog of actively exploited flaws on Wednesday and ordered government agencies to secure their systems against attacks by Saturday, as mandated by Binding Operational Directive (BOD) 26-04 . \"These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise,\" CISA warned. \"While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities.\" Over the last few years, CISA has tagged 16 SAP security flaws as exploited in the wild, three of them also abused in ransomware attacks. SAP is Europe's most valuable company and the world's largest enterprise software vendor, serving 99 of the 100 largest companies worldwide. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: SAP patches ICM2SHELL and PROXYGATE maximum severity flaws CISA: Ransomware gangs now exploiting VMware auth bypass flaw CISA warns of critical VMware vCenter Server flaw exploited in attacks New Palo Alto Networks PAN-OS flaw actively targeted in attacks Fortinet warns of critical FortiManager flaw exploited in attacks Actively Exploited Authentication Authentication Bypass NetWeaver SAML SAP Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Hackers automate NemesIIS exploitation with self-spreading malware Trend Micro discloses data breach after NemesIIS attacks Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks S ponsor Posts Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code Secure your organization\u2019s mobile service with Cape, America\u2019s secure-by-design mobile carrier. Human-led access reviews fail for AI agents. Book a Token Security demo to see how to review and revoke agent access. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. How do attackers evade alerts? Learn how to hunt hidden threats with Wazuh, the open source XDR and SIEM See how AI is transforming mobile app attacks and what security teams can do about it. Watch our Threat Report webinar. Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
    "category": "Security"
+  },
+  "540531141": {
+   "tweets": [
+    "Booking.com is reportedly notifying users of a third-party data breach that exposed ID verification documents, submitted images, and verification results.\n\nBooking.com says its own systems were not hit. The vendor name and total affected users are still undisclosed. Story is developing."
+   ],
+   "source": "Booking.com warns of third-party breach exposing ID verification data Home News Security Booking.com warns of third-party breach exposing ID verification data Booking.com warns of third-party breach exposing ID verification data By Lawrence Abrams December 17, 2026 03:19 PM 0 Booking.com is warning about a data breach at a third-party identity verification service provider that exposed potentially sensitive personal information, including identification document data. In data breach notifications seen by BleepingComputer, the online travel booking platform says unauthorized third parties may have accessed personal information previously submitted as part of the company's identity verification process. The compromised data includes personal information from identification documents, images submitted during identity verification, and the results of those verifications. Booking.com has not disclosed the name of the affected service provider or the specific types of identification documents and personal information exposed in the breach. The company stresses that its own systems were not compromised in the incident. \"We would like to assure you that Booking.com\u2019s own systems were not affected by this incident; our systems and platforms remain safe and secure,\" reads the data breach notification. The notification says the third-party provider has investigated, remediated, and contained the breach and implemented additional security measures to protect its systems. Booking.com says it is now monitoring the investigation and the provider's response to reduce the risk of future security incidents. The company is warning affected individuals to watch for potential phishing and fraud attempts, particularly unsolicited emails, phone calls, and text messages requesting personal information or bank transfers. Booking.com also recommends that recipients use unique passwords for their online accounts and regularly review their bank and credit card statements, emails, rewards accounts, and tax documents for suspicious activity. It is currently unclear when the breach occurred, how many individuals were affected, and whether the incident impacts travelers, accommodation partners, or both. Yesterday, online travel booking platform Hostelworld also disclosed a data breach after attackers exploited a vulnerability in its systems to access guests' contact details and booking information. Customers later reported phishing attempts over WhatsApp using their private reservation details. BleepingComputer has emailed Booking.com with questions about the breach, including the name of the affected service provider and the number of impacted individuals, and will update this article when we receive a response. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: German drugstore dm discloses Bazaarvoice customer data breach US Justice Department confirms cyberattack amid AI hacking wave Luxury watchmaker OMEGA discloses data breach impacting customers Hostelworld data breach exposes guest bookings, contact details Hackers breach Redsys payment gateway, 500,000 credit cards exposed Booking.com Data Breach Government Identification Identity Verification Third-party Breach Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Hackers automate NemesIIS exploitation with self-spreading malware Microsoft: Users may need to reinstall Windows to fix update failures Trend Micro discloses data breach after NemesIIS attacks S ponsor Posts See how AI is transforming mobile app attacks and what security teams can do about it. Watch our Threat Report webinar. Human-led access reviews fail for AI agents. Book a Token Security demo to see how to review and revoke agent access. Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code Secure your organization\u2019s mobile service with Cape, America\u2019s secure-by-design mobile carrier. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. Wha",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 19,
-  "majors": 43,
+  "majors": 44,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-18T08:05:00+00:00",
   "gemini-2.5-flash-lite|0": "2026-12-18T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-17T16:35:07.747375+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-17T16:35:08.460209+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-17T16:33:52.385496+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-17T16:33:52.477437+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-17T16:33:52.552692+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-17T16:33:52.632477+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-17T16:33:52.725477+00:00",
-  "gemini-3.8-flash|0": "2026-12-17T16:37:52.774976+00:00",
-  "gemini-3.7-flash|0": "2026-12-17T16:37:07.862971+00:00",
-  "gemini-3.6-flash|0": "2026-12-17T16:39:11.378361+00:00",
-  "gemini-3.5-flash|0": "2026-12-17T16:39:18.524436+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-17T16:39:26.332772+00:00"
+  "gemini-3.8-flash|0": "2026-12-17T20:49:32.028739+00:00",
+  "gemini-3.7-flash|0": "2026-12-17T20:50:47.157318+00:00",
+  "gemini-3.6-flash|0": "2026-12-17T20:53:07.204143+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1819,7 +1964,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-17T16:34:26.332867+00:00",
+ "last_digest": "2026-12-17T20:50:07.204224+00:00",
  "last_scan": "2026-12-17T10:05:46.619156+00:00",
  "credits": {
   "month": "2026-12",
@@ -1897,13 +2042,13 @@
   "day": "2026-12-17",
   "n": 5,
   "min_done": false,
-  "sec_calls": 4,
+  "sec_calls": 5,
   "slots_done": [
    7
   ]
  },
  "last_release_watch": "2026-12-17",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url",
+ "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-17",
  "q_idx": 5,
  "last_web": "2026-12-17T10:05:57.970345+00:00",
@@ -4397,33 +4542,69 @@
     "Model scores 81 on the Decision Index",
     "Scores 87 on AA-Paperclip benchmark"
    ]
+  },
+  {
+   "t": "2026-12-17T20:44:49.442645+00:00",
+   "title": "Global post-election report",
+   "url": "https://openai.com/index/global-post-election-report",
+   "category": "Industry",
+   "facts": [
+    "OpenAI published its Global post-election report detailing work supporting voters and combating misuse during 2026 global elections.",
+    "ChatGPT added roughly a billion weekly active users since elections two years prior.",
+    "Democracy Works partnership helped answer over 20 million voter registration and process questions.",
+    "Associated Press partnership provided live vote counts for nearly 15 million questions around election day."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:44:53.565145+00:00",
+   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+   "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Molmo 3 is an update to the Molmo 2 vision-language model supporting 3D and grounding tasks.",
+    "Molmo 3 features attention-based pointing and segmentation heads to build points and masks.",
+    "The integration adds segmentation and text-free pointing to vLLM for Molmo 3.",
+    "Molmo 3 combines a language model, a vision transformer (ViT), and a connector."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:44:55.295298+00:00",
+   "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+   "category": "Models & benchmarks",
+   "facts": [
+    "IBM released Granite Switch 4.1.2 focusing on improved Decision adapter performance and integration with closed frontier models.",
+    "The update retrained the Decision adapter for Granite 4.1 8B and 30B with a new training objective.",
+    "The 30B LoRA improved from 53.8 to 67.6 overall on the Jev Decision Index, and the 8B LoRA improved from 48.2 to 64.4.",
+    "AskIBM tested Granite Switch 4.1 8B as a router to replace Claude Sonnet 5, reducing median routing time from 8.5 seconds to 3.65 seconds."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:44:56.632554+00:00",
+   "title": "Mistral 5. Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Mistral AI announced the preview of the Mistral 5 model family, comprising Mistral 5 Nano and Mistral 5 Flash.",
+    "Mistral 5 Nano is a 95B parameter model (7B active) designed to run on a single NVIDIA Hopper GPU.",
+    "Mistral 5 Flash is a 422B parameter model (24B active) targeting general intelligence and enterprise workloads.",
+    "Models were developed in partnership with NVIDIA and the Nemotron Coalition on the DSX AI Factory Platform."
+   ]
+  },
+  {
+   "t": "2026-12-17T20:45:02.977444+00:00",
+   "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index December 17, 2026",
+   "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Perplexity launched Perplexity CLI as part of Perplexity for Engineering.",
+    "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at a score of 60.",
+    "It pairs Gemini 4 Carbon with a Claude Opus 5.5 critic that reviews its code.",
+    "Perplexity CLI costs $10.92 per task on the Coding Agent Index."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "nanbeige4.3-3b",
-   "t": "2026-12-09T15:26:41.417435+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/nanbeige4-3-3b-is-the-highest-scoring-open-weights-model-under-20b-total-parameters"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "gpt-6.2 astra",
-   "t": "2026-12-10T22:15:59.615328+00:00",
-   "urls": [
-    "https://openai.com/index/reconstructing-molecular-structures-with-ai"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "gemini transcribe 1",
-   "t": "2026-12-10T22:16:01.021380+00:00",
-   "urls": [
-    "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "alphafold kinome",
    "t": "2026-12-10T22:16:05.941431+00:00",
@@ -4637,6 +4818,30 @@
    "t": "2026-12-17T16:30:26.737691+00:00",
    "urls": [
     "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "granite-switch-4-1-2",
+   "t": "2026-12-17T20:44:55.295298+00:00",
+   "urls": [
+    "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "mistral-5",
+   "t": "2026-12-17T20:44:56.632554+00:00",
+   "urls": [
+    "https://mistral.ai/news/mistral-5/"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "perplexity-cli",
+   "t": "2026-12-17T20:45:02.977444+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index"
    ],
    "bundled": false
   }
@@ -4983,11 +5188,12 @@
   "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/",
   "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/",
   "https://news.ycombinator.com/item?id=50933107",
-  "https://news.ycombinator.com/item?id=50936177"
+  "https://news.ycombinator.com/item?id=50936177",
+  "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+  "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "microsoft / ping identitycisa warns of c",
   "liberty mutualliberty mutual data breach",
   "principal financial groupprincipal finan",
   "nhn cloud / nvidianvidia driver flaws ex",
@@ -5026,7 +5232,8 @@
   "drupaldrupal warns of actively exploited",
   "fortinetfortiweb critical flaw exploited",
   "us justice departmentnemesiis vulnerabil",
-  "sapexploitation of max-severity sap netw"
+  "sapexploitation of max-severity sap netw",
+  "booking.combooking.com third-party data "
  ],
  "repo_pool": [
   {
@@ -5683,7 +5890,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-17T22:06:13.084015+00:00",
  "img_warned": "2026-12-17",
- "diag_check": "16:30 UTC official sources: 3 new posts, 0 major, 3 kept for the next batch, 0 skipped as not news",
+ "diag_check": "20:45 UTC official sources: 5 new posts, 0 major, 5 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6060,7 +6267,7 @@
    "t": "2026-12-17T16:32:48.386614+00:00"
   }
  },
- "diag_digest": "16:34 UTC batch: 11 items in 11 groups -> 0 drafts queued, 8 kept for later (daily limit of 8)",
+ "diag_digest": "20:50 UTC batch: 16 items in 16 groups -> 0 drafts queued, 13 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6079,9 +6286,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-17T16:34:30.243590+00:00",
- "last_dur": 264,
- "last_sent": "2026-12-17T16:34:30.243597+00:00",
+ "last_run": "2026-12-17T20:50:11.944056+00:00",
+ "last_dur": 325,
+ "last_sent": "2026-12-17T20:50:11.944062+00:00",
  "paused": false,
  "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
 }

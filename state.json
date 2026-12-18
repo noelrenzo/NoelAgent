@@ -469,7 +469,8 @@
   "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
   "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
   "https://artificialanalysis.ai/articles/optima-cli",
-  "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano"
+  "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+  "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
  ],
  "init": [
   "OpenAI",
@@ -802,6 +803,22 @@
    "category": "Models & benchmarks",
    "topic": "mistral-5-flash",
    "t": "2026-12-17T23:57:43.468016+00:00"
+  },
+  {
+   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "text": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters Back to Articles Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters Enterprise + Article Published December 18, 2026 Upvote 1 Meshari malaeena Follow nvidia If the prompt already says \u201cUse Arabic script only,\u201d does it matter whether it\u2019s written in English or Arabic? For Arabic transcription, it\u2019s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe\u2019s word error rate (WER) was 19.9% lower with the Arabic instruction. Follow-up experiments showed that both instruction language and wording contributed to the improvement. On one Arabic recording, the English prompt produced text in Tamil script. The Arabic prompt produced a transcript that matched the reference after normalization. A separate comparison across all six Open Universal Arabic ASR Leaderboard test sets also showed lower error rates with the Arabic instruction, although the English and Arabic runs used different hardware. Why does instruction language matter for Arabic ASR? Nemotron 3.5 Transcribe is an instruction-following speech model. As described in the technical report , the model combines a speech encoder that turns audio into embeddings and a language model that generates the transcript from those embeddings and the user's text instruction. The instruction can ask for verbatim text, a cleaned written form, translation, speaker labels, or other output styles. It is therefore part of the transcription configuration. Arabic makes that relationship easy to observe. Speech varies across Modern Standard Arabic (MSA) and regional dialects, while a reference transcript also reflects choices about spelling, disfluencies, numbers, and code-switching. A wrong writing system is visible immediately, but subtler differences require a fixed scorer. The Open Universal Arabic ASR Leaderboard provides six test sets drawn from SADA, Common Voice 18.0, MASC clean and noisy, MGB-2, and Casablanca. The manifests used in this evaluation contain 46,757 clips, roughly 60 hours of audio. How much does an Arabic instruction help on the same audio? The matched comparison evaluated all 6,189 clips in the SADA test set under two instructions. The audio, model weights, decoding settings, and scorer stayed fixed; only the instruction changed. Full inference and scoring details appear in Measurement and reproducibility notes. English instruction Audio transcription. Language: as spoken. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only. Use Arabic script only. Arabic instruction \u0641\u0631\u0651\u063a \u0647\u0630\u0627 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0635\u0648\u062a\u064a \u0643\u0645\u0627 \u0646\u064f\u0637\u0642 \u062d\u0631\u0641\u064a\u0627\u064b\u060c \u0628\u0627\u0644\u0644\u0647\u062c\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u0646\u0637\u0648\u0642\u0629 (\u0641\u0635\u062d\u0649 \u0623\u0648 \u0639\u0627\u0645\u064a\u0629)\u060c \u0628\u0627\u0644\u062d\u0631\u0648\u0641 \u0627\u0644\u0639\u0631\u0628\u064a\u0629. \u0644\u0627 \u062a\u062a\u0631\u062c\u0645 \u0648\u0644\u0627 \u062a\u0635\u062d\u062d \u0627\u0644\u0643\u0644\u0627\u0645. \u0623\u062e\u0631\u062c \u0627\u0644\u0646\u0635 \u0641\u0642\u0637. The Arabic instruction asks for a verbatim transcript in the spoken Arabic variety, using Arabic letters, without translation or correction. The paired results were: Prompt WER CER Predominantly non-Arabic outputs English 56.55% 38.00% 2,317 of 6,189 Arabic 45.27% 24.85% 422 of 6,189 The WER improvement was 11.28 percentage points. In the initial comparison, predominantly non-Arabic outputs fell from 2,317 to 422 clips. For this count, a nonempty output with letters is predominantly non-Arabic when fewer than half its letters use Arabic script. Pairing each clip\u2019s two predictions shows where the WER gain came from (Figure 1). Figure 1. Contributions to the 11.28-point WER decrease. On 1,900 clips, the English prompt produced predominantly non-Arabic text and the Arabic prompt produced Arabic script; those clips contributed 9.24 points. The 3,835 clips with Arabic-script output under both prompts contributed 1.82 points. The remaining 454 clips contributed about 0.22 points net. Clips that switched to Arabic script account for most of the gain; accuracy also improved overall across clips with Arabic-script output under both prompts. The opening clip is one of those transitions. The saved predictions are: Reference: \u0647\u0630\u0627 \u0645\u0639\u0646\u0627\u0647 \u0627\u0646\u0643 \u0627\u0646\u0633\u0627\u0646 \u0636\u0639\u064a\u0641 \u0648\u062e\u0648\u0627\u0641 English-prompt output: \u0b85\u0ba4\u0ba9\u0bcd \u0b8e\u0ba9\u0b95\u0bcd \u0ba4\u0bbe\u0ba9\u0bcd \u0ba4\u0bb5\u0bbf\u0bb0\u0bcd \u0b95\u0bc1\u0bb5\u0bbe\u0bb8\u0bcd. Arabic-prompt output: \u0647\u0630\u0627 \u0645\u0639\u0646\u0627\u0647 \u0625\u0646\u0643 \u0625\u0646\u0633\u0627\u0646 \u0636\u0639\u064a\u0641 \u0648\u062e\u0648\u0627\u0641. The English instruction explicitly requested Arabic script, yet its outputs on some clips used Tamil, Devanagari, Latin, Cyrillic, or other writing systems. The two instructions also differ in wording, so this comparison alone cannot separate the effect of instruction language from the effect of content. Is it the instruction language or the wording? To distinguish those factors, the next test translated the English instruction into Arabic and the Arabic instruction into English. This created a two-by-two comparison on the same SADA clips: each row keeps the requested content approximately fixed, while the columns change the instruction language. The translations preserve the intended instructions as closely as possible, although no translation preserves every nuance. Instruction content English WER / CER Arabic WER / CER Original English prompt content 56.55% / 38.00% 46.08% / 25.33% Original Arabic prompt content 51.17% / 33.10% 45.27% / 24.85% With the original English instruction content, switching the prompt language to Arabic lowered WER by 10.47 points. With the other instruction content, switching from English to Arabic lowered WER by 5.90 points. The 4.57-point difference between these effects (95% source-recording resampling interval: 3.38 to 5.62 points) is an interaction: the effect of prompt language depended on the wording. Wording also mattered within a language. In English, the second instruction's content lowered WER by 5.38 points. In Arabic, the content difference was 0.81 points. No single number describes a universal benefit from Arabic instructions; the result applies to these prompts and this test set. Where do prompt effects appear in the model? The model architecture helps locate the effect. The audio passes through a Parallel Expert Encoder: an ASR branch processes the acoustic features while a frozen diarization branch supplies speaker activity. A projection maps the combined frames into the language model's embedding space. Those projected frames replace an audio placeholder in the user turn. The Nemotron 3.5 Lightning language model then reads the text instruction and audio embeddings in one sequence and predicts the transcript token by token. Figure 2. Simplified experimental view of the model architecture described in the technical report. In eight inspected clips, the encoder output and audio embeddings entering the language model were identical under both prompts. The bars show the script class of the first chosen token carrying script information in a separate 6,189-clip probe; preceding script-neutral tokens were skipped, and tokenizer bytes were used to classify partial UTF-8 prefixes. For those eight clips, the encoder output was bitwise identical under the English and Arabic prompts, as were the embeddings inserted at the audio positions of the language model input. The prompts also changed the surrounding text and may have shifted the audio embeddings' token positions. Once the language model processed each sequence, its hidden states at the audio positions differed. This locates the observed divergence after audio encoding for those clips; it does not isolate a particular instruction feature or internal circuit. A separate probe examined the first chosen token carrying script information, skipping earlier script-neutral tokens and using tokenizer bytes to classify partial UTF-8 prefixes. With the English prompt, that token was classified as Arabic on 3,825 SADA clips and Tamil on 590. With the Arabic prompt, Arabic was first on 5,767 clips and Tamil on 178. These counts closely track the scripts of the completed transcripts. On clips where the English prompt yielded a predominantly non-Arabic transcript, Arabic candidates often did not appear among the returned top 20 tokens; Arabic candidates within those lists accounted for a mean 3% of probability mass. The probe shows that the script difference was often visible at the first script-bearing generation step. The returned top 20 do not measure probability assigned to Arabic tokens outside that list. Together, these observations suggest that the instruction influences how the language model renders the encoded audio, with differences visible from the first script-bearing token. They do not establish how the model internally represents the spoken language. Does naming Arabic in an English prompt help? Would explicitly naming Arabic in English produce a similar gain? Two English alternatives were tested on all 6,189 SADA clips while model and inference settings stayed unchanged. One was simply \u201cTranscribe this Arabic audio.\u201d The other kept the original prompt but replaced \u201cLanguage: as spoken\u201d with \u201cLanguage: Arabic.\u201d Prompt WER CER Tamil-script outputs Original English 56.55% 38.00% 585 \u201cTranscribe this Arabic audio.\u201d 54.24% 35.22% 336 Origi",
+   "facts": [
+    "NVIDIA Nemotron 3.5 Transcribe was evaluated for Arabic ASR using different prompt languages.",
+    "Using an Arabic instruction instead of English reduced the word error rate (WER) by 19.9% on the SADA test set.",
+    "English prompts occasionally produced outputs in incorrect writing systems like Tamil script.",
+    "A two-by-two comparison showed that both instruction language and specific wording contributed to error rate improvements.",
+    "The model architecture combines a speech encoder with an instruction-following language model.",
+    "Probe tests showed that script differences between English and Arabic prompts were often visible at the first script-bearing generation step."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "nvidia nemotron 3.5 transcribe",
+   "t": "2026-12-18T05:02:05.737069+00:00"
   }
  ],
  "week_log": [
@@ -1822,6 +1839,20 @@
     "Mistral 5 Flash scores 65 on the Artificial Analysis Cyber Index.",
     "Mistral 5 Flash and Nano use the Mistral 5 Ecosystem Open-Weight License."
    ]
+  },
+  {
+   "t": "2026-12-18T05:02:05.737069+00:00",
+   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "category": "Models & benchmarks",
+   "facts": [
+    "NVIDIA Nemotron 3.5 Transcribe was evaluated for Arabic ASR using different prompt languages.",
+    "Using an Arabic instruction instead of English reduced the word error rate (WER) by 19.9% on the SADA test set.",
+    "English prompts occasionally produced outputs in incorrect writing systems like Tamil script.",
+    "A two-by-two comparison showed that both instruction language and specific wording contributed to error rate improvements.",
+    "The model architecture combines a speech encoder with an instruction-following language model.",
+    "Probe tests showed that script differences between English and Arabic prompts were often visible at the first script-bearing generation step."
+   ]
   }
  ],
  "fail": {
@@ -1834,7 +1865,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 64,
+  "Z.ai": 65,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -4727,6 +4758,18 @@
     "Mistral 5 Nano has 95B total and 7B active parameters.",
     "Mistral 5 Flash scores 40 on the Artificial Analysis Intelligence Index."
    ]
+  },
+  {
+   "t": "2026-12-18T05:02:05.737069+00:00",
+   "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+   "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+   "category": "Models & benchmarks",
+   "facts": [
+    "NVIDIA Nemotron 3.5 Transcribe was evaluated for Arabic ASR using different prompt languages.",
+    "Using an Arabic instruction instead of English reduced the word error rate (WER) by 19.9% on the SADA test set.",
+    "English prompts occasionally produced outputs in incorrect writing systems like Tamil script.",
+    "A two-by-two comparison showed that both instruction language and specific wording contributed to error rate improvements."
+   ]
   }
  ],
  "releases": [
@@ -6016,7 +6059,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-17T22:06:13.084015+00:00",
  "img_warned": "2026-12-17",
- "diag_check": "23:57 UTC official sources: 3 new posts, 0 major, 3 kept for the next batch, 0 skipped as not news",
+ "diag_check": "05:02 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6412,10 +6455,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-17T23:57:46.851097+00:00",
- "last_dur": 12,
+ "last_run": "2026-12-18T05:02:14.815069+00:00",
+ "last_dur": 13,
  "last_sent": "2026-12-17T20:50:11.944062+00:00",
  "paused": false,
  "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
- "gap_pending": "\u26a0\ufe0f I was not running for about 3h 7m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "gap_pending": "\u26a0\ufe0f I was not running for about 5h 4m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

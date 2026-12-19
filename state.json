@@ -482,7 +482,9 @@
   "https://openai.com/index/faster-inference-with-etched",
   "https://openai.com/business/customer-stories/qodo",
   "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
-  "https://artificialanalysis.ai/articles/tinkerbench-aa"
+  "https://artificialanalysis.ai/articles/tinkerbench-aa",
+  "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+  "https://www.anthropic.com/news/expanding-safeguards-ai-research"
  ],
  "init": [
   "OpenAI",
@@ -745,6 +747,24 @@
    "category": "Models & benchmarks",
    "topic": "tinkerbench-aa",
    "t": "2026-12-19T00:11:51.097529+00:00"
+  },
+  {
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "text": "Expanding our safeguards on AI research \\ Anthropic Skip to main content Related articles Measuring tactical intelligence targeting and conventional weapons capabilities of AI models View more By Sam McCandlish, Co-Founder and Responsible Scaling Officer Overview We\u2019re expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we\u2019ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. We aren\u2019t blocking all AI research. Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren\u2019t targeted. But the blocks won\u2019t be perfect and may flag some work we didn\u2019t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they\u2019re applied, users can continue blocked work on an earlier Claude model. AI is becoming better at finding algorithms that make AI more powerful. When such algorithms are discovered, they\u2019re hard to keep under wraps. I don\u2019t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can\u2019t control. I also don\u2019t want Claude to help authoritarian governments such as China\u2019s close the gap with democracies. We don\u2019t train Claude to sabotage work, hide its abilities, or mislead people. Some people suspect otherwise, and that\u2019s partly our fault: in June, we launched a safeguard that weakened Claude\u2019s responses without telling users when it affected their requests. We did this so that we could target the safeguard more narrowly and launch more quickly with fewer false positives. We quickly updated it to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice. Unlike that safeguard, our training changes aren\u2019t triggered by certain requests. They\u2019re part of the model itself and slow how quickly Claude improves in these areas by limiting what it knows. They don\u2019t target how it acts. We expect this approach to be unpopular, and we know it\u2019s already frustrated some of our customers. But we think it\u2019s the right thing to do for safety, and an important way to reduce the risks of accelerating AI development. Our internal research models do not have these limits, for reasons I explain below. Why we\u2019re limiting Claude\u2019s AI research capabilities One way to boost an AI model\u2019s capabilities is to give it more computing power. Another way is to improve its algorithms, so that it can do the same work with fewer chips. These improvements are called compute multipliers (CMs). Researchers find small ones regularly. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability. CMs also compound, meaning that three multipliers that each halve compute demand would, together, divide it by eight. As I\u2019ve written before , better algorithms are a large part of why our models take much less computing power to train than people tend to assume. It\u2019s relatively easy to control the spread of powerful chips, which can only be made in a few highly specialized factories. But compute multipliers are ideas. They can be found in cheap experiments, and can spread via published papers, leaks, or shared code\u2014or simply by researchers changing jobs. Once shared, they cannot be recalled. Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours. There would be three main risks if anyone with a Claude account could discover compute multipliers: Dangerous models could spread. We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn\u2019t refuse those requests. Progress could outpace human control. Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to build themselves without human intervention \u2014without humans understanding what is happening. My co-founder Dario Amodei has said that it would be \u201c dangerous and ill-advised \u201d for any company to do this, and I agree. The more places this loop is running, the harder it will be to control. China could catch up. The most powerful AI should be built in democracies, where there are checks on government power. US labs are rarely more than six to 12 months ahead of the best Chinese models, and that lead rests on chips and algorithms. Export controls on chips are still important, but as I mentioned, the spread of algorithms is harder to contain. Chinese labs have tried to catch up by training models on Claude\u2019s answers. We have defenses in place that make this harder . But if those labs can use Claude to find their own compute multipliers, they don\u2019t need to copy from us at all. More broadly, slowing the pace of AI development gives the industry and society time to agree on shared rules, and it gives safety work time to keep up with capabilities. It\u2019s harder to pace the frontier if Claude allows many more developers to push it forward, especially across labs and governments with different priorities and laws. What we\u2019re doing Blocks with fallback. Starting with our next Opus model, we\u2019ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes. We\u2019re starting here because we think these are the areas of greatest risk. Most reinforcement learning (RL) and kernel work won\u2019t be blocked on our next Opus model, but we expect to add more blocks to future models, possibly including on RL work. The blocks will be visible. Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in. The blocks will apply to all users by default, partly because we often can\u2019t tell who\u2019s behind a request, and partly because compute multipliers spread quickly. If a startup or independent researcher publishes one in the morning, labs across the world could be using it by the afternoon. That means some legitimate research will be blocked, and sometimes some unrelated work, as well. This isn\u2019t a judgment on anyone\u2019s work, and we\u2019re working on making the blocks more accurate. Training changes. We\u2019re also limiting how much each new model improves at developing pretraining methods, AI architectures, and kernels. In areas like kernels, using training changes instead of blocks allows us to support more adjacent work, such as GPU code for video games. This also lets users benefit from newer models\u2019 stronger reasoning, coding, and agentic capabilities across more areas. For the highest-risk work, we\u2019ve found that training changes on their own aren\u2019t enough to sufficiently reduce risk, so we also use blocks as \u201cdefense in depth.\u201d I recognize we didn\u2019t go into detail on our training changes when we disclosed them with the launch of Fable 5.2 in November\u2014that\u2019s partly why I\u2019m writing this post. Our training changes aren\u2019t triggered by particular requests. They\u2019re part of the model itself, so they\u2019re always there. They affect capability by limiting what Claude knows; they don\u2019t target how it acts. We\u2019ve taken care to make sure there\u2019s minimal impact on behaviors and capabilities outside the specific AI R&D work we discuss above. Fable 5.2 was at least as honest as a version trained without the changes in an internal evaluation, and within noise of it on hallucination, general coding, and traditional machine-learning work. Fig. 1: Honesty and hallucination scores: Fable 5.2 scores at least as high on honesty as a version trained without the changes, and within noise on hallucination. Fig. 2: Coding and traditional machine-learning scores: Fable 5.2 scores within noise of a version trained without the changes. Claude can still behave in ways that we don\u2019t intend. Sometimes it\u2019s too cautious, and asks for approvals it doesn\u2019t need or stops before it\u2019s finished. We\u2019re working to reduce these problems in future models, but our evidence doesn\u2019t suggest that they\u2019re caused by our safeguards for LLM research work, as these behaviors are also present in models without the changes. What about our own work? We also use AI to build AI, and the same risks apply to our own work. But our research models don\u2019t have the limits described above, so people might reasonably object ",
+   "facts": [
+    "Anthropic is expanding safeguards on the use of Claude for AI research starting with the next Opus model.",
+    "The company will block research on pretraining, including pretraining data, tokenizers, model architectures, optimizers, and scaling.",
+    "Targeted training changes were made starting with Claude Fable 5.2 to slow down how quickly new models improve at LLM R&D.",
+    "Coding and machine-learning work on models other than LLMs are not targeted by these blocks.",
+    "Blocked work will automatically fall back to an earlier Claude model in apps and API.",
+    "Compute multipliers (CMs) allow AI models to be trained with fewer chips, posing potential risks for rapid self-improvement and proliferation.",
+    "Anthropic aims to prevent models from helping authoritarian governments like China close the AI gap.",
+    "Internal research models at Anthropic do not have these specific limits applied."
+   ],
+   "category": "Claude/Opus & coding tips",
+   "topic": "claude",
+   "t": "2026-12-19T05:23:43.824589+00:00"
   }
  ],
  "week_log": [
@@ -1743,6 +1763,22 @@
     "Models evaluated acted as agents with a $250 Tinker compute budget.",
     "The Pareto Lift Score measures performance and efficiency improvements over untrained baselines."
    ]
+  },
+  {
+   "t": "2026-12-19T05:23:43.824589+00:00",
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "category": "Claude/Opus & coding tips",
+   "facts": [
+    "Anthropic is expanding safeguards on the use of Claude for AI research starting with the next Opus model.",
+    "The company will block research on pretraining, including pretraining data, tokenizers, model architectures, optimizers, and scaling.",
+    "Targeted training changes were made starting with Claude Fable 5.2 to slow down how quickly new models improve at LLM R&D.",
+    "Coding and machine-learning work on models other than LLMs are not targeted by these blocks.",
+    "Blocked work will automatically fall back to an earlier Claude model in apps and API.",
+    "Compute multipliers (CMs) allow AI models to be trained with fewer chips, posing potential risks for rapid self-improvement and proliferation.",
+    "Anthropic aims to prevent models from helping authoritarian governments like China close the AI gap.",
+    "Internal research models at Anthropic do not have these specific limits applied."
+   ]
   }
  ],
  "fail": {
@@ -1755,7 +1791,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 69,
+  "Z.ai": 70,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1767,14 +1803,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "501916255": {
-   "tweets": [
-    "Google just dropped Gemini Decision 2. It ties for the top spot on the Artificial Analysis Decision Index with a score of 79. Latency is down to 120-170ms, which is a solid improvement.",
-    "It handles text, images, audio, video, and PDFs with up to 256K tokens. It\u2019s priced at $0.10 per 1M input tokens with $0 output-token fees. Available now in Google AI Studio and public preview for business."
-   ],
-   "source": "Google DeepMind announced Gemini Decision 2, a new frontier decision model. Gemini Decision 2 supports native text, image, audio, video, and PDF inputs. It ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It lowers end-to-end API latency to 120-170 ms. Priced at $0.10 per 1M input tokens with $0 output-token fees. Available in Google AI Studio and in public preview with Gemini for business. Takes inputs and fixed questions to directly return probability scores in one step. Handles up to 256K tokens in a single request for long-context evaluations. Gemini Decision 2: A frontier decision model Gemini Decision 2: A frontier decision model Dec 15, 2026 | x.com Facebook LinkedIn Mail Copy link Gemini Decision 2 is frontier on the Artificial Analysis Decision Index, up 13 points, with native text, image, audio, video, and PDF support. It\u2019s faster than Gemini Decision 1, at the same $0.10 per 1M input tokens. Available now in Google AI Studio and Gemini for business. Felix Yu Principal Scientist, Google DeepMind Sarah McCarthy Product Manager, Google DeepMind Share x.com Facebook LinkedIn Mail Copy link Read AI-generated summary We're releasing Gemini Decision 2, our latest decision model that delivers faster speeds and higher accuracy across native multimodal and long-context tasks. It lets you score text, images, audio, and video in milliseconds to answer complex questions without output-token fees. You can try it today in Google AI Studio or in public preview with Gemini for business. Summaries were generated by Google AI. Generative AI is experimental. Today, we're releasing Gemini Decision 2, our latest decision model. It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business , at the same price of $0.10 per 1M input tokens with $0 output tokens. Unlike generative models that write out text word by word, a decision model takes your input (text, images, audio, video, or PDFs) along with fixed questions and directly returns probability scores for each option in one step. You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds. Since we launched the Gemini Decisions API last month, teams across Google and external developers have scored more than 30 billion decisions through the API. Faster and more accurate Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across our evaluations, it displays the largest gains on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks. What improves in practice Five areas see the biggest practical jump: Long-context document and transcript evaluation: Better reasoning lets you run dozens of compliance and rubric checks over contracts, PDFs, and multi-turn agent histories with up to 256K tokens in a single request. Image and video judgment: Stronger visual grounding and video understanding allow agents to verify screen state before clicking and score video frames directly. Complex, knowledge-intensive tasks: Higher scores on benchmarks like AA-Omniscience-Decision and MMLU-Pro enable fast grading of technical content and routing complex queries. Agentic routing and tool selection: Better tool-use judgment lets agents decide when to call a tool, route a query to a faster Gemini model, or escalate to deeper reasoning. In-context ranking and retrieval: Stronger ranking accuracy enables search and RAG pipelines to rerank candidate documents or products in a single request. Here is how to evaluate a video across yes/no (noul), multiple-choice (choice), and rubric-scoring (score) questions in one API call: from google import genai client = genai.Client(http_options={\"api_version\": \"v1beta\"}) result = client.decisions.create( model=\"gemini-decision-2\", input=[ { \"type\": \"video\", \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\", \"mime_type\": \"video/mp4\", \"resolution\": \"low\", }, ], questions={ \"has_fire\": { \"type\": \"noul\", \"instructions\": \"Does the video show fire or flames?\", }, \"format\": { \"type\": \"choice\", \"instructions\": \"Classify the video format.\", \"criteria\": { \"advertisement\": \"Product ad or commercial.\", \"tutorial\": \"How-to guide or walkthrough.\", \"news\": \"News report or interview.\", }, }, \"action_intensity\": { \"type\": \"score\", \"instructions\": \"Rate the visual action intensity of the clip.\", \"criteria\": [ \"Calm scene with minimal motion.\", \"Moderate movement or cuts.\", \"Fast-paced action with dramatic effects.\", ], }, }, ) print(\"has_fire:\", round(result.answers[\"has_fire\"].noul, 2)) print(\"format:\", result.answers[\"format\"].choice) intensity = result.answers[\"ac",
-   "category": "Models & benchmarks"
-  },
   "525075759": {
    "tweets": [
     "If you run IIS with classic ASP.NET, check your servers. Attackers exploiting NemesIIS (CVE-2026-142748) have moved to ransomware, with an encryption attempt spotted ~22 hours after initial compromise. Note: you must reboot the server after patching\u2014restarting IIS isn't enough."
@@ -1914,23 +1942,30 @@
    ],
    "source": "Quest Diagnostics breach exposes health data of 2.45 million patients Home News Security Quest Diagnostics breach exposes health data of 2.45 million patients Quest Diagnostics breach exposes health data of 2.45 million patients By Lawrence Abrams December 18, 2026 05:41 PM 1 Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. Quest Diagnostics is one of the largest clinical laboratory companies in the United States, serving one in three U.S. adults annually and generating more than $11 billion in annual revenue. The company discovered on October 21, 2026, that a threat actor had gained unauthorized access to its Quanum Lab Services Manager (LSM) system. Quanum LSM is an online platform healthcare providers use to order laboratory tests, access patient test results, and manage laboratory services. At the time, the company believed that patient records had been exposed in the breach but had not yet determined what types of information were compromised or how many individuals were affected. In a new Form 8-K filing with the U.S. Securities and Exchange Commission (SEC), Quest Diagnostics confirmed that the hacker accessed sensitive patient information for 2.5 million people. \"The Company is notifying approximately 2.45 million individuals affected by this incident via direct mailed notices as required by law,\" reads the SEC filing. The exposed information varies by individual and may include: Names, contact information, gender, and dates of birth. Social Security numbers. Laboratory tests ordered, diagnosis codes, and test results. Health insurance plan names and group or member identification numbers. Quest Diagnostics is also notifying regulators and has arranged for Kroll to provide complimentary identity monitoring services to affected individuals. The company says the incident has not materially disrupted its business operations and does not currently expect the breach to have a material impact. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Quest Diagnostics confirms data breach exposed patient records EVE Online data breach exposes players' real-world identities Monash IVF data breach exposes fertility, patient data DoorDash discloses data breach caused by AI-powered cyberattack Port of Rotterdam Authority discloses data breach after cyberattack Data Breach Healthcare Medical Patient Personal Information Quest Diagnostics Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Comments flubadub - 44 minutes ago \"The exposed information varies by individual and may include:\".... pretttty much everything that a healthcare provider has. Holy crap. Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Microsoft: Users may need to reinstall Windows to fix update failures Hackers automate NemesIIS exploitation with self-spreading malware Trend Micro discloses data breach after NemesIIS attacks S ponsor Posts Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code Human-led access reviews fail for AI agents. Book a Token Security demo to see how to review and revoke agent access. AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. https://www.anaconda.com/lp/safetycheck See how AI is transforming mobile app attacks and what security teams can do about it. Watch our Threat Report webinar. Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Quest Diagnostics breach exposes health data of 2.45 million patients",
    "category": "Security"
+  },
+  "657880113": {
+   "tweets": [
+    "Redis has reportedly confirmed a breach after two engineer GitHub accounts were hijacked to push secret-dumping CI workflows across 9 repos. 8.4MB of backup data was copied from 26 customer databases, and package signing keys were rotated. Situation is developing."
+   ],
+   "source": "Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key | KnoxCall Blog Home / Blog / Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines. Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository, the key apt-get checks on every Debian and Ubuntu box that installs Redis from packages.redis.io. Anyone running Redis from that repo, or maintaining a CI pipeline with human accounts holding write access, should read the timeline below. 9 public repos, including RediSearch, RedisJSON and RedisTimeSeries, got malicious workflow files 26 entry-level customer databases had backup data copied by the attacker 8.4MB of backup data exfiltrated from those 26 databases, per Redis's own disclosure The timeline Redis has confirmed 1 \u00b7 Dec 13 - entry point The attacker reached a third-party service Redis uses to manage software test results, then used a compromised access key to read credentials stored there. 2 \u00b7 Dec 14, 18:45-19:00 UTC - GitHub Actions pushed Using stolen tokens for two Redis engineers' GitHub accounts, the attacker pushed 27 commits across at least nine public repositories: one harmless probe workflow that just ran echo hi , followed by 26 secret-dumping payloads, according to SOCRadar 's timeline. Branches were deleted right after each push. 3 \u00b7 Dec 15 - containment Redis disabled GitHub Actions across 208 repositories in its incident inventory while it reviewed what the workflows had reached. 4 \u00b7 Dec 16 - confirmation and key rotation Redis's CISO published a statement confirming the attack, the exposed credentials, and the customer backup theft. At 18:00 UTC the same day, Redis replaced its Open Source signing key and issued separate new APT and RPM keys, generated in AWS Key Management Service so the private material no longer lives inside a CI runner. 5 \u00b7 Dec 17 - downstream breakage Docker base images and CI pipelines that pinned the old key started failing apt-get update with NO_PUBKEY errors, a side effect visible in public GitHub issues from unrelated projects within hours of the rotation. What the workflows actually did The malicious jobs used GitHub Actions' toJSON(secrets) expression, which serializes every secret available to the job into a single string. Aikido , the firm that found the activity and reported it to Redis on December 16, says the first version of the workflow printed the dumped secrets straight into the job log. That is a dump-everything approach, not a targeted pull of one named secret, which is why the exposure list grew: AWS and EC2 credentials, GitHub App private keys, AI API tokens, a crates.io publishing token, and the environment holding the APT signing key all showed up in scope at different points as researchers went repo by repo. Redis has not confirmed whether the signing key itself was copied out. It rotated anyway, which is the correct call when you cannot prove a key wasn't read. Redis also says it found no tampered release: no modified package, no altered client library, no poisoned container image. That is good news, but it rests on log review, not on a cryptographic guarantee, since a bad artifact signed with a compromised key would look legitimate to every downstream check. Why hijacked accounts are a different problem than a leaked key A leaked API key in a repo has one fix: rotate the key, done. Two engineers with legitimate push access to CI is a different shape of problem, because the attacker inherits whatever that human was trusted to do. They can target a specific repo, time a push for a low-traffic window, delete the branch afterward, and look, for a few minutes, like a normal commit from a normal account. Nothing in a secret scanner catches that, because there is no secret sitting in a diff to catch. The thing that failed here is the assumption that a build environment can hold a signing key and be reachable by ordinary engineer credentials at the same time. The third CI-secrets incident this month, not the first Redis is not isolated. On December 5, two HashiCorp GitHub bot accounts were hijacked and used to push secret-stealing workflows into a dozen HashiCorp repositories, including Vault, Consul and Packer, which led HashiCorp to suspend HCP Terraform days later. On December 15, a separate attack on the open-source bex-co/bex repository wrote production credentials and Kubernetes secrets straight into public GitHub Actions logs, with no outbound network call needed at all. Phoenix Security put it plainly in its write-up of the Redis incident: it called the Redis compromise the third CI compromise at a major vendor in the same month. Three unrelated projects, three different entry points, the same end state: a CI job with write access to a secret an ",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 27,
-  "majors": 52,
+  "majors": 53,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-19T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-19T00:14:19.289518+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-19T00:14:19.375739+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-19T00:14:19.467836+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-19T00:14:19.544092+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-19T00:14:19.618863+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-19T05:26:41.749285+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-19T05:26:41.820626+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-19T05:26:41.885113+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-19T05:26:41.937490+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-19T05:26:42.012267+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -2061,7 +2096,7 @@
   "day": "2026-12-19",
   "n": 0,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2
  },
  "last_release_watch": "2026-12-17",
  "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
@@ -4810,6 +4845,18 @@
     "GPT-6.3 Astra leads the leaderboard with a score of 30.5 at launch.",
     "Claude Fable 5.2 follows with 27.2 and Gemini 4 Neon leads outside OpenAI and Anthropic at 23.4."
    ]
+  },
+  {
+   "t": "2026-12-19T05:23:43.824589+00:00",
+   "title": "Expanding our safeguards on AI research",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "category": "Claude/Opus & coding tips",
+   "facts": [
+    "Anthropic is expanding safeguards on the use of Claude for AI research starting with the next Opus model.",
+    "The company will block research on pretraining, including pretraining data, tokenizers, model architectures, optimizers, and scaling.",
+    "Targeted training changes were made starting with Claude Fable 5.2 to slow down how quickly new models improve at LLM R&D.",
+    "Coding and machine-learning work on models other than LLMs are not targeted by these blocks."
+   ]
   }
  ],
  "releases": [
@@ -5422,11 +5469,11 @@
   "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
   "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
   "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-  "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/"
+  "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
+  "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key"
  ],
  "sec_init": true,
  "sec_sent": [
-  "microsoftcritical asp.net nemesiis flaw ",
   "microsoftmicrosoft patches record 1,329 ",
   "hashicorphashicorp terraform cloud breac",
   "microsoftmicrosoft iis and asp.net nemes",
@@ -5465,7 +5512,8 @@
   "deloittedeloitte breach affects 390k",
   "1passwordside-channel attack could leak ",
   "hmrcbritish tax agency (hmrc) hack and d",
-  "quest diagnosticsquest diagnostics data "
+  "quest diagnosticsquest diagnostics data ",
+  "redisredis confirms github breach and hi"
  ],
  "repo_pool": [
   {
@@ -6463,7 +6511,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-19T08:57:25.598348+00:00",
  "img_warned": "2026-12-18",
- "diag_check": "00:11 UTC official sources: 5 new posts, 0 major, 5 kept for the next batch, 0 skipped as not news",
+ "diag_check": "05:23 UTC official sources: 2 new posts, 0 major, 1 kept for the next batch, 1 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6878,6 +6926,14 @@
   "sec": {
    "handle": "",
    "t": "2026-12-19T00:12:21.157935+00:00"
+  },
+  "redis": {
+   "handle": "",
+   "t": "2026-12-19T05:24:42.491975+00:00"
+  },
+  "knoxcall blog": {
+   "handle": "",
+   "t": "2026-12-19T05:24:42.491993+00:00"
   }
  },
  "diag_digest": "20:58 UTC batch: 18 items in 18 groups -> 8 drafts queued, 10 kept for later (daily limit of 8)",
@@ -6899,10 +6955,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-19T00:12:53.096979+00:00",
- "last_dur": 74,
- "last_sent": "2026-12-19T00:12:53.096984+00:00",
+ "last_run": "2026-12-19T05:24:42.857924+00:00",
+ "last_dur": 62,
+ "last_sent": "2026-12-19T05:24:42.857930+00:00",
  "paused": false,
  "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
- "gap_pending": "\u26a0\ufe0f I was not running for about 3h 13m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "gap_pending": "\u26a0\ufe0f I was not running for about 5h 10m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

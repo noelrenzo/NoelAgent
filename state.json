@@ -532,40 +532,6 @@
    "category": "Claude/Opus & coding tips",
    "topic": "claude",
    "t": "2026-12-19T05:23:43.824589+00:00"
-  },
-  {
-   "title": "Introducing GPT-Live-1.2 with full-duplex video",
-   "url": "https://openai.com/index/introducing-gpt-live-1-2",
-   "text": "Introducing GPT-Live-1.2 with full-duplex video | OpenAI OpenAI December 18, 2026 Release Product Introducing GPT\u2011Live\u20111.2 with full-duplex video A new voice model that can listen, speak, and see\u2014all at the same time Share We\u2019re introducing GPT\u2011Live\u20111.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video. With GPT\u2011Live\u20111.2, ChatGPT can listen, speak, and see all at once with the same natural back-and-forth you\u2019re used to with earlier GPT\u2011Live models. Live video is particularly useful for things like step-by-step guidance, proactive feedback, and translating written text. For example, you can point your camera at furniture you\u2019re assembling and get live updates during each step of the process, or translate street signage while traveling abroad. You\u2019re always in control of what ChatGPT sees \u2013 the camera is only active when you turn on live video to ask questions about the world around you. You can also share your phone screen with ChatGPT and talk through what\u2019s currently visible, like a car insurance form you\u2019re filling out or finding your way around a new app. GPT\u2011Live\u20111.2 is now the default voice model for Plus, Pro, Business, and Enterprise users in ChatGPT, and includes live video and screen sharing on iOS and Android. It also powers voice in Codex and calls with your dot. GPT\u2011Live\u20111.2 Quip is the default voice model for Free and Go users in ChatGPT. It brings better intelligence than GPT\u2011Live\u20111.1 alongside improved audio perception and instruction following to our most accessible plans. We\u2019re also launching 15 new voices in English (UK, India, Australia, Ireland), Egyptian Arabic, Mandarin Chinese, Spanish (Spain), and Turkish, bringing a total of 41 unique voices across 11 languages to ChatGPT. Developers can now use GPT\u2011Live\u20111.2 in the OpenAI API, including full-duplex video capabilities. We\u2019re also launching 10 new voices in the API across Turkish, Mandarin, Spanish, Korean, Egyptian Arabic, and Indian English\u2014bringing the total number of API voices you can choose to 40. Native full-duplex video GPT\u2011Live\u20111 introduced a full-duplex audio architecture, allowing the model to listen and speak at the same time. GPT\u2011Live\u20111.2 extends this architecture to live video \u2014 enabling the model to listen, speak, and see all at once. During voice conversations in ChatGPT, the model continuously processes speech and video frames from your camera or shared phone screen. At the same time, it determines when to speak or when to delegate more complex reasoning tasks to our frontier models. This lets the model do things like troubleshoot hardware issues, translate written text, or give visual feedback, all in real time. Improved intelligence and naturalness GPT\u2011Live\u20111.2 is much better at reasoning through what you\u2019ve said and following your instructions, including things like how detailed responses should be and when and how it should chime in. Conversations also feel more natural and expressive, with more authentic and consistent accents across a wide range of languages. Even in noisy environments, it can distinguish between speakers, keep track of who said what, and recognize when it\u2019s being addressed. Evaluations GPT\u2011Live\u20111.2 scored higher than or tied every other model we evaluated on 4 out of 5 video benchmarks. GPT\u2011Live\u20111.2 also scored higher than every other model on 4 out of 5 voice benchmarks. All scores in both tables are percentages. A dash means we don\u2019t report a comparable score. Show ChatGPT what you see Live video in ChatGPT enables use cases that weren\u2019t possible with voice alone. ChatGPT can now see the world around you and proactively respond to what it sees in real-time, making it particularly useful for answering questions, solving problems with step-by-step guidance, learning with proactive feedback, and translating written text. Answer questions about the world around you ChatGPT can help you follow your curiosity and answer questions about your surroundings. You can point it at a plant you want to identify, a city landmark you want to learn more about, or a parking sign you\u2019re trying to decipher. To use live video in ChatGPT, start a voice conversation and click the video icon in the top right corner. Once a live video session has started, you can have a conversation with ChatGPT about what your camera sees. Troubleshoot problems with step-by-step guidance ChatGPT can also guide you through solving everyday problems, such as troubleshooting a broken dishwasher, replacing a flat tire, or learning a new recipe. Show it what you see, and it can walk you through what to do step-by-step. Learn something new Full-duplex video lets ChatGPT listen, speak, and see simultaneously, so it can proactively chime in when it makes sense. During an intensive yoga session, it could react at the very moment when your form in a specific pose starts to waver. Translate written text When traveling somewhere you don\u2019t speak the language, ChatGPT with live video can be particularly helpful with translating restaurant menus, navigating street signage, or explaining museum signs. Share your screen Screen sharing lets you talk to ChatGPT about an app, document, or anything else on your phone screen. For example, if you\u2019re exploring a new app or trying to change an unfamiliar phone setting, you can share your screen and have ChatGPT guide you through it as you go. To share your screen, open the + menu during a voice conversation and select \u201cShare screen.\u201d Build audio-visual agents with the OpenAI API GPT\u2011Live\u20111.2 with live video is available in the OpenAI API, enabling developers to build voice agents that can hear, speak, and see at the same time. For example, an agent can guide a customer through connecting the right cables on a new router, while a software agent can follow a user\u2019s shared screen and walk them through creating their first dashboard. For more control over the pace of conversation, developers can also adjust how quickly the model responds with the new speech_eagerness parameter. Turn it up for faster back-and-forth exchanges, or down to give users more time to pause and think. 1 of 4 \u201c GPT\u2011Live\u20111.2 has made Fin Voice noticeably more reliable. In our tests, it reduced hallucinations in voice generation by an order of magnitude and improved answer reliability by about 20% compared to GPT\u2011Live\u20111.1. \u201d \u2014Alihan Zihna, Staff Machine Learning Scientist, Fin \u201c What impressed us about GPT\u2011Live\u20111.2 was how reliably it turned conversation into action. In our tests, GPT\u2011Live\u20111.2 successfully delegated 79 of 80 spoken requests to Breeze for action in the CRM. \u201d \u2014Mehmet Aydar, Software Engineer, HubSpot \u201c We gave Aidan, our AI employee, a virtual clicker to coordinate live browser actions while leading a call. What impressed us about GPT\u2011Live\u20111.2 was how naturally it timed those actions to the conversation, clicking at the right moment without breaking flow. In our early tests, Aidan got that timing right 94% of the time, a significant leap from what we saw with GPT\u2011Live\u20111.1. \u201d \u2014Bridget Ma, Member of Technical Staff, Sable \u201c Our customers talk to Mike, noon\u2019s voice shopping assistant, the way they\u2019d talk to a person - in their own language and changing their minds mid-sentence. In our tests, GPT\u2011Live\u20111.2 was faster, handled interruptions and corrections cleanly, and was noticeably more accurate with Arabic numbers across dialects, so customers get exactly what they asked for. \u201d \u2014Maneeha Ejaz, Lead PM \u2013 Applied AI, noon E-Commerce Fin HubSpot Sable noon Building on our commitment to empower everyone One of the most meaningful applications of realtime AI models is empowering people with disabilities. Skydive \u2060 is a recent example of how AI can help those with limited mobility navigate their computers and get things done using only their voice. Similarly, GPT\u2011Live\u20111.2 with live video can help people who are blind or have low vision navigate the world more independently. Be My Eyes is an app that connects people who are blind or have low vision with sighted volunteers and AI-powered visual assistance. They have been testing GPT\u2011Live\u20111.2 to help users get real-time guidance about their surroundings and complete everyday tasks with confidence. \u201c Be My Eyes is on a mission to make the world more accessible to people who are blind or have low vision. GPT\u2011Live\u20111.2 gives people greater independence in everyday life \u2014 by helping a parent work through homework with their child, offering feedback on an outfit or makeup for a night out with friends, or letting someone know when their taxi pulls up. \u201d \u2014Mike Buckley, CEO, Be My Eyes \u201c The way I approach makeup as a blind person has always, always been to research the life out of whatever look I'm trying out. Today, live video walked me through a lighter smoky eye. I've never done one that minimal before, and this was a brand new selection of eyeshadow colors. It guided me correctly, advised me on very light product placement because pressed powder is a nightmare, and",
-   "facts": [
-    "OpenAI introduced GPT-Live-1.2 featuring native support for full-duplex video, audio, and sight.",
-    "The model allows users to share live video and phone screens in ChatGPT on iOS and Android.",
-    "GPT-Live-1.2 is the default voice model for Plus, Pro, Business, and Enterprise users.",
-    "A lighter version, GPT-Live-1.2 Quip, is deployed for Free and Go users.",
-    "OpenAI launched 15 new voices in English, Egyptian Arabic, Mandarin Chinese, Spanish, and Turkish.",
-    "Developers can access GPT-Live-1.2 with full-duplex video capabilities via the OpenAI API.",
-    "The API includes 10 new voices and the speech_eagerness parameter to control response pacing.",
-    "The model improves reasoning, instruction-following, and naturalness in noisy environments."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "gpt-live-1.2",
-   "t": "2026-12-18T16:50:09.828407+00:00"
-  },
-  {
-   "title": "From better models to faster inference with Etched",
-   "url": "https://openai.com/index/faster-inference-with-etched",
-   "text": "From better models to faster inference with Etched | OpenAI OpenAI December 18, 2026 From better models to faster inference with Etched Share Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering. OpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models\u2019 training data in a matter of hours. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours . OpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode. These early results demonstrate the potential of our models to generalize across heterogeneous compute platforms. Reaching near-roofline performance from scratch Our models can develop software for newly supported models much faster than engineers can alone. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Gated MLA kernel and optimized it to 97% of roofline in 28 hours . Roofline estimates the performance ceiling for a workload given the hardware\u2019s compute and memory-bandwidth limits. 97% of roofline on Kimi K3 MLA kernel for Etched, with >0.999 cosine similarity. This demonstrates how our models can accelerate development on new hardware, achieving in hours and days what historically has taken teams weeks and months. Optimizing for unfamiliar hardware Etched\u2019s architecture and programming environment were not included in our models\u2019 training data. Starting from a Kimi-K3 implementation already optimized by both expert kernel engineers and AI agents, our models increased prefill throughput per chip by 14.2% in 30 hours . Strong prefill performance is key for modern inference workloads, which process increasingly long context lengths and prompt sizes. The optimized version produced nearly identical outputs to the original, scoring above 0.999 on cosine similarity. 14.21% increased prefill throughput for engineer-optimized Kimi K3 2.8T, with >0.999 cosine similarity. After prefill comes decode, the phase of inference where a model generates an output to return to the user. For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%) . Increased decode speed for DeepSeek-V3.1 on concurrencies 1, 16, and 256, with KL divergences of \u2264 0.015 each. The approach generalized well to different classes of kernels within the model. For the Kimi KDA Decode kernel at concurrency 8, we saw a 21.25% improvement over the engineer-optimized baseline. 21.25% improvement in Kimi KDA decode performance at concurrency 8, relative to the engineer baseline. These results show the models applying optimization techniques to hardware outside their training data, using measured feedback to discover which changes work. Model capabilities continue to improve with generalization across heterogeneous compute platforms being an important new skill. We\u2019re excited to continue collaborating with Etched to unlock the best possible performance on their first-gen system as they scale into mass production. Author OpenAI Keep reading Staying in the loop: Measuring human oversight of agent-mediated AI research Research Dec 18, 2026 How we built Intelligent UI in ChatGPT Engineering Dec 18, 2026 Introducing GPT-Live-1.2 with full-duplex video Release Dec 18, 2026",
-   "facts": [
-    "OpenAI and Etched collaborated to automatically develop and optimize inference software for new silicon architecture.",
-    "OpenAI models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours.",
-    "The Etched architecture and programming environment were not included in the models' training data.",
-    "OpenAI models increased prefill throughput per chip by 14.2% for Kimi-K3-2.8T in 30 hours.",
-    "For DeepSeek-V3.1 671B, decode performance was improved across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%).",
-    "A 21.25% improvement was observed in Kimi KDA decode performance at concurrency 8 over the engineer-optimized baseline."
-   ],
-   "category": "Models & benchmarks",
-   "topic": "etched hardware inference optimization",
-   "t": "2026-12-19T00:11:42.074400+00:00"
   }
  ],
  "week_log": [
@@ -1517,7 +1483,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 72,
+  "Z.ai": 73,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1529,23 +1495,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "627431839": {
-   "tweets": [
-    "GEMINI HELIUM IS OUT. GoogleDeepMind (@GoogleDeepMind) just dropped their successor to Gemini 4 Hydrogen, which matches Claude Opus 5.5 on the Artificial Analysis Intelligence Index (55 vs 55) at about a third of the cost per task ($3.80 vs $11.99).",
-    "Performance jumps: Terminal-Bench 4.1: 62% vs Hydrogen's 55%; Terminal-Bench-Science: 59% vs 50%; AA-Briefcase: 1753 Elo, as noted by @spectatorindex. Tradeoff: Hallucinations doubled to 18% at xhigh vs Hydrogen's 8%, though still below Opus 5.5's 50%.",
-    "Practical specs: 1M token context window, 5 effort levels, and $1.50 / $7.50 per 1M in/out tokens with a 95% cached input discount. It is live today on Gemini API, Google AI Studio, Google Antigravity, and is currently rolling out in the Gemini app."
-   ],
-   "source": "Google DeepMind released Gemini Helium, successor to Gemini 4 Hydrogen. Helium (xhigh) scores 55 on Artificial Analysis Intelligence Index v5.1, matching Claude Opus 5.5. Cost per task is about 32% of Opus's ($3.80 vs $11.99). Reaches 1753 Elo on AA-Briefcase, with a #1 Presentation score of 1884 Elo. Gains on Terminal-Bench 4.1 (62%) and Terminal-Bench-Science (59%). Hallucination rate is 18% at xhigh effort, compared to 8% for Hydrogen. Features a 1M token context window and five effort levels. Priced at $1.50/$7.50 per 1M input/output tokens with a 95% discount for cached inputs. Google's new Gemini Helium matches Claude Opus 5.5 on the Intelligence Index at about a third of its Cost per Task | Artificial Analysis Artificial Analysis K All articles December 18, 2026 Google's new Gemini Helium matches Claude Opus 5.5 on the Intelligence Index at about a third of its Cost per Task See model page Google DeepMind has released Gemini Helium, its successor to Gemini 4 Hydrogen. Helium (xhigh) scores 55 on Artificial Analysis Intelligence Index v5.1, 5 points ahead of Hydrogen (xhigh, 50), 1 point ahead of GPT-6.2 Sol (max, 54), and level with Claude Opus 5.5 (max, 55), at ~32% of Opus's Cost per Task ($3.80 vs $11.99). At its default high effort, Helium scores 50, matching Hydrogen (xhigh, 50) at ~37% lower Cost per Task ($2.28 vs $3.61) Intelligence Index and Intelligence Index vs. Cost per Task Key takeaways: \u27a4 Smarter than Gemini 4 Hydrogen at every effort level, at a similar Cost per Task: Helium scores 3 to 5 points higher than Hydrogen at each shared effort level, at a similar or lower Cost per Task and the same token prices. Output tokens per task are in line at each effort level (at xhigh, ~166K for Helium vs ~169K for Hydrogen) Cost per Intelligence Index Task \u27a4 #1 Presentation score on AA-Briefcase: On AA-Briefcase, our proprietary agentic knowledge work evaluation, Helium (xhigh) reaches 1753 Elo, 190 points ahead of Hydrogen (xhigh, 1563) and in line with GPT-6.3 Astra (max, 1751). It leads on Presentation Elo (1884), 82 points ahead of GPT-6.3 Astra (max, 1802). Presentation Elo measures the visual quality of outputs such as PDF reports and PowerPoint presentations AA-Briefcase Elo, Analytical Quality and Presentation Elo \u27a4 Large gains in agentic terminal work: Helium (xhigh) gains 7 to 9 points over Hydrogen (xhigh) on Terminal-Bench 4.1 (62% vs 55%) and Terminal-Bench-Science (59% vs 50%). This puts Helium level with or slightly ahead of Claude Opus 5.5 (max, 59% on each) Terminal-Bench 4.1 and Terminal-Bench-Science scores \u27a4 A step back on hallucination: Hydrogen had one of the lowest hallucination rates on AA-Omniscience at 8%. Helium (xhigh) more than doubles that to 18%, higher than any Gemini 4 model at its top effort level, in exchange for a 6 point gain in accuracy (56% vs 50%). Helium's hallucination rate rises further at lower effort levels, to 30% at low and 59% at minimal. At xhigh, Helium still hallucinates far less than Claude Opus 5.5 (max, 50%) and GPT-6.2 Sol (max, 55%) AA-Omniscience Accuracy and Hallucination Rate Key model details: \u27a4 Context Window: 1M tokens \u27a4 Multimodality: Text, image, video, and speech input, with text output \u27a4 Availability: Gemini Helium is available today through the Gemini API, Google AI Studio and Google Antigravity. It is also rolling out in the Gemini app for all users, and in AI Mode in Search for Google AI Pro and Ultra subscribers \u27a4 Effort levels: Five levels (minimal, low, medium, high, and xhigh), with high as the default - minimal is a new extra-low effort level introduced with the Gemini Helium release \u27a4 Pricing: $1.50/$7.50 per 1M input/output tokens, the same as Gemini 4 Hydrogen. Cached input tokens receive a 95% discount ($0.075) Intelligence Index v5.1 evaluations breakdown Read the latest Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across models are ~3 points lower on average, but the top three models keep their order. December 18, 2026 Introducing the Optima CLI: build and run evals from your terminal or coding agent Turn local files into evals with your coding agent, run them across models, and see the results in Optima December 17, 2026 Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China Mistral 5 Flash and Mistral 5 Nano previews take 2 of the top 5 open weights spots on the Artificial Analysis Intelligence Index December 17, 2026",
-   "category": "Models & benchmarks"
-  },
-  "627467885": {
-   "tweets": [
-    "A researcher reports a side-channel vulnerability in the 1Password browser extension that could potentially leak email addresses. It works by measuring autofill menu height. This is reportedly a developing situation.",
-    "1Password has released updates to address name and credit card data exposure, but researcher Oren Yomtov says email addresses remain exposed in default settings. You can disable email/username matching in the autofill suggestions menu to mitigate this."
-   ],
-   "source": "Side-channel attack could leak 1Password vault data to any site Home News Security Side-channel attack could leak 1Password vault data to any site Side-channel attack could leak 1Password vault data to any site By Bill Toulas December 18, 2026 02:54 PM 0 A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked. The information could be inferred through a side-channel attack that measures the height of the autofill menu while guessing characters saved in the vault. In October, Oren Yomtov, a researcher at offensive security platform Terra, reported to 1Password through the HackerOne bug bounty platform that the extension for Chromium-based browsers leaked users' names, email addresses, and the first and last four digits of saved credit cards. \"1Password fixed leaking the card digits in version 8.12.48.25, and the names in version 8.12.50.20, but email addresses still leak on default settings,\" the researcher says. Inferring data Yomtov explains that while webpages cannot directly access the content of 1Password's autofill menu because it is protected by a closed shadow DOM, they can still measure the menu's height as the extension filters suggestions based on user input. By programmatically entering characters into form fields and observing changes in the menu's height, a malicious webpage could reconstruct sensitive information one character at a time. Side-channel logic Source: Terra \"The page writes a guess and checks if the menu is still there. If the menu is gone, nothing you saved contains that guess, and the page drops it,\" Yomtov explains . \"If the menu is still there, something you saved does, and the page adds one more character and tries again,\" the researcher clarified. According to the researcher, the attack could retrieve names, identity labels, the first and last four digits of saved payment cards, and email addresses in 15-30 seconds. Yomtov\u2019s approach was based on Marek T\u00f3th\u2019s techniques presented last year at the DEF CON 33 hacker conference. Brute-forcing user data Source: Terra 1Password\u2019s fix At the beginning of the month, 1Password released version 8.12.48.25 for its web browser extension, addressing the payment card data exposure. On December 15, version 8.12.50.20 fixed the name exposure and introduced an optional setting to disable email and username matching in autofill suggestions. Yomtov says that email addresses are still exposed in the latest 1Password version, as the extension retains the menu's dynamic filtering behavior and enables email and username suggestions by default. The researcher created a web page to demonstrate the leak with everything running locally in the browser, without sending anything to a third party. BleepingComputer tested the page with the 1Password extension on Google Chrome and Microsoft Edge, but no data was leaked while the vault was open. In our testing, no data was leaked from the open 1Password vault storing up to 10 logins, and with all options active under the Autofill & Save \u2192 Suggestions menu. It is unclear why our tests failed. However, while running them, we observed the 1Leak demo page reporting that 1Password had stopped responding, followed by a 25-second pause before the brute-force activity resumed. At the time we ended the test, Terra's 1Leak demo page showed 26 data recovery attempts on Microsoft Edge and 12 on Google Chrome. For users who want to eliminate the possibility of this attack, the researcher recommends turning off the option to show emails and usernames in autofill suggestions. BleepingComputer has reached out to the 1Password team for comment on Yomtov\u2019s findings, but we have not received a response yet. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: 1Password customer data stolen after employee GitHub account breach 1Password links November security breach to fake job interview pCloud confirms hackers accessed encrypted password vaults pCloud confirms password manager hack after suspicious login alerts York University breach exposed personal information dating to 2007 1Password Brute-Forcing Forms Password Manager Side-channel attack Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Microsoft: Users may nee",
-   "category": "Security"
-  },
   "627476334": {
    "tweets": [
     "Reportedly, the UK tax agency HMRC suffered a breach exposing the names and addresses of 8.5 million people. The ICO reprimanded the agency for failing to patch a known server vulnerability for months. This is a developing story."
@@ -1680,27 +1629,42 @@
    ],
    "source": "Konami breach impacts up to 2.24 million accounts dating back to 2003 Home News Security Konami breach impacts up to 2.24 million accounts dating back to 2003 Konami breach impacts up to 2.24 million accounts dating back to 2003 By Bill Toulas December 19, 2026 10:17 AM 0 Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. The company says that the incident impacts up to 2.24 million customer registration records and up to 6 million shipping transaction records. The hacker may have also obtained already sold digital game codes used for some Konami games and downloadable content. Konami is a major Japanese video game developer, publisher, and entertainment conglomerate, with an annual revenue of over $3 billion. They are known for video game titles such as Metal Gear Solid, eFootball (Pro Evolution Soccer), Silent Hill, Castlevania, and Bomberman, as well as the Yu-Gi-Oh! trading card game. Konami Style is the game company's official storefront in Japan, shipping to domestic addresses. According to Konami's announcement, customer data between July 24, 2003 and December 16, 2026, may have been leaked: Name Date of birth Telephone number Address Email address Purchase history (product ID, amount, date) Login ID (passwords not included) The exposed shipping information records, totaling 6 million, include only names, telephone numbers, and addresses. Passwords were not included in the potentially exposed registration data, and the company confirmed that no credit card information was leaked. Konami highlighted its immediate response after detecting the unauthorized access, blocking the attackers from its network, suspending the affected service, and initiating emergency maintenance. The gaming company also launched an investigation into the incident and has reported the event to Japan's Personal Information Protection Commission. Konami plans to inform affected customers individually by email. The current recommended action is to be cautious about unsolicited communications that may impersonate the firm or its services. \u201cPlease exercise caution and refrain from accessing any URLs provided, replying, or disclosing personal information,\u201d Konami advised . The company did not disclose any details about the attacker, and no ransomware group has claimed the attack as of writing. Konami's disclosure follows two other major data breaches affecting Japanese gaming companies in recent months. In October, Capcom disclosed a breach of its CAPCOM ID service that exposed data associated with 11.7 million accounts. In November, SEGA confirmed that a breach at its third-party newsletter provider exposed the email addresses of 2.2 million subscribers. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: SEGA newsletter data breach exposes 2.2 million email addresses Capcom confirms data breach affecting 11.7 million accounts Luxury watchmaker OMEGA discloses data breach impacting customers Hostelworld data breach exposes guest bookings, contact details Nestl\u00e9 confirms cyberattack impacting customer, partner data Customer Data Data Breach Gaming Konami Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Microsoft: Users may need to reinstall Windows to fix update failures Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks US Justice Department confirms cyberattack amid AI hacking wave S ponsor Posts Human-led access reviews fail for AI agents. Book a Token Security demo to see how to review and revoke agent access. Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. https://www.anaconda.com/lp/safetycheck Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Konam",
    "category": "Security"
+  },
+  "708267124": {
+   "tweets": [
+    "OpenAI (@OpenAI) just launched GPT-Live-1.2 with native full-duplex video, audio, and vision.\n\nYou can now share your live camera feed or phone screen while talking to ChatGPT on iOS and Android.",
+    "It's the default voice model now for Plus, Pro, Business, and Enterprise (Free and Go get a lighter \"Quip\" version).\n\nAlso rolling out to the API with full-duplex video support, 10 new voices, and a speech_eagerness parameter to control response pacing."
+   ],
+   "source": "OpenAI introduced GPT-Live-1.2 featuring native support for full-duplex video, audio, and sight. The model allows users to share live video and phone screens in ChatGPT on iOS and Android. GPT-Live-1.2 is the default voice model for Plus, Pro, Business, and Enterprise users. A lighter version, GPT-Live-1.2 Quip, is deployed for Free and Go users. OpenAI launched 15 new voices in English, Egyptian Arabic, Mandarin Chinese, Spanish, and Turkish. Developers can access GPT-Live-1.2 with full-duplex video capabilities via the OpenAI API. The API includes 10 new voices and the speech_eagerness parameter to control response pacing. The model improves reasoning, instruction-following, and naturalness in noisy environments. Introducing GPT-Live-1.2 with full-duplex video | OpenAI OpenAI December 18, 2026 Release Product Introducing GPT\u2011Live\u20111.2 with full-duplex video A new voice model that can listen, speak, and see\u2014all at the same time Share We\u2019re introducing GPT\u2011Live\u20111.2, our smartest and most natural-sounding voice model yet, with native support for full-duplex video. With GPT\u2011Live\u20111.2, ChatGPT can listen, speak, and see all at once with the same natural back-and-forth you\u2019re used to with earlier GPT\u2011Live models. Live video is particularly useful for things like step-by-step guidance, proactive feedback, and translating written text. For example, you can point your camera at furniture you\u2019re assembling and get live updates during each step of the process, or translate street signage while traveling abroad. You\u2019re always in control of what ChatGPT sees \u2013 the camera is only active when you turn on live video to ask questions about the world around you. You can also share your phone screen with ChatGPT and talk through what\u2019s currently visible, like a car insurance form you\u2019re filling out or finding your way around a new app. GPT\u2011Live\u20111.2 is now the default voice model for Plus, Pro, Business, and Enterprise users in ChatGPT, and includes live video and screen sharing on iOS and Android. It also powers voice in Codex and calls with your dot. GPT\u2011Live\u20111.2 Quip is the default voice model for Free and Go users in ChatGPT. It brings better intelligence than GPT\u2011Live\u20111.1 alongside improved audio perception and instruction following to our most accessible plans. We\u2019re also launching 15 new voices in English (UK, India, Australia, Ireland), Egyptian Arabic, Mandarin Chinese, Spanish (Spain), and Turkish, bringing a total of 41 unique voices across 11 languages to ChatGPT. Developers can now use GPT\u2011Live\u20111.2 in the OpenAI API, including full-duplex video capabilities. We\u2019re also launching 10 new voices in the API across Turkish, Mandarin, Spanish, Korean, Egyptian Arabic, and Indian English\u2014bringing the total number of API voices you can choose to 40. Native full-duplex video GPT\u2011Live\u20111 introduced a full-duplex audio architecture, allowing the model to listen and speak at the same time. GPT\u2011Live\u20111.2 extends this architecture to live video \u2014 enabling the model to listen, speak, and see all at once. During voice conversations in ChatGPT, the model continuously processes speech and video frames from your camera or shared phone screen. At the same time, it determines when to speak or when to delegate more complex reasoning tasks to our frontier models. This lets the model do things like troubleshoot hardware issues, translate written text, or give visual feedback, all in real time. Improved intelligence and naturalness GPT\u2011Live\u20111.2 is much better at reasoning through what you\u2019ve said and following your instructions, including things like how detailed responses should be and when and how it should chime in. Conversations also feel more natural and expressive, with more authentic and consistent accents across a wide range of languages. Even in noisy environments, it can distinguish between speakers, keep track of who said what, and recognize when it\u2019s being addressed. Evaluations GPT\u2011Live\u20111.2 scored higher than or tied every other model we evaluated on 4 out of 5 video benchmarks. GPT\u2011Live\u20111.2 also scored higher than every other model on 4 out of 5 voice benchmarks. All scores in both tables are percentages. A dash means we don\u2019t report a comparable score. Show ChatGPT what you see Live video in ChatGPT enables use cases that weren\u2019t possible with voice alone. ChatGPT can now see the world around you and proactively respond to what it sees in real-time, making it particularly useful for answering questions, solving problems with step-by-step guidance, learning with proactive feedback, and translating written text. Answer questions about the world around you ChatGPT can help you follow your curiosity and answer questions about your surroundings. You can point it at a plant you want to identify, a city landmark you want to learn more about, or a parking sign you\u2019re trying to decipher. To use live video in ChatGPT, start a voice conversation and click the video icon in the top right corner. Once a live video session has started, you",
+   "category": "Models & benchmarks"
+  },
+  "708276071": {
+   "tweets": [
+    "OpenAI (@OpenAI) models wrote and optimized kernels for Etched hardware from scratch\u2014silicon that wasn't even in their training data.\n\nHit 97% of roofline on a Kimi-K3 MLA kernel in 28 hours.\n\nAlso boosted DeepSeek-V3.1 671B decode throughput by up to 116% at C=256. Wild."
+   ],
+   "source": "OpenAI and Etched collaborated to automatically develop and optimize inference software for new silicon architecture. OpenAI models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours. The Etched architecture and programming environment were not included in the models' training data. OpenAI models increased prefill throughput per chip by 14.2% for Kimi-K3-2.8T in 30 hours. For DeepSeek-V3.1 671B, decode performance was improved across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%). A 21.25% improvement was observed in Kimi KDA decode performance at concurrency 8 over the engineer-optimized baseline. From better models to faster inference with Etched | OpenAI OpenAI December 18, 2026 From better models to faster inference with Etched Share Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering. OpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models\u2019 training data in a matter of hours. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours . OpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode. These early results demonstrate the potential of our models to generalize across heterogeneous compute platforms. Reaching near-roofline performance from scratch Our models can develop software for newly supported models much faster than engineers can alone. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Gated MLA kernel and optimized it to 97% of roofline in 28 hours . Roofline estimates the performance ceiling for a workload given the hardware\u2019s compute and memory-bandwidth limits. 97% of roofline on Kimi K3 MLA kernel for Etched, with >0.999 cosine similarity. This demonstrates how our models can accelerate development on new hardware, achieving in hours and days what historically has taken teams weeks and months. Optimizing for unfamiliar hardware Etched\u2019s architecture and programming environment were not included in our models\u2019 training data. Starting from a Kimi-K3 implementation already optimized by both expert kernel engineers and AI agents, our models increased prefill throughput per chip by 14.2% in 30 hours . Strong prefill performance is key for modern inference workloads, which process increasingly long context lengths and prompt sizes. The optimized version produced nearly identical outputs to the original, scoring above 0.999 on cosine similarity. 14.21% increased prefill throughput for engineer-optimized Kimi K3 2.8T, with >0.999 cosine similarity. After prefill comes decode, the phase of inference where a model generates an output to return to the user. For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%) . Increased decode speed for DeepSeek-V3.1 on concurrencies 1, 16, and 256, with KL divergences of \u2264 0.015 each. The approach generalized well to different classes of kernels within the model. For the Kimi KDA Decode kernel at concurrency 8, we saw a 21.25% improvement over the engineer-optimized baseline. 21.25% improvement in Kimi KDA decode performance at concurrency 8, relative to the engineer baseline. These results show the models applying optimization techniques to hardware outside their training data, using measured feedback to discover which changes work. Model capabilities continue to improve with generalization across heterogeneous compute platforms being an important new skill. We\u2019re excited to continue collaborating with Etched to unlock the best possible performance on their first-gen system as they scale into mass production. Author OpenAI Keep reading Staying in the loop: Measuring human oversight of agent-mediated AI research Research Dec 18, 2026 How we built Intelligent UI in ChatGPT Engineering Dec 18, 2026 Introducing GPT-Live-1.2 with full-duplex video Release Dec 18, 2026",
+   "category": "Models & benchmarks"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 33,
+  "drafts": 35,
   "majors": 54,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2026-12-19T15:53:57.900494+00:00",
-  "gemini-3.7-flash|0": "2026-12-19T15:53:12.928388+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-19T15:53:25.011296+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-19T15:53:25.099120+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-19T15:53:25.182457+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-19T15:53:25.273567+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-19T15:53:25.370605+00:00",
   "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00",
-  "gemini-3.6-flash|0": "2026-12-19T15:55:46.600584+00:00",
-  "gemini-3.5-flash|0": "2026-12-19T15:57:01.702900+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-19T19:26:36.952073+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-19T19:26:37.066776+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-19T19:26:37.191139+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-19T19:26:37.298547+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-19T19:26:37.417228+00:00",
+  "gemini-3.8-flash|0": "2026-12-19T19:28:58.249143+00:00",
+  "gemini-3.7-flash|0": "2026-12-19T19:30:13.334680+00:00",
+  "gemini-3.6-flash|0": "2026-12-19T19:32:18.926966+00:00",
+  "gemini-3.5-flash|0": "2026-12-19T19:31:34.039102+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1753,8 +1717,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-19T15:51:31.569207+00:00",
- "last_scan": "2026-12-17T10:05:46.619156+00:00",
+ "last_digest": "2026-12-19T19:23:57.635776+00:00",
+ "last_scan": "2026-12-19T19:24:39.488990+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1829,14 +1793,14 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-19",
-  "n": 6,
+  "n": 8,
   "min_done": false,
   "sec_calls": 4
  },
- "last_release_watch": "2026-12-17",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
+ "last_release_watch": "2026-12-19",
+ "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | style @e1genqq failed: 503 Server Error: Service Unavailable for url: htt | comparison ideas failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-17",
- "q_idx": 5,
+ "q_idx": 0,
  "last_web": "2026-12-17T10:05:57.970345+00:00",
  "web": {
   "subreddits": [
@@ -2211,10 +2175,10 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-13T08:37:57.775316+00:00",
-  "e1genqq": "2026-12-11T10:06:05.348704+00:00",
+  "e1genqq": "2026-12-13T19:24:42.436908+00:00",
   "jony_palino": "2026-12-01T06:15:02.291821+00:00"
  },
- "last_cmp": "2026-12-17",
+ "last_cmp": "2026-12-19",
  "cmp_used": [
   "Create a single self-contained HTML file (no external dependencies, standard HTML5 Canvas) that simulates an interactive",
   "Generate a single-file playable 3D HTML game using Three.js via CDN. Theme: Synthwave Cyberpunk Endless Runner. Requirem",
@@ -4841,12 +4805,12 @@
  "last_bundle": "2026-12-08",
  "job_err": {
   "top picks": "2026-12-17",
-  "comparison ideas": "2026-12-17",
+  "comparison ideas": "2026-12-19",
   "free deals": "2026-12-17",
   "security watch": "2026-12-18"
  },
  "avail": {
-  "t": "2026-12-18T16:50:07.185649+00:00",
+  "t": "2026-12-19T19:23:48.297385+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -6449,6 +6413,84 @@
    "kind": "news",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-19T19:24:28.430157+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/introducing-gpt-live-1-2\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, affected company)\n\n\u27e6T\u27e7OpenAI (@OpenAI) just launched GPT-Live-1.2 with native full-duplex video, audio, and vision.\n\nYou can now share your live camera feed or phone screen while talking to ChatGPT on iOS and Android.\u27e6/T\u27e7\n\n\u27e6T\u27e7It's the default voice model now for Plus, Pro, Business, and Enterprise (Free and Go get a lighter \"Quip\" version).\n\nAlso rolling out to the API with full-duplex video support, 10 new voices, and a speech_eagerness parameter to control response pacing.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7OpenAI just launched GPT-Live-1.2 with native full-duplex video, audio, and vision.\n\nYou can now share your live camera feed or phone screen while talking to ChatGPT on iOS and Android.\u27e6/T\u27e7\n\n\u27e6T\u27e7It's the default voice model now for Plus, Pro, Business, and Enterprise (Free and Go get a lighter \"Quip\" version).\n\nAlso rolling out to the API with full-duplex video support, 10 new voices, and a speech_eagerness parameter to control response pacing.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/introducing-gpt-live-1-2\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:708267124"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:708267124"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:708267124"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:708267124"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-19T19:24:38.488637+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: attach the chart that arrives right after this message (numbers checked against the sources)\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/faster-inference-with-etched\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, the affected company)\n\n\u27e6T\u27e7OpenAI (@OpenAI) models wrote and optimized kernels for Etched hardware from scratch\u2014silicon that wasn't even in their training data.\n\nHit 97% of roofline on a Kimi-K3 MLA kernel in 28 hours.\n\nAlso boosted DeepSeek-V3.1 671B decode throughput by up to 116% at C=256. Wild.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7OpenAI models wrote and optimized kernels for Etched hardware from scratch\u2014silicon that wasn't even in their training data.\n\nHit 97% of roofline on a Kimi-K3 MLA kernel in 28 hours.\n\nAlso boosted DeepSeek-V3.1 671B decode throughput by up to 116% at C=256. Wild.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/faster-inference-with-etched\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:708276071"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:708276071"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:708276071"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:708276071"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": {
+    "comp": {
+     "metric": "DeepSeek-V3.1 decode performance improvement (%)",
+     "entries": [
+      {
+       "name": "Concurrency 1",
+       "score": 27
+      },
+      {
+       "name": "Concurrency 16",
+       "score": 49
+      },
+      {
+       "name": "Concurrency 256",
+       "score": 116
+      }
+     ]
+    },
+    "source": "OpenAI and Etched collaborated to automatically develop and optimize inference software for new silicon architecture. OpenAI models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours. The Etched architecture and programming environment were not included in the models' training data. OpenAI models increased prefill throughput per chip by 14.2% for Kimi-K3-2.8T in 30 hours. For DeepSeek-V3.1 671B, decode performance was improved across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%). A 21.25% improvement was observed in Kimi KDA decode performance at concurrency 8 over the engineer-optimized baseline. From better models to faster inference with Etched | OpenAI OpenAI December 18, 2026 From better models to faster inference with Etched Share Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering. OpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models\u2019 training data in a matter of hours. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours . OpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode. These early results demonstrate the potential of our models to generalize across heterogeneous compute platforms. Reaching near-roofline performance from scratch Our models can develop software for newly supported models much faster than engineers can alone. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Gated MLA kernel and optimized it to 97% of roofline in 28 hours . Roofline estimates the performance ceiling for a workload given the hardware\u2019s compute and memory-bandwidth limits. 97% of roofline on Kimi K3 MLA kernel for Etched, with >0.999 cosine similarity. This demonstrates how our models can accelerate development on new hardware, achieving in hours and days what historically has taken teams weeks and months. Optimizing for unfamiliar hardware Etched\u2019s architecture and programming environment were not included in our models\u2019 training data. Starting from a Kimi-K3 implementation already optimized by both expert kernel engineers and AI agents, our models increased prefill throughput per chip by 14.2% in 30 hours . Strong prefill performance is key for modern inference workloads, which process increasingly long context lengths and prompt sizes. The optimized version produced nearly identical outputs to the original, scoring above 0.999 on cosine similarity. 14.21% increased prefill throughput for engineer-optimized Kimi K3 2.8T, with >0.999 cosine similarity. After prefill comes decode, the phase of inference where a model generates an output to return to the user. For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%) . Increased decode speed for DeepSeek-V3.1 on concurrencies 1, 16, and 256, with KL divergences of \u2264 0.015 each. The approach generalized well to different classes of kernels within the model. For the Kimi KDA Decode kernel at concurrency 8, we saw a 21.25% improvement over the engineer-optimized baseline. 21.25% improvement in Kimi KDA decode performance at concurrency 8, relative to the engineer baseline. These results show the models applying optimization techniques to hardware outside their training data, using measured feedback to discover which changes work. Model capabilities continue to improve with generalization across heterogeneous compute platforms being an important new skill. We\u2019re excited to continue collaborating with Etched to ",
+    "topic": "etched hardware inference optimization"
+   },
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -6463,7 +6505,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-19T08:57:25.598348+00:00",
  "img_warned": "2026-12-18",
- "diag_check": "15:48 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "19:23 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6894,9 +6936,13 @@
   "personal information protection commission": {
    "handle": "",
    "t": "2026-12-19T15:51:26.181017+00:00"
+  },
+  "etched": {
+   "handle": "",
+   "t": "2026-12-19T19:24:37.863864+00:00"
   }
  },
- "diag_digest": "15:54 UTC batch: 4 items in 4 groups -> 0 drafts queued, 2 kept for later (daily limit of 8)",
+ "diag_digest": "19:24 UTC batch: 4 items in 4 groups -> 2 drafts queued, 2 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6908,16 +6954,16 @@
  ],
  "picks_t": "2026-12-06T08:45:52.978590+00:00",
  "skipped_jobs": [
-  "daily ideas",
-  "comparison ideas",
+  "evening roundup",
+  "posting windows",
   "weekly recap",
   "monthly article",
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-19T15:54:04.827832+00:00",
- "last_dur": 320,
- "last_sent": "2026-12-19T15:54:04.827837+00:00",
+ "last_run": "2026-12-19T19:28:34.469379+00:00",
+ "last_dur": 286,
+ "last_sent": "2026-12-19T19:28:34.469384+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "Last scan: 'AI video model new' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)"
 }

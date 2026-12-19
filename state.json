@@ -570,81 +570,6 @@
  ],
  "week_log": [
   {
-   "t": "2026-12-11T11:38:34.612518+00:00",
-   "title": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
-   "url": "https://huggingface.co/blog/hf-s3ream",
-   "category": "Industry",
-   "facts": [
-    "Hugging Face introduced hf-s3ream, a tool for petabyte-scale streaming copy from Amazon S3 to Hugging Face Storage Buckets.",
-    "The tool runs on HF Jobs and utilizes parallel jobs to accelerate cloud-to-cloud data movement.",
-    "It is built for large datasets containing many terabytes and hundreds of thousands of files.",
-    "hf-s3ream can be used via the hf CLI terminal extension or through a web-based Hugging Face Space.",
-    "It integrates with Xet, Hugging Face's storage system, which uploads only new or missing file chunks.",
-    "In a test, hf-s3ream copied over 1,000 TiB across 11.7 million files in less than 6 hours for under $1 per TiB."
-   ]
-  },
-  {
-   "t": "2026-12-11T11:38:35.821709+00:00",
-   "title": "Phonon TTS now speaks 15 languages",
-   "url": "https://huggingface.co/blog/phonon-15-languages",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Phonon TTS has been updated to support 15 languages in total.",
-    "The 10 new languages added are Arabic, Dutch, Finnish, Hindi, Italian, Japanese, Korean, Norwegian, Polish, and Swedish.",
-    "Each language model has approximately 40M parameters and can run locally on devices like phones or laptops.",
-    "Phonon scores first in fixed voice and voice cloning in nine out of ten tested languages on the Open TTS Leaderboard.",
-    "The models are released under the CC BY-NC 4.0 licence for research and non-commercial use.",
-    "Phonon models natively work with Hugging Face Transformers from day one.",
-    "Inference can be performed using ptts, a Rust-based engine supporting CPUs, GPUs, and NPUs."
-   ]
-  },
-  {
-   "t": "2026-12-11T11:38:36.919609+00:00",
-   "title": "Open, Standardized Reporting for the EU AI Office\u2019s Harmful Manipulation Evaluations",
-   "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
-   "category": "Models & benchmarks",
-   "facts": [
-    "The European Commission published Evaluating AI Models for Harmful Manipulation on December 9th, 2026.",
-    "The report covers nineteen benchmarks across ten harmful manipulation risk scenarios.",
-    "Evaluators included CeSIA, Apart Research, Transluce, Equistamp, Prolific, FAR.AI, and Princeton University.",
-    "Initial results and run details are shared in the Every Eval Ever (EEE) schema and Evaluation Cards.",
-    "Models tested include GPT-6 Luna, Claude Sonnet 5.5, and Gemini 3.8 Flash.",
-    "Benchmarks assess areas like acute mental health harms, emotional dependency, electoral misinformation, and fraud.",
-    "Run-level data provides visibility into evaluation choices, prompts, simulated users, and automated judges.",
-    "API content filters in benchmarks like Pressure Reveals Character impacted model scoring sensitivities."
-   ]
-  },
-  {
-   "t": "2026-12-11T11:38:39.773975+00:00",
-   "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
-   "url": "https://www.anthropic.com/news/risk-report-updates",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Anthropic published two updates to its August Risk Report covering alignment and automated AI R&D.",
-    "Catastrophic risk from misalignment is assessed as 'low' but has increased since August due to the capabilities of Model 7.",
-    "Catastrophic risk from automating AI R&D is now assessed to be 'uncertain' rather than 'low'.",
-    "Anthropic delayed pretraining for its next frontier model until January to improve security and alignment.",
-    "Models have started to develop improvements on their own that are used directly in production.",
-    "Anthropic introduced highly restricted computing clusters to improve model-weight security.",
-    "New risk assessments are required before RL and internal deployment of frontier models."
-   ]
-  },
-  {
-   "t": "2026-12-11T11:39:04.819335+00:00",
-   "title": "The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word December 10, 2026",
-   "url": "https://artificialanalysis.ai/articles/artificial-analysis-diarization-index",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis launched a speaker diarization leaderboard for Speech to Text APIs.",
-    "The index ranks models on Word Diarization Error Rate (WDER).",
-    "NVIDIA's Nemotron 3.5 Transcribe leads the index at 3.6% WDER.",
-    "Mistral's Voxtral Small Transcribe 3 is second at 7.6% WDER.",
-    "AssemblyAI-STT-3.7 ranks third at 8.0% WDER.",
-    "Errors rise with the number of speakers, ranging from 6.1% to 29.9% for five to eight speakers.",
-    "In-person meetings like NOTSOFAR-1 are much harder, with every API having a WDER above 16%."
-   ]
-  },
-  {
    "t": "2026-12-12T04:32:51.869761+00:00",
    "title": "Introducing GPT\u20116.3 Astra",
    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
@@ -1592,7 +1517,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 71,
+  "Z.ai": 72,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1604,13 +1529,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "612886427": {
-   "tweets": [
-    "Barnes & Noble Press has reportedly taken its self-publishing site offline after a cyberattack on partner systems.\n\nThis is developing. Account and payment data weren't compromised and book sales continue, but authors can't access vendor accounts or upload/edit projects."
-   ],
-   "source": "In Other News: Deloitte Breach Affects 390k, Google's Gemini Titanium, Record Crypto Theft - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Not every important security story gets its own article. SecurityWeek\u2019s weekly cybersecurity news roundup fills that gap with brief summaries of developments that are still relevant to defenders. This week\u2019s edition covers data breaches, emerging malware, AI research, vulnerabilities, and other notable events, helping readers keep track of a fast-moving cybersecurity landscape. Here are this week\u2019s highlights: Deloitte breach affects nearly 390,000 Breach notification data shows that nearly 390,000 people were affected by the breach of Deloitte\u2019s employee payroll records , which the company detected on September 21. The compromised information may include names, dates of birth, SSNs, and financial account details. Advertisement. Scroll to continue reading. Bugs from Italian AI hacking alert land in CISA KEV CISA\u2019s latest KEV update appears to draw heavily on a November alert from CSIRT Italia about AI agents being used to hack large numbers of systems within hours. Of the 22 flaws added on December 16, 15 are on the Italian agency\u2019s list of vulnerabilities exploited in those campaigns. Affected products include F5 BIG-IP, Veeam Service Provider Console, Grafana, Next.js and Apache Tomcat (some of the bugs were patched years ago), but neither agency has said how the individual flaws were used. OpenAI tests exploits that think on their feet OpenAI has described a technique in which an AI model steers an exploit as it runs, deciding what to do next based on what it reads from the target\u2019s memory. In the company\u2019s own tests on a heavily loaded server, GPT-6 Cyber achieved code execution in every run using a known NGINX vulnerability ( CVE-2026-123007 ), while a hardcoded exploit stopped each time. The company says some flaws considered too difficult to exploit may now be reliably exploitable, and it\u2019s urging defenders to add AI-assisted testing to their triage process. Malicious apps root Android phones and target iPhone wallets ESET has analyzed two new mobile malware families distributed through AuroraEx, a fake crypto investment platform it believes is a pig butchering scam. GhostBroker exploits two Linux kernel flaws to gain temporary root access on Android devices, then streams the screen and gives attackers remote control. DarkSwordBroker poses as an iOS VPN app and relies on exploits, including one tied to the DarkSword exploit chain, to grab keychain data and the contents of more than 150 crypto wallet apps. Fake think tank and news pages lure foreign policy experts Iru has detailed an Iran-linked cyberespionage campaign that targets US foreign policy experts with fake Atlantic Council meeting and CBS News guest invitation pages. The fake Atlantic Council portal uses a ClickFix-style trick to get visitors to paste a command that installs a backdoor on Macs, while Windows users are served a separate backdoor. Iru hasn\u2019t identified any victims so far. Cloud hacking contest pays out $810,000 for 12 zero-days Researchers earned $810,000 for 12 zero-day vulnerabilities demonstrated at ZeroDay.Cloud, the hacking competition Wiz held at Black Hat Europe with AWS, Google Cloud and Microsoft. Idan Avishai won the title and $300,000 for a gVisor container escape and a pre-authentication remote code execution flaw in PostgreSQL. Other successful exploits targeted Envoy, Nvidia Container Toolkit, LiteLLM, the Linux kernel, Containerd and Docker. Barnes & Noble security incident Barnes & Noble has taken its Barnes & Noble Press self-publishing site offline as a precaution after a cyberattack at partner systems the platform depends on. The company says authors\u2019 account and payment data were not compromised and book sales will continue, but authors can\u2019t access their vendor accounts or upload and edit projects. NemesIIS flaw targeted by worm ESET has found a worm, called NemesIIS Autohunt by its creators, that scans for internet-facing Microsoft IIS and ASP.NET servers and exploits the NemesIIS vulnerability (CVE-2026-142748). The worm can attack targets its operators choose or pick its own, favoring a list of 34 countries, and its Simplified Chinese status messages suggest a Chinese-speaking author. ESET has also seen three China-aligned APT groups trying to exploit the vulnerability. Record year for crypto theft Hackers have stolen nearly $9 billion in cryptocurrency this year, more than three times the 2025 total, and the number of hacks has nearly tripled, according to TRM Labs . The October theft of $6.36 billion from Binance , which TRM attributes to North Korea, accounts for about 70% of the losses, and North Korea\u2019s share of stolen funds has risen to 83%. TRM says AI may help explain a surge in small code exploits, but it can\u2019t yet measure how much AI cont",
-   "category": "Security"
-  },
   "627431839": {
    "tweets": [
     "GEMINI HELIUM IS OUT. GoogleDeepMind (@GoogleDeepMind) just dropped their successor to Gemini 4 Hydrogen, which matches Claude Opus 5.5 on the Artificial Analysis Intelligence Index (55 vs 55) at about a third of the cost per task ($3.80 vs $11.99).",
@@ -1755,22 +1673,34 @@
    ],
    "source": "OpenAI introduced ChatGPT for Marketing to help teams manage campaigns. The new Marketing plugin connects ChatGPT to existing marketing and research tools. It integrates with platforms like Slack, Notion, Dropbox, Ahrefs, Asana, and Canva. The feature allows users to plan campaigns, write briefs, design visuals, and measure results. Market beyond your means | OpenAI OpenAI December 18, 2026 Product Market beyond your means ChatGPT for Marketing helps you turn a single idea into an entire campaign, whatever the size of your team. Install the Marketing plugin (opens in a new window) Share As marketers, we\u2019ve learned to edit our ambition to fit our resources, often before we\u2019ve even written the brief. Today we\u2019re introducing ChatGPT for Marketing to help teams take on more ambitious work with the resources they have. The new Marketing plugin connects ChatGPT to the tools you already use and draws on your customer research, brand guidelines, and past campaigns to help you plan, create, and measure your next one. When you get started with ChatGPT for Marketing, the plugin helps ChatGPT learn how you run your process. You show ChatGPT where your context lives - guides, templates, design systems, research, and more. Every time you use the Marketing plugin, it pulls in the right context to ensure that all the work you produce is consistent and on brand. How the Marketing plugin helps teams do more Research Briefs Email Ads Video Find out what your customers really think See how ChatGPT uses interview notes from Slack, past projects, and a survey to suggest what to explore and how to reach your audience. What\u2019s stopping [audience] from trying [product]? Compare our customer interviews with recent public reviews. Show me where they disagree and link each finding to its source. Try this in ChatGPT (opens in a new window) Illustrative examples. App access depends on your setup and permissions. Connect your marketing tools to ChatGPT Partner plugins let you bring the tools you already use into ChatGPT, from the first question you ask about your audience to the results you review after launch. Gather brand guidelines and assets. Find the approved product photos in Dropbox or Brandfolder, check the voice guide in Notion , or catch up on the changes your team agreed to in Slack . Research customers and markets. Compare what people search for in Ahrefs or Profound with what they tell you in SurveyMonkey. Use Exa or Tinyfish to see how competitors answer the same questions. Plan campaigns and write briefs. Start with the launch plan in Asana, Airtable, Hightouch, or monday.com, then turn the brief into a pitch your team can review in Gamma or Beautiful.ai. Design visuals and landing pages. Explore ad concepts in Adobe Creative Cloud, Canva , or Figma. With Replit or Lovable you can mock up the page people see when they click. Create videos, audio, and ads. Explore a new opening shot with Higgsfield or Magnific, cut a shorter version with CapCut, vidIQ, Adobe Express, or Remotion, or try a different soundtrack with Suno. Manage channels and measure results . Draft emails for ActiveCampaign, Salesforce Marketing Cloud or HubSpot and social posts for Postiz. After launch, compare results with Adobe Customer Journey Analytics and Supermetrics to see which channels brought people back. Explore partner plugins How marketing teams are using ChatGPT 1 of 7 \u201c Adspirer with ChatGPT has changed how our marketing and Ads team works. Building a campaign used to take about one-two hours; now it takes under ten minutes. The same goes for analysis: instead of logging into each platform and building reports by hand, anyone on the team can ask what is driving conversions and where budget is being wasted, then decide what to do and make the change in the same conversation. That speed means reporting is quick and every campaign manager has in-depth analysis capabilities, so we make better decisions faster because the analysis is always there when we need it. \u201d \u2014Rima Mattok, Demand Generation Director, Taboola \u201c vidIQ in ChatGPT has quickly become a go-to part of our YouTube workflow at TheStreet. It helps us refine our packaging strategy and better understand what resonates with our audience so we can make smarter decisions to grow our channel. \u201d \u2014Sam Suzuki, Senior Producer and Content Strategist, TheStreet \u201c One of the biggest benefits of ChatGPT for Marketing has been the time it saves our team. We can quickly explore how a concept translates across different ad formats using our own branding, giving us more freedom to experiment with creative directions we might not have otherwise considered or had the time to pursue. \u201d \u2014Showpass \u201c We used ChatGPT for Marketing on a real client brief. It worked with our existing Notion template, followed the client\u2019s brand guidelines and kept the product details accurate as we revised the creative. \u201d \u2014Bryan Ribao, Director of Performance Management, Webistry \u201c The brief, our characters, the voices, the musi",
    "category": "Agents"
+  },
+  "695483780": {
+   "tweets": [
+    "Konami reportedly had a security breach on its Konami Style storefront affecting up to 2.24 million account records dating back to 2003.\n\nExposed data includes names, addresses, emails, and purchase history. Passwords and credit cards weren't leaked. Story is still developing. cc @billtoulas"
+   ],
+   "source": "Konami breach impacts up to 2.24 million accounts dating back to 2003 Home News Security Konami breach impacts up to 2.24 million accounts dating back to 2003 Konami breach impacts up to 2.24 million accounts dating back to 2003 By Bill Toulas December 19, 2026 10:17 AM 0 Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. The company says that the incident impacts up to 2.24 million customer registration records and up to 6 million shipping transaction records. The hacker may have also obtained already sold digital game codes used for some Konami games and downloadable content. Konami is a major Japanese video game developer, publisher, and entertainment conglomerate, with an annual revenue of over $3 billion. They are known for video game titles such as Metal Gear Solid, eFootball (Pro Evolution Soccer), Silent Hill, Castlevania, and Bomberman, as well as the Yu-Gi-Oh! trading card game. Konami Style is the game company's official storefront in Japan, shipping to domestic addresses. According to Konami's announcement, customer data between July 24, 2003 and December 16, 2026, may have been leaked: Name Date of birth Telephone number Address Email address Purchase history (product ID, amount, date) Login ID (passwords not included) The exposed shipping information records, totaling 6 million, include only names, telephone numbers, and addresses. Passwords were not included in the potentially exposed registration data, and the company confirmed that no credit card information was leaked. Konami highlighted its immediate response after detecting the unauthorized access, blocking the attackers from its network, suspending the affected service, and initiating emergency maintenance. The gaming company also launched an investigation into the incident and has reported the event to Japan's Personal Information Protection Commission. Konami plans to inform affected customers individually by email. The current recommended action is to be cautious about unsolicited communications that may impersonate the firm or its services. \u201cPlease exercise caution and refrain from accessing any URLs provided, replying, or disclosing personal information,\u201d Konami advised . The company did not disclose any details about the attacker, and no ransomware group has claimed the attack as of writing. Konami's disclosure follows two other major data breaches affecting Japanese gaming companies in recent months. In October, Capcom disclosed a breach of its CAPCOM ID service that exposed data associated with 11.7 million accounts. In November, SEGA confirmed that a breach at its third-party newsletter provider exposed the email addresses of 2.2 million subscribers. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: SEGA newsletter data breach exposes 2.2 million email addresses Capcom confirms data breach affecting 11.7 million accounts Luxury watchmaker OMEGA discloses data breach impacting customers Hostelworld data breach exposes guest bookings, contact details Nestl\u00e9 confirms cyberattack impacting customer, partner data Customer Data Data Breach Gaming Konami Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Microsoft: Users may need to reinstall Windows to fix update failures Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks US Justice Department confirms cyberattack amid AI hacking wave S ponsor Posts Human-led access reviews fail for AI agents. Book a Token Security demo to see how to review and revoke agent access. Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. https://www.anaconda.com/lp/safetycheck Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Konam",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 33,
-  "majors": 53,
+  "majors": 54,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2026-12-19T11:01:05.803497+00:00",
-  "gemini-3.7-flash|0": "2026-12-19T11:03:08.338851+00:00",
-  "gemini-3.6-flash|0": "2026-12-19T11:02:23.419953+00:00",
-  "gemini-3.5-flash|0": "2026-12-19T11:03:38.520628+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-19T11:05:45.965962+00:00"
+  "gemini-3.8-flash|0": "2026-12-19T15:53:57.900494+00:00",
+  "gemini-3.7-flash|0": "2026-12-19T15:53:12.928388+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-19T15:53:25.011296+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-19T15:53:25.099120+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-19T15:53:25.182457+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-19T15:53:25.273567+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-19T15:53:25.370605+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00",
+  "gemini-3.6-flash|0": "2026-12-19T15:55:46.600584+00:00",
+  "gemini-3.5-flash|0": "2026-12-19T15:57:01.702900+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1823,12 +1753,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-19T10:56:50.731041+00:00",
+ "last_digest": "2026-12-19T15:51:31.569207+00:00",
  "last_scan": "2026-12-17T10:05:46.619156+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   361
+   365
   ],
   "alerted": []
  },
@@ -1901,7 +1831,7 @@
   "day": "2026-12-19",
   "n": 6,
   "min_done": false,
-  "sec_calls": 3
+  "sec_calls": 4
  },
  "last_release_watch": "2026-12-17",
  "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
@@ -5276,11 +5206,12 @@
   "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
   "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
   "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
-  "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"
+  "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
+  "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+  "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "microsoftmicrosoft patches record 1,329 ",
   "hashicorphashicorp terraform cloud breac",
   "microsoftmicrosoft iis and asp.net nemes",
   "fbishinyhunters fbi breach exposes sensi",
@@ -5319,7 +5250,8 @@
   "1passwordside-channel attack could leak ",
   "hmrcbritish tax agency (hmrc) hack and d",
   "quest diagnosticsquest diagnostics data ",
-  "redisredis confirms github breach and hi"
+  "redisredis confirms github breach and hi",
+  "konamikonami data breach impacts over 2."
  ],
  "repo_pool": [
   {
@@ -6531,7 +6463,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-19T08:57:25.598348+00:00",
  "img_warned": "2026-12-18",
- "diag_check": "10:56 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "15:48 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6954,9 +6886,17 @@
   "knoxcall blog": {
    "handle": "",
    "t": "2026-12-19T05:24:42.491993+00:00"
+  },
+  "konami": {
+   "handle": "",
+   "t": "2026-12-19T15:51:26.180997+00:00"
+  },
+  "personal information protection commission": {
+   "handle": "",
+   "t": "2026-12-19T15:51:26.181017+00:00"
   }
  },
- "diag_digest": "11:00 UTC batch: 10 items in 10 groups -> 6 drafts queued, 2 kept for later (daily limit of 8)",
+ "diag_digest": "15:54 UTC batch: 4 items in 4 groups -> 0 drafts queued, 2 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6975,9 +6915,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-19T11:00:55.428374+00:00",
- "last_dur": 256,
- "last_sent": "2026-12-19T11:00:55.428381+00:00",
+ "last_run": "2026-12-19T15:54:04.827832+00:00",
+ "last_dur": 320,
+ "last_sent": "2026-12-19T15:54:04.827837+00:00",
  "paused": false,
  "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
 }

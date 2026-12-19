@@ -1483,7 +1483,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 73,
+  "Z.ai": 74,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1495,13 +1495,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "627476334": {
-   "tweets": [
-    "Reportedly, the UK tax agency HMRC suffered a breach exposing the names and addresses of 8.5 million people. The ICO reprimanded the agency for failing to patch a known server vulnerability for months. This is a developing story."
-   ],
-   "source": "British tax agency was hacked and never told 8.5 million people their data was stolen | The Record from Recorded Future News U.K. government offices housing HM Treasury. Image: Kurt Bauschardt via Wikimedia Commons (CC BY-SA 2.0) Alexander Martin December 18th, 2026 British tax agency was hacked and never told 8.5 million people their data was stolen His Majesty\u2019s Revenue and Customs (HMRC) \u2014 the British tax agency \u2014 knew about a nearly six-year-old flaw in one of its servers and decided not to fix it. Five months later, hackers exploited the flaw to steal the names and addresses of 8.5 million people who still have not been informed about the breach. The Information Commission, Britain\u2019s data protection watchdog, reprimanded HMRC on Friday over its failure to patch CVE-2017-10271 \u2014 an \u201ceasily exploitable\u201d vulnerability in Oracle\u2019s WebLogic server first disclosed in 2017. According to the reprimand, HMRC only learned of the vulnerability in its systems in March 2023. At the time, it judged the risk \u201cacceptable\u201d because it had planned to imminently migrate out of the data center where the vulnerable server sat. However, the imminent migration deadline slipped and later that year hackers used the vulnerability to break into HMRC\u2019s servers, without the agency detecting the intrusion. In January 2024, three months after the attackers\u2019 last recorded activity in HMRC\u2019s systems, Britain\u2019s National Cyber Security Centre alerted HMRC to the breach. As of publication, HMRC has still not told the 8.5 million people affected that their data was compromised. In a statement issued in response to the reprimand, HMRC\u2019s Permanent Secretary John-Paul Marks said the agency accepts the ICO\u2019s findings \u201cin full.\u201d \u201cWe accept the ICO\u2019s findings and recognise the seriousness of this incident we reported in 2024. Customers do not need to contact us,\u201d said Marks. \u201cNo customer accounts were accessed, and we\u2019ve found no evidence of financial loss to taxpayers. We\u2019ve fixed the issues identified by the ICO, strengthened our security checks and monitoring, and are replacing older technology with more modern systems.\u201d HMRC\u2019s own breach report, quoted in the reprimand, warned that those affected \u201ccould become the target to subsequent phishing attacks\u201d and that their details \u201ccould be sold on the dark web for other criminals to use.\u201d Six years unpatched The WebLogic bug was reported to HMRC by a third party in March 2023. The agency\u2019s own patch policy, established two months earlier, required high-risk fixes to be applied within 30 days. By the government\u2019s own Cyber Essentials standard, which the regulator called the minimum for organizations of all sizes, high-risk vulnerabilities need to be patched within 14 days. HMRC told the ICO that patching the aging system \u201crequired a high degree of planning\u201d and could have disrupted critical customer-facing services. The ICO found the risk to the personal data held on the system should have \u201coutweighed the burden and associated costs\u201d of patching it. After compromising HMRC\u2019s systems, the attackers extracted data \u201con multiple occasions\u201d according to the reprimand, and remained active in the tax man\u2019s networks until at least October 25, 2023. HMRC said the attacker also attempted to exploit a second unpatched vulnerability, CVE-2020-2555 , to gain further access to its network although it said this attempt failed. According to the reprimand, HMRC had neither scanned the affected systems for vulnerabilities nor conducted penetration tests before the hackers broke in. It eventually began patching the systems in February 2024 and did not finish until December that year. The ICO concluded that the breach \u201ccould have been avoided\u201d and found that HMRC had violated Britain\u2019s data protection legislation from its entry into force in 2018 until 2024. The stolen data came from HMRC call center records and includes callers\u2019 names, addresses and the dates and times they contacted the agency. The regulator did not find that HMRC had been required to notify those affected. It acknowledged, however, that without notification people \u201cmay therefore have been unable to properly attribute any harm\u201d to the breach. The absence of complaints, it said, did not establish an absence of harm. The regulator previously reprimanded HMRC in January 2022 and required it to improve its security. It finally stopped requiring progress reports from the agency on August 25, 2023 \u2014 a week before the attack began. HMRC said it expects to close its remaining legacy data centers by the end of 2028. The reprimand does not identify the attacker or say how the NCSC learned of the intrusion. HMRC declined to say who was responsible or whether the attack was part of a wider campaign, saying it does not discuss \u201csuch operational details, to avoid providing insight to bad actors.\u201d Asked who approved the decision not to patch the server, HMRC said only that the agency itself \u201cis responsible for this decision.\u201d It said it has since \u201ctaken action to",
-   "category": "Security"
-  },
   "627487634": {
    "tweets": [
     "Google just dropped Gemini Helium. It\u2019s built for speed and high-volume tasks, using 40% fewer output tokens than Hydrogen. It\u2019s scoring 52.0% on Zapier\u2019s AutomationBench v1.5 and 55 on the Artificial Analysis Intelligence Index v5.1. Available now in the API and AI Studio."
@@ -1644,27 +1637,34 @@
    ],
    "source": "OpenAI and Etched collaborated to automatically develop and optimize inference software for new silicon architecture. OpenAI models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours. The Etched architecture and programming environment were not included in the models' training data. OpenAI models increased prefill throughput per chip by 14.2% for Kimi-K3-2.8T in 30 hours. For DeepSeek-V3.1 671B, decode performance was improved across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%). A 21.25% improvement was observed in Kimi KDA decode performance at concurrency 8 over the engineer-optimized baseline. From better models to faster inference with Etched | OpenAI OpenAI December 18, 2026 From better models to faster inference with Etched Share Developing and optimizing kernels for new silicon has traditionally required a deep understanding of the target hardware and painstaking kernel engineering. OpenAI and Etched collaborated to demonstrate how our models can dramatically accelerate this process, automatically developing and optimizing inference software for an architecture absent from the models\u2019 training data in a matter of hours. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Kimi-K3 Gated MLA kernel and optimized it to 97% of roofline in 28 hours . OpenAI models were also able to improve inference performance of already optimized models like Kimi-K3-2.8T and DeepSeek-V3.1 on Etched hardware, across both prefill and decode. These early results demonstrate the potential of our models to generalize across heterogeneous compute platforms. Reaching near-roofline performance from scratch Our models can develop software for newly supported models much faster than engineers can alone. Given documentation for Etched\u2019s programming model and architecture, our models created a numerically accurate Gated MLA kernel and optimized it to 97% of roofline in 28 hours . Roofline estimates the performance ceiling for a workload given the hardware\u2019s compute and memory-bandwidth limits. 97% of roofline on Kimi K3 MLA kernel for Etched, with >0.999 cosine similarity. This demonstrates how our models can accelerate development on new hardware, achieving in hours and days what historically has taken teams weeks and months. Optimizing for unfamiliar hardware Etched\u2019s architecture and programming environment were not included in our models\u2019 training data. Starting from a Kimi-K3 implementation already optimized by both expert kernel engineers and AI agents, our models increased prefill throughput per chip by 14.2% in 30 hours . Strong prefill performance is key for modern inference workloads, which process increasingly long context lengths and prompt sizes. The optimized version produced nearly identical outputs to the original, scoring above 0.999 on cosine similarity. 14.21% increased prefill throughput for engineer-optimized Kimi K3 2.8T, with >0.999 cosine similarity. After prefill comes decode, the phase of inference where a model generates an output to return to the user. For DeepSeek-V3.1 671B, we improved decode performance across concurrencies C=1 (27%), C=16 (49%), and C=256 (116%) . Increased decode speed for DeepSeek-V3.1 on concurrencies 1, 16, and 256, with KL divergences of \u2264 0.015 each. The approach generalized well to different classes of kernels within the model. For the Kimi KDA Decode kernel at concurrency 8, we saw a 21.25% improvement over the engineer-optimized baseline. 21.25% improvement in Kimi KDA decode performance at concurrency 8, relative to the engineer baseline. These results show the models applying optimization techniques to hardware outside their training data, using measured feedback to discover which changes work. Model capabilities continue to improve with generalization across heterogeneous compute platforms being an important new skill. We\u2019re excited to continue collaborating with Etched to unlock the best possible performance on their first-gen system as they scale into mass production. Author OpenAI Keep reading Staying in the loop: Measuring human oversight of agent-mediated AI research Research Dec 18, 2026 How we built Intelligent UI in ChatGPT Engineering Dec 18, 2026 Introducing GPT-Live-1.2 with full-duplex video Release Dec 18, 2026",
    "category": "Models & benchmarks"
+  },
+  "719397070": {
+   "tweets": [
+    "1Password is reportedly ditching corporate Linux devices after a fake LinkedIn recruiter compromised a developer's machine. The breach resulted in stolen US customer data and private source code, but 1Password says encrypted vaults were not accessed. Situation is developing."
+   ],
+   "source": "1Password to ditch corporate Linux devices after bogus job interview led to breach Jump to main content REG AD security 1Password to ditch corporate Linux devices after bogus job interview led to breach Password manager's postmortem reveals holes in endpoint security and software release controls Carly Page Carly Page Published fri 18 Dec 2026 // 14:27 UTC Make us preferred on Google READ MORE Redis recovering after attackers creamed creds, boosted backups 2 days ago Cybercrooks go shopping for customer data at The Range, Homebase, and Wilko 3 days ago UK nuclear fusion agency pulls plug on Microsoft services after cyberattack 5 days ago Nvidia blames ransomware gang's leak on third-party supplier 9 days ago Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion 11 days ago 1Password is retiring Linux computers from its internal device fleet after a developer's encounter with a bogus recruiter led to the theft of customer data and the password manager's private source code. The Canadian security biz, which disclosed the breach last month , published its root cause analysis and a technical breakdown of the intrusion on Thursday, revealing a series of security shortcomings that allowed the intruder to get as far as its production environment. The trouble began when a 1Password developer was approached on LinkedIn by a bogus recruiter purporting to be hiring for a backend engineering role at a major European fintech firm. On November 14, the developer ran a malicious coding exercise supplied by the recruiter on their personal computer. REG AD The company's investigation indicates that the attacker used an existing SSH connection to move from the compromised personal computer to the developer's corporate Linux machine, which lacked the full suite of mandatory security tools. REG AD Having pinched the developer's GitHub authentication token, the intruder began downloading private source code repositories on November 17. Two days later, they got their own code running in production. While 1Password required code changes to be reviewed before they could be merged, its release process allowed code to be tagged for deployment without going through those same checks. The attacker was also able to get their hands on repository-level secrets through workflows running on unreviewed branches. The malicious code was live for 24 minutes before 1Password rolled back the affected backend service. That was enough time for the intruder to make off with customer names, email addresses, account metadata, and tokens used in some account recovery and invitation emails. 1Password still hasn't put a figure on the number of customers affected, although it confirmed the stolen records came exclusively from its US environment. Its European and Canadian environments run on separate infrastructure. The company says its investigation found no evidence that encrypted password vaults were accessed or downloaded and that none of the stolen data, including the recovery tokens, is sufficient on its own to access customer accounts. Recovery and provisioning also require a separate confirmation code sent by email, 1Password says. It has increased those codes from six numeric digits to ten alphanumeric characters. Until its corporate Linux machines are retired, 1Password says they must run the full mandatory security tooling stack to access sensitive company resources. Inbound remote connections to corporate devices, previously prohibited by company policy, are now technically blocked. 1Password has also tightened its release controls and restricted access to publishing credentials. REG AD The use of bogus job interviews to compromise developers' machines is a well-worn tactic among North Korean hackers , notably those behind the Contagious Interview campaign, although 1Password has not publicly attributed the intrusion. The password manager says its own investigation is complete, but has enlisted CrowdStrike to independently verify its findings and the effectiveness of its remediation efforts. That work is ongoing. \u00ae cybercrime security password management password Make us preferred on Google REG AD British space worms splash down to help long-term space missions Tiny wrigglers return from ISS as part of UK project to help improve human health in space flight Perplexity's new agent collaborates with a medley of models Perplexity for Engineering adds to its namesake company's confusing product lineup AWS European Sovereign Cloud: architecture, assurance, and compliance PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications Open-weight models as good as frontier LLMs for diagnosing outages Turns out LLMs are far better at pinning down problems when the clues are already in context The pundits are wrong \u2013 this year's AWS re:Invent was one of the best The ultra-mega cloud conference is a confusing multiheaded hydra, but this year had something for everyone Five charged with selling US security clearan",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 35,
-  "majors": 54,
+  "majors": 55,
   "quotes": 5,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-19T19:26:36.952073+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-19T19:26:37.066776+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-19T19:26:37.191139+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-19T19:26:37.298547+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-19T19:26:37.417228+00:00",
-  "gemini-3.8-flash|0": "2026-12-19T19:28:58.249143+00:00",
-  "gemini-3.7-flash|0": "2026-12-19T19:30:13.334680+00:00",
-  "gemini-3.6-flash|0": "2026-12-19T19:32:18.926966+00:00",
-  "gemini-3.5-flash|0": "2026-12-19T19:31:34.039102+00:00"
+  "gemini-3.8-flash|0": "2026-12-19T22:32:28.985869+00:00",
+  "gemini-3.7-flash|0": "2026-12-19T22:34:30.199459+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-19T22:31:58.075463+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-19T22:31:58.145080+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-19T22:31:58.218168+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-19T22:31:58.289530+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-19T22:31:58.367309+00:00",
+  "gemini-3.6-flash|0": "2026-12-19T22:34:17.495938+00:00",
+  "gemini-3.5-flash|0": "2026-12-19T22:35:32.537831+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1717,7 +1717,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-19T19:23:57.635776+00:00",
+ "last_digest": "2026-12-19T22:29:59.156636+00:00",
  "last_scan": "2026-12-19T19:24:39.488990+00:00",
  "credits": {
   "month": "2026-12",
@@ -1795,10 +1795,10 @@
   "day": "2026-12-19",
   "n": 8,
   "min_done": false,
-  "sec_calls": 4
+  "sec_calls": 5
  },
  "last_release_watch": "2026-12-19",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | style @e1genqq failed: 503 Server Error: Service Unavailable for url: htt | comparison ideas failed: Gemini failed: run time budget used up",
+ "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | style @e1genqq failed: 503 Server Error: Service Unavailable for url: htt | comparison ideas failed: Gemini failed: run time budget used up | style @jony_palino failed: 503 Server Error: Service Unavailable for url: htt | bundle failed: Gemini failed: run time budget used up | bundle failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-17",
  "q_idx": 0,
  "last_web": "2026-12-17T10:05:57.970345+00:00",
@@ -2176,7 +2176,7 @@
  "style_refresh": {
   "Octoberry": "2026-12-13T08:37:57.775316+00:00",
   "e1genqq": "2026-12-13T19:24:42.436908+00:00",
-  "jony_palino": "2026-12-01T06:15:02.291821+00:00"
+  "jony_palino": "2026-12-13T22:30:00.067729+00:00"
  },
  "last_cmp": "2026-12-19",
  "cmp_used": [
@@ -4789,7 +4789,7 @@
    "urls": [
     "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
    ],
-   "bundled": false
+   "bundled": true
   },
   {
    "topic": "tinkerbench-aa",
@@ -4797,12 +4797,12 @@
    "urls": [
     "https://artificialanalysis.ai/articles/tinkerbench-aa"
    ],
-   "bundled": false
+   "bundled": true
   }
  ],
  "gem_fail": 0,
  "last_weekly": "2026-12-06T17:31:57.929834+00:00",
- "last_bundle": "2026-12-08",
+ "last_bundle": "2026-12-19",
  "job_err": {
   "top picks": "2026-12-17",
   "comparison ideas": "2026-12-19",
@@ -5172,11 +5172,11 @@
   "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
   "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
   "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
-  "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/"
+  "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+  "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662"
  ],
  "sec_init": true,
  "sec_sent": [
-  "hashicorphashicorp terraform cloud breac",
   "microsoftmicrosoft iis and asp.net nemes",
   "fbishinyhunters fbi breach exposes sensi",
   "fortinetcritical fortinet fortimanager f",
@@ -5215,7 +5215,8 @@
   "hmrcbritish tax agency (hmrc) hack and d",
   "quest diagnosticsquest diagnostics data ",
   "redisredis confirms github breach and hi",
-  "konamikonami data breach impacts over 2."
+  "konamikonami data breach impacts over 2.",
+  "1password1password breach via fake job i"
  ],
  "repo_pool": [
   {
@@ -6505,7 +6506,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-19T08:57:25.598348+00:00",
  "img_warned": "2026-12-18",
- "diag_check": "19:23 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "22:28 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6940,9 +6941,17 @@
   "etched": {
    "handle": "",
    "t": "2026-12-19T19:24:37.863864+00:00"
+  },
+  "carly page": {
+   "handle": "",
+   "t": "2026-12-19T22:29:58.754234+00:00"
+  },
+  "linkedin": {
+   "handle": "",
+   "t": "2026-12-19T22:29:58.754253+00:00"
   }
  },
- "diag_digest": "19:24 UTC batch: 4 items in 4 groups -> 2 drafts queued, 2 kept for later (daily limit of 8)",
+ "diag_digest": "22:29 UTC batch: 2 items in 2 groups -> 0 drafts queued, 2 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6954,16 +6963,16 @@
  ],
  "picks_t": "2026-12-06T08:45:52.978590+00:00",
  "skipped_jobs": [
-  "evening roundup",
   "posting windows",
   "weekly recap",
   "monthly article",
   "evening roundup",
+  "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-19T19:28:34.469379+00:00",
- "last_dur": 286,
- "last_sent": "2026-12-19T19:28:34.469384+00:00",
+ "last_run": "2026-12-19T22:32:32.741348+00:00",
+ "last_dur": 277,
+ "last_sent": "2026-12-19T22:32:32.741352+00:00",
  "paused": false,
  "scan_note": "Last scan: 'AI video model new' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)"
 }

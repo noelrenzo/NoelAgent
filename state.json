@@ -1355,9 +1355,9 @@
   "Anthropic": 0,
   "Meta AI": 0,
   "xAI": 0,
-  "DeepSeek": 0,
+  "DeepSeek": 1,
   "Qwen": 0,
-  "Z.ai": 78,
+  "Z.ai": 79,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1534,11 +1534,11 @@
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-21T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-20T17:46:53.870332+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-20T17:46:53.965503+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-20T17:46:54.066130+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-20T17:46:54.162178+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-20T17:46:54.249004+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-20T20:50:38.649518+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-20T20:50:38.735569+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-20T20:50:38.810438+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-20T20:50:39.307152+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-20T20:50:39.380733+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1591,8 +1591,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-20T17:44:51.434198+00:00",
- "last_scan": "2026-12-20T13:06:21.895810+00:00",
+ "last_digest": "2026-12-20T20:48:36.961741+00:00",
+ "last_scan": "2026-12-20T20:48:36.961848+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1674,13 +1674,14 @@
   "sec_calls": 2,
   "slots_done": [
    9,
-   14
+   14,
+   18
   ]
  },
  "last_release_watch": "2026-12-20",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3",
+ "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
  "last_rumor": "2026-12-20",
- "q_idx": 4,
+ "q_idx": 6,
  "last_web": "2026-12-20T17:44:51.434295+00:00",
  "web": {
   "subreddits": [
@@ -2081,7 +2082,7 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-14T13:06:38.816521+00:00",
-  "e1genqq": "2026-12-13T19:24:42.436908+00:00",
+  "e1genqq": "2026-12-14T20:48:40.346640+00:00",
   "jony_palino": "2026-12-13T22:30:00.067729+00:00"
  },
  "last_cmp": "2026-12-20",
@@ -4720,7 +4721,7 @@
   "security watch": "2026-12-18"
  },
  "avail": {
-  "t": "2026-12-19T19:23:48.297385+00:00",
+  "t": "2026-12-20T20:48:12.838359+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -5583,37 +5584,7 @@
    "nemotron 3.5 parse"
   ]
  },
- "outbox": [
-  {
-   "t": "2026-12-20T06:57:18.876655+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 76 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.youtube.com/watch?v=YGoV73qx12c\n\nLinux in the Land of LLMs [video]\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: This video explores the intersection of Linux operating systems and large language models, a key topic for developers working in AI infrastructure.\n\n1)\n\u27e6T\u27e7Just watched a video on Linux in the Land of LLMs. Interesting look at how the OS handles these models. Link here: https://www.youtube.com/watch?v=YGoV73qx12c\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7If you're into AI infrastructure, check out this video on Linux and LLMs. Good watch for the weekend. https://www.youtube.com/watch?v=YGoV73qx12c\u27e6/T\u27e7\n\n\u26a0\ufe0f Could not verify: 12, 73, qx12, ygov73",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:749838876"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:749838876"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:749838876"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:749838876"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  }
- ],
+ "outbox": [],
  "ft_i": 1,
  "chart_sigs": [
   "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None",
@@ -5627,7 +5598,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "17:44 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "20:48 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6078,7 +6049,7 @@
    "t": "2026-12-20T06:56:53.627209+00:00"
   }
  },
- "diag_digest": "17:44 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "20:48 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6097,8 +6068,9 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-20T17:45:41.598700+00:00",
- "last_dur": 59,
- "last_sent": "2026-12-20T17:45:41.598706+00:00",
- "paused": false
+ "last_run": "2026-12-20T20:48:40.741383+00:00",
+ "last_dur": 27,
+ "last_sent": "2026-12-20T20:48:40.741390+00:00",
+ "paused": false,
+ "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin"
 }

@@ -498,134 +498,8 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [
-  {
-   "title": "How we built Intelligent UI in ChatGPT",
-   "url": "https://openai.com/index/how-we-built-intelligent-ui",
-   "text": "How we built Intelligent UI in ChatGPT | OpenAI OpenAI Show structure Replay build Model output stage Response source 03 blocks Markdown # How we built JavaScript const [ui, build] = useState() JSX <Heading state={ui} /> section.hero h1 \u00b7 streamed text stack \u00b7 gap 24 December 18, 2026 Engineering How we built b u i l t verb \u2192 interface Intelligent UI in ChatGPT Our new response system equips ChatGPT with richer visual communication formats to build the right interface for each answer. By Andrew Chen and Ethan Kay, Members of Technical Staff Compile Share There\u2019s almost no limit to the kinds of questions and tasks people bring to ChatGPT. In the four years since launching it, our models have become much more capable of answering questions and getting things done, mostly in text. Eventually, the answer format itself became a limit to tapping our models\u2019 usefulness. A model that understands a difficult idea, for example, should be able to draw a diagram to make it click. A model that understands what you\u2019re trying to do should be able to build a tool to help you take action. To give ChatGPT expressive freedom while keeping the speed and native feel of chat, we built Intelligent UI, a system that allows ChatGPT to answer questions with a user interface designed just for that answer. In this post, we\u2019ll explain how we built Intelligent UI by introducing a new, more expressive response format that determines both what the user sees and how they can interact with it. Supporting this format required our team to build a new server-side compiler, a client runtime, and platform-native renderers into ChatGPT\u2019s response stack. These changes make up some of the largest updates to ChatGPT\u2019s response system since its original launch. Why do star trails curve? Why do star trails curve? Star trails curve because Earth rotates. Exposure time 15 min What changed in this draft? What changed in this draft? Launch moves to Thursday, and Support now signs off. Diff Original Revised The beta opens Tuesday Thursday . Get approval from Design and Support before launch. Invite 50 teams. The beta opens Tuesday. Get approval from Design before launch. Invite 50 teams. The beta opens Thursday. Get approval from Design and Support before launch. Invite 50 teams. Removed Added Teach me to clap three against two. Teach me to clap three against two. We\u2019ll use your left hand for 2 and right hand for 3. Step 1 of 6 1 2 3 4 5 6 Left hand Clap Right hand Clap Next pulse Scale my recipe from 3 bagels to 7. Scale my recipe from 3 bagels to 7. For 7 bagels, multiply the 3-bagel recipe by 7/3. \ud83e\udd6f Bagel Recipe 7 Bread flour 525 g Water 315 g Salt 14 g When are we both awake? When are we both awake? With 7 am\u201311 pm days, you overlap for 8 hours. San Francisco \u00b7 PDT 10:00 am Awake London \u00b7 BST 6:00 pm Awake San Francisco London Both awake 12 am 6 am 12 pm 6 pm 12 am Plot my last eight 5Ks. Plot my last eight 5Ks. You\u2019ve gone from 28:10 to 25:40. Selected run Run 8 \u00b7 25:40 Versus first run 2:30 faster 1 2 3 4 5 6 7 8 Made with ChatGPT ChatGPT answers can now take many different shapes. Moving beyond Markdown For ChatGPT\u2019s first few years, Markdown worked well as the default response format. It gave the model a compact, token-efficient way to format text, and its syntactic simplicity allowed us to render an answer progressively as it streamed. Markdown was also well represented in our pretraining data, so our models already knew how to write it. However, Markdown is limited to text-only responses and basic formatting, like tables and headings. We\u2019d known for a while that we wanted to make answers more visual and interactive because, even when the model had a good answer, text alone sometimes made it hard to understand information or put it to use. To move beyond text responses we started with two familiar approaches to augmenting Markdown: 1) letting the model write HTML directly and 2) letting it configure and place an answer card we\u2019d designed in advance. Inline HTML was the obvious first step. Our models already knew how to write it, and it was straightforward to display in a browser or a mobile WebView\u2014we didn\u2019t need to rewrite our product code around it. We shipped a version that let the model write inline HTML directly inside a ChatGPT response, giving it considerable freedom to create a visualization or interaction for a particular request. However, HTML had two important limitations that prevented us from using it widely as the default format for ChatGPT responses: HTML is slow to generate. Even a small inline experience can require a substantial number of tokens just to describe its layout, styling, and behavior. We reserved HTML for requests where someone could start the work, step away, and come back to the result. On mobile, we have to render HTML in a WebView. This created performance limitations\u2014our apps sometimes crashed when multiple WebViews were open\u2014and, even when the answer looked right, it felt like a web page embedded in the conversation. The seam between the HTML and the rest of ChatGPT was obvious. HTML turned out to be excellent for one-off mini apps, site building, and even some inline diagrams. But we couldn\u2019t justify putting it in the path of every response we served. It was too slow and too awkward. Dimension Markdown Prebuilt card HTML / JS Intelligent UI Model expressivity Range of requests Response speed Platform-native rendering Streaming Limited Partial Strong Made with ChatGPT Each response format we\u2019ve used in ChatGPT came with its own tradeoffs. Prebuilt answer cards gave us a different tradeoff. Our teams designed and built each card ahead of time, choosing what it could show and how it would look. For common requests with predictable formats, like checking the weather or displaying a stock\u2019s price history, answer cards were fast and beautiful. The model could specify the parameters in just a few tokens, and our clients could render a polished, native interface. However, answer cards could become much less useful with even a small change in the user\u2019s ask. For example, our prebuilt weather card showed a forecast for one location. If someone wanted to compare the weather in two cities, ChatGPT could show the card twice, but it couldn\u2019t put the forecasts side by side to make the comparison easier. Investing in designing, building, and testing a card for each new user request didn\u2019t make sense. Across the billions of messages \u2060 our users send to ChatGPT each day, the diversity and scope called for far more interfaces than we could reasonably anticipate and build ahead of time. Even if we built all of these interfaces (perhaps agentically), the model would still need to do more work deciding whether each request could benefit from a card and, if so, which one. Compare Sunday\u2019s weather in Seattle and Portland Before \u00b7 Prebuilt answer cards Both cities look cool on Sunday, with Portland a few degrees warmer than Seattle. Seattle, WA 53\u00b0 F C Patchy Fog then Partly Sunny Sat 54\u00b0 43\u00b0 Sun 53\u00b0 40\u00b0 Mon 53\u00b0 46\u00b0 Tue 57\u00b0 46\u00b0 Wed 57\u00b0 49\u00b0 Thu 56\u00b0 49\u00b0 Fri 57\u00b0 47\u00b0 Temperature Portland, OR 56\u00b0 F C Areas Of Fog then Mostly Sunny Sat 55\u00b0 42\u00b0 Sun 56\u00b0 40\u00b0 Mon 57\u00b0 47\u00b0 Tue 60\u00b0 44\u00b0 Wed 58\u00b0 47\u00b0 Thu 58\u00b0 46\u00b0 Fri 58\u00b0 45\u00b0 Temperature After \u00b7 Intelligent UI For Sunday , both Seattle and Portland are looking pleasantly dry, with sunshine developing through the day. Portland will be slightly warmer and sunnier earlier. Seattle vs. Portland Seattle, WA 53\u00b0F Fog \u2192 Sun Low: 38\u00b0F Rain chance 2% Best sunshine 1\u20135 PM Portland, OR 56\u00b0F Mostly sunny Low: 39\u00b0F Rain chance 3% Best sunshine 9 AM\u20135 PM Which city wins? Winner: Portland Warmer: Portland by about 3\u00b0F. More sunshine: Portland, especially in the morning. Drier: Both are essentially rain-free. Cooler mornings: Seattle has more persistent fog. My recommendation If you\u2019re planning outdoor activities, Portland has the edge. It\u2019s a better bet for morning walks, brunch patios, and exploring outdoors. Seattle should be lovely too, but I\u2019d plan outdoor activities for the afternoon once the fog clears. Bottom line: Bring a light jacket in either city. Expect crisp mornings, comfortable afternoons, and very little chance of rain. Made with ChatGPT ChatGPT answers the same question with prebuilt cards versus with Intelligent UI. Our experience trying to build richer answers with Markdown, HTML, and answer cards clarified what we wanted in ChatGPT\u2019s responses: The expressive range of HTML to create the right interface for each answer. The polish of answer cards so that even an interface we never anticipated would feel at home in ChatGPT on each platform. The responsiveness of everyday chat to give users rich answers at the speed they\u2019ve come to expect. Our bet with Intelligent UI was that we could do all three: keep the power of HTML and still make it feel fast and polished on every platform, like it was always part of ChatGPT. Creating a new response format We kept a few principles in mind when considering our model\u2019s new response for",
-   "facts": [
-    "OpenAI introduced Intelligent UI in ChatGPT, a system allowing the model to answer questions with custom user interfaces.",
-    "The new system moves beyond Markdown, HTML, and prebuilt answer cards to provide richer visual communication formats.",
-    "Supporting the format required a new server-side compiler, a client runtime, and platform-native renderers.",
-    "Inline HTML was previously tested but found to be too slow and problematic for mobile WebViews.",
-    "Prebuilt answer cards lacked flexibility for unique requests like comparing weather across multiple cities.",
-    "Intelligent UI aims to combine the expressive range of HTML with the polish of answer cards and the speed of chat."
-   ],
-   "category": "Industry",
-   "topic": "openai intelligent ui",
-   "t": "2026-12-19T00:11:40.826605+00:00"
-  },
-  {
-   "title": "Expanding our safeguards on AI research",
-   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-   "text": "Expanding our safeguards on AI research \\ Anthropic Skip to main content Related articles Measuring tactical intelligence targeting and conventional weapons capabilities of AI models View more By Sam McCandlish, Co-Founder and Responsible Scaling Officer Overview We\u2019re expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we\u2019ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. We aren\u2019t blocking all AI research. Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren\u2019t targeted. But the blocks won\u2019t be perfect and may flag some work we didn\u2019t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they\u2019re applied, users can continue blocked work on an earlier Claude model. AI is becoming better at finding algorithms that make AI more powerful. When such algorithms are discovered, they\u2019re hard to keep under wraps. I don\u2019t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can\u2019t control. I also don\u2019t want Claude to help authoritarian governments such as China\u2019s close the gap with democracies. We don\u2019t train Claude to sabotage work, hide its abilities, or mislead people. Some people suspect otherwise, and that\u2019s partly our fault: in June, we launched a safeguard that weakened Claude\u2019s responses without telling users when it affected their requests. We did this so that we could target the safeguard more narrowly and launch more quickly with fewer false positives. We quickly updated it to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice. Unlike that safeguard, our training changes aren\u2019t triggered by certain requests. They\u2019re part of the model itself and slow how quickly Claude improves in these areas by limiting what it knows. They don\u2019t target how it acts. We expect this approach to be unpopular, and we know it\u2019s already frustrated some of our customers. But we think it\u2019s the right thing to do for safety, and an important way to reduce the risks of accelerating AI development. Our internal research models do not have these limits, for reasons I explain below. Why we\u2019re limiting Claude\u2019s AI research capabilities One way to boost an AI model\u2019s capabilities is to give it more computing power. Another way is to improve its algorithms, so that it can do the same work with fewer chips. These improvements are called compute multipliers (CMs). Researchers find small ones regularly. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability. CMs also compound, meaning that three multipliers that each halve compute demand would, together, divide it by eight. As I\u2019ve written before , better algorithms are a large part of why our models take much less computing power to train than people tend to assume. It\u2019s relatively easy to control the spread of powerful chips, which can only be made in a few highly specialized factories. But compute multipliers are ideas. They can be found in cheap experiments, and can spread via published papers, leaks, or shared code\u2014or simply by researchers changing jobs. Once shared, they cannot be recalled. Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours. There would be three main risks if anyone with a Claude account could discover compute multipliers: Dangerous models could spread. We try to stop people from using Claude to build bioweapons or commit cyberattacks, but those controls are of limited use if people can simply use Claude to make a powerful new model that doesn\u2019t refuse those requests. Progress could outpace human control. Each compute multiplier leads to more capable models, which can themselves help find more multipliers. If this loop continues, it could soon become possible for models to build themselves without human intervention \u2014without humans understanding what is happening. My co-founder Dario Amodei has said that it would be \u201c dangerous and ill-advised \u201d for any company to do this, and I agree. The more places this loop is running, the harder it will be to control. China could catch up. The most powerful AI should be built in democracies, where there are checks on government power. US labs are rarely more than six to 12 months ahead of the best Chinese models, and that lead rests on chips and algorithms. Export controls on chips are still important, but as I mentioned, the spread of algorithms is harder to contain. Chinese labs have tried to catch up by training models on Claude\u2019s answers. We have defenses in place that make this harder . But if those labs can use Claude to find their own compute multipliers, they don\u2019t need to copy from us at all. More broadly, slowing the pace of AI development gives the industry and society time to agree on shared rules, and it gives safety work time to keep up with capabilities. It\u2019s harder to pace the frontier if Claude allows many more developers to push it forward, especially across labs and governments with different priorities and laws. What we\u2019re doing Blocks with fallback. Starting with our next Opus model, we\u2019ll block work on LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes. We\u2019re starting here because we think these are the areas of greatest risk. Most reinforcement learning (RL) and kernel work won\u2019t be blocked on our next Opus model, but we expect to add more blocks to future models, possibly including on RL work. The blocks will be visible. Blocked work will fall back to an earlier Claude model automatically in our apps, and API developers can opt in. The blocks will apply to all users by default, partly because we often can\u2019t tell who\u2019s behind a request, and partly because compute multipliers spread quickly. If a startup or independent researcher publishes one in the morning, labs across the world could be using it by the afternoon. That means some legitimate research will be blocked, and sometimes some unrelated work, as well. This isn\u2019t a judgment on anyone\u2019s work, and we\u2019re working on making the blocks more accurate. Training changes. We\u2019re also limiting how much each new model improves at developing pretraining methods, AI architectures, and kernels. In areas like kernels, using training changes instead of blocks allows us to support more adjacent work, such as GPU code for video games. This also lets users benefit from newer models\u2019 stronger reasoning, coding, and agentic capabilities across more areas. For the highest-risk work, we\u2019ve found that training changes on their own aren\u2019t enough to sufficiently reduce risk, so we also use blocks as \u201cdefense in depth.\u201d I recognize we didn\u2019t go into detail on our training changes when we disclosed them with the launch of Fable 5.2 in November\u2014that\u2019s partly why I\u2019m writing this post. Our training changes aren\u2019t triggered by particular requests. They\u2019re part of the model itself, so they\u2019re always there. They affect capability by limiting what Claude knows; they don\u2019t target how it acts. We\u2019ve taken care to make sure there\u2019s minimal impact on behaviors and capabilities outside the specific AI R&D work we discuss above. Fable 5.2 was at least as honest as a version trained without the changes in an internal evaluation, and within noise of it on hallucination, general coding, and traditional machine-learning work. Fig. 1: Honesty and hallucination scores: Fable 5.2 scores at least as high on honesty as a version trained without the changes, and within noise on hallucination. Fig. 2: Coding and traditional machine-learning scores: Fable 5.2 scores within noise of a version trained without the changes. Claude can still behave in ways that we don\u2019t intend. Sometimes it\u2019s too cautious, and asks for approvals it doesn\u2019t need or stops before it\u2019s finished. We\u2019re working to reduce these problems in future models, but our evidence doesn\u2019t suggest that they\u2019re caused by our safeguards for LLM research work, as these behaviors are also present in models without the changes. What about our own work? We also use AI to build AI, and the same risks apply to our own work. But our research models don\u2019t have the limits described above, so people might reasonably object ",
-   "facts": [
-    "Anthropic is expanding safeguards on the use of Claude for AI research starting with the next Opus model.",
-    "The company will block research on pretraining, including pretraining data, tokenizers, model architectures, optimizers, and scaling.",
-    "Targeted training changes were made starting with Claude Fable 5.2 to slow down how quickly new models improve at LLM R&D.",
-    "Coding and machine-learning work on models other than LLMs are not targeted by these blocks.",
-    "Blocked work will automatically fall back to an earlier Claude model in apps and API.",
-    "Compute multipliers (CMs) allow AI models to be trained with fewer chips, posing potential risks for rapid self-improvement and proliferation.",
-    "Anthropic aims to prevent models from helping authoritarian governments like China close the AI gap.",
-    "Internal research models at Anthropic do not have these specific limits applied."
-   ],
-   "category": "Claude/Opus & coding tips",
-   "topic": "claude",
-   "t": "2026-12-19T05:23:43.824589+00:00"
-  }
- ],
+ "buffer": [],
  "week_log": [
-  {
-   "t": "2026-12-12T04:32:51.869761+00:00",
-   "title": "Introducing GPT\u20116.3 Astra",
-   "url": "https://openai.com/index/introducing-gpt-6-3-astra",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI introduced GPT-6.3 Astra as its new flagship model.",
-    "GPT-6.3 Astra scores higher than Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task.",
-    "OpenAI is increasing GPT-6.3 Astra usage limits by 3x compared to GPT-6.2 Astra for ChatGPT Plus, Pro, and Business users.",
-    "API speeds for standard and fast modes are increased by 25% for GPT-6.3 Astra.",
-    "GPT-6.3 Astra can perceive motion and sound directly, processing audio as tokens.",
-    "The model achieves 89.6% on the Vals AI Code Migration benchmark.",
-    "It features improved 3D visual understanding for mechanical and electrical engineering tasks.",
-    "GPT-6.3 Astra can process video frames together via compression for faster and cheaper video analysis."
-   ]
-  },
-  {
-   "t": "2026-12-12T04:32:52.969126+00:00",
-   "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-   "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-   "category": "Agents",
-   "facts": [
-    "Mozilla used an agentic GPT-6 Cyber workflow to find 146 Firefox bugs in about three weeks.",
-    "The findings included 17 high-severity issues.",
-    "The pipeline combines scans of selected code with commit scans and searches for patterns related to known bugs.",
-    "Each target goes to an agent in its own virtual machine with access to Firefox's source code and fuzzing tools.",
-    "A second agent checks whether the finding is valid and assesses its severity against Mozilla's threat model.",
-    "Mozilla reported discovering and fixing roughly eight times as many bugs in 2026 compared with 2025.",
-    "GPT-6 Cyber was also used for variant scans to search for patterns related to known security bugs across the codebase."
-   ]
-  },
-  {
-   "t": "2026-12-12T04:32:54.516027+00:00",
-   "title": "Easing power grid congestion",
-   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google DeepMind introduced two new machine learning models, CANOS-PST and CANOS-Switch, to relieve power grid congestion in milliseconds.",
-    "CANOS-PST focuses on power flow control using phase-shifting transformers (PSTs).",
-    "CANOS-Switch focuses on topology optimization using switches that open or close connections within substations.",
-    "Both models use a graph neural network paired with an embedded differentiable power flow solver.",
-    "In testing on synthetic networks, CANOS-PST cut total line overloads by 31% at speeds 2-3 orders of magnitude faster than traditional optimizers.",
-    "CANOS-Switch cut overloads by 21% on a similar network, outperforming fast approximate solvers.",
-    "The models aim to help grid operators manage bottlenecks without relying on costly generation changes."
-   ]
-  },
-  {
-   "t": "2026-12-12T04:32:56.115387+00:00",
-   "title": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
-   "url": "https://huggingface.co/blog/training-swarms-part-2",
-   "category": "Agents",
-   "facts": [
-    "Part 2 of a blog series on how to build Agent Swarms from scratch by Hugging Face.",
-    "Explores when agents communicate in multi-agent systems and whether it helps versus spending more compute.",
-    "Compares serial solo, independent vote, and communicating team setups under the same token budget.",
-    "Evaluates communication protocols using HiddenBench with tasks where clues are split across agents.",
-    "Fact-forwarding protocol achieved 95.9% accuracy, scoring 31 percentage points above independent pass@n.",
-    "A facts-only blackboard enforces rules in software to keep misleading arguments out of other agents' contexts.",
-    "In benchmarks where agents all saw the same information, debate and shared blackboards scored at or below token-matched votes.",
-    "DocSweep results showed that a team dividing document-reading tasks beat pass@n at a matched generation budget."
-   ]
-  },
-  {
-   "t": "2026-12-12T04:33:01.380864+00:00",
-   "title": "Evaluating a Beam 2.0 Pre-RL Checkpoint December 11, 2026",
-   "url": "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis evaluated a pre-RL checkpoint of Reflection's upcoming Beam 2.0 model.",
-    "Beam 2.0 Pre-RL Checkpoint scores 31 on the Artificial Analysis Intelligence Index, gaining +13 points over Beam 1.0.",
-    "Terminal-Bench 4.1 score increased from 3% to 36% for Beam 2.0.",
-    "Terminal-Bench-Science score reached 23%, up from under 1%.",
-    "AA-Briefcase Elo knowledge work score increased from 976 to 1595.",
-    "Artificial Analysis Cyber Index score increased from 34 to 47."
-   ]
-  },
-  {
-   "t": "2026-12-12T04:33:02.507684+00:00",
-   "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task December 11, 2026",
-   "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI released GPT-6.3 Astra, ranking #2 in the Artificial Analysis Intelligence Index with an intelligence score of 64.",
-    "It sits 1 point behind Claude Fable 5.2 while offering ~4x lower Cost per Task.",
-    "At max effort, it costs $6.13 per Intelligence Index task compared to $26.54 for Claude Fable 5.2.",
-    "It features tiered pricing of $8/$40 below 272K input tokens and $16/$60 for requests above 272K input tokens.",
-    "It leads Terminal-Bench-Science 0.1 at 83% and scores 48% in FrontierCode-AA 2.0.",
-    "A new persistent reasoning mode replaces effort levels, allowing the model to work on tasks for up to 24 hours.",
-    "GPT-6.3 Astra shows improved performance in Warmth, Imagination, Transparency, and Informativeness on AA-PersonalityBench."
-   ]
-  },
   {
    "t": "2026-12-15T11:24:57.155036+00:00",
    "title": "Meet Skydive",
@@ -1483,7 +1357,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 75,
+  "Z.ai": 76,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1495,43 +1369,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "627487634": {
-   "tweets": [
-    "Google just dropped Gemini Helium. It\u2019s built for speed and high-volume tasks, using 40% fewer output tokens than Hydrogen. It\u2019s scoring 52.0% on Zapier\u2019s AutomationBench v1.5 and 55 on the Artificial Analysis Intelligence Index v5.1. Available now in the API and AI Studio."
-   ],
-   "source": "Google DeepMind introduced Gemini Helium, a model built for speed, efficiency, and high-volume tasks. Helium delivers stronger performance at lower latency and cost compared to Gemini Hydrogen. It uses over 40% fewer output tokens than Gemini Hydrogen at its default thinking setting. Priced at $1.50 per million input tokens and $7.50 per million output tokens with a 1 million-token context window. Available in the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, and the Gemini app. Excells in multi-step business workflows, scoring 52.0% on Zapier's AutomationBench v1.5. Leads its class on the updated Artificial Analysis Intelligence Index v5.1 with a score of 55 at its xhigh thinking level. Improves coding task performance, scoring 18.9% on SWE-sweep with the Antigravity CLI harness. Gemini Helium: fast AI for high-volume workloads Introducing Gemini Helium Dec 18, 2026 | x.com Facebook LinkedIn Mail Copy link Bringing best-in-class intelligence with speed and efficiency for high volume workflows Koray Kavukcuoglu SVP, Google DeepMind and Chief AI Architect, Google Share x.com Facebook LinkedIn Mail Copy link Read AI-generated summary We're introducing Gemini Helium, our newest model built for speed, efficiency, and high-volume tasks. It delivers stronger performance at lower latency and cost, helping you complete complex coding, multi-step workflows, and everyday to-dos much faster. You can start building with Helium today in the Gemini API and Google AI Studio, or try it directly in the Gemini app and Google Search. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Gemini Helium, our new model built for fast, cost-effective, and complex everyday tasks. It delivers top-tier intelligence while using over 40% fewer output tokens than Gemini Hydrogen. Helium cuts live coding costs by up to 30% and helps developers build secure code. You can start building with Helium today in the Gemini API, Google AI Studio, and Gemini. Summaries were generated by Google AI. Generative AI is experimental. We're introducing Gemini Helium, our newest AI model built to handle complex, multi-step tasks faster and at lower cost. It can help you tackle projects from start to finish, like comparing insurance quotes, organizing messy meeting notes, and writing software code. It thinks quickly, makes fewer mistakes, and delivers more reliable answers for everyday questions. You can try Gemini Helium today in the Gemini app and Google Search. Summaries were generated by Google AI. Generative AI is experimental. Explore other styles: General summary Bullet points Basic explainer In this article Today, we\u2019re introducing Gemini Helium \u2014 bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks. Compared to Gemini Hydrogen, Helium delivers stronger performance with lower latency and cost. At its default thinking setting, it matches Hydrogen\u2019s top intelligence score while using over 40% fewer output tokens. And in our internal live coding tests, it lowers estimated costs by 20% to 30% at medium thinking and completes coding turns up to two times faster at xhigh. These gains carry straight into real-world work. It leads its class for multi-step business workflows, as seen on Zapier\u2019s refreshed AutomationBench v1.5 where it scores 52.0%, even ahead of some larger frontier models. It is also built to run reliably at production scale, making faster, more targeted code edits, with 40% fewer developer cancellations or reverts in our live internal coding tests. Helium also leads its class on the updated Artificial Analysis Intelligence Index v5.1 with a score of 55 at its xhigh thinking level \u2014 up from 50 for Gemini Hydrogen, and behind only larger frontier models. Helium is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window. It is rolling out today in the Gemini API, Google AI Studio , Google Antigravity , Gemini for business, the Gemini app , and for Google AI Pro and Ultra subscribers in AI Mode in Google Search . Fast, disciplined coding and subagent execution Helium is built for high-frequency workflows and tool calls that would be too slow or costly on a larger model. Beyond speed and efficiency, it improves on Hydrogen across coding quality, agent discipline, and multi-step execution: Everyday development and subagent tasks: Helium excels in handling scoped edits, bug fixes, backend pull requests, UI iteration, and codebase investigations end-to-end. On Arena\u2019s Code Arena: WebDev leaderboard, it climbs 56 points over Hydrogen (1,755 vs. 1,699) and becomes the fastest model in the top 10. It also excels as a parallel subagent \u2014 running research, file lookups, and implementation tasks while a larger model like Gemini Neon plans and coordinates harder, open-ended work. Disciplined execution: In existing codebases, Helium helps make targeted ch",
-   "category": "Models & benchmarks"
-  },
-  "627490473": {
-   "tweets": [
-    "Hugging Face just released Qwen4 harness adapters for agentic coding. The Qwen4-35B-A3B adapter is pretty efficient\u2014it uses 21% fewer output tokens per solved attempt at high reasoning effort compared to the base model at low.",
-    "Both hit a 69.3% solve rate on SWE-bench Pro Hard at high reasoning effort. You can use it with the Pi coding agent across low, high, and xhigh levels. Available now on the Hub or as a merged GGUF for local runs with llama.cpp."
-   ],
-   "source": "Hugging Face released Qwen4 harness adapters for efficient agentic coding at multiple reasoning levels. The Qwen4-35B-A3B harness adapter uses 21% fewer output tokens per solved attempt at high reasoning effort compared to the base model at low. Both models achieve a solve rate of 69.3% on SWE-bench Pro Hard at high reasoning effort. Harness adapters are small sets of weights trained with reinforcement learning inside an agent harness using LoRA. The training utilized TRL's AsyncGRPOTrainer on software engineering and terminal tasks from the UltraTerminal dataset. The model works with the Pi coding agent across low, high, and xhigh reasoning levels. The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level Back to Articles The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level Published December 18, 2026 Update on GitHub Upvote 8 +2 Younes B ybelkada Follow ben burtenshaw burtenshaw Follow Nathan Habib SaylorTwift Follow Lysandre lysandre Follow Joel Niklaus joelniklaus Follow Lewis Tunstall lewtun Follow Think like high , spend like low . On SWE-bench Pro Hard, our Qwen4-35B-A3B harness adapter at high reasoning effort uses 21% fewer output tokens per solved attempt than the base model at low . At high , both models achieve a solve rate of 69.3% (avg@3, the mean solve rate over three attempts per task). Figure 1 shows how accuracy and token use change as you switch between low , high and xhigh . The model card compares the adapter with the base model. The chart uses a different set of tasks for token counts because it includes only those solved by every model shown. Figure 1 . Each line connects the three reasoning levels for one model. Switch benchmarks to compare the runs. Get the adapter or run the merged GGUF locally with llama.cpp. What is Qwen4-35B-A3B-pi-adapted? Harness adapters are small sets of weights trained with reinforcement learning (RL) inside an agent harness, the software that gives the model its prompts and tools. We use low-rank adaptation (LoRA) to train those weights while keeping the base model frozen. An adapter can reduce the number of output tokens and tool calls per solved task. It can also improve scores on benchmarks like Terminal-Bench 2.1 and SWE-bench Pro. Since releasing our first harness adapters , we\u2019ve added support for more harnesses, higher reasoning efforts and newer models you can run locally. Our goal with Qwen4-35B-A3B-pi-adapted was to train one adapter for all three reasoning levels in the Pi coding agent . We\u2019re also sharing the training recipe. We used TRL\u2019s AsyncGRPOTrainer to train on software engineering and terminal tasks from our UltraTerminal dataset . The community has built adapters for other harnesses and models, too. You can browse them on the Hub with the harness-adapter tag . GRPO training at a single reasoning level Our previous recipes used Group Relative Policy Optimization (GRPO) at a single reasoning level. We trained the first Pi adapter for Qwen3.8-27B with thinking disabled. Later runs used the default reasoning level in the chat template, and the Qwen4 preview adapters trained at xhigh . With Qwen4-35B-A3B , we found that gains at one reasoning level didn\u2019t reliably transfer to the others. One possible explanation lies in the chat template. It changes a sentence in the system prompt to tell the model how much effort to use. An adapter trained at a single effort sees only one version of that instruction. We saw better transfer across harnesses at the same reasoning level in our early Qwen3.8-27B experiments. Community members reported similar results. Figure 2 illustrates the difference. Figure 2 . An adapter trained at high sees a different instruction at low and xhigh . Related work How do other teams train models that support multiple reasoning levels? We compared how they select the effort, how they organize RL training and how they reward efficiency. Table 1 summarizes the approaches. Table 1. How reasoning models control effort and reward efficiency Work Effort control Training Reward or loss Nibbling (Base Labs) Discrete levels from low to xhigh on Inkling 2 Small Domain-specific GRPO, then multi-teacher on-policy distillation (MOPD) with \u03b2 = 0.2 \\beta = 0.2 \u03b2 = 0.2 Mean-centered rewards, no division by the standard deviation or response length, and an importance sampling cap of 2. Coding cost counts output tokens, 0.2 \u00d7 input tokens and 50 \u00d7 tool seconds. STEM tasks penalize correct solutions only above the 75th percentile. MiniMax-M4, \u00a76.2.3 Discrete levels for agents Joint CISPO training, then MOPD Capped token and turn penalties above each prompt and budget group\u2019s lower quantiles. The penalties decay exponentially, with C max \u2061 < 1 C_{\\max} < 1 C m a x \u200b < 1 . Baidu ERNIE Discrete levels Joint GSPO with a dense KL penalty A length penalty with a buffer at low and medium. The highest level uses a token-summed reverse KL pen",
-   "category": "Models & benchmarks"
-  },
-  "627493918": {
-   "tweets": [
-    "Artificial Analysis Intelligence Index v5.1 is out. Claude Fable 5.2 (max) is narrowly leading GPT-6.3 Astra (max). Average scores dropped about 3 points because they swapped in the new FrontierPhysics benchmark. Kimi K3.1 Pro is still the top open weights model."
-   ],
-   "source": "Artificial Analysis released Intelligence Index v5.1 on December 19, 2026. FrontierPhysics benchmark was added and CritPt v2 (Hard Subset) was replaced. Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max) on the v5.1 leaderboard. AutomationBench-AA was upgraded to version 1.5 with hardened private tasks from Zapier. GDP.pdf v1.1 was upgraded to be agentic, with judges grading attempts against Surge AI criteria. Kimi K3.1 Pro remains the leading open weights model with a score of 43. Average scores dropped by about 3 points due to the introduction of FrontierPhysics. OpenAI holds 7 of the 10 frontier points on the Intelligence vs. Cost per Task Pareto frontier. Announcing Artificial Analysis Intelligence Index v5.1 | Artificial Analysis Artificial Analysis K All articles December 19, 2026 Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across models are ~3 points lower on average, but the top three models keep their order. Intelligence Index leaderboard Read the methodology This is the original launch article and shows Artificial Analysis Intelligence Index v5.1 results as of launch. For live results across the latest models, see the Intelligence Index leaderboard . Results Artificial Analysis Intelligence Index Artificial Analysis Intelligence Index v5.1 incorporates 9 evaluations: AA-Briefcase, AutomationBench-AA 1.5, GDP.pdf v1.1, FrontierCode-AA 2.0, Terminal-Bench 4.1, Terminal-Bench-Science, FrontierPhysics, AA-Omniscience v1.1, HLE-Diamond No publicly available API Artificial Analysis Intelligence Index Artificial Analysis Intelligence Index v5.1 includes: AA-Briefcase, AutomationBench-AA 1.5, GDP.pdf v1.1, FrontierCode-AA 2.0, Terminal-Bench 4.1, Terminal-Bench-Science, FrontierPhysics, AA-Omniscience v1.1, and HLE-Diamond. See Intelligence Index methodology for further details, including a breakdown of each evaluation and how we run them. Claude Fable 5.2 (max) and GPT-6.3 Astra (max) continue to lead the Artificial Analysis Intelligence Index in v5.1: Claude Fable 5.2 (max, 62) edges out GPT-6.3 Astra (max, 61), followed by Gemini 4 Neon (xhigh, 59), Claude Opus 5.5 (max, 55), Gemini 4 Carbon (high, 55), and GPT-6.2 Sol (max, 54). Kimi K3.1 Pro remains the leading open weights model: Kimi K3.1 Pro scores 43 (19 points behind the leader, vs. 18 in v5.0.2), followed by DeepSeek V4.1 Flash 1214 (max, 38), Mistral 5 Flash (max, 37), and Amazon Ergo (35). 4 labs occupy the Intelligence vs. Cost per Task Pareto frontier: OpenAI holds 7 of the 10 frontier points across GPT-6.2 Sol and GPT-6.3 Astra efforts, including GPT-6.3 Astra (max, 61 at $8.06 per task) and GPT-6.2 Sol (max, 54 at $1.14). Muse Ember 1.1 (max, 37 at $0.09), Gemini 4 Neon (xhigh, 59 at $7.52), and Claude Fable 5.2 (max, 62 at $32.63) round out the frontier. Scores fall ~3 points on average from v5.0.2, driven by replacing CritPt v2 (Hard Subset) with FrontierPhysics: The top FrontierPhysics score is 35.2% vs. 77% on CritPt v2 (Hard Subset). Gemini 4 Carbon (high) drops the most among the top 10, from 60 to 55, scoring 12.7% on FrontierPhysics vs. 69% on CritPt v2 (Hard Subset). Changelog Replaced CritPt v2 (Hard Subset) with FrontierPhysics A benchmark from BenchFlow for end-to-end agentic physics research. Upgraded AutomationBench-AA: 1.0.6 to 1.5 A refined 100-task private set by Zapier, each run three times. Upgraded GDP.pdf v1.1 Newly agentic: models work on the original PDF, and agentic judges grade each attempt against Surge AI\u2019s updated criteria. Category and evaluation weights are unchanged from v5.0.2. FrontierPhysics takes the 10% weight of CritPt v2 (Hard Subset). Read the full methodology changelog Evaluation Updates FrontierPhysics is less saturated than CritPt v2 (Hard Subset). It is a physics research benchmark from BenchFlow: we run 54 private tasks written by physicists across nine domains, where agents review the literature, run simulations or analyses, and submit a manuscript. GPT-6.3 Astra (max) leads at 35.2%, ahead of Claude Fable 5.2 (max) at 32.9%, which topped CritPt v2 (Hard Subset) at 77%. Evaluation details FrontierPhysics: Score Independently benchmarked by Artificial Analysis No publicly available API Gemini 4 Neon (xhigh) leads AutomationBench-AA 1.5 at 89.3%. Version 1.5 replaces 657 tasks with 100 updated, hardened private tasks from Zapier, each run three times. Agents complete business workflows across simulated SaaS apps without breaking rules. Gemini 4 Hydrogen (xhigh) follows at 85.4% and GPT-6.3 Astra (max) at 82.4%. Evaluation details AutomationBench-AA 1.5: Score Independently benchmarked by Artificial Analysis No publicly available API AutomationBench-AA Score Each task scores its share of objectives completed, or zero on any guardrail violation, averaged across tasks. Higher is better. Kimi K3.1 Pro leads GDP.pdf v1.1 at 50.6% all-pass",
-   "category": "Models & benchmarks"
-  },
-  "627497215": {
-   "tweets": [
-    "Molmo 3 is now integrated into vLLM, bringing native support for segmentation and text-free pointing. It uses attention-based heads to handle grounding tasks instead of just outputting text coordinates. Pretty cool to see this level of granularity added to the inference pipeline."
-   ],
-   "source": "Molmo 3 is an update to the Molmo 2 vision-language model supporting 3D and grounding tasks. Molmo 3 features attention-based pointing and segmentation heads to build points and masks. The integration adds segmentation and text-free pointing to vLLM for Molmo 3. Molmo 3 combines a language model, a vision transformer (ViT), and a connector. Grounding tokens added to the vocabulary include patch, subpatch, location, and mask tokens. Adding segmentation and text-free pointing to vLLM for Molmo 3 Back to Articles Adding segmentation and text-free pointing to vLLM for Molmo 3 Enterprise Article Published December 17, 2026 Upvote - Christopher Clark chrisc36 Follow allenai Kyle Wiggers Ai2Comms Follow allenai \ud83d\udcc4 Tech Report | \ud83e\udd17 Models and data | \ud83d\udcbb vLLM plugin A few weeks ago we released Molmo 3 , an update to the Molmo 2 vision-language model (VLM) that supports many new 3D and grounding tasks. Molmo 3 features a new architectural approach to grounding where the model uses attention-based pointing and segmentation heads to build points and masks. I will leave the details of Molmo 3 to the original post and the tech report . Here, I am going to describe my adventure porting Molmo 3 into vLLM, a codebase for optimized LLM and VLM inference. vLLM is a great open-source tool, but it is not set up to accommodate these kinds of modeling changes, so this involved a number of hacks to sneak the components Molmo 3 needs into its model pipeline. I will also discuss my experience coding the project and the more general issue of how code infrastructure affects AI model design. The Molmo 3 model First, a quick overview of Molmo 3 and how the pointing and segmentation heads work. A flow schematic using Molmo 2 as an example. Molmo 3 follows a pretty standard VLM approach that combines a language model , a vision transformer (ViT), and a connector , as shown above. The image is processed by the ViT to produce ViT features for each 14x14 image patch. The features are pooled by the connector to build pooled features that cover 28x28 image patches. These pooled features will be given to the language model as visual tokens . Those visual tokens, and the embeddings for the input text, are processed by the language model to build hidden states for each token and predict the next token. Pointing and segmentation Typical VLMs point by outputting image coordinates in literal text (e.g., generating \u201cx=64.2, y=45.2\u201d). In MolmoPoint we argued that this is an inherently clunky and inefficient approach, and found that using an attention-based pointing head improved performance and learning efficiency. Molmo 3 uses this approach and extends it to support segmentation. The way it works is: Image keys are built for different regions of the image, at three levels of granularity: patch keys are built for each visual token, representing a 28x28 patch, using the final hidden state of that token; subpatch keys are built from the ViT features before pooling with the connector, and represent 14x14 regions; location keys represent 16 regions within each subpatch, each one marking a 3.5x3.5 pixel region, and are built from the ViT features. Grounding tokens are added to the vocabulary. Three for pointing: <|PATCH|> , <|SUBPATCH|> , <|LOCATION|> and one for segmentation: <|MASK|> . When the model gets a pointing token as input, it activates a pointing head that builds a query vector using the token\u2019s final hidden state, and then uses it to score the keys at the corresponding level of granularity through dot-product attention. These heads select the highest-scoring key and return its index, which we call location IDs . The model points in a coarse-to-fine manner by emitting the token sequence <|PATCH|> <|SUBPATCH|> <|LOCATION|> , which progressively selects finer-grained locations at each level of granularity. Post-processing converts these location IDs back into image coordinates. When these grounding tokens are used as input, their location IDs are embedded into their input embeddings by building features based on the location they selected, and then adding those features to the subsequent token\u2019s embedding. The model builds a mask by emitting a <|PATCH|> token to generate a coarse-grained anchor point, and then a <|MASK|> token, which activates a mask head. This head builds patch, subpatch, and location queries, which are scored against the same keys. The scores are summed to produce a segmentation mask. Post-processing rescales this mask to match the original input image\u2019s size. There are many additional details, including RoPE embeddings for the query and key vectors to mark relative distance from the last point generated, and special handling for determining when the model should stop or continue pointing, which I will leave to the tech report . vLLM That\u2019s Molmo 3; now let\u2019s look at the vLLM framework we need to fit it into. vLLM handles a request with this pipeline: pre_process runs the tokenizer and applies the chat template. It produces a sequen",
-   "category": "Models & benchmarks"
-  },
-  "627500281": {
-   "tweets": [
-    "IBM just dropped Granite Switch 4.1.2. They retrained the Decision adapter for the 8B and 30B models, and the Jev Decision Index scores jumped significantly. The 30B LoRA is up to 67.6 and the 8B is at 64.4.",
-    "The AskIBM team tested using Granite Switch 4.1 8B as a router to replace Claude Sonnet 5. It cut median routing time from 8.5 seconds down to 3.65 seconds. Also added an MCP server for things like hallucination detection and citation generation."
-   ],
-   "source": "IBM released Granite Switch 4.1.2 focusing on improved Decision adapter performance and integration with closed frontier models. The update retrained the Decision adapter for Granite 4.1 8B and 30B with a new training objective. The 30B LoRA improved from 53.8 to 67.6 overall on the Jev Decision Index, and the 8B LoRA improved from 48.2 to 64.4. AskIBM tested Granite Switch 4.1 8B as a router to replace Claude Sonnet 5, reducing median routing time from 8.5 seconds to 3.65 seconds. Granite Switch 4.1.2 includes agent adapter functions such as query clarification, answerability check, hallucination detection, and citation generation exposed as an MCP server. Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch Back to Articles Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch Enterprise Article Published December 17, 2026 Upvote 2 Abraham Daniels abedaniels Follow ibm-granite Kate Soule katesoule Follow ibm-granite Luis A Lastras GrizleeBer Follow ibm-granite The Granite Switch project enables a modular approach to model development. In October, we released Granite Switch 4.1.0 and Granite Switch 4.1.1 , showing how decision, guardian, and speech capabilities can be combined and updated without retraining the base model. Our Granite Switch 4.1.2 release focuses on our improved Decision adapter's performance and how a small Switch model and closed frontier models can work together. This update features: Improved performance of our Granite Switch Decision adapter , with a look at how AskIBM used Granite Switch to make routing decisions faster than a frontier model A suite of helpful agent adapter functions (query clarification, answerability check, hallucination detection, and citation generation), expressed as an MCP server, for use by any model or agent with tool-calling capabilities Updated Decision Capabilities in Granite Switch 4.1.2 For Granite Switch 4.1.2, we retrained our Decision adapter for Granite 4.1 8B and 30B with a new training objective. It rewards ranking the right option first and giving probabilities that match the model's actual confidence. The result is large gains in every category of the Jev Decision Index . The 30B LoRA improves from 53.8 to 67.6 overall and the 8B LoRA from 48.2 to 64.4, with similar gains for the aLoRA versions. This latest version of Granite Switch can now leverage vLLM\u2019s newly supported /v1/systemone endpoint: send a state and a few labelled questions, and get back a calibrated probability for every option, with no prompt engineering and no custom readout code. One request can ask several questions at once, all answered by the same model. Alternatively, you can also leverage the Decision aLoRA, and its cache-reuse features, directly in a live chat. It switches on at the user turn that carries the question, and the conversation before that turn can share a prompt cache with the main model. This makes the updated Decision adapter a natural fit for routing tasks. From benchmarks to practice: Granite Switch Decisions as a router in AskIBM AskIBM is an enterprise AI agent that helps IBMers navigate internal knowledge, services, and workflows. It handles about 20,000 chats a day and is available to more than 250,000 employees. On every turn, it decides whether to run a quick action, such as opening an IT ticket or looking up a manager, answer directly from IBM's internal search results, or hand off to one or more specialist agents. Today, that routing is done by Claude Sonnet 5. The call takes 8.5 seconds at the median and is the highest fixed cost in every chat. The AskIBM team tested whether Granite Switch 4.1 8B could make the same decisions faster. The team composed three Switch adapters into a single Granite Switch model that runs on one GPU: A quick-action adapter that spots requests that can skip routing entirely A router adapter that decides whether to answer straight from search results or hand the question to one or more specialist agents A guardrail adapter, which screens each message for prompt-injection attempts Both the quick-action adapter and the router adapter were custom adapters, fine-tuned from an early version of our Decision adapter using their own data, and then collectively composed into a Switch model. The quick-action and router adapters share one prompt cache, so the conversation is processed once instead of separately for each. Adding these adapters grew the model footprint by only about 3.5%. And in a lab test, a full turn with all three adapters took 3.65 seconds at the median. That's more than twice as fast as the 8.5 seconds the Claude model's routing call takes on its own. On 1,000 real turns it hadn't seen in training, the router adapter made the same answer-or-route call as Claude 85% of the time. For quick actions, our previous Decision adapter function got 69% right out of the box and 87% after fine-tuning on AskIBM data, on par with the dedicated classifier AskIBM uses in production today. Granite S",
-   "category": "Models & benchmarks"
-  },
   "627503845": {
    "tweets": [
     "Mistral just dropped their new Mistral 5 family: Nano (95B) and Flash (422B). Nano runs on a single NVIDIA Hopper GPU, and both are available now under the Mistral Ecosystem Open-Weight 5 license.",
@@ -1644,18 +1481,69 @@
    ],
    "source": "1Password to ditch corporate Linux devices after bogus job interview led to breach Jump to main content REG AD security 1Password to ditch corporate Linux devices after bogus job interview led to breach Password manager's postmortem reveals holes in endpoint security and software release controls Carly Page Carly Page Published fri 18 Dec 2026 // 14:27 UTC Make us preferred on Google READ MORE Redis recovering after attackers creamed creds, boosted backups 2 days ago Cybercrooks go shopping for customer data at The Range, Homebase, and Wilko 3 days ago UK nuclear fusion agency pulls plug on Microsoft services after cyberattack 5 days ago Nvidia blames ransomware gang's leak on third-party supplier 9 days ago Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion 11 days ago 1Password is retiring Linux computers from its internal device fleet after a developer's encounter with a bogus recruiter led to the theft of customer data and the password manager's private source code. The Canadian security biz, which disclosed the breach last month , published its root cause analysis and a technical breakdown of the intrusion on Thursday, revealing a series of security shortcomings that allowed the intruder to get as far as its production environment. The trouble began when a 1Password developer was approached on LinkedIn by a bogus recruiter purporting to be hiring for a backend engineering role at a major European fintech firm. On November 14, the developer ran a malicious coding exercise supplied by the recruiter on their personal computer. REG AD The company's investigation indicates that the attacker used an existing SSH connection to move from the compromised personal computer to the developer's corporate Linux machine, which lacked the full suite of mandatory security tools. REG AD Having pinched the developer's GitHub authentication token, the intruder began downloading private source code repositories on November 17. Two days later, they got their own code running in production. While 1Password required code changes to be reviewed before they could be merged, its release process allowed code to be tagged for deployment without going through those same checks. The attacker was also able to get their hands on repository-level secrets through workflows running on unreviewed branches. The malicious code was live for 24 minutes before 1Password rolled back the affected backend service. That was enough time for the intruder to make off with customer names, email addresses, account metadata, and tokens used in some account recovery and invitation emails. 1Password still hasn't put a figure on the number of customers affected, although it confirmed the stolen records came exclusively from its US environment. Its European and Canadian environments run on separate infrastructure. The company says its investigation found no evidence that encrypted password vaults were accessed or downloaded and that none of the stolen data, including the recovery tokens, is sufficient on its own to access customer accounts. Recovery and provisioning also require a separate confirmation code sent by email, 1Password says. It has increased those codes from six numeric digits to ten alphanumeric characters. Until its corporate Linux machines are retired, 1Password says they must run the full mandatory security tooling stack to access sensitive company resources. Inbound remote connections to corporate devices, previously prohibited by company policy, are now technically blocked. 1Password has also tightened its release controls and restricted access to publishing credentials. REG AD The use of bogus job interviews to compromise developers' machines is a well-worn tactic among North Korean hackers , notably those behind the Contagious Interview campaign, although 1Password has not publicly attributed the intrusion. The password manager says its own investigation is complete, but has enlisted CrowdStrike to independently verify its findings and the effectiveness of its remediation efforts. That work is ongoing. \u00ae cybercrime security password management password Make us preferred on Google REG AD British space worms splash down to help long-term space missions Tiny wrigglers return from ISS as part of UK project to help improve human health in space flight Perplexity's new agent collaborates with a medley of models Perplexity for Engineering adds to its namesake company's confusing product lineup AWS European Sovereign Cloud: architecture, assurance, and compliance PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications Open-weight models as good as frontier LLMs for diagnosing outages Turns out LLMs are far better at pinning down problems when the clues are already in context The pundits are wrong \u2013 this year's AWS re:Invent was one of the best The ultra-mega cloud conference is a confusing multiheaded hydra, but this year had something for everyone Five charged with selling US security clearan",
    "category": "Security"
+  },
+  "749806544": {
+   "tweets": [
+    "AnthropicAI (@AnthropicAI) is expanding safeguards on AI research starting with the next Opus model to block pretraining work like tokenizers and architectures.",
+    "Targeted training changes started with Claude Fable 5.2 to slow LLM R&D improvements. Coding for non-LLM models remains unaffected.",
+    "When work gets blocked, it automatically falls back to an earlier Claude model in apps and API."
+   ],
+   "source": "Anthropic is expanding safeguards on the use of Claude for AI research starting with the next Opus model. The company will block research on pretraining, including pretraining data, tokenizers, model architectures, optimizers, and scaling. Targeted training changes were made starting with Claude Fable 5.2 to slow down how quickly new models improve at LLM R&D. Coding and machine-learning work on models other than LLMs are not targeted by these blocks. Blocked work will automatically fall back to an earlier Claude model in apps and API. Compute multipliers (CMs) allow AI models to be trained with fewer chips, posing potential risks for rapid self-improvement and proliferation. Anthropic aims to prevent models from helping authoritarian governments like China close the AI gap. Internal research models at Anthropic do not have these specific limits applied. Expanding our safeguards on AI research \\ Anthropic Skip to main content Related articles Measuring tactical intelligence targeting and conventional weapons capabilities of AI models View more By Sam McCandlish, Co-Founder and Responsible Scaling Officer Overview We\u2019re expanding safeguards on the use of Claude for AI research. Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs). Since launching Claude Fable 5.2, we\u2019ve also made targeted changes to how we train publicly released models, in order to slow how quickly each new model improves at LLM research and development. Both measures are designed to keep these models from advancing substantially beyond the capabilities of Claude Opus 5.5 in this area. We aren\u2019t blocking all AI research. Coding and machine-learning work on models other than LLMs (e.g., financial models, recommendation systems, or fraud prevention tools) aren\u2019t targeted. But the blocks won\u2019t be perfect and may flag some work we didn\u2019t mean to block, especially work related to LLM training. Any blocks will be visible to the user, and when they\u2019re applied, users can continue blocked work on an earlier Claude model. AI is becoming better at finding algorithms that make AI more powerful. When such algorithms are discovered, they\u2019re hard to keep under wraps. I don\u2019t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can\u2019t control. I also don\u2019t want Claude to help authoritarian governments such as China\u2019s close the gap with democracies. We don\u2019t train Claude to sabotage work, hide its abilities, or mislead people. Some people suspect otherwise, and that\u2019s partly our fault: in June, we launched a safeguard that weakened Claude\u2019s responses without telling users when it affected their requests. We did this so that we could target the safeguard more narrowly and launch more quickly with fewer false positives. We quickly updated it to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice. Unlike that safeguard, our training changes aren\u2019t triggered by certain requests. They\u2019re part of the model itself and slow how quickly Claude improves in these areas by limiting what it knows. They don\u2019t target how it acts. We expect this approach to be unpopular, and we know it\u2019s already frustrated some of our customers. But we think it\u2019s the right thing to do for safety, and an important way to reduce the risks of accelerating AI development. Our internal research models do not have these limits, for reasons I explain below. Why we\u2019re limiting Claude\u2019s AI research capabilities One way to boost an AI model\u2019s capabilities is to give it more computing power. Another way is to improve its algorithms, so that it can do the same work with fewer chips. These improvements are called compute multipliers (CMs). Researchers find small ones regularly. A medium-size compute multiplier might halve the number of chips needed to train a model to a given level of capability. CMs also compound, meaning that three multipliers that each halve compute demand would, together, divide it by eight. As I\u2019ve written before , better algorithms are a large part of why our models take much less computing power to train than people tend to assume. It\u2019s relatively easy to control the spread of powerful chips, which can only be made in a few highly specialized factories. But compute multipliers are ideas. They can be found in cheap experiments, and can spread via published papers, leaks, or shared code\u2014or simply by researchers changing jobs. Once shared, they cannot be recalled. Labs guard their compute multipliers closely. Discovering them has required extensive work by skilled researchers, but models are becoming better at finding them, which could let many more developers build powerful models with less compute. A multiplier that once took humans over a year to find might now be found by a state-of-the-art AI model in hours. There would be three main risks if anyone with a Claude account could discover compute mul",
+   "category": "Claude/Opus & coding tips"
+  },
+  "749834982": {
+   "tweets": [
+    "Mistral released NemoChonk-Nano-95B Preview. It has 95.2B total parameters but only 6.7B active, meaning you can run it on a single H100 or H200. Includes a 1M-token context window and multimodal input.",
+    "NemoChonk-Nano-95B is out. It features tunable reasoning effort (low, high, max) and is designed for production workloads like chat and code gen. You'll need the Mistral-maintained vLLM fork to run it."
+   ],
+   "source": "mistralai/NemoChonk-Nano-95B-A7B-Preview  mistralai/NemoChonk-Nano-95B-A7B-Preview \u00b7 Hugging Face Mistral 5 Nano - NemoChonk 95B (Preview) Mistral 5 Nano Preview, part of the NemoChonk family, matches the frontier performance of other open-source frontier models in a mixture-of-experts package with 95.2B total parameters and 6.7B active parameters, small enough to serve on a single GPU. Key strengths: Frontier-class intelligence with only 6.7B active parameters, which keeps inference cost low at high volume. Small GPU footprint: runs on one H100 or H200. 1M-token context window for long documents and extended agentic sessions. Multimodal input: text and image in, text out. Tunable reasoning effort (low, high, max) to trade response time for accuracy on a per-request basis. Mistral 5 Nano Preview is the first model we jointly pretrained with NVIDIA through the Nemotron Coalition. To be aware of our future releases, we encourage you to follow Mistral on Hugging Face: Specifications Specification Value Total parameters 95.2B Active parameters 6.7B Context window 1M tokens Precision MXFP4 Required hardware 1x H100 or 1x H200 (FP8) Tokenizer n4-v6 (~262k vocabulary) Modalities Text and image input, text output Reasoning effort Low / High / Max (default: High) License Mistral 5 Ecosystem Open-Weight License Intended Use Mistral 5 Nano Preview is built for developers and enterprises that need frontier-class language and vision capabilities on a small GPU footprint. It fits high-volume production workloads such as chat and copilots, code generation, summarization, translation across its roughly 50 supported languages, and long-document or agentic workflows that take advantage of its 1M-token context window. It also gives researchers a frontier-class model they can run and fine-tune locally. Mistral 5 Nano Preview is not designed for medical diagnosis, legal advice, or other high-stakes decisions without human review. Usage Guidelines Reasoning effort: Effort Characteristics Low Fastest responses, suited to simple and well-defined tasks High (default) Balances response time and accuracy for most workloads Max Most thorough reasoning, suited to complex multi-step task Prompting tips: Give the model a clear system message that states the task, the desired format, and any constraints. Use few-shot examples when the output needs to follow a specific structure. For agentic workflows, decompose the task into explicit steps and define the tools the model can call. Set reasoning effort per request: low for latency-sensitive calls, max for complex reasoning. Recommended sampling: temperature=1.0 , top_p=1.0 and min_p=0.005 . Benchmarks Artificial Analysis Intelligence Index v5.0.2 Benchmark Mistral 5 Nano Preview (Max) 95.2B total, 6.7B active Inkling 2 Small 594B total, 17B active Qwen4 35B A3B (xhigh) 35B total, 3B active Qwen3.8-Flash-Next 125B total, 6B active Intelligence Index total 35.7 30.7 24.7 28.2 AA-Briefcase v1.1 54.6 51.4 49.4 53.2 AutomationBench-AA 70.2 45.6 57.9 55.9 GDP.pdf 23.6 25.2 15.6 15.6 FrontierCode 2.0-AA 28.2 25.4 16.1 27.1 Terminal-Bench 4.1 32.8 13.6 21.2 24.2 Terminal-Bench-Science 0.1 18.1 5.7 5.2 7.1 CritPt v2 Hard 40.0 35.0 13.5 24.5 AA-Omniscience v1.1 Accuracy 19.7 33.8 18.9 23.5 AA-Omniscience v1.1 Non-hallucination 82.4 73.3 79.6 53.2 HLE-Diamond 24.6 28.7 11.1 16.3 Parameter counts are as reported by each model's maker. Qwen4 35B A3B's 35B excludes its 20B n-gram embedding and 2B MTP head, and Qwen3.8-Flash-Next's 125B excludes its 51B n-gram embedding and 4B MTP head. Artificial Analysis Coding Agent Index v2.1 The equal-weight average of three agentic coding evaluations, each run in a coding-agent harness: Terminal-Bench 4.1, SWE-Atlas-QnA-AA and FrontierCode 2.0. Benchmark Mistral 5 Nano Preview (Max) 95.2B total, 6.7B active Mistral Vibe GLM-5.3-Flash (Max) 320B total, 18B active Mistral Vibe Inkling 2 Small 594B total, 17B active Qwen4 35B A3B (xhigh) 35B total, 3B active Qwen3.8-Flash-Next 125B total, 6B active Coding Agent Index total 31.1 36.8 \u2013 \u2013 \u2013 Terminal-Bench 4.1 25.8 34.3 \u2013 \u2013 \u2013 SWE-Atlas-QnA-AA 48.4 57.3 \u2013 \u2013 \u2013 FrontierCode 2.0 19.2 18.8 \u2013 \u2013 \u2013 Artificial Analysis has not yet published Coding Agent Index scores for Inkling 2 Small, Qwen4 35B A3B or Qwen3.8-Flash-Next (\u2013). For reference, we compare against GLM-5.3-Flash, a considerably larger open-weight model (320B total, 18B active parameters, versus Nano's 95.2B total and 6.7B active), run by Artificial Analysis in the same Mistral Vibe harness as Nano. Artificial Analysis Cyber Index v1 Preliminary. The equal-weight average of three defensive-security evaluations, each starting from source code: finding and patching weaknesses (CWE-Bench-AA), triaging scanner findings (DeepsecBench-AA, F2 score), and finding, reproducing and patching memory-safety bugs (CyberGym-E2E-AA). Benchmark Mistral 5 Nano Preview 95.2B total, 6.7B active GLM-5.3-Flash (Max) 320B total, 18B active Inkling 2 Small 594B total, 17B active Qwen4 35B A3B ",
+   "category": "news"
+  },
+  "749835983": {
+   "tweets": [
+    "Google just released SpannerCG, an open-source tool that helps AI coding agents navigate large codebases. It uses graph-based indexing to cut token usage by up to 50% and tool calls by up to 65% by replacing inefficient file scans.",
+    "If your AI coding agents are burning through tokens just trying to find the right files, Google's new SpannerCG is worth a look. It connects via MCP to tools like Claude Code and OpenAI Codex to provide precise code navigation without the usual multi-turn overhead."
+   ],
+   "source": "Google releases an open-source tool that reduces coding agent token usage  Cut AI coding agent token costs with code graphs on Spanner | Google Cloud Blog Databases Reduce your AI spend and accelerate coding agent development with Spanner Graph December 18, 2026 Charlie Qian Software Engineer Piyush Mathur Group Product Manager Try Gemini today The front door to AI in the workplace Try now As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren\u2019t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address this, we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. SpannerCG builds code graphs of your repositories on Spanner, providing agents with precise code navigation and impact analysis through deterministic search and graph traversals. It connects natively via Model Context Protocol (MCP) to tools like Claude Code, Google Antigravity, and OpenAI Codex, keeping your source files entirely in your environment while storing graph metadata in your private Spanner instance. Setting up your code graphs only once provides token savings to every developer on your team, creating a significant compounding effect on token usage efficiency. Why enterprise AI coding rollouts hit a token wall Engineering leaders across the industry are equipping their teams with AI coding agents like Claude Code, Google Antigravity, and OpenAI Codex to accelerate software delivery. While results can look magical in small prototype repositories, when pointed at production enterprise codebases with hundreds of thousands of lines across microservices, organizations often hit their quota limits. To make a single safe change, an agent must first understand how the code is wired together. Using traditional file-search tools like grep, find , and full-file reads , agents often spend 40% to 60% of their conversation turns and token budgets just searching for code. This creates critical operational and financial bottlenecks: Premature token exhaustion and stalled workflows: Agents burn through tens of thousands of tokens just finding the right code, causing developers to hit usage caps, rate limits, or context ceilings mid-task, often before writing any working code. Compounding multi-turn token costs: LLM coding sessions are stateful. When an agent loads 50,000 tokens of raw files during early exploration, those tokens don't just cost you once, they are re-sent and re-billed on every subsequent conversational turn for the rest of the task (cached token cost). For an organization of hundreds of developers and thousands of agents, exploratory file scans can turn into massive, runaway token bills. Context dilution and blind edits: Flooding the context window with irrelevant files degrades model reasoning accuracy while still leaving the agent unable to see the true downstream \"blast radius\" or affected test suites across microservices before modifying code. From file scans to graph queries SpannerCG indexes repository syntax structures, symbol definitions, call paths, and cross-repo dependencies, and builds a queryable graph within Spanner. This provides AI coding agents with an interactive map of codebases. When tracing execution flow, coding agents execute targeted queries against SpannerCG to retrieve precise code slices, caller chains, and impact paths, eliminating redundant file reads and reducing token consumption, tool calls, and non-deterministic responses. Adopting SpannerCG provides six core advantages: Lower token consumption : By replacing multi-turn file scanning with targeted, graph-driven context retrieval, SpannerCG reduces input token volume across multi-turn sessions. In internal A/B tests comparing standard agent file search against SpannerCG across open-source repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. (Savings varied based on codebase structure, language, model reasoning effort, and agent harness output limits.) Team-wide compounding savings : Once enabled for your repositories, every developer and all their agents benefit from the shared, indexed code graph, allowing organizations to scale development output within existing quota limits. Safer changes via blast-radius analysis : Identifies call chains, references, and test suites across multiple hops using compiler-verified bindings, providing clear visibility into change impact prior to modification. Zero-checkout cross-repository navigation : Scales across multi-repository architectures, allowing agents to analyze cross-microservice relationships without requiring local checkouts of large codebases. Enterpris",
+   "category": "agents"
+  },
+  "749837401": {
+   "tweets": [
+    "Meta just dropped Muse-Glimmer-1.5-30B. It\u2019s a 30B multimodal model built for agentic workflows and coding. Supports 1M+ context and native image/video input. Apache 2.0 license. You can run it locally with the new muse-inference engine.",
+    "Quick look at Muse-Glimmer-1.5: 30B params, 1M+ context, and optimized for local inference on consumer hardware. It uses quantization-aware distillation for better performance on Blackwell or standard GPUs. Three lines to run it: uv pip install muse-inference, pull the model, and serve."
+   ],
+   "source": "meta-models/Muse-Glimmer-1.5-30B  meta-models/Muse-Glimmer-1.5-30B \u00b7 Hugging Face This repository: Muse-Glimmer-1.5-30B . Full-precision BF16 weights. All variants are in the Muse Glimmer 1.5 collection . Temporary getting started guide: Until native Muse Glimmer 1.5 support lands in upstream engines, see the Muse Glimmer 1.5 Getting Started guide to set up and run the model. Muse Glimmer 1.5 Model Card Authors: Meta Superintelligence Labs Model Release Date: December 2026 License: Apache 2.0 Muse Glimmer 1.5 is a 30-billion-parameter causal language model with a dedicated perception encoder, designed for agentic workflows and coding, with an emphasis on efficient local deployment. Built on the Muse Glimmer 1.0 architecture, it delivers stronger agentic and coding capabilities, more efficient reasoning, longer context handling, and faster local inference, without increasing model size. Stronger agentic and coding capabilities: Muse Glimmer 1.5 more effectively completes complex coding and multi-step, agentic tasks. More efficient reasoning and tool use: It handles complex tasks with shorter reasoning traces and more concise tool-call sequences, effectively reducing computational overhead. Better long-context handling: Support for 1M+ tokens, strengthened by extended-context training, enables long-running coding and agent workflows. Multimodal: Natively supports image and video inputs for richer understanding and interaction. Faster local inference: Quantization-aware distillation combined with speculative decoding accelerates inference on supported consumer hardware. Muse Glimmer 1.5 Model Overview Model Architecture Dense Causal Transformer with Perception Encoder Total Parameters ~29.6B Language Model Architecture Dense Causal Transformer Number of Parameters 29.6B (including vision encoder) Hidden dimension 6656 Layers 52 Attention pattern [Local, Local, Local, Global] repeating Sliding window size 2048 Gated attention Yes Attention heads (Q / KV) 32 / 2 (GQA ratio 16:1) Head dimension 128 FFN type SwiGLU FFN intermediate dimension 19,968 Position encoding RoPE (\u03b8 = 500,000), local layers only Perception encoder ~1.8B param ViT-G/14, 50 layers, width 1536, patch size 14 Vocabulary size 202,048 Tokenizer 200,000 BPE tokens + 2,048 special tokens Max visual tokens per image 4,096 Context length 1M+ Supported modalities Input: text + image + video, Output: text Training Data Multimodal content sourced from publicly available data, data provided by third parties and information from Meta's products and services, curated and enriched by external vendor networks and Meta personnel. Knowledge cutoff 2026-02-28 Optimized for Local Deployments Muse Glimmer 1.5 ships with two quantized schemes trained through quantization-aware distillation ( QAD ) from the BF16 model. Each scheme is also paired with DFlash-2 drafters and mixed-precision PTQ perception encoders. NVFP4 INT4 (INT4w / INT8a) Accelerated hardware NVIDIA Blackwell GPUs (native NVFP4 Tensor Cores) Hardware with native INT8 ops (Apple M5+ Neural Accelerators, pre-Blackwell NVIDIA, AMD/Intel GPUs, and CPUs) LLM weights (linears, embeddings, lm_head) NVFP4 (1x16 blocks, FP8 block scales + FP32 tensor scale) Asymmetric INT4 (group size 256, FP16 scales and zero points) LLM activations NVFP4 on FFN layers only; attention projections and lm_head stay BF16 Dynamic per-token symmetric INT8 across all linear layers LLM KV cache (13 global / 39 local SWA-2048) Global**:** NVFP4 (1x16 blocks, no global scale ) Local**:** BF16 Global**:** Asymmetric INT4 (group size 32) Local**:** BF16 / FP16 DFlash2 drafter (~2.8B, 5 layers, QAT W4A16) W4A16 NVFP4 (1x16 blocks) on attention, MLP, and feature projection; no activation or KV-cache quantization W4A16 INT4 (group size 256) on attention, MLP, and feature projection; no activation or KV-cache quantization Perception encoder (~1.8B ViT-G/14, PTQ) Mixed W4A16 NVFP4 (MLP up-proj) + MXFP8 (attention & MLP down-proj) Mixed INT4 ( q, k, o , MLP up-proj) + INT8 ( v , MLP down-proj), Q4_1 / Q8_0 in GGUF Runtimes without native NVFP4 or INT8 activation acceleration can serve either LLM weight format in W4A16 (BF16/FP16 activations). Both schemes are strongly consistent in their behavior compared to the full precision model, but we expect slightly smaller quality degradation with NVFP4 (nvfp4 shows a 1.3% average accuracy loss vs 2.0% for int4). Both schemes have similar memory consumption. We are also releasing the muse-inference engine, which leverages PyTorch, ExecuTorch, and Helion for runtime and kernels. The repo illustrates the power of kernel fusion combined with our simplified quantization schemes to achieve higher compute utilization on local inference workflows. muse-inference starts a local HTTP server on your computer so you can point your existing AI applications at it. It supports features such as tool calling and multi-sessions. With three lines of command, you can try it today via muse-inference on GitHub . uv pi",
+   "category": "news"
+  },
+  "749838876": {
+   "tweets": [
+    "Just watched a video on Linux in the Land of LLMs. Interesting look at how the OS handles these models. Link here: https://www.youtube.com/watch?v=YGoV73qx12c",
+    "If you're into AI infrastructure, check out this video on Linux and LLMs. Good watch for the weekend. https://www.youtube.com/watch?v=YGoV73qx12c"
+   ],
+   "source": "Linux in the Land of LLMs [video]  - YouTube Terms Privacy More About Press Copyright Contact us Creators Advertise Developers Policy & Safety How YouTube works Test new features NFL Sunday Ticket",
+   "category": "video"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 35,
+  "drafts": 36,
   "majors": 55,
-  "quotes": 5,
+  "quotes": 11,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-20T06:58:27.626036+00:00",
+  "gemini-3.7-flash|0": "2026-12-20T06:59:42.721141+00:00",
+  "gemini-3.6-flash|0": "2026-12-20T07:01:43.935486+00:00",
+  "gemini-3.5-flash|0": "2026-12-20T07:01:44.182887+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-20T06:58:48.946417+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-20T06:58:49.028973+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-20T06:58:49.110740+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-20T06:58:49.196255+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-20T06:58:49.275336+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-20T07:02:08.090676+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1708,12 +1596,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-19T22:29:59.156636+00:00",
- "last_scan": "2026-12-19T19:24:39.488990+00:00",
+ "last_digest": "2026-12-20T06:54:12.479229+00:00",
+ "last_scan": "2026-12-20T06:56:55.330573+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   365
+   392
   ],
   "alerted": []
  },
@@ -1772,7 +1660,9 @@
   "2129078536250024196",
   "2131870791688175710",
   "2131779023445594551",
-  "2131806015339233548"
+  "2131806015339233548",
+  "2134293493237362854",
+  "2134430783687499789"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1784,15 +1674,16 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-20",
-  "n": 0,
+  "n": 5,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 1,
+  "slots_done": []
  },
- "last_release_watch": "2026-12-19",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | style @e1genqq failed: 503 Server Error: Service Unavailable for url: htt | comparison ideas failed: Gemini failed: run time budget used up | style @jony_palino failed: 503 Server Error: Service Unavailable for url: htt | bundle failed: Gemini failed: run time budget used up | bundle failed: Gemini failed: run time budget used up",
+ "last_release_watch": "2026-12-20",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 19",
  "last_rumor": "2026-12-17",
- "q_idx": 0,
- "last_web": "2026-12-17T10:05:57.970345+00:00",
+ "q_idx": 2,
+ "last_web": "2026-12-20T06:57:10.141377+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -2102,7 +1993,26 @@
   "https://news.ycombinator.com/item?id=50922488",
   "https://github.com/LadybirdBrowser/ladybird/releases/tag/2026.51.0",
   "https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd",
-  "https://github.com/kaicianflone/LoomNano"
+  "https://github.com/kaicianflone/LoomNano",
+  "https://github.com/the-shop/mitnc",
+  "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "https://news.ycombinator.com/item?id=50968353",
+  "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+  "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+  "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+  "https://news.ycombinator.com/item?id=50968901",
+  "https://dumpclaude.com/",
+  "https://www.daniellitt.com/research-preview/",
+  "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
+  "https://twitter.com/ylecun/status/2134295429923676256",
+  "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+  "https://www.mcall.com/2026/12/17/get-the-flock-out-license-plate-cameras-appear-to-violate-pa-law-against-surveillance/",
+  "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+  "https://twitter.com/Jwestrob/status/2133940936669581496",
+  "https://github.com/openai/math/tree/82134501e62799757b9ca899d24403885c3dd1bf/preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026",
+  "https://www.manifold.security/blog/chicane-open-source-web-decoy",
+  "https://www.youtube.com/watch?v=YGoV73qx12c",
+  "https://www.reuters.com/business/world-at-work/young-people-fear-ai-is-taking-their-jobs-mounting-evidence-suggests-theyre-2026-12-19/"
  ],
  "styles": [
   {
@@ -5212,34 +5122,6 @@
  ],
  "repo_pool": [
   {
-   "name": "alesha-pro/llm.asm",
-   "url": "https://github.com/alesha-pro/llm.asm",
-   "desc": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly.",
-   "stars": 4033,
-   "t": "2026-11-30T15:55:23.775210+00:00"
-  },
-  {
-   "name": "mays69426/oobabooga-webui",
-   "url": "https://github.com/mays69426/oobabooga-webui",
-   "desc": "Oobabooga \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.4.4).",
-   "stars": 620,
-   "t": "2026-11-30T15:55:23.775225+00:00"
-  },
-  {
-   "name": "closure5573/facefusion-fp8",
-   "url": "https://github.com/closure5573/facefusion-fp8",
-   "desc": "FaceFusion \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.1.8).",
-   "stars": 400,
-   "t": "2026-11-30T15:55:23.775235+00:00"
-  },
-  {
-   "name": "lrahimi24/applio-fp8",
-   "url": "https://github.com/lrahimi24/applio-fp8",
-   "desc": "Applio \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v2.1.6).",
-   "stars": 394,
-   "t": "2026-11-30T15:55:23.775244+00:00"
-  },
-  {
    "name": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
    "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
    "desc": "Biosignal-guided reinforcement learning for LLM agents: offline organoid neural recordings as policy inputs in a Godot survival game, with paired evaluation.",
@@ -5609,6 +5491,55 @@
    "desc": "Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and",
    "stars": 231,
    "t": "2026-12-17T10:06:00.291692+00:00"
+  },
+  {
+   "name": "yyexee/stocks-agent",
+   "url": "https://github.com/yyexee/stocks-agent",
+   "desc": "stocks agent \u2014 a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.",
+   "stars": 200,
+   "t": "2026-12-20T06:57:12.401748+00:00"
+  },
+  {
+   "name": "kendrekaran/glide",
+   "url": "https://github.com/kendrekaran/glide",
+   "desc": "Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax, Ollama and more.",
+   "stars": 168,
+   "t": "2026-12-20T06:57:12.401764+00:00"
+  },
+  {
+   "name": "Abhishek764/opensky",
+   "url": "https://github.com/Abhishek764/opensky",
+   "desc": "Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macO",
+   "stars": 110,
+   "t": "2026-12-20T06:57:12.401787+00:00"
+  },
+  {
+   "name": "51bodila/multi-model-cheat-codes",
+   "url": "https://github.com/51bodila/multi-model-cheat-codes",
+   "desc": "please stop running 1 model on every task. multi-model agents - best stack of 2027: the top Claude, GPT or Gemini model is the brain, cheaper ones do the work -",
+   "stars": 108,
+   "t": "2026-12-20T06:57:12.401799+00:00"
+  },
+  {
+   "name": "web-casa/divemakeup",
+   "url": "https://github.com/web-casa/divemakeup",
+   "desc": "Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux \u2014 real-time voice, click-through screen annotation, read-only by default, BYO",
+   "stars": 1087,
+   "t": "2026-12-20T06:57:12.401829+00:00"
+  },
+  {
+   "name": "xuliang2024/lowb",
+   "url": "https://github.com/xuliang2024/lowb",
+   "desc": "AI \u8ba2\u9605\u5361\u7f51\u6bd4\u4ef7\u3001\u81ea\u52a9\u5c0f\u5e97\u884c\u60c5\u4e0e API \u4e2d\u8f6c\u7ad9\u76d1\u63a7\u96f7\u8fbe\uff08lowb.cc\uff09\uff1a\u805a\u5408 1,400+ \u5361\u7f51/\u53d1\u5361\u7ad9 39,500+ \u5546\u54c1\u62a5\u4ef7\uff0c\u5bf9\u6bd4 ChatGPT Plus/Pro\u3001Claude\u3001Gemini\u3001Grok\u3001Cursor \u6709\u8d27\u6700\u4f4e\u4ef7\u300190 \u5929\u4ef7\u683c\u5386\u53f2\u4e0e 170+ API \u4e2d\u8f6c\u7ad9\u53ef\u7528\u7387\uff0c\u5185\u7f6e AI Agent \u91c7",
+   "stars": 765,
+   "t": "2026-12-20T06:57:12.401853+00:00"
+  },
+  {
+   "name": "DanielOu1208/stardive",
+   "url": "https://github.com/DanielOu1208/stardive",
+   "desc": "Voice-driven agent that operates an iPhone in real time, running on the phone.",
+   "stars": 541,
+   "t": "2026-12-20T06:57:12.401864+00:00"
   }
  ],
  "last_deals": "2026-12-17",
@@ -6484,6 +6415,151 @@
     "topic": "etched hardware inference optimization"
    },
    "img": null
+  },
+  {
+   "t": "2026-12-20T06:56:54.330147+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Claude/Opus & coding tips\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://www.anthropic.com/news/expanding-safeguards-ai-research\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @AnthropicAI (Anthropic, affected company)\n\n\u27e6T\u27e7AnthropicAI (@AnthropicAI) is expanding safeguards on AI research starting with the next Opus model to block pretraining work like tokenizers and architectures.\u27e6/T\u27e7\n\n\u27e6T\u27e7Targeted training changes started with Claude Fable 5.2 to slow LLM R&D improvements. Coding for non-LLM models remains unaffected.\u27e6/T\u27e7\n\n\u27e6T\u27e7When work gets blocked, it automatically falls back to an earlier Claude model in apps and API.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7Anthropic is expanding safeguards on AI research starting with the next Opus model to block pretraining work like tokenizers and architectures.\u27e6/T\u27e7\n\n\u27e6T\u27e7Targeted training changes started with Claude Fable 5.2 to slow LLM R&D improvements. Coding for non-LLM models remains unaffected.\u27e6/T\u27e7\n\n\u27e6T\u27e7When work gets blocked, it automatically falls back to an earlier Claude model in apps and API.\u27e6/T\u27e7\n\nSources:\nhttps://www.anthropic.com/news/expanding-safeguards-ai-research\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:749806544"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:749806544"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:749806544"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:749806544"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-20T06:57:14.982705+00:00",
+   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 AI news post, 1814 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview\n\nmistralai/NemoChonk-Nano-95B-A7B-Preview\n\u2705 Official source\n\nWhy: Mistral's new 95B model uses a sparse architecture to fit frontier-class intelligence onto a single H100 or H200 GPU.\n\n1)\n\u27e6T\u27e7Mistral released NemoChonk-Nano-95B Preview. It has 95.2B total parameters but only 6.7B active, meaning you can run it on a single H100 or H200. Includes a 1M-token context window and multimodal input.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7NemoChonk-Nano-95B is out. It features tunable reasoning effort (low, high, max) and is designed for production workloads like chat and code gen. You'll need the Mistral-maintained vLLM fork to run it.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:749834982"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:749834982"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:749834982"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:749834982"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-20T06:57:15.984003+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 104 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner\n\nGoogle releases an open-source tool that reduces coding agent token usage\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Google's new open-source tool uses code graphs to help AI agents navigate large repositories more efficiently, cutting down on token waste and tool calls.\n\n1)\n\u27e6T\u27e7Google just released SpannerCG, an open-source tool that helps AI coding agents navigate large codebases. It uses graph-based indexing to cut token usage by up to 50% and tool calls by up to 65% by replacing inefficient file scans.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7If your AI coding agents are burning through tokens just trying to find the right files, Google's new SpannerCG is worth a look. It connects via MCP to tools like Claude Code and OpenAI Codex to provide precise code navigation without the usual multi-turn overhead.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:749835983"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:749835983"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:749835983"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:749835983"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-20T06:57:17.401226+00:00",
+   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 AI news post, 863 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B\n\nmeta-models/Muse-Glimmer-1.5-30B\n\u2705 Official source\n\nWhy: Muse-Glimmer-1.5-30B brings agentic, multimodal, and 1M+ context capabilities to local hardware with specialized quantization.\n\n1)\n\u27e6T\u27e7Meta just dropped Muse-Glimmer-1.5-30B. It\u2019s a 30B multimodal model built for agentic workflows and coding. Supports 1M+ context and native image/video input. Apache 2.0 license. You can run it locally with the new muse-inference engine.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Quick look at Muse-Glimmer-1.5: 30B params, 1M+ context, and optimized for local inference on consumer hardware. It uses quantization-aware distillation for better performance on Blackwell or standard GPUs. Three lines to run it: uv pip install muse-inference, pull the model, and serve.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:749837401"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:749837401"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:749837401"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:749837401"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-20T06:57:18.876655+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 76 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.youtube.com/watch?v=YGoV73qx12c\n\nLinux in the Land of LLMs [video]\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: This video explores the intersection of Linux operating systems and large language models, a key topic for developers working in AI infrastructure.\n\n1)\n\u27e6T\u27e7Just watched a video on Linux in the Land of LLMs. Interesting look at how the OS handles these models. Link here: https://www.youtube.com/watch?v=YGoV73qx12c\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7If you're into AI infrastructure, check out this video on Linux and LLMs. Good watch for the weekend. https://www.youtube.com/watch?v=YGoV73qx12c\u27e6/T\u27e7\n\n\u26a0\ufe0f Could not verify: 12, 73, qx12, ygov73",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:749838876"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:749838876"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:749838876"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:749838876"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -6498,7 +6574,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-19T08:57:25.598348+00:00",
  "img_warned": "2026-12-18",
- "diag_check": "01:23 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "06:54 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6547,8 +6623,10 @@
    "t": "2026-12-05T10:56:15.758770+00:00"
   },
   "anthropic": {
-   "handle": "",
-   "t": "2026-12-06T01:00:16.184164+00:00"
+   "handle": "AnthropicAI",
+   "followers": 2139599,
+   "verified": true,
+   "t": "2026-12-20T06:56:52.941886+00:00"
   },
   "shafi goldwasser": {
    "handle": "",
@@ -6941,9 +7019,13 @@
   "linkedin": {
    "handle": "",
    "t": "2026-12-19T22:29:58.754253+00:00"
+  },
+  "sam mccandlish": {
+   "handle": "",
+   "t": "2026-12-20T06:56:53.627209+00:00"
   }
  },
- "diag_digest": "22:29 UTC batch: 2 items in 2 groups -> 0 drafts queued, 2 kept for later (daily limit of 8)",
+ "diag_digest": "06:56 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6962,10 +7044,9 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-20T01:23:28.470736+00:00",
- "last_dur": 16,
- "last_sent": "2026-12-19T22:32:32.741352+00:00",
+ "last_run": "2026-12-20T06:57:18.876830+00:00",
+ "last_dur": 199,
+ "last_sent": "2026-12-20T06:57:18.876834+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI video model new' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)",
- "gap_pending": "\u26a0\ufe0f I was not running for about 2h 50m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "scan_note": "Last scan: 'new AI model release': 8 found, 1 fresh | 'AI model benchmark comparison': 8 found, 0 fresh | watchlist: 8 found, 8 fresh"
 }

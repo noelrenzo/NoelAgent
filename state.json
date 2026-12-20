@@ -1483,7 +1483,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 74,
+  "Z.ai": 75,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1655,16 +1655,7 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-19T22:32:28.985869+00:00",
-  "gemini-3.7-flash|0": "2026-12-19T22:34:30.199459+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-19T22:31:58.075463+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-19T22:31:58.145080+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-19T22:31:58.218168+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-19T22:31:58.289530+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-19T22:31:58.367309+00:00",
-  "gemini-3.6-flash|0": "2026-12-19T22:34:17.495938+00:00",
-  "gemini-3.5-flash|0": "2026-12-19T22:35:32.537831+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-20T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1792,10 +1783,10 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-19",
-  "n": 8,
+  "day": "2026-12-20",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 5
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-19",
  "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | security watch failed: Gemini failed: 503 Server Error: Service Unavailable for url | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | style @e1genqq failed: 503 Server Error: Service Unavailable for url: htt | comparison ideas failed: Gemini failed: run time budget used up | style @jony_palino failed: 503 Server Error: Service Unavailable for url: htt | bundle failed: Gemini failed: run time budget used up | bundle failed: Gemini failed: run time budget used up",
@@ -5173,7 +5164,8 @@
   "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html",
   "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
   "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
-  "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662"
+  "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+  "https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -6506,7 +6498,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-19T08:57:25.598348+00:00",
  "img_warned": "2026-12-18",
- "diag_check": "22:28 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "01:23 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6970,9 +6962,10 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-19T22:32:32.741348+00:00",
- "last_dur": 277,
+ "last_run": "2026-12-20T01:23:28.470736+00:00",
+ "last_dur": 16,
  "last_sent": "2026-12-19T22:32:32.741352+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI video model new' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)"
+ "scan_note": "Last scan: 'AI video model new' failed: 503 Server Error: Service Unavailable for url: https://api.w | watchlist failed: 503 Server Error: Service Unavailable for url: https://api.w | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 2h 50m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

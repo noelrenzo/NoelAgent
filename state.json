@@ -1355,9 +1355,9 @@
   "Anthropic": 0,
   "Meta AI": 0,
   "xAI": 0,
-  "DeepSeek": 1,
+  "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 79,
+  "Z.ai": 80,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1533,12 +1533,7 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-21T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-20T20:50:38.649518+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-20T20:50:38.735569+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-20T20:50:38.810438+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-20T20:50:39.307152+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-20T20:50:39.380733+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-21T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1668,15 +1663,9 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-20",
-  "n": 5,
-  "min_done": false,
-  "sec_calls": 2,
-  "slots_done": [
-   9,
-   14,
-   18
-  ]
+  "day": "2026-12-21",
+  "n": 0,
+  "min_done": false
  },
  "last_release_watch": "2026-12-20",
  "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
@@ -5598,7 +5587,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "20:48 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "23:59 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6068,9 +6057,10 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-20T20:48:40.741383+00:00",
- "last_dur": 27,
+ "last_run": "2026-12-20T23:59:30.666333+00:00",
+ "last_dur": 9,
  "last_sent": "2026-12-20T20:48:40.741390+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin"
+ "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 3h 10m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

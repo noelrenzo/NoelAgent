@@ -1357,7 +1357,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 77,
+  "Z.ai": 78,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1527,22 +1527,18 @@
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 36,
-  "majors": 55,
-  "quotes": 11,
+  "drafts": 0,
+  "majors": 0,
+  "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-20T13:08:21.431739+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-20T13:08:21.538055+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-20T13:08:21.625147+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-20T13:08:21.720687+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-20T13:08:21.810670+00:00",
   "search|gemini-2.5-flash|0": "2026-12-21T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-20T13:11:41.393742+00:00",
-  "gemini-3.7-flash|0": "2026-12-20T13:11:43.715893+00:00",
-  "gemini-3.6-flash|0": "2026-12-20T13:11:47.136329+00:00",
-  "gemini-3.5-flash|0": "2026-12-20T13:11:49.432120+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-20T17:46:53.870332+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-20T17:46:53.965503+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-20T17:46:54.066130+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-20T17:46:54.162178+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-20T17:46:54.249004+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1595,7 +1591,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-20T13:06:21.335719+00:00",
+ "last_digest": "2026-12-20T17:44:51.434198+00:00",
  "last_scan": "2026-12-20T13:06:21.895810+00:00",
  "credits": {
   "month": "2026-12",
@@ -1677,14 +1673,15 @@
   "min_done": false,
   "sec_calls": 2,
   "slots_done": [
-   9
+   9,
+   14
   ]
  },
  "last_release_watch": "2026-12-20",
- "web_note": "Last web scan: Hacker News: 19 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 4 | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https",
+ "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3",
  "last_rumor": "2026-12-20",
  "q_idx": 4,
- "last_web": "2026-12-20T13:06:34.849780+00:00",
+ "last_web": "2026-12-20T17:44:51.434295+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -2017,7 +2014,10 @@
   "https://news.ycombinator.com/item?id=50975131",
   "https://github.com/gianklug/esp-dect",
   "https://lemmy.ml/pictrs/image/62b066e7-d3b4-43c0-b8a2-b4b4f6d5fe2f.jpeg",
-  "https://github.com/LEXUGE/robotic"
+  "https://github.com/LEXUGE/robotic",
+  "https://huggingface.co/apple/FLiTo",
+  "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
+  "https://news.ycombinator.com/item?id=50977135"
  ],
  "styles": [
   {
@@ -4711,8 +4711,8 @@
   }
  ],
  "gem_fail": 0,
- "last_weekly": "2026-12-06T17:31:57.929834+00:00",
- "last_bundle": "2026-12-19",
+ "last_weekly": "2026-12-20T17:44:58.319459+00:00",
+ "last_bundle": "2026-12-20",
  "job_err": {
   "top picks": "2026-12-17",
   "comparison ideas": "2026-12-19",
@@ -5132,27 +5132,6 @@
  ],
  "repo_pool": [
   {
-   "name": "lacquerflaky83/swarmui-cuda",
-   "url": "https://github.com/lacquerflaky83/swarmui-cuda",
-   "desc": "SwarmUI \u2014 Standalone Windows 10/11 (x64) local CUDA 12.8 / FP8 / GGUF inference runner and portable WebUI workspace (v3.6.1).",
-   "stars": 330,
-   "t": "2026-11-30T15:55:23.775274+00:00"
-  },
-  {
-   "name": "thebodytheory01-commits/final-round-ai-desktop",
-   "url": "https://github.com/thebodytheory01-commits/final-round-ai-desktop",
-   "desc": "Final Round AI Desktop: Real-Time Interview Coaching, Speech Transcription, and Response Suggestions",
-   "stars": 212,
-   "t": "2026-11-30T15:55:23.775282+00:00"
-  },
-  {
-   "name": "abhinavsaini1/grand-tour-codebase-walkthrough",
-   "url": "https://github.com/abhinavsaini1/grand-tour-codebase-walkthrough",
-   "desc": "Grand Tour: Interactive Codebase Architecture Walkthrough and Verification Quiz",
-   "stars": 212,
-   "t": "2026-11-30T15:55:23.775290+00:00"
-  },
-  {
    "name": "lifan-builds/poe2brain",
    "url": "https://github.com/lifan-builds/poe2brain",
    "desc": "Agent-native Path of Exile 2 (0.5.5) intelligence engine & live web workbench: headless LuaJIT PoB2 dewatering, 353 sleeper builds, Trade2 upgrades, crafting EV",
@@ -5550,6 +5529,27 @@
    "desc": "Markdown-first pre-training knowledge base & lite-graph: 332 specs, 1,343 edges, 24 frontier lab fleets, 750 live-verified sources, REST/Scalar API & MCP",
    "stars": 166,
    "t": "2026-12-20T13:06:36.897137+00:00"
+  },
+  {
+   "name": "getcheap-dev/get-cheap-claude",
+   "url": "https://github.com/getcheap-dev/get-cheap-claude",
+   "desc": "Claude API \u4e2d\u8f6c\u6d4b\u8bc4\uff5cAI\u4e2d\u8f6c\u7ad9\u5206\u7ec4\u5bf9\u6bd4",
+   "stars": 334,
+   "t": "2026-12-20T17:44:54.249728+00:00"
+  },
+  {
+   "name": "getcheap-dev/get-cheap-ai",
+   "url": "https://github.com/getcheap-dev/get-cheap-ai",
+   "desc": "AI\u4e2d\u8f6c\u7ad9\u63a8\u8350\uff5cAPI\u4e2d\u8f6c\u7ad9\u6d4b\u8bc4\u6392\u884c\u699c",
+   "stars": 333,
+   "t": "2026-12-20T17:44:54.249747+00:00"
+  },
+  {
+   "name": "getcheap-dev/get-cheap-gpt",
+   "url": "https://github.com/getcheap-dev/get-cheap-gpt",
+   "desc": "GPT / Codex \u4e2d\u8f6c\u6d4b\u8bc4\uff5cAI\u4e2d\u8f6c\u7ad9\u4e03\u65e5\u8d70\u52bf\u4e0e API \u4ef7\u683c",
+   "stars": 319,
+   "t": "2026-12-20T17:44:54.249761+00:00"
   }
  ],
  "last_deals": "2026-12-20",
@@ -5584,93 +5584,6 @@
   ]
  },
  "outbox": [
-  {
-   "t": "2026-12-20T06:57:14.982705+00:00",
-   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 AI news post, 1814 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview\n\nmistralai/NemoChonk-Nano-95B-A7B-Preview\n\u2705 Official source\n\nWhy: Mistral's new 95B model uses a sparse architecture to fit frontier-class intelligence onto a single H100 or H200 GPU.\n\n1)\n\u27e6T\u27e7Mistral released NemoChonk-Nano-95B Preview. It has 95.2B total parameters but only 6.7B active, meaning you can run it on a single H100 or H200. Includes a 1M-token context window and multimodal input.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7NemoChonk-Nano-95B is out. It features tunable reasoning effort (low, high, max) and is designed for production workloads like chat and code gen. You'll need the Mistral-maintained vLLM fork to run it.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:749834982"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:749834982"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:749834982"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:749834982"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-20T06:57:15.984003+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 104 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner\n\nGoogle releases an open-source tool that reduces coding agent token usage\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Google's new open-source tool uses code graphs to help AI agents navigate large repositories more efficiently, cutting down on token waste and tool calls.\n\n1)\n\u27e6T\u27e7Google just released SpannerCG, an open-source tool that helps AI coding agents navigate large codebases. It uses graph-based indexing to cut token usage by up to 50% and tool calls by up to 65% by replacing inefficient file scans.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7If your AI coding agents are burning through tokens just trying to find the right files, Google's new SpannerCG is worth a look. It connects via MCP to tools like Claude Code and OpenAI Codex to provide precise code navigation without the usual multi-turn overhead.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:749835983"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:749835983"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:749835983"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:749835983"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-20T06:57:17.401226+00:00",
-   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 AI news post, 863 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B\n\nmeta-models/Muse-Glimmer-1.5-30B\n\u2705 Official source\n\nWhy: Muse-Glimmer-1.5-30B brings agentic, multimodal, and 1M+ context capabilities to local hardware with specialized quantization.\n\n1)\n\u27e6T\u27e7Meta just dropped Muse-Glimmer-1.5-30B. It\u2019s a 30B multimodal model built for agentic workflows and coding. Supports 1M+ context and native image/video input. Apache 2.0 license. You can run it locally with the new muse-inference engine.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Quick look at Muse-Glimmer-1.5: 30B params, 1M+ context, and optimized for local inference on consumer hardware. It uses quantization-aware distillation for better performance on Blackwell or standard GPUs. Three lines to run it: uv pip install muse-inference, pull the model, and serve.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:749837401"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:749837401"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:749837401"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:749837401"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
   {
    "t": "2026-12-20T06:57:18.876655+00:00",
    "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 76 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.youtube.com/watch?v=YGoV73qx12c\n\nLinux in the Land of LLMs [video]\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: This video explores the intersection of Linux operating systems and large language models, a key topic for developers working in AI infrastructure.\n\n1)\n\u27e6T\u27e7Just watched a video on Linux in the Land of LLMs. Interesting look at how the OS handles these models. Link here: https://www.youtube.com/watch?v=YGoV73qx12c\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7If you're into AI infrastructure, check out this video on Linux and LLMs. Good watch for the weekend. https://www.youtube.com/watch?v=YGoV73qx12c\u27e6/T\u27e7\n\n\u26a0\ufe0f Could not verify: 12, 73, qx12, ygov73",
@@ -5714,7 +5627,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "13:06 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "17:44 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6165,7 +6078,7 @@
    "t": "2026-12-20T06:56:53.627209+00:00"
   }
  },
- "diag_digest": "13:06 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "17:44 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6184,9 +6097,8 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-20T13:06:59.632427+00:00",
- "last_dur": 51,
- "last_sent": "2026-12-20T13:06:59.632434+00:00",
- "paused": false,
- "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 0 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist: 8 found, 8 fresh"
+ "last_run": "2026-12-20T17:45:41.598700+00:00",
+ "last_dur": 59,
+ "last_sent": "2026-12-20T17:45:41.598706+00:00",
+ "paused": false
 }

@@ -1357,7 +1357,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 81,
+  "Z.ai": 82,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1369,21 +1369,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "627506549": {
-   "tweets": [
-    "Perplexity CLI just hit the top of the Artificial Analysis Coding Agent Index, tying GitHub Copilot Fusion with a score of 60. It uses Gemini 4 Carbon paired with a Claude Opus 5.5 critic to review code. Costs $10.92 per task."
-   ],
-   "source": "Perplexity launched Perplexity CLI as part of Perplexity for Engineering. Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at a score of 60. It pairs Gemini 4 Carbon with a Claude Opus 5.5 critic that reviews its code. Perplexity CLI costs $10.92 per task on the Coding Agent Index. It scores 46% on FrontierCode-AA 2.0, 68% on Terminal-Bench 4.1, and 67% on SWE-Atlas-QnA-AA. Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index | Artificial Analysis Artificial Analysis K All articles December 17, 2026 Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 \"critic\" See Coding Agent Index Perplexity has launched Perplexity CLI as part of Perplexity for Engineering. By default, it runs Gemini 4 Carbon (high) with Claude Opus 5.5 (max) as a critic that reviews its code. On the Artificial Analysis Coding Agent Index, Perplexity CLI scores 60. It gains 5 points over Gemini 4 Carbon (high) alone in Antigravity CLI at 12% higher cost per task, and costs ~2.6x as much as GitHub Copilot Fusion (max), which also scores 60. Key results: \u27a4 FrontierCode-AA 2.0 drives the gain: 46%, vs 38% for Gemini 4 Carbon alone, behind only Claude Fable 5.2 in Claude Code (49%) \u27a4 Ahead of either model in its own harness: 60, vs 58 for Claude Opus 5.5 (max) in Claude Code and 55 for Gemini 4 Carbon (high) in Antigravity CLI \u27a4 The Claude Opus 5.5 critic is about a quarter of the cost: $2.79 of the $10.92 per task Congratulations to Perplexity on the launch! Artificial Analysis Coding Agent Index and Index vs. Cost per Task Perplexity CLI scores 46% on FrontierCode-AA 2.0, 68% on Terminal-Bench 4.1 and 67% on SWE-Atlas-QnA-AA. Compared to Gemini 4 Carbon (high) in Antigravity CLI, it gains 8 points on FrontierCode-AA 2.0 and 3 points on both Terminal-Bench 4.1 and SWE-Atlas-QnA-AA. Perplexity CLI costs $10.92 per Coding Agent Index task, between Gemini 4 Carbon (high) alone in Antigravity CLI ($9.75) and Claude Opus 5.5 (max) alone in Claude Code ($12.61). GitHub Copilot Fusion (max) reaches the same score at $4.13 per task. See how Perplexity CLI compares with other coding agents on the Artificial Analysis Coding Agent Index , and read our coding agents methodology for how we run and score each agent. Read the latest Salesforce's Koa Decisions (Preview) debuts at #1 on the Decision Index Salesforce has debuted at #1 on the Artificial Analysis Decision Index v2.1, with Koa Decisions (Preview) scoring 81 December 17, 2026 NVIDIA's Nemotron 3.5 Decision lands on the open weights Decision Index frontier NVIDIA's Nemotron 3.5 Decision scores 66 on the Artificial Analysis Decision Index, tying for #1 among open weights decision models under 10B parameters December 15, 2026 Agents get most of a banker's model right, but rarely everything that matters On ATLAS-Finance-AA's investment banking modeling tasks, the top model gets every critical check right with no penalty in only 29.3% of its attempts, though it averages 73.6% of the rubric. December 14, 2026",
-   "category": "Models & benchmarks"
-  },
-  "627511136": {
-   "tweets": [
-    "Salesforce just dropped Koa Decisions (Preview) and it hit #1 on the Artificial Analysis Decision Index. It\u2019s scoring 81 on the index, plus 87 on AA-Paperclip and 94 on EvalSafe-O*NET-AA. \ud83d\udcc8",
-    "It supports text, image, and audio inputs with a 128k context window. You can try it out now via the Salesforce Agentforce Labs API\u2014it\u2019s free to use on a preview basis with rate limits."
-   ],
-   "source": "Salesforce released Koa Decisions (Preview) model Koa Decisions debuted at #1 on the Artificial Analysis Decision Index v2.1 Model scores 81 on the Decision Index Scores 87 on AA-Paperclip benchmark Scores 94 on EvalSafe-O*NET-AA benchmark Features a 128k token context window Supports text, image, and audio input Available via Salesforce Agentforce Labs API Salesforce's Koa Decisions (Preview) debuts at #1 on the Decision Index | Artificial Analysis Artificial Analysis K All articles December 17, 2026 Salesforce has debuted at #1 on the Artificial Analysis Decision Index v2.1, with Koa Decisions (Preview) scoring 81 See model page Salesforce Agentforce has released Koa Decisions (Preview), their debut decision model. Key results: \u27a4 Koa Decisions (Preview) scores 81 on the Artificial Analysis Decision Index. Koa Decisions (Preview) leads the equal #2 models GLiDE v1.3 and Gemini Decision 2 \u27a4 Koa Decisions (Preview) scores the highest on AA-Paperclip and EvalSafe-O*NET-AA. Koa Decisions (Preview) scores 87 on AA-Paperclip, our first-party private benchmark that assesses decision-making and extraction capabilities, narrowly ahead of GLiDE v1.3. It scores 94 on EvalSafe-O*NET-AA, our independent implementation of TypeSafe\u2019s O*NET decision model benchmark, slightly improving on Bison 31B \u27a4 Koa Decisions (Preview) scores equal #1 on HLE-MultiChoice v1.1 and #2 on AA-Omniscience-Decision v1.1. Koa Decisions (Preview) scores 51 on HLE-MultiChoice, equal with Bison 31B, and 69 on AA-Omniscience-Decision, behind Gemini Decision 2 at 79 \u27a4 Koa Decisions (Preview) achieves a Time per Task on the Decision Index of 251 ms. Koa Decisions (Preview) has a time per Decision Index task that is 0.7x GLiDE v1.3\u2019s (351 ms), but 2x that of Gemini Decision 2\u2019s (123 ms). At the same time, on the research papers subset of AA-Paperclip tasks, Koa Decisions (Preview) is notably slower, with a median time per task of 12.7 s compared to 3.3 s for GLiDE v1.3 and 0.5 s for Gemini Decision 2 Additional model details: \u27a4 Context window: 128k tokens \u27a4 Pricing: Free on a preview basis with rate limits \u27a4 Multimodality: Text, image and audio input \u27a4 Availability: Koa Decisions (Preview) is a proprietary model available through Salesforce\u2019s Agentforce Labs API on a preview basis Koa Decisions (Preview) scores 87 and places #1 on AA-Paperclip, our first-party private benchmark that assesses decision-making and extraction capabilities. It achieves the highest score on EvalSafe-O*NET-AA, our independent implementation of TypeSafe\u2019s O*NET decision-model benchmark. Koa Decisions (Preview) scores equal #1 on HLE-MultiChoice v1.1 with a score of 51 and #2 on AA-Omniscience-Decision v1.1 with a score of 69. Koa Decisions (Preview) achieves a Time per Task on the Artificial Analysis Decision Index of 251 ms. Full Decision Index evaluations breakdown: Read the latest NVIDIA's Nemotron 3.5 Decision lands on the open weights Decision Index frontier NVIDIA's Nemotron 3.5 Decision scores 66 on the Artificial Analysis Decision Index, tying for #1 among open weights decision models under 10B parameters December 15, 2026 Agents get most of a banker's model right, but rarely everything that matters On ATLAS-Finance-AA's investment banking modeling tasks, the top model gets every critical check right with no penalty in only 29.3% of its attempts, though it averages 73.6% of the rubric. December 14, 2026 Evaluating a Beam 2.0 Pre-RL Checkpoint We\u2019ve evaluated a pre-RL checkpoint of Reflection\u2019s upcoming Beam 2.0 model and are seeing substantial Intelligence gains over Beam 1.0, particularly on agentic knowledge work and coding tasks December 11, 2026",
-   "category": "Models & benchmarks"
-  },
   "639137323": {
    "tweets": [
     "Quest Diagnostics reportedly had a data breach exposing personal and medical data for around 2.45 million people through its Quanum LSM system, according to an SEC filing. Compromised info may include SSNs, test results, and insurance IDs. Developing. cc @LawrenceAbrams"
@@ -1521,23 +1506,45 @@
    ],
    "source": "Critical Keycloak flaw reportedly exploited to hijack accounts Home News Security Critical Keycloak flaw reportedly exploited to hijack accounts Critical Keycloak flaw reportedly exploited to hijack accounts By Lawrence Abrams December 20, 2026 10:53 PM 0 A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators' accounts, without knowing their passwords or completing multi-factor authentication (MFA). Keycloak is an open-source identity and access management (IAM) platform that provides centralized authentication, single sign-on (SSO), and user management for applications and services. The application also lets users sign in with accounts from other services, such as Google, GitHub, and Microsoft Entra ID, through a feature known as identity brokering. The vulnerability, tracked as CVE-2026-127227 and assigned a critical severity score of 9.6, was reported to Red Hat on November 12. It was publicly disclosed on December 15, when security updates were released . The vulnerability is caused by how Keycloak handles logins through external identity providers. When a user signs in successfully, Keycloak records that authentication was completed but fails to track which user was authenticated. This allows attackers to sign in using their own accounts and then trick Keycloak into logging them in as another user, including an administrator. Exploiting the vulnerability does not require the targeted user to interact with the attacker, nor does it require the attacker to know the victim's password or have access to their MFA device. While attackers need a valid account with an external identity provider configured in Keycloak, these can be easy to obtain in setups that allow users to log in using publicly available identity providers or offer self-service registration. A proof-of-concept (PoC) exploit has already been publicly released that demonstrates an account takeover, while a separate exploitation guide notes that differences in authentication workflows, identity providers, account linking, and custom authentication settings make reliable automated exploitation across deployments more challenging. Because Keycloak provides centralized authentication, compromising an account could let attackers access multiple connected applications and services with the victim's privileges. Compromising a realm administrator could have significantly more consequences, potentially allowing attackers to modify authentication settings, manage users, and change access permissions within the affected realm. On December 17, a post on Y Combinator's Hacker News claimed that the vulnerability was being actively exploited but provided no evidence of attacks. The post's title was subsequently changed to remove the claim of active exploitation. BleepingComputer has since learned that incident responders are investigating cyberattacks where the Keycloak vulnerability is suspected to have provided initial access. However, limitations in Keycloak's logging have made it difficult for investigators to conclusively determine whether the flaw was used to breach the organizations. On December 17, the Computer Emergency Response Team for the European Union (CERT-EU) issued an advisory warning that the flaw affects deployments using external identity brokering, including Red Hat builds of Keycloak 26.4 and 26.6 and Red Hat Single Sign-On 7.6. The flaw is fixed in upstream Keycloak 26.8.3, although the full range of affected upstream versions has not been established. Given the release of a public exploit code and reports of suspected attacks, administrators should install the security updates as soon as possible. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: CISA warns of Microsoft Azure vulnerability exploited in attacks Critical 21-year-old Linux flaw lets hackers bypass IPv6 firewall rules CISA: SonicWall SMA1000 flaws now exploited by ransomware gangs PHP fixes two critical RCE flaws in Apache mod_php Hackers exploit critical FortiWeb flaw to create rogue admin accounts Credentials Initial Access Keycloak Red Hat Vulnerability Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Web",
    "category": "Security"
+  },
+  "859450942": {
+   "tweets": [
+    "A 2023 data breach at the UK tax agency HMRC impacted the contact details of 8.5 million people, according to a recent disclosure and ICO reprimand reported by SecurityWeek (@SecurityWeek). The incident is still developing."
+   ],
+   "source": "British Tax Agency Data Breach Impacts 8.5 Million - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? British tax agency His Majesty\u2019s Revenue and Customs (HMRC) has confirmed that the contact details of 8.5 million people were stolen in a 2023 data breach. The incident was publicly disclosed on Friday, when the Information Commission\u2019s Office (the ICO, Britain\u2019s data protection agency) announced that it has issued a reprimand to HMRC. HMRC was hacked via CVE-2017-10271, a high-severity vulnerability in the WebLogic Server Security Service (WLS Security) that was patched in October 2017. While it became aware of the security defect in March 2023, HMRC did not patch it, pending its migration from the affected data center, which was expected to be completed by December 2023. On September 1, 2023, a threat actor exploited the flaw to hack into an HMRC server and exfiltrate personal information, including names, addresses, and dates and times of contact. ICO says that, in at least one instance, the compromised data contained additional information, such as a National Insurance number. Advertisement. Scroll to continue reading. According to the ICO\u2019s reprimand, the threat actor was active in HMRC\u2019s environment until October 25, 2023, but remained undetected. The hacker executed malicious scripts to download personal data multiple times. The attacker also tried to move laterally by exploiting an Oracle Coherence issue (CVE-2020-2555, CVSS score of 9.8), but was unsuccessful. The ICO says the tax agency did not scan the vulnerable system or perform penetration tests before the attack. \u201cHMRC did not detect the initial access by the threat actor or the exfiltration of personal data at the time of the incident and therefore were unable to take any action to mitigate or prevent the exfiltration of personal data that occurred as a result of the incident,\u201d the ICO says. The commission also notes that the National Cyber Security Centre (NCSC) notified HMRC of a potential cyberattack in January 2024. The tax agency found evidence of data exfiltration on January 30 and confirmed the theft of personal information on February 5, 2024. However, HMRC never notified the 8.5 million individuals potentially affected by the data breach. The tax agency said that \u201cthe age of the data and type of attack meant that the value of the notification to the individual would be negligible.\u201d In its report, the ICO agreed that a notification was not required under the UK GDPR, \u201cespecially given the low sensitivity of the data involved and the distress that data subjects may have experienced as a result of notification\u201d. On Friday, HMRC publicly confirmed the data breach, saying it was accepting the ICO\u2019s report in full. \u201cThe ICO report describes the information accessed \u2014 8.5 million customer contact records limited to names, addresses and details of when customers had contacted us \u2014 as \u2018low risk\u2019 and acknowledges that this type of information may already have been in the public domain. No HMRC personal or business tax accounts were accessed, and we have found no evidence of fraud or financial loss to taxpayers or the Exchequer linked to this incident,\u201d the tax agency said. Related: Guitar Center Data Breach Hits Nearly 4.4 Million People Related: Konami Data Breach May Affect 2.2 Million Records Related: In Other News: Deloitte Breach Affects 390k, Google\u2019s Gemini Titanium, Record Crypto Theft Related: Fake Job Interview Led to 1Password Data Breach Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire Fake Job Interview Led to 1Password Data Breach Critical Ping Identity Vulnerability Exploited in Attacks SonicWall Fixes SMA 1000 Flaw After Suspected Attacks PHP Security Updates Resolve Critical Code Execution Vulnerabilities Redis Development Systems Hacked, Customer Data Exposed Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability Code Execution Flaw in Cisco Firewalls Exploited in Attacks Oracle Patches 797 Vulnerabilities With December 2026 CSPU Latest News Max-Severity Vulnerabilities Patched in Apache Traffic Server OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities Guitar Center Data Breach Hits Nearly 4.4 Million People Congress Rushes to Tighten AI Export Controls in Aftermath of Nvidia Investigations Konami Data Breach May Affect 2.2 Million Records Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks Russian Jailed in US for Role in ICS Hacking Spree Trending Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks Russian Jailed in US for Role in ICS Hacking Spree In Other News: Deloitte Breach Affects ",
+   "category": "Security"
+  },
+  "859499943": {
+   "tweets": [
+    "Guitar Center reportedly suffered a data breach affecting nearly 4.4 million people. Filings indicate payment card information was compromised. The incident was detected on November 27 and reported to authorities in December. Developing story. cc @SecurityWeek cc @EduardKovacs"
+   ],
+   "source": "Guitar Center Data Breach Hits Nearly 4.4 Million People - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? US musical instrument retailer Guitar Center has disclosed a data breach that may affect nearly 4.4 million individuals. Guitar Center shared the number with the Oregon Department of Justice. According to the Oregon filing, the incident was detected on November 27 and reported to state authorities on December 16. A filing in Massachusetts, where roughly 120,000 residents are affected, shows that the compromised data includes payment card information. Massachusetts authorities specifically confirmed the exposure of payment card numbers, with no indication that Social Security numbers or driver\u2019s license numbers were compromised. A separate notice filed with the Vermont attorney general, covering more than 8,600 residents, lists financial account codes and credit and debit card information among the compromised data. The available breach disclosures provide no information on the cause or duration of the incident, whether it involved online or in-store transactions, or whether other brands were affected. Advertisement. Scroll to continue reading. The company has been contacted for additional information, and this article will be updated if it responds. SecurityWeek has not seen any cybercrime group publicly claiming responsibility for the breach. Related : Konami Data Breach May Affect 2.2 Million Records Related : Fake Job Interview Led to 1Password Data Breach Related : Redis Development Systems Hacked, Customer Data Exposed Related : Abbott Data Breach Reportedly Impacts 14.5 Million People Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Microsoft Security Scan Triggered Major Azure Outage Second Anthropic-Found Drupal Flaw Comes Under Attack Barracuda Warns of Third Exploited ESG Vulnerability Since November US Justice Department Reportedly Hacked via NemesIIS Vulnerability Abbott Data Breach Reportedly Impacts 14.5 Million People Recently Patched FortiWeb Vulnerability Comes Under Attack Trend Micro Hacked via NemesIIS Vulnerability Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents Latest News Max-Severity Vulnerabilities Patched in Apache Traffic Server OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities British Tax Agency Data Breach Impacts 8.5 Million Congress Rushes to Tighten AI Export Controls in Aftermath of Nvidia Investigations Konami Data Breach May Affect 2.2 Million Records Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks Russian Jailed in US for Role in ICS Hacking Spree Trending Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks Russian Jailed in US for Role in ICS Hacking Spree In Other News: Deloitte Breach Affects 390k, Google\u2019s Gemini Titanium, Record Crypto Theft Fake Job Interview Led to 1Password Data Breach Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Microsoft Security Scan Triggered Major Azure Outage Critical Ping Identity Vulnerability Exploited in Attacks Second Anthropic-Found Drupal Flaw Comes Under Attack Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies Register People on the Move Tom Schmit has joined Cyera as President. Qualtrics has named Lou Yeck as CISO. Bitsight has appointed Beth Cartier as CISO. More People On The Move Expert Insights Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? Preventing cyberattacks matters. But boards also need to know what happens when defenses fail\u2014and whether the business can keep operating while critical systems recover. (Steve Durbin) 2027 Prediction: The Agentic AI Pendulum S",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 1,
+  "majors": 3,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-21T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-21T05:23:20.074240+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-21T05:23:20.167463+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-21T05:23:20.253422+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-21T05:23:20.334689+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-21T05:23:20.410697+00:00"
+  "gemini-3.8-flash|0": "2026-12-21T13:28:27.318530+00:00",
+  "gemini-3.7-flash|0": "2026-12-21T13:28:31.948487+00:00",
+  "gemini-3.6-flash|0": "2026-12-21T13:28:40.015954+00:00",
+  "gemini-3.5-flash|0": "2026-12-21T13:29:01.676820+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-21T13:29:11.457695+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-21T13:29:11.002011+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-21T13:29:11.129959+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-21T13:29:11.253024+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-21T13:29:11.353069+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-21T13:29:11.464191+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-22T08:05:00+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-21T13:30:03.377039+00:00",
+  "gemini-3.1-flash-lite|0": "2026-12-21T13:30:01.490253+00:00",
+  "gemini-2.5-flash-lite|0": "2026-12-22T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1590,8 +1597,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-20T20:48:36.961741+00:00",
- "last_scan": "2026-12-20T20:48:36.961848+00:00",
+ "last_digest": "2026-12-21T13:27:10.902963+00:00",
+ "last_scan": "2026-12-21T13:27:11.464598+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1670,12 +1677,12 @@
   "day": "2026-12-21",
   "n": 0,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2
  },
- "last_release_watch": "2026-12-20",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
- "last_rumor": "2026-12-20",
- "q_idx": 6,
+ "last_release_watch": "2026-12-21",
+ "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | security watch failed: Gemini failed: no Gemini model is available right now (all a | release watch failed: no search-capable Gemini model is available right  | rumor watch failed: no search-capable Gemini model is available right ",
+ "last_rumor": "2026-12-21",
+ "q_idx": 1,
  "last_web": "2026-12-20T17:44:51.434295+00:00",
  "web": {
   "subreddits": [
@@ -4712,7 +4719,7 @@
   "top picks": "2026-12-17",
   "comparison ideas": "2026-12-19",
   "free deals": "2026-12-20",
-  "security watch": "2026-12-18"
+  "security watch": "2026-12-21"
  },
  "avail": {
   "t": "2026-12-20T20:48:12.838359+00:00",
@@ -5081,12 +5088,15 @@
   "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
   "https://www.latimes.com/california/story/2026-12-18/newport-beach-police-officer-tracked-ex-wife-daughter-flock-cameras-prosecutors-allege",
   "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
-  "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+  "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+  "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+  "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+  "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+  "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
+  "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "fbishinyhunters fbi breach exposes sensi",
-  "fortinetcritical fortinet fortimanager f",
   "githubgithub breach of 4,300 internal re",
   "f5f5 big-ip apm and ai security zero-day",
   "us cyber commandhackers breach us cyber ",
@@ -5124,7 +5134,9 @@
   "redisredis confirms github breach and hi",
   "konamikonami data breach impacts over 2.",
   "1password1password breach via fake job i",
-  "keycloakcritical keycloak flaw reportedl"
+  "keycloakcritical keycloak flaw reportedl",
+  "british tax agencybritish tax agency dat",
+  "guitar centerguitar center data breach h"
  ],
  "repo_pool": [
   {
@@ -5593,7 +5605,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "05:20 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "13:23 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6050,9 +6062,13 @@
   "red hat": {
    "handle": "",
    "t": "2026-12-21T05:21:20.921938+00:00"
+  },
+  "guitar center": {
+   "handle": "",
+   "t": "2026-12-21T13:25:06.281554+00:00"
   }
  },
- "diag_digest": "20:48 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "13:27 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6064,17 +6080,16 @@
  ],
  "picks_t": "2026-12-06T08:45:52.978590+00:00",
  "skipped_jobs": [
-  "posting windows",
+  "daily ideas",
+  "comparison ideas",
   "weekly recap",
   "monthly article",
   "evening roundup",
-  "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-21T05:21:30.274409+00:00",
- "last_dur": 91,
- "last_sent": "2026-12-21T05:21:30.274415+00:00",
+ "last_run": "2026-12-21T13:28:31.625434+00:00",
+ "last_dur": 318,
+ "last_sent": "2026-12-21T13:28:31.625439+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
- "gap_pending": "\u26a0\ufe0f I was not running for about 5h 20m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update' failed: HTTPSConnectionPool(host='api.weirapp.io', port=443): Max re | watchlist failed: HTTPSConnectionPool(host='api.weirapp.io', port=443): Max re | Google fallback failed: no search-capable Gemini model is available right now (None)"
 }

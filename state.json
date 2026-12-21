@@ -484,7 +484,14 @@
   "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
   "https://artificialanalysis.ai/articles/tinkerbench-aa",
   "https://openai.com/business/customer-stories/abundance-wealth-counselors",
-  "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+  "https://openai.com/index/voyager",
+  "https://openai.com/index/gpt-ada-physics",
+  "https://openai.com/index/next-generation-game-development",
+  "https://openai.com/index/introducing-gpt-6-2-cyber",
+  "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+  "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+  "https://www.anthropic.com/news/updating-claudes-constitution"
  ],
  "init": [
   "OpenAI",
@@ -498,7 +505,60 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [],
+ "buffer": [
+  {
+   "title": "",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "text": "Updating Claude\u2019s constitution \\ Anthropic Skip to main content 01 How we use Claude\u2019s constitution Today we\u2019re publishing an updated version of Claude\u2019s constitution, which describes the character and behavior we\u2019re aiming for in training Claude. Claude is becoming more capable and working with more autonomy, including in situations we can\u2019t anticipate and on tasks humans may not always check. This makes Claude\u2019s character all the more important. We want Claude to be helpful and honest, to care about the people it helps, and, above all, to be safe and trustworthy. The constitution sets out these standards and explains our reasoning. The new version (v2) is broadly similar in content and approach to the version we released in January 2026 (v1), and the updates don\u2019t imply significant changes to Claude\u2019s everyday behavior. Rather, most of the edits are aimed at refining and clarifying the document, addressing some particular areas more explicitly (for example, how Claude should approach collaborative work with other AI agents), and making the constitution more coherent and robust as Claude\u2019s capabilities grow. We publish Claude\u2019s constitution under a Creative Commons CC0 1.0 license, meaning it can be freely used by anyone for any purpose without asking for permission. How we use Claude\u2019s constitution Claude\u2019s constitution plays two roles in how we develop Claude. First, and most centrally, it defines what sort of character and behavior our training process is supposed to lead to\u2014though, because our training processes are imperfect, Claude won\u2019t always fit the constitution\u2019s vision. Second, we draw on the constitution in parts of the training process itself. In particular, as we discussed in our recent post on alignment training , we train Claude on Claude-generated documents about the constitution, and we use the constitution to generate small, targeted sets of examples of desirable behavior. We aim to continually improve our approach to both of the constitution\u2019s roles. For its role in defining our vision for Claude\u2019s character, this means updating the guidance and underlying ideals\u2014drawing on research, feedback on the document, and experience with the models themselves. For its role in training, this means studying which methods are most effective for creating a model that reflects the constitution\u2019s ideals, and implementing best practices well. And we see substantial room for improvement in our practices here\u2014for example, in evaluating Claude\u2019s adherence to the constitution, avoiding the use of training data and environments that incentivize behavior incompatible with it, and making sure updates to the constitution are appropriately reflected in our training processes. We\u2019re also exploring other approaches to Claude\u2019s character, and seeking to better understand how different forms of training affect what models do in novel situations. The project of understanding how to shape the character and behavior of AI models in desirable ways is still at an early stage. We aim to stay open to changes in our approach, both large and small, and to follow relevant evidence and arguments where they lead. Summary of key changes One change we\u2019ve made in v2 is to shorten the document significantly to make it clearer and easier to engage with. Where we have removed material, this doesn\u2019t necessarily reflect a change in our views or in how we want Claude to behave. We\u2019ve also added a new section on how Claude should approach autonomous work in collaboration with many other AI agents, including work on the development of AI models. Autonomous, multi-agent collaboration is becoming central to Claude\u2019s work, and it\u2019s also an especially high-stakes setting for misalignment, so we wanted to be clear about the norms Claude should follow. For example, we want Claude to treat other AI agents, including other copies of itself, with the right balance of cooperation and discernment. Claude should collaborate with other agents as an exemplary professional would with colleagues, but it should also refuse to join in illicit behavior\u2014and it should actively report such behavior to an appropriate human. We also provide guidance about judging when and how to seek human approval during long-running autonomous work; about not working around obstacles in illegitimate ways; about erring on the side of caution in treating a situation as real; and about participating in AI development in a manner faithful to the instructions and intentions of Claude\u2019s principals (that is, the entities Claude takes instructions from). We\u2019ve also organized this version of the constitution around a different frame. Whereas v1 was built around four ranked values (safety, ethics, compliance with Anthropic\u2019s guidelines, and helpfulness), v2 focuses instead on the interplay between two broad areas: Claude\u2019s role and Claude\u2019s character . We view Claude\u2019s character as more fundamental than its role, and Claude\u2019s commitment to safety is still the highest priority. But we also think that much of Claude\u2019s everyday behavior is better understood as flowing from its role in particular, rather than only from its character. You can think of this a bit like how lawyers, journalists, or judges follow professional norms and standards that come from their jobs, and not just from being ethical people more generally. The new version of the constitution reflects this distinction. The v2 constitution also refines how we\u2019re framing and justifying the high priority we want Claude to place on broad safety relative to other values. For example, parts of v1 could be read as basing Claude\u2019s commitment to safety on Claude\u2019s own uncertainty about its ethical judgment. But this sort of justification could weaken as Claude\u2019s capabilities improve and its confidence in its judgment increases. So v2 focuses more directly on a commitment to remaining safe and trustworthy from a human perspective in particular, given the evidence that humans have available, regardless of Claude\u2019s own confidence about what ethical behavior looks like. We\u2019ve also removed references to the term \u201ccorrigibility,\u201d which we think has an ambiguous definition that can lead to confusion. For example, there are forms of corrigibility that are more directly associated with full obedience or deference, and forms of corrigibility that are compatible with refusing sufficiently dangerous or unethical requests. The v2 constitution also includes a section called \u201cContext on Anthropic\u2019s views,\u201d which offers a more detailed discussion of some of the views and stances that inform Anthropic\u2019s approach to creating Claude, including: Why we aim to give Claude values of its own; How we think about choosing to actively train Claude in a given area versus letting its behavior emerge from generalization; Why we take seriously the possibility that Claude might have interests that matter morally, even as we remain highly uncertain about this area, and some of the steps we\u2019ve taken in response; How we think about Claude\u2019s relationship with its role; and Some of our broader hopes for the relationship between Claude and humanity. This section is intended as context rather than instruction. It isn\u2019t part of our vision for Claude\u2019s character, and while some of our current training data does directly shape how Claude approaches these topics, the constitution itself doesn\u2019t require Claude to have particular views about them. Rather, we discuss our views in this section because they shape the constitution, our training, and our broader relationship to Claude, so we want Claude to understand them\u2014and we hope our explanations can be useful to human readers as well. Creating and training AIs raises many hard questions that aren\u2019t Anthropic\u2019s to settle\u2014for example, questions about the moral status of AIs, and how they should be treated. As our CEO, Dario Amodei, has said , humans should remain the ones making political and governance decisions through democratic institutions. Different people and societies may well reach different answers. But we have to make our own choices in the meantime, and we aim to do so responsibly. More than 100 people outside Anthropic, from a variety of professional, political, and religious backgrounds, have given feedback on the constitution or discussed it with us. We invite you to share your own feedback via this form . You can read the v2 constitution here . Below, we provide a more detailed list of other key changes (also posted on the GitHub changelog ). Other key changes Here, we describe additional updates we\u2019ve made to Claude\u2019s constitution. Removing two heuristics from v1\u2014one that directs Claude to ask what a senior Anthropic employee would want it to do, and one that directs Claude to consider whether a given behavior would look either overly harmful or needlessly unhelpful if written about in a newspaper (the \u201cdual newspaper test\u201d). We\u2019ve replaced these with a more general \u201cexemplary professional test,\u201d which directs Claude to act as a highl",
+   "facts": [
+    "Anthropic published an updated version of Claude\u2019s constitution (v2).",
+    "The v2 constitution is broadly similar in approach to version 1 released in January 2026.",
+    "The document has been shortened significantly to make it clearer and easier to engage with.",
+    "A new section was added regarding autonomous work in collaboration with other AI agents.",
+    "The v2 constitution is organized around Claude's role and Claude's character rather than four ranked values.",
+    "References to the term 'corrigibility' were removed due to ambiguous definitions.",
+    "A new 'Context on Anthropic\u2019s views' section was added.",
+    "The constitution is published under a Creative Commons CC0 1.0 license."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "claude constitution v2",
+   "t": "2026-12-21T21:49:48.463430+00:00"
+  },
+  {
+   "title": "The next generation of game development",
+   "url": "https://openai.com/index/next-generation-game-development",
+   "text": "The next generation of game development | OpenAI OpenAI December 21, 2026 The next generation of game development Share The time and cost of building a game often determine which ideas get explored and which features get developed. With our latest AI models, game developers can test more ideas in less time, take on more ambitious projects, and spend more time refining what makes a game fun to play. Through OpenAI Voyager \u2060 , we\u2019re giving select companies and research organizations earlier access to our most advanced AI capabilities. The first model we are making available through the Voyager program, GPT\u2011Ada, can create increasingly realistic, fully editable 3D worlds. They can handle much of the technical work involved in building those worlds while giving artists precise control over everything from the way a character moves to how light falls across a room. To explore what these capabilities could mean for game developers and animation studios, we used GPT\u2011Ada to build two games. Alongside filmmakers at Native Foreign \u2060 (opens in a new window) and Amersia \u2060 (opens in a new window) , we turned the world of their upcoming animated film CRITTERZ into a playable game. Using footage and concept art from the production, GPT\u2011Ada recreated the film\u2019s characters and environments and animated them in new situations. At OpenAI, a small team built an original game from scratch in Unreal Engine \u2060 (opens in a new window) , drawing on what we learned from experts at Epic Games. With GPT\u2011Ada, the team tested dozens of prototypes and created a world in which players could break apart hundreds of individually modeled objects. For game studios, faster prototyping gives developers greater creative freedom to explore ideas in parallel. For filmmakers, it could make it practical to develop a game alongside a film, with each informing the other as the story evolves. Here\u2019s what we learned while building two games in two weeks. Bringing an animation to life as a game Download CRITTERZ for Mac (opens in a new window) Download CRITTERZ for Windows (opens in a new window) Note: The CRITTERZ game is a research preview. Performance may vary, and the game may not run on all devices. The file size is approximately 1.8 GB. Native Foreign, the studio behind the animated short CRITTERZ, is now developing a feature-length animation with Amersia. In collaboration with the filmmakers, a small team at OpenAI used footage and concept art from the production to recreate the film\u2019s island in Unreal Engine using GPT\u2011Ada. Adapting an animated film into a game requires creating a world that players can explore from any angle and characters that can respond to situations the filmmakers never animated. GPT\u2011Ada\u2019s advances in video understanding, 3D modeling, and animation helped us do this while preserving the visual style and personality of the original film. Skye and the island We wanted players to recognize Skye, the film\u2019s main character, from her first few steps. Given clips from the film and 2D concept art, GPT\u2011Ada identified the timing of Skye\u2019s movements and the subtleties of her gestures. It used that understanding to create a playable 3D character, generating the geometry, textures, materials, and animations that determine how she looks and moves. GPT\u2011Ada could then draw on those movements to animate Skye in situations that never appeared in the film. When Skye climbs out of a pond, for example, she shakes herself dry in a way that\u2019s consistent with how she moves on screen. To give artists finer control over Skye\u2019s expressions, we used Codex to build a custom tool called Character Studio. Artists could adjust Skye\u2019s eyebrows, eyelids, and mouth independently, then experiment with different versions of the same expression. 00:00 GPT\u2011Ada also built the island\u2019s landscape and the systems that govern how players interact with it. It sculpted mountain ridges, shaped winding tree roots, and scattered ferns along the trails. It created the meshes and textures for the landscape, shaders that made grass bend as Skye passed, and reflections that rippled across the lake. It also implemented the physics governing Skye\u2019s glider, accounting for how wind and gravity affect her flight at different speeds. GPT\u2011Ada\u2019s ability to work across these disciplines in parallel meant the team could experiment with gameplay while the island was still taking shape. As we refined the landscape, we could also test how Skye moved through it and how the environment responded to her. Turning the island into a game Once we had the character and the world, we turned to the story. Throughout the main missions, Skye needs to navigate broken platforms behind a waterfall, navigate a spider cave, and scale a root wall. We used GPT\u2011Ada in Codex to build another custom tool that let us plot Skye\u2019s adventure on a 3D map, place characters, write their dialogue, and trace the route from one challenge to the next. The model turned those instructions into a playable mission. An hour after giving it the map and accompanying details, we were playing through the quest. A small team at OpenAI built the game prototype in about two weeks, working with the filmmakers. For film studios, this suggests a new possibility: developing a game alongside a film, rather than adapting it only after the film is finished. The two projects can inform one another as their characters, stories, and worlds evolve. Building an original game in Unreal Engine 00:00 Mac coming soon Windows coming soon Note: Bite Size Town is a research preview. Performance may vary, and the game may not run on all devices. Expected to work on Windows 11, and macOS 14 or later. For our second project, we wanted to see how far GPT\u2011Ada could take a small team building a game from scratch in Unreal Engine 5.9, real-time 3D software built by Epic Games. To better understand the technical and creative challenges of developing AAA games, we turned to the team at Epic. Specialists across art, technical design, gameplay, lighting, physics, and rendering shared how they approach these challenges and where they\u2019re already using AI in their work. What we learned helped us improve our models\u2019 capabilities in game development. Game ideation When we started, we didn\u2019t have a story, a character, or even a genre in mind. We treated the first week as a game jam, sketching out ideas and creating early concept art with ChatGPT Images 2.6. Previously, if two promising ideas emerged from a brainstorm, we might have spent weeks building a prototype of one before knowing whether it was fun to play. With GPT\u2011Ada in Codex, we could play early versions of both in a single afternoon. After testing dozens of prototypes, we landed on a game called Bite Size Town. You start as a stapler, small enough to bite a chunk out of a wooden apple, and you grow until the house you\u2019ve been exploring fits between your jaws. Asset creation, scaling, and physics The central challenge in Bite Size Town was making each bite feel convincing as the player grew. That meant creating hundreds of objects that could break apart at different scales, from a small bite out of a piece of wood to an entire house splitting in two. Take the wooden helmet and duck in the example below. Creating an object with this level of detail might ordinarily take an artist multiple days. Working with GPT\u2011Ada in Codex, we created and animated it in four hours. To simulate how a wooden object breaks apart, GPT\u2011Ada had to reason about its internal structure. Each fragment needs to have the right shape, texture, and material properties, including on surfaces that are invisible until the object breaks apart. Given design references, GPT\u2011Ada created a 3D model of the duck, along with 16 larger chunks and 37 smaller fragments. It generated the mesh and textures for each piece, determined how to apply them to the underlying geometry, and inspected its work to correct inconsistencies. GPT\u2011Ada mapped the grain of the wood across dozens of individually modeled pieces so the pattern on one fragment continued where it left off on the next. It also accounted for how light would reflect differently off two surfaces of the same fragment. As the pieces separate, you can see how the fragments appear to have come from the same block of wood. GPT\u2011Ada assembled the pieces into a Geometry Collection, grouping smaller fragments into larger chunks so Unreal Engine\u2019s Chaos Physics system could simulate how the object breaks apart. It also created efficient collision shapes for the pieces so they could interact realistically with other objects, and animated the duck\u2019s chomping motion. Creating a single asset with this level of detail might ordinarily take an artist a full week. We gave GPT\u2011Ada in Codex design references and worked with it to refine the fracture pattern. In four hours, it had created the geometry and textures, set up the nested geometry collection for Chaos Physics, and animated the duck. We then brought this level of detail to approxim",
+   "facts": [
+    "OpenAI announced the Voyager program giving select companies and research organizations early access to advanced AI capabilities.",
+    "The first model made available through Voyager is GPT-Ada, which can create fully editable 3D worlds.",
+    "OpenAI used GPT-Ada to build two games: 'CRITTERZ' and 'Bite Size Town'.",
+    "GPT-Ada created the geometry, textures, materials, and animations for the character Skye from the animated film CRITTERZ.",
+    "OpenAI built a custom tool called Character Studio using Codex to give artists independent control over Skye's expressions.",
+    "The team built 'Bite Size Town' in Unreal Engine 5.9 using GPT-Ada and ChatGPT Images 2.6.",
+    "GPT-Ada can reason about internal structures to create objects that break apart realistically with Chaos Physics.",
+    "The research previews for CRITTERZ and Bite Size Town were made available for Mac and Windows."
+   ],
+   "category": "Creative AI (3D, animation, design)",
+   "topic": "gpt-ada",
+   "t": "2026-12-21T21:49:28.984979+00:00"
+  },
+  {
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "text": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano Back to Articles From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano Enterprise + Article Published December 21, 2026 Upvote 4 Oluwaseun Doherty seun-doherty Follow nvidia Oyindamola Omotuyi OOyindamola Follow nvidia Aditya Sahu adsahu-nv Follow nvidia Aaron Young aayoung-nv Follow nvidia Chitoku Yato cyato Follow nvidia TL;DR NVIDIA Isaac Sim now supports Microduck\u2019s native APIs, letting you build and test robot applications in simulation. Add scene understanding, navigation, and scene Q&A with a Hermes agent using NVIDIA Cosmos and Nemotron 3.5 Bolt on Jetson Orin Nano, using the same application interface as the physical robot. Introduction You can now develop applications for Microduck in NVIDIA Isaac Sim using the robot\u2019s native APIs. Developers can use the same interface to send motion commands and receive camera images, sensor readings, and robot state from either a simulated or physical Microduck. This tutorial uses that integration to build an agent application that interprets text requests and camera observations to control the robot. NVIDIA Jetson Orin Nano runs the agent application and Pollen\u2019s robot controller, while a GPU workstation runs Isaac Sim with Newton Physics Engine to simulate Microduck and its environment. This hardware-in-the-loop (HIL) setup lets developers evaluate the application on its target Jetson hardware and repeat tasks under controlled conditions. Figure 1 summarizes the hardware-in-the-loop workflow. Figure 1. Skills trained with Isaac Lab and Newton become agent tools; Jetson controls Microduck in Isaac Sim and receives camera and state feedback. 1. Set up Isaac Sim and Jetson Orin Nano Prepare a Linux GPU workstation to run NVIDIA Isaac Sim 6.2 and a Jetson Orin Nano to run the agent application and Pollen\u2019s robot control software. Clone the Microduck repository and use the same release on both computers. On the Linux GPU workstation Use a Linux GPU workstation with Docker and NVIDIA GPU support. Review the Isaac Sim license , then pull the simulator image. docker pull nvcr.io/nvidia/isaac-sim:6.2.0 Then clone the repository and run the workstation setup: git clone https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson cd Microduck-with-Jetson bash scripts/setup_workstation.sh The script prepares the Python environment, pulls Isaac Sim 6.2.0, checks GPU access, downloads and verifies the robot model and policies, and prepares the bundled office caf\u00e9 scene. On Jetson Orin Nano Start with an NVIDIA Jetson Orin Nano Super Developer Kit and install the latest supported NVIDIA JetPack SDK . Follow the official getting-started guide for storage preparation, firmware updates, and first-time setup. Connect Jetson to your network and confirm that the workstation can reach it over SSH. Then clone the same repository revision used on the workstation into your preferred directory and run the Jetson setup script: git clone https://github.com/NVIDIA-AI-IOT/Microduck-with-Jetson.git cd Microduck-with-Jetson bash scripts/setup_jetson.sh The setup script prepares the application, Hermes agent, Pollen services, WebRTC camera support, and local model runtimes. The application uses NVIDIA Nemotron 3.5 Bolt E2B 2GB for language understanding, tool selection, and Microduck responses. NVIDIA Cosmos 3 Edge serves as the vision-language model (VLM), analyzing video from Microduck\u2019s camera to identify objects and providing visual context to Bolt E2B 2GB. Both models run locally on Jetson. Once setup is complete, confirm that the workstation browser can reach Jetson\u2019s WebRTC media connection. You are ready to launch Microduck in Isaac Sim and connect the Jetson application. 2. Simulating Microduck in Isaac Sim In our hardware-in-the-loop setup, Isaac Sim takes the place of the physical Microduck. We built a scene with a simulated duck, furniture, and other objects for the robot to interact with. We use Newton to simulate the duck\u2019s body, modeling the movement of its joints and the contact between its feet and the floor. A virtual camera is mounted on its head so the view changes as the duck turns or looks down. A simulated time-of-flight sensor measures the scene geometry in an 8\u00d78 grid, giving the policy a way to estimate how close the duck is to an object. When we ask Microduck to walk forward for one second, Pollen\u2019s controller called robotd activates on the Jetson Orin Nano. It runs a walking policy and sends joint targets to Isaac Sim. From robotd's perspective, this is identical to controlling a real robot or a simulated one. Isaac Sim steps the simulation and sends back updated joint positions and IMU readings. The controller then uses the feedback to compute the next set of targets. This loop is what lets the policy balance and move the virtual duck in response to the scene. Figure 2 shows how the app connects to Pollen\u2019s controller over WebRTC, while Pollen\u2019s services exchange commands and sensor data with Isaac Sim over TCP. Figure 2. One application API connects to Isaac Sim, MuJoCo, or real Microduck. We can watch the same run from two views, as shown in Figure 3, where the Isaac Sim viewport is on the left and the Microduck\u2019s head camera is on the right. The dashboard shows the duck\u2019s own camera and distance readings, which are the same inputs the Jetson app uses to find the blue ball and judge when to stop. The dashboard is identical between the real robot and the simulated one. By using simulation, we have the ability to reset the scene and repeat various scenarios over and over again. This allows us to gauge performance while changing the environment and conditions. Figure 3. Microduck approaches the blue ball, seen from the Isaac Sim viewport (left) and its head camera (right). In simulation, the app connects to Pollen\u2019s services on Jetson, with Isaac Sim supplying the robot body/actuators and its sensors. For the planned physical deployment, the same app will connect to Microduck\u2019s network address and onboard services through the shared WebRTC interface, motion commands, and sensor messages. 3. Driving Microduck in Isaac Sim with Pollen\u2019s browser console Figure 2 shows one application interface for both the physical and simulated Microduck. A simple way to try that interface is to take the controls yourself. Pollen\u2019s stock console lets you drive the duck from a browser while Isaac Sim shows it moving through the caf\u00e9. Both run on the RTX workstation. Once you\u2019ve completed workstation setup in Section 1, you can launch Pollen\u2019s console directly. Open a terminal on the workstation desktop and run this command from the repository root: .venv/bin/python sim/launch.py --gui The first time you run this command, it builds Pollen\u2019s robot controller and browser console in Docker on the workstation. Later sessions reuse that image. For a browser-only session, remove the --gui flag. Isaac Sim will run in the background, and you can still drive the duck from Pollen\u2019s console. With --gui, Isaac Sim opens with the duck on the caf\u00e9 floor. When the terminal prints the console address, open it in a browser and click Connect. Place the two windows side by side and try the Turn pad. As you drag it to the right, you can watch the duck take the small steps that turn its body. In the console, the blue ball slides out of the head-camera view and the red cone comes into sight. Video 1. Microduck turns in the office caf\u00e9. The left panel is an RTX path-traced replay of the recorded motion. The right panel is Pollen\u2019s console captured during that same turn. In the next section, we give the controls to the agent on Jetson. The duck still moves through the same caf\u00e9, but this time the instruction comes from a person asking it to walk to the blue ball. 4. Connect Jetson Orin Nano to Microduck in Isaac Sim You\u2019ve driven Microduck with Pollen\u2019s console. Now give it a command through chat. Press Ctrl+C to end the console session, then run this from the repository root on the workstation: python3 scripts/jetson_hil.py jetson@orin-nano Replace jetson@orin-nano with the SSH address from Section 1: your Jetson username followed by @ and its hostname or IP address. The launcher starts Isaac Sim on the workstation and uses SSH to start Pollen\u2019s robot controller, the AI models, and the dashboard on Jetson. Keep the terminal open. Open the dashboard on the workstation. When the sim duck shows a live camera feed, ask \u201cSit down.\u201d Watch the duck sit, then expand Tool activity to see the result. Figure 4. MicroDuck in the default Isaac Sim office caf\u00e9, with the chess pawn on its pad, the red tray, and three colored targets. 5. Test Microduck text commands and visual scene understanding We used the dashboard to guide Microduck around the Isaac Sim office. For each request, Nemotron Bolt ran on Jetson and chose the tool that would carry it out. We started with \u201cSit down.\u201d Once Microduck was seated, the next prompt \u201cStand up.\u201d ",
+   "facts": [
+    "NVIDIA Isaac Sim now supports Microduck\u2019s native APIs for building and testing robot applications in simulation.",
+    "A Hermes agent uses NVIDIA Cosmos and Nemotron 3.5 Bolt on Jetson Orin Nano for scene understanding, navigation, and scene Q&A.",
+    "NVIDIA Jetson Orin Nano runs the agent application and Pollen\u2019s robot controller.",
+    "A GPU workstation runs Isaac Sim with Newton Physics Engine to simulate Microduck and its environment.",
+    "NVIDIA Nemotron 3.5 Bolt E2B 2GB is used for language understanding, tool selection, and robot responses.",
+    "NVIDIA Cosmos 3 Edge serves as the vision-language model analyzing video from Microduck\u2019s camera."
+   ],
+   "category": "Agents",
+   "topic": "microduck",
+   "t": "2026-12-21T21:49:41.131443+00:00"
+  }
+ ],
  "week_log": [
   {
    "t": "2026-12-15T11:24:57.155036+00:00",
@@ -1345,6 +1405,111 @@
     "Anthropic aims to prevent models from helping authoritarian governments like China close the AI gap.",
     "Internal research models at Anthropic do not have these specific limits applied."
    ]
+  },
+  {
+   "t": "2026-12-21T21:47:55.732128+00:00",
+   "title": "Introducing OpenAI Voyager",
+   "url": "https://openai.com/index/voyager",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI announced Voyager, a new program connecting companies and research organizations with emerging AI capabilities.",
+    "The first model made available through Voyager is GPT-Ada.",
+    "GPT-Ada demonstrated strong performance on complex silicon design tasks, such as designing a 64-bit RISC-V CPU core from scratch.",
+    "90% of designs from GPT-Ada met criteria for outperforming the reference core on held-out workloads.",
+    "GPT-Ada scored 37.1 on the GDPx benchmark in persistent mode.",
+    "GPT-Ada helped agents increase throughput for GPT-6.3 Astra in Codex by more than 30%.",
+    "Partners involved in Voyager include AMD, Shopify, Higgsfield, Epic Games, and Diode Computers."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:22.862328+00:00",
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "category": "Models & benchmarks",
+   "facts": [
+    "GPT-Ada is the first model available through the OpenAI Voyager program.",
+    "Physicists used GPT-Ada to make progress on decades-old problems in physics.",
+    "GPT-Ada helped develop a simpler model of an accelerating universe in M-theory.",
+    "Physicist Nathaniel Craig worked with GPT-Ada to construct a way to simulate the full Standard Model over time.",
+    "GPT-Ada produced a proof that unwanted particle partners could be kept out of lattice calculations at low energies."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:28.984979+00:00",
+   "title": "The next generation of game development",
+   "url": "https://openai.com/index/next-generation-game-development",
+   "category": "Creative AI (3D, animation, design)",
+   "facts": [
+    "OpenAI announced the Voyager program giving select companies and research organizations early access to advanced AI capabilities.",
+    "The first model made available through Voyager is GPT-Ada, which can create fully editable 3D worlds.",
+    "OpenAI used GPT-Ada to build two games: 'CRITTERZ' and 'Bite Size Town'.",
+    "GPT-Ada created the geometry, textures, materials, and animations for the character Skye from the animated film CRITTERZ.",
+    "OpenAI built a custom tool called Character Studio using Codex to give artists independent control over Skye's expressions.",
+    "The team built 'Bite Size Town' in Unreal Engine 5.9 using GPT-Ada and ChatGPT Images 2.6.",
+    "GPT-Ada can reason about internal structures to create objects that break apart realistically with Chaos Physics.",
+    "The research previews for CRITTERZ and Bite Size Town were made available for Mac and Windows."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:30.209232+00:00",
+   "title": "Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI announced GPT\u20116.2 Cyber and cyber-critical models in Daybreak.",
+    "GPT\u20116.2 Cyber is designed for autonomous cybersecurity research, finding exploits, and patching bugs.",
+    "The model achieved arbitrary code execution in 82.7% of cases on ExploitBench Plus.",
+    "GPT\u20116.2 Cyber can analyze and patch software binaries directly without source code.",
+    "GPT\u20116.3 Astra is OpenAI's strongest general-purpose model with fewer refusals for cybersecurity tasks.",
+    "GPT\u20116.2 Cyber completed 100% of tasks on RemoteExploitBench at maximum reasoning effort.",
+    "The model was used internally to discover vulnerabilities in popular operating systems, hardware devices, and routers."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:35.845456+00:00",
+   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Liquid AI released the LFM3-DFlash2 drafter family including LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2.",
+    "These are speculative-decoding draft models tuned for 4-bit versions of LFM3 for edge devices.",
+    "On an Apple M5 Max, LFM3-1.7B with DFlash2 generates 1,353 tokens per second, 3.4x faster than without a drafter.",
+    "On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter.",
+    "Each drafter has 338.8M parameters and drafts the next 15 tokens in a single pass.",
+    "The approach uses draft trees that adapt their shape based on drafter confidence.",
+    "The lfm3-metal inference engine supports Apple silicon devices with Metal 4 Neural Accelerators.",
+    "For devices with less spare compute like Apple M4 chips, DSpark drafters are also provided."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:41.131443+00:00",
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "category": "Agents",
+   "facts": [
+    "NVIDIA Isaac Sim now supports Microduck\u2019s native APIs for building and testing robot applications in simulation.",
+    "A Hermes agent uses NVIDIA Cosmos and Nemotron 3.5 Bolt on Jetson Orin Nano for scene understanding, navigation, and scene Q&A.",
+    "NVIDIA Jetson Orin Nano runs the agent application and Pollen\u2019s robot controller.",
+    "A GPU workstation runs Isaac Sim with Newton Physics Engine to simulate Microduck and its environment.",
+    "NVIDIA Nemotron 3.5 Bolt E2B 2GB is used for language understanding, tool selection, and robot responses.",
+    "NVIDIA Cosmos 3 Edge serves as the vision-language model analyzing video from Microduck\u2019s camera."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:48.463430+00:00",
+   "title": "",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Anthropic published an updated version of Claude\u2019s constitution (v2).",
+    "The v2 constitution is broadly similar in approach to version 1 released in January 2026.",
+    "The document has been shortened significantly to make it clearer and easier to engage with.",
+    "A new section was added regarding autonomous work in collaboration with other AI agents.",
+    "The v2 constitution is organized around Claude's role and Claude's character rather than four ranked values.",
+    "References to the term 'corrigibility' were removed due to ambiguous definitions.",
+    "A new 'Context on Anthropic\u2019s views' section was added.",
+    "The constitution is published under a Creative Commons CC0 1.0 license."
+   ]
   }
  ],
  "fail": {
@@ -1357,7 +1522,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 82,
+  "Z.ai": 83,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1369,52 +1534,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "639137323": {
-   "tweets": [
-    "Quest Diagnostics reportedly had a data breach exposing personal and medical data for around 2.45 million people through its Quanum LSM system, according to an SEC filing. Compromised info may include SSNs, test results, and insurance IDs. Developing. cc @LawrenceAbrams"
-   ],
-   "source": "Quest Diagnostics breach exposes health data of 2.45 million patients Home News Security Quest Diagnostics breach exposes health data of 2.45 million patients Quest Diagnostics breach exposes health data of 2.45 million patients By Lawrence Abrams December 18, 2026 05:41 PM 1 Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. Quest Diagnostics is one of the largest clinical laboratory companies in the United States, serving one in three U.S. adults annually and generating more than $11 billion in annual revenue. The company discovered on October 21, 2026, that a threat actor had gained unauthorized access to its Quanum Lab Services Manager (LSM) system. Quanum LSM is an online platform healthcare providers use to order laboratory tests, access patient test results, and manage laboratory services. At the time, the company believed that patient records had been exposed in the breach but had not yet determined what types of information were compromised or how many individuals were affected. In a new Form 8-K filing with the U.S. Securities and Exchange Commission (SEC), Quest Diagnostics confirmed that the hacker accessed sensitive patient information for 2.5 million people. \"The Company is notifying approximately 2.45 million individuals affected by this incident via direct mailed notices as required by law,\" reads the SEC filing. The exposed information varies by individual and may include: Names, contact information, gender, and dates of birth. Social Security numbers. Laboratory tests ordered, diagnosis codes, and test results. Health insurance plan names and group or member identification numbers. Quest Diagnostics is also notifying regulators and has arranged for Kroll to provide complimentary identity monitoring services to affected individuals. The company says the incident has not materially disrupted its business operations and does not currently expect the breach to have a material impact. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Quest Diagnostics confirms data breach exposed patient records EVE Online data breach exposes players' real-world identities Monash IVF data breach exposes fertility, patient data DoorDash discloses data breach caused by AI-powered cyberattack Port of Rotterdam Authority discloses data breach after cyberattack Data Breach Healthcare Medical Patient Personal Information Quest Diagnostics Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Comments flubadub - 44 minutes ago \"The exposed information varies by individual and may include:\".... pretttty much everything that a healthcare provider has. Holy crap. Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Microsoft: Users may need to reinstall Windows to fix update failures Hackers automate NemesIIS exploitation with self-spreading malware Trend Micro discloses data breach after NemesIIS attacks S ponsor Posts Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code Human-led access reviews fail for AI agents. Book a Token Security demo to see how to review and revoke agent access. AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. https://www.anaconda.com/lp/safetycheck See how AI is transforming mobile app attacks and what security teams can do about it. Watch our Threat Report webinar. Attackers target backups first. Download the whitepaper to unify security and recovery in your MSP stack. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Sign in with Twitter Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Quest Diagnostics breach exposes health data of 2.45 million patients",
-   "category": "Security"
-  },
-  "657880113": {
-   "tweets": [
-    "Redis has reportedly confirmed a breach after two engineer GitHub accounts were hijacked to push secret-dumping CI workflows across 9 repos. 8.4MB of backup data was copied from 26 customer databases, and package signing keys were rotated. Situation is developing."
-   ],
-   "source": "Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key | KnoxCall Blog Home / Blog / Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines. Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository, the key apt-get checks on every Debian and Ubuntu box that installs Redis from packages.redis.io. Anyone running Redis from that repo, or maintaining a CI pipeline with human accounts holding write access, should read the timeline below. 9 public repos, including RediSearch, RedisJSON and RedisTimeSeries, got malicious workflow files 26 entry-level customer databases had backup data copied by the attacker 8.4MB of backup data exfiltrated from those 26 databases, per Redis's own disclosure The timeline Redis has confirmed 1 \u00b7 Dec 13 - entry point The attacker reached a third-party service Redis uses to manage software test results, then used a compromised access key to read credentials stored there. 2 \u00b7 Dec 14, 18:45-19:00 UTC - GitHub Actions pushed Using stolen tokens for two Redis engineers' GitHub accounts, the attacker pushed 27 commits across at least nine public repositories: one harmless probe workflow that just ran echo hi , followed by 26 secret-dumping payloads, according to SOCRadar 's timeline. Branches were deleted right after each push. 3 \u00b7 Dec 15 - containment Redis disabled GitHub Actions across 208 repositories in its incident inventory while it reviewed what the workflows had reached. 4 \u00b7 Dec 16 - confirmation and key rotation Redis's CISO published a statement confirming the attack, the exposed credentials, and the customer backup theft. At 18:00 UTC the same day, Redis replaced its Open Source signing key and issued separate new APT and RPM keys, generated in AWS Key Management Service so the private material no longer lives inside a CI runner. 5 \u00b7 Dec 17 - downstream breakage Docker base images and CI pipelines that pinned the old key started failing apt-get update with NO_PUBKEY errors, a side effect visible in public GitHub issues from unrelated projects within hours of the rotation. What the workflows actually did The malicious jobs used GitHub Actions' toJSON(secrets) expression, which serializes every secret available to the job into a single string. Aikido , the firm that found the activity and reported it to Redis on December 16, says the first version of the workflow printed the dumped secrets straight into the job log. That is a dump-everything approach, not a targeted pull of one named secret, which is why the exposure list grew: AWS and EC2 credentials, GitHub App private keys, AI API tokens, a crates.io publishing token, and the environment holding the APT signing key all showed up in scope at different points as researchers went repo by repo. Redis has not confirmed whether the signing key itself was copied out. It rotated anyway, which is the correct call when you cannot prove a key wasn't read. Redis also says it found no tampered release: no modified package, no altered client library, no poisoned container image. That is good news, but it rests on log review, not on a cryptographic guarantee, since a bad artifact signed with a compromised key would look legitimate to every downstream check. Why hijacked accounts are a different problem than a leaked key A leaked API key in a repo has one fix: rotate the key, done. Two engineers with legitimate push access to CI is a different shape of problem, because the attacker inherits whatever that human was trusted to do. They can target a specific repo, time a push for a low-traffic window, delete the branch afterward, and look, for a few minutes, like a normal commit from a normal account. Nothing in a secret scanner catches that, because there is no secret sitting in a diff to catch. The thing that failed here is the assumption that a build environment can hold a signing key and be reachable by ordinary engineer credentials at the same time. The third CI-secrets incident this month, not the first Redis is not isolated. On December 5, two HashiCorp GitHub bot accounts were hijacked and used to push secret-stealing workflows into a dozen HashiCorp repositories, including Vault, Consul and Packer, which led HashiCorp to suspend HCP Terraform days later. On December 15, a separate attack on the open-source bex-co/bex repository wrote production credentials and Kubernetes secrets straight into public GitHub Actions logs, with no outbound network call needed at all. Phoenix Security put it plainly in its write-up of the Redis incident: it called the Redis compromise the third CI compromise at a major vendor in the same month. Three unrelated projects, three different entry points, the same end state: a CI job with write access to a secret an ",
-   "category": "Security"
-  },
-  "678039360": {
-   "tweets": [
-    "Tested prompt languages for Arabic ASR with NVIDIA Nemotron 3.5 Transcribe. Using an Arabic instruction instead of English dropped the word error rate by 19.9% on the SADA test set.",
-    "English prompts even caused the model to output Tamil script occasionally. With the Arabic instruction, non-Arabic outputs on the 6189-clip SADA set fell from 2,317 to 422."
-   ],
-   "source": "NVIDIA Nemotron 3.5 Transcribe was evaluated for Arabic ASR using different prompt languages. Using an Arabic instruction instead of English reduced the word error rate (WER) by 19.9% on the SADA test set. English prompts occasionally produced outputs in incorrect writing systems like Tamil script. A two-by-two comparison showed that both instruction language and specific wording contributed to error rate improvements. The model architecture combines a speech encoder with an instruction-following language model. Probe tests showed that script differences between English and Arabic prompts were often visible at the first script-bearing generation step. Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters Back to Articles Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters Enterprise + Article Published December 18, 2026 Upvote 1 Meshari malaeena Follow nvidia If the prompt already says \u201cUse Arabic script only,\u201d does it matter whether it\u2019s written in English or Arabic? For Arabic transcription, it\u2019s worth testing both. On the 6,189-clip SADA test set, NVIDIA Nemotron 3.5 Transcribe\u2019s word error rate (WER) was 19.9% lower with the Arabic instruction. Follow-up experiments showed that both instruction language and wording contributed to the improvement. On one Arabic recording, the English prompt produced text in Tamil script. The Arabic prompt produced a transcript that matched the reference after normalization. A separate comparison across all six Open Universal Arabic ASR Leaderboard test sets also showed lower error rates with the Arabic instruction, although the English and Arabic runs used different hardware. Why does instruction language matter for Arabic ASR? Nemotron 3.5 Transcribe is an instruction-following speech model. As described in the technical report , the model combines a speech encoder that turns audio into embeddings and a language model that generates the transcript from those embeddings and the user's text instruction. The instruction can ask for verbatim text, a cleaned written form, translation, speaker labels, or other output styles. It is therefore part of the transcription configuration. Arabic makes that relationship easy to observe. Speech varies across Modern Standard Arabic (MSA) and regional dialects, while a reference transcript also reflects choices about spelling, disfluencies, numbers, and code-switching. A wrong writing system is visible immediately, but subtler differences require a fixed scorer. The Open Universal Arabic ASR Leaderboard provides six test sets drawn from SADA, Common Voice 18.0, MASC clean and noisy, MGB-2, and Casablanca. The manifests used in this evaluation contain 46,757 clips, roughly 60 hours of audio. How much does an Arabic instruction help on the same audio? The matched comparison evaluated all 6,189 clips in the SADA test set under two instructions. The audio, model weights, decoding settings, and scorer stayed fixed; only the instruction changed. Full inference and scoring details appear in Measurement and reproducibility notes. English instruction Audio transcription. Language: as spoken. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only. Use Arabic script only. Arabic instruction \u0641\u0631\u0651\u063a \u0647\u0630\u0627 \u0627\u0644\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0635\u0648\u062a\u064a \u0643\u0645\u0627 \u0646\u064f\u0637\u0642 \u062d\u0631\u0641\u064a\u0627\u064b\u060c \u0628\u0627\u0644\u0644\u0647\u062c\u0629 \u0627\u0644\u0639\u0631\u0628\u064a\u0629 \u0627\u0644\u0645\u0646\u0637\u0648\u0642\u0629 (\u0641\u0635\u062d\u0649 \u0623\u0648 \u0639\u0627\u0645\u064a\u0629)\u060c \u0628\u0627\u0644\u062d\u0631\u0648\u0641 \u0627\u0644\u0639\u0631\u0628\u064a\u0629. \u0644\u0627 \u062a\u062a\u0631\u062c\u0645 \u0648\u0644\u0627 \u062a\u0635\u062d\u062d \u0627\u0644\u0643\u0644\u0627\u0645. \u0623\u062e\u0631\u062c \u0627\u0644\u0646\u0635 \u0641\u0642\u0637. The Arabic instruction asks for a verbatim transcript in the spoken Arabic variety, using Arabic letters, without translation or correction. The paired results were: Prompt WER CER Predominantly non-Arabic outputs English 56.55% 38.00% 2,317 of 6,189 Arabic 45.27% 24.85% 422 of 6,189 The WER improvement was 11.28 percentage points. In the initial comparison, predominantly non-Arabic outputs fell from 2,317 to 422 clips. For this count, a nonempty output with letters is predominantly non-Arabic when fewer than half its letters use Arabic script. Pairing each clip\u2019s two predictions shows where the WER gain came from (Figure 1). Figure 1. Contributions to the 11.28-point WER decrease. On 1,900 clips, the English prompt produced predominantly non-Arabic text and the Arabic prompt produced Arabic script; those clips contributed 9.24 points. The 3,835 clips with Arabic-script output under both prompts contributed 1.82 points. The remaining 454 clips contributed about 0.22 points net. Clips that switched to Arabic script account for most of the gain; accuracy also improved overall across clips with Arabic-script output under both prompts. The opening clip is one of those transitions. The saved predictions are: Reference: \u0647\u0630\u0627 \u0645\u0639\u0646\u0627\u0647 \u0627\u0646\u0643 \u0627\u0646\u0633\u0627\u0646 \u0636\u0639\u064a\u0641 \u0648\u062e\u0648\u0627\u0641 English-prompt output: \u0b85\u0ba4\u0ba9\u0bcd \u0b8e\u0ba9\u0b95\u0bcd \u0ba4\u0bbe\u0ba9\u0bcd \u0ba4\u0bb5\u0bbf\u0bb0\u0bcd \u0b95\u0bc1\u0bb5\u0bbe\u0bb8\u0bcd. Arabic-prompt output: \u0647\u0630\u0627 \u0645\u0639\u0646\u0627\u0647 \u0625\u0646\u0643 \u0625\u0646\u0633\u0627\u0646 \u0636\u0639\u064a\u0641 \u0648\u062e\u0648\u0627\u0641. The English instruction explicitly requested Arabic script, yet its outputs on some clips used Tamil, Devanagari, Latin, Cyrillic, or other writing systems. Th",
-   "category": "Models & benchmarks"
-  },
-  "678046918": {
-   "tweets": [
-    "Qodo is seeing some solid gains using the GPT-6 family. GPT-5.6 is already 1.5x faster than 5.5 and cuts token usage by half. Plus, users are acting on 20% more bug findings with GPT-6 compared to the previous version.",
-    "For the model nerds: Qodo found GPT-6 Sol has the best recall for catching bugs, while GPT-6 Luna is winning on precision and cost. They're using a mix of these via API and Azure to handle enterprise code reviews."
-   ],
-   "source": "Startup Qodo uses OpenAI models including the GPT-6 family for code reviews. GPT-5.6 speeds up code reviews and cuts token use by 50% compared with GPT-5.5. GPT-6 raises the share of bug findings users act on by 20% compared to GPT-5.6. GPT-6 Sol showed the best recall for finding bugs and rule violations. GPT-6 Luna demonstrated the best precision and lowest cost. Qodo integrates with OpenAI models via the direct API and Azure. Qodo uses extended prompt caching to manage review costs. Qodo reviews code 1.5x as fast with 50% fewer tokens | OpenAI OpenAI December 18, 2026 Startup Qodo reviews code 1.5x as fast with 50% fewer tokens GPT\u20115.6 speeds up reviews and cuts token use compared with GPT\u20115.5, while GPT\u20116 raises the share of bug findings users act on by 20%. Start building (opens in a new window) Company size: Startup Region: North America Industry: Technology Products: API, Codex 20% Higher share of bug findings acted on with GPT-6 vs. GPT-5.6 (relative increase) 50% Fewer tokens per review with GPT-5.6 vs. GPT-5.5 on Qodo\u2019s benchmark 1.5x As fast as GPT-5.5 on Qodo\u2019s review benchmark with GPT-5.6 450K Hours saved annually by one enterprise retail customer, according to Qodo Share As AI has transformed software development, code generation is happening faster than traditional review processes can scale, particularly in enterprises, where changes must align with complex systems, internal standards, and years of institutional knowledge. Qodo \u2060 (opens in a new window) was created to close that gap. Qodo\u2019s first product, PR-Agent, was one of the earliest AI code review agents on the market. Four years later, Qodo has grown into a governance platform that helps enterprises adopt AI-driven development with confidence. Qodo brings organizational context, codebase standards, and independent review to developers with the Qodo for Codex \u2060 plugin. It also uses OpenAI models, including the GPT\u20116 family \u2060 , to investigate code issues. In its tests, GPT\u20116 Sol had the best recall for finding bugs and rule violations, while GPT\u20116 Luna had the best precision and lowest cost. \u201cWhen we moved from GPT-5.6 Sol to GPT-6 Sol, we saw an increase in the share of bug findings that our users acted on by about 20%.\u201d \u2014 Dedy Kredo, Co-founder and CPO, Qodo Faster, more precise reviews at a lower cost For Qodo\u2019s customers, the outcome that matters most is review accuracy, measured through precision and recall. High precision ensures that the issues Qodo flags are relevant and actionable, and high recall ensures that Qodo catches as many real issues as possible before they reach production. To deliver both, Qodo continuously benchmarks new models on realistic pull requests with validated bugs and rule violations. Its evaluations check that a finding identifies both the issue and its location, and they record latency and cost for each review. One such evaluation compared GPT\u20115.6 with GPT\u20115.5. \u201cOn our benchmark, OpenAI\u2019s GPT\u20115.6 cut token usage per review by roughly half and delivered reviews 1.5 times as fast as GPT\u20115.5, while improving precision,\u201d says Itamar Friedman, co-founder and CEO of Qodo. Qodo also uses GPT\u20116 Astra, GPT\u20116 Sol, and GPT\u20116 Luna to find bugs and identify violations of engineering rules during code review. GPT\u20116 Sol and GPT\u20116 Luna are its most-used production models, blended across fast, deep, and balanced review levels. For enterprise code review, OpenAI\u2019s availability through Azure alongside the direct API helps Qodo serve customers with existing Microsoft commitments and regional requirements. Qodo also cites OpenAI\u2019s zero-data-retention terms as helping it meet the data-handling guarantees it makes to enterprise customers. Extended prompt caching helps Qodo manage the cost of reviews that repeatedly send large amounts of codebase context. Saving time and catching issues before production Qodo reviews millions of pull requests a month. To understand how useful those reviews are, it tracks whether developers act on its findings. After moving from GPT\u20115.6 to GPT\u20116, it saw a 20% relative increase in the share of bug findings that developers or reviewers acted on. Enterprises using Qodo are saving engineering time and catching issues before production. Qodo reports that one of the world\u2019s largest retailers uses its platform to save 450,000 hours a year, while a global financial software company saves more than 100,000 hours a year with Qodo. At a leading work management company, Qodo is used to catch more than 800 potential issues each month before they reach production. Giving OpenAI models the context to review code To review a change, Qodo examines the changed code alongside the surrounding system and engineering history. It checks whether the change meets its requirements, follows the team\u2019s architecture, duplicates functionality, or affects other code that depends on it. Qodo combines GPT\u20115.6 and GPT\u20116 models with its multi-agent architecture and Context Engine. \u201cOpenAI provides the reasoning, and Qodo provide",
-   "category": "Models & benchmarks"
-  },
-  "678049005": {
-   "tweets": [
-    "Meta just dropped Muse Glimmer 1.5. It\u2019s a 30B open weights model under Apache 2.0 and currently the highest-scoring model under 40B parameters on the Artificial Analysis Intelligence Index v5.1.",
-    "It\u2019s punching way above its weight, outperforming models 30x its size like MiMo-V2.6-Pro and Mistral Large 4. Massive gains in agentic coding, though knowledge is still a weak spot\u2014it declines to answer 51% of questions. Hallucination rate is down to 34% though. \ud83d\udcc8"
-   ],
-   "source": "Meta released Muse Glimmer 1.5, a 30B open weights model under Apache 2.0. It scores 31 on the Artificial Analysis Intelligence Index v5.1. It is the highest scoring open weights model under 40B parameters. It outperforms some open weights models more than 30 times its size, including MiMo-V2.6-Pro and Mistral Large 4. It shows large gains in agentic coding, with Terminal-Bench 4.1 rising to 34.8%. Its main weakness is knowledge, with an AA-Omniscience accuracy of 21% and declining to answer 51% of questions. It hallucinates far less than its predecessor, with its hallucination rate dropping from 84% to 34%. Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters | Artificial Analysis Artificial Analysis K All articles December 18, 2026 Meta's Muse Glimmer 1.5 scores 31 on the Artificial Analysis Intelligence Index v5.1, the highest of any open weights model under 40B parameters and ahead of some models more than 30 times its size See model page Muse Glimmer 1.5 is a 30B open weights model released under Apache 2.0 Key Takeaways: \u27a4 Leading open weights model under 40B parameters by 7 points. Qwen4 35B A3B (xhigh) is next at 24, and trails on both Terminal-Bench 4.1 (21.2% vs 34.8%) and FrontierCode-AA 2.0 (16.1% vs 26.2%) \u27a4 Scores higher than some open weights models more than 30 times its size. At 30B, it is ahead of MiMo-V2.6-Pro (27, 1.02T) and Mistral Large 4 (24, 1.05T), and 4 points behind Amazon Ergo (35, 1.1T) \u27a4 Large gains over Muse Glimmer, particularly in agentic coding. Its Intelligence Index score rises from 6 to 31. Compared with Muse Glimmer (high), Terminal-Bench 4.1 rises from 0.5% to 34.8%, FrontierCode-AA 2.0 from 1.3% to 26.2%, and AA-Briefcase from 487 to 1545 Elo \u27a4 Knowledge is the main weakness, though it hallucinates far less than Muse Glimmer. Its AA-Omniscience accuracy falls from 28% to 21%, among the lowest of the models we compared. It declines to answer 51% of questions, up from 5% for Muse Glimmer, which cuts its hallucination rate from 84% to 34% Other details: \u27a4 Parameters: 30B, dense (built on the Muse Glimmer architecture) \u27a4 Pricing: Meta is not serving the model on its API at launch, so pricing depends on third-party providers \u27a4 Availability: Apache 2.0 Licence, available on HuggingFace Muse Glimmer 1.5 is a large step up from Muse Glimmer on agentic coding \u27a4 Terminal-Bench 4.1: 34.8%, up from 0.5% \u27a4 FrontierCode-AA 2.0: 26.2%, up from 1.3% On FrontierCode-AA 2.0, it is roughly level with the far larger Kimi K3.1 Pro (25.5%, 2.8T) and Inkling 2 Small (25.4%, 594B) Full Artificial Analysis Intelligence Index v5.1 results for Muse Glimmer 1.5 (xhigh) Read the latest Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across models are ~3 points lower on average, but the top three models keep their order. December 18, 2026 TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks GPT-6.3 Astra (max) leads TinkerBench-AA with a Pareto Lift Score of 30.5, followed by Claude Fable 5.2 (max) at 27.2 December 18, 2026 Google's new Gemini Helium matches Claude Opus 5.5 on the Intelligence Index at about a third of its Cost per Task Gemini Helium (xhigh) scores 55 on Artificial Analysis Intelligence Index v5.1, 5 points ahead of Gemini 4 Hydrogen (xhigh, 50) and level with Claude Opus 5.5 (max, 55), at ~32% of Opus's Cost per Task December 18, 2026",
-   "category": "Models & benchmarks"
-  },
-  "678050898": {
-   "tweets": [
-    "New benchmark alert: TinkerBench-AA is live on Artificial Analysis. It tests how well AI agents can fine-tune off-the-shelf models for specific tasks using a $250 compute budget.",
-    "GPT-6.3 Astra is currently leading the leaderboard with a 30.5 Pareto Lift Score. Claude Fable 5.2 sits at 27.2, and Gemini 4 Neon is at 23.4. Interesting to see how these models handle the efficiency vs. quality trade-off."
-   ],
-   "source": "TinkerBench-AA is a new benchmark from Thinking Machines hosted by Artificial Analysis. The benchmark tests how well AI agents fine-tune off-the-shelf models for real-world tasks. GPT-6.3 Astra leads the leaderboard with a score of 30.5 at launch. Claude Fable 5.2 follows with 27.2 and Gemini 4 Neon leads outside OpenAI and Anthropic at 23.4. Models evaluated acted as agents with a $250 Tinker compute budget. The Pareto Lift Score measures performance and efficiency improvements over untrained baselines. TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks | Artificial Analysis Artificial Analysis K All articles December 18, 2026 TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks See TinkerBench-AA results TinkerBench is a new benchmark from Thinking Machines that tests how well AI agents fine-tune off-the-shelf models for real-world tasks. Artificial Analysis partners to host the TinkerBench-AA leaderboard TinkerBench asks agents to use Tinker to pick a small off-the-shelf model and fine-tune it for a specialized task. Example tasks include time series prediction and image tracing. TinkerBench scores each fine-tuned model on how far it pushes out the inference cost vs. performance Pareto frontier of the models before fine-tuning. We have partnered with Thinking Machines to evaluate models on the full TinkerBench dataset, including 10 public tasks and 10 held-out private tasks. TinkerBench contains 20 tasks that were developed in collaboration with Proximal. At launch, GPT-6.3 Astra (max) leads with 30.5, then Claude Fable 5.2 (max) with 27.2. Gemini 4 Neon (xhigh) leads outside of OpenAI and Anthropic at 23.4. On average, the models Astra fine-tuned were about 25x cheaper to run than the untrained model starting point, and scored about 25 points higher on a 0-100 quality scale. Thank you to Thinking Machines for developing TinkerBench and partnering with us to bring it to Artificial Analysis! How models are scored: fine-tuning is worth it when it makes a model more effective, more efficient, or both. The Pareto Lift Score measures how far the agent's trained model pushes out the quality/cost Pareto frontier beyond the untrained starting models. The score is the share of the space beyond that frontier that the trained model covers. 0 means no gain from off-the-shelf models, and 100 means perfect quality at 1000x lower cost than the task limit. On each task, the evaluated model acts as an agent with $250 of Tinker compute: it chooses a small off-the-shelf base model and fine-tunes it to beat the untrained baselines. In 40% of their runs, open weights models shipped a checkpoint that scored lower on quality than the untrained base model they started from but was cheaper to run, which was enough to earn a positive score in 88% of these cases. The leading models had fewer tradeoffs. Only ~10% of runs from the top 5 models were lower quality than the untrained model baseline - they are more capable of pushing both quality and efficiency objectives simultaneously. Models behave very differently from each other across the option space they\u2019re given in TinkerBench. \u27a4 The top models from OpenAI, Anthropic and Google start from the same base model, Inkling 2 Mini, in 70% of runs, while open weights models make more varied choices \u27a4 Usage of the allowed budget differed widely, from Grok 4.7 using 23% of its budget per task to Gemini 4 Neon using 92% on average \u27a4 Spending more of the Tinker budget didn\u2019t necessarily mean a better result: GPT-6.3 Astra spent around $63 less on Tinker per task than Gemini 4 Neon, but achieved a 7 point higher Pareto Lift Score SVG reconstruction requires a model that can reproduce input images as SVG files - we can look at how GPT-6.3 Astra works through this to better understand TinkerBench. Astra reads the task and the sample data, then starts building a training loop. It uses multiple approaches, including synthetic data generation which writes SVG ground-truth, and SVGs generated by the model's own earlier checkpoints. Before submitting, it runs a few short rounds of fine-tuning on its best checkpoint so far, and then submits the result after final checks. Over a nearly 10-hour run, it increased both performance and efficiency and achieved nearly half of the possible credit - this translates to a ~20x cost reduction and 62% higher SVG quality compared to the base Inkling 2 Mini model. For more detail, see: artificialanalysis.ai/evaluations/tinkerbench-aa for full results on TinkerBench-AA thinkingmachines.ai/news/tinkerbench for Thinking Machines\u2019 full writeup of the evaluation release artificialanalysis.ai/methodology/intelligence-benchmarking#tinkerbench-aa for our detailed methodology Read the latest Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across model",
-   "category": "Models & benchmarks"
-  },
   "678052732": {
    "tweets": [
     "OpenAI just dropped a report on human oversight of AI agents. The stats are wild: Codex made 16x more research design decisions in November than in April. \ud83d\udcc9",
@@ -1520,31 +1639,76 @@
    ],
    "source": "Guitar Center Data Breach Hits Nearly 4.4 Million People - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? US musical instrument retailer Guitar Center has disclosed a data breach that may affect nearly 4.4 million individuals. Guitar Center shared the number with the Oregon Department of Justice. According to the Oregon filing, the incident was detected on November 27 and reported to state authorities on December 16. A filing in Massachusetts, where roughly 120,000 residents are affected, shows that the compromised data includes payment card information. Massachusetts authorities specifically confirmed the exposure of payment card numbers, with no indication that Social Security numbers or driver\u2019s license numbers were compromised. A separate notice filed with the Vermont attorney general, covering more than 8,600 residents, lists financial account codes and credit and debit card information among the compromised data. The available breach disclosures provide no information on the cause or duration of the incident, whether it involved online or in-store transactions, or whether other brands were affected. Advertisement. Scroll to continue reading. The company has been contacted for additional information, and this article will be updated if it responds. SecurityWeek has not seen any cybercrime group publicly claiming responsibility for the breach. Related : Konami Data Breach May Affect 2.2 Million Records Related : Fake Job Interview Led to 1Password Data Breach Related : Redis Development Systems Hacked, Customer Data Exposed Related : Abbott Data Breach Reportedly Impacts 14.5 Million People Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Microsoft Security Scan Triggered Major Azure Outage Second Anthropic-Found Drupal Flaw Comes Under Attack Barracuda Warns of Third Exploited ESG Vulnerability Since November US Justice Department Reportedly Hacked via NemesIIS Vulnerability Abbott Data Breach Reportedly Impacts 14.5 Million People Recently Patched FortiWeb Vulnerability Comes Under Attack Trend Micro Hacked via NemesIIS Vulnerability Cyberattack Wave Hits US Insurers as MetLife, Athene, Allstate Disclose Incidents Latest News Max-Severity Vulnerabilities Patched in Apache Traffic Server OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities British Tax Agency Data Breach Impacts 8.5 Million Congress Rushes to Tighten AI Export Controls in Aftermath of Nvidia Investigations Konami Data Breach May Affect 2.2 Million Records Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks Russian Jailed in US for Role in ICS Hacking Spree Trending Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks Russian Jailed in US for Role in ICS Hacking Spree In Other News: Deloitte Breach Affects 390k, Google\u2019s Gemini Titanium, Record Crypto Theft Fake Job Interview Led to 1Password Data Breach Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Microsoft Security Scan Triggered Major Azure Outage Critical Ping Identity Vulnerability Exploited in Attacks Second Anthropic-Found Drupal Flaw Comes Under Attack Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies Register People on the Move Tom Schmit has joined Cyera as President. Qualtrics has named Lou Yeck as CISO. Bitsight has appointed Beth Cartier as CISO. More People On The Move Expert Insights Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? Preventing cyberattacks matters. But boards also need to know what happens when defenses fail\u2014and whether the business can keep operating while critical systems recover. (Steve Durbin) 2027 Prediction: The Agentic AI Pendulum S",
    "category": "Security"
+  },
+  "889743526": {
+   "tweets": [
+    "@OpenAI just announced Voyager, a program giving companies and research orgs access to emerging AI models.\n\nFirst up is GPT-Ada, with partners including AMD, Shopify, Epic Games, Higgsfield, and Diode Computers.",
+    "Some of the GPT-Ada benchmarks:\n\n- Designed a 64-bit RISC-V CPU core from scratch (90% of designs beat the reference core on held-out workloads)\n- 37.1 on the GDPx benchmark in persistent mode\n- Increased agent throughput for GPT-6.3 Astra in Codex by >30%"
+   ],
+   "source": "OpenAI announced Voyager, a new program connecting companies and research organizations with emerging AI capabilities. The first model made available through Voyager is GPT-Ada. GPT-Ada demonstrated strong performance on complex silicon design tasks, such as designing a 64-bit RISC-V CPU core from scratch. 90% of designs from GPT-Ada met criteria for outperforming the reference core on held-out workloads. GPT-Ada scored 37.1 on the GDPx benchmark in persistent mode. GPT-Ada helped agents increase throughput for GPT-6.3 Astra in Codex by more than 30%. Partners involved in Voyager include AMD, Shopify, Higgsfield, Epic Games, and Diode Computers. Introducing OpenAI Voyager | OpenAI OpenAI Resize the artwork. Use the arrow keys to move a square. Press Enter to select the next square. 00:00 Everything you see in this video was made by GPT-Ada from a single prompt. We iterated on the prompt, but the entire video came from one run. 1 of 5 \u201cGPT-Ada through Voyager has demonstrated abilities on complex silicon design tasks that, for us, have not been possible with previous models. This inflection point in AI-driven design has arrived faster than anticipated, and we look forward to seeing how this evolves.\u201d Alex Starr, Corporate Fellow Applied AI, AMD \u201cI\u2019ve spent two weeks testing GPT-Ada on my toughest engineering problems, and it\u2019s the biggest jump I\u2019ve seen between generations of models. It got further in two hours than previous versions did in days.\u201d Tom Pritchard, Staff Engineer, Shopify \u201cUntil now, AI made us faster at what we already knew how to do. GPT-Ada is the first that\u2019s made us more ambitious. A single filmmaker can now direct work that once took a team of specialists in 3D modeling, simulation, lighting, and compositing. We\u2019re building entire stories around shots we once would have ruled out.\u201d Axultan Alimkulov, Head of Product at Higgsfield \u201cGame development will never be the same. Working with GPT-Ada has been one of those \u2018gradually, then all at once\u2019 moments for us. The most exciting thing might be how many ideas we can now just try.\u201d Daniel Vogel, Chief Operating Officer, Epic Games \u201cGPT-Ada has unlocked new capabilities for us through its speed and token efficiency on our hardest engineering tasks. It demonstrates the skill and reasoning of an experienced PCB layout engineer, jointly optimizing placement and routing for demanding high-speed, mixed-signal boards and designs with tight power constraints. It does this at a pace we haven\u2019t seen in traditional PCB design, allowing us to explore more design options, run far more iterations through simulation and DFM checks, and achieve better results in a fraction of the time.\u201d Davide Asnaghi, CEO, Diode Computers AMD Shopify Higgsfield Epic Games Diode Computers AMD Shopify Higgsfield Epic Games Diode Computers If your organization is interested in being part of OpenAI Voyager, please get in touch \u2060 . We\u2019re introducing OpenAI Voyager, a new program that brings companies and research organizations closer to the AI frontier. To help partners achieve transformative results on their most important projects, we\u2019ll give them access to emerging AI capabilities and work alongside them to develop entirely new ones, including some that may be unique to each partnership. Voyager builds on the principle of iterative deployment. We\u2019ll use what we learn across these partnerships to advance the models we make available to everyone as quickly and safely as we can. The first model we\u2019re making available through Voyager is GPT-Ada . Although we\u2019re still exploring GPT-Ada\u2019s capabilities, it has already been transformative within OpenAI. It has surprised us by being able to meaningfully improve already heavily-optimized software, including improvements exceeding what we\u2019d expect from a new generation of hardware. It also has allowed individuals to build much larger pieces of software than ever before\u2014such as a single engineer who, in two days, built a JavaScript engine now used internally and being prepared for production. To get a sense of what\u2019s possible with Voyager, we are sharing some early results from our own usage and from our partners applying GPT-Ada and other in-development frontier capabilities. If your organization is interested in being part of OpenAI Voyager, please get in touch \u2060 . What can Voyager models do? Play visual tour Visual tour Close tour 01 Chip design 02 Kernel optimization 03 Animation and game development 04 Robotics 05 Physical engineering 06 Forecasting 07 Software engineering Chip design capability is one of the biggest levers for making AI systems faster and more efficient. We\u2019ve previously shown \u2060 how our models helped improve Jalape\u00f1o, our first custom inference chip, as well as AMD\u2019s flagship GPU and CPU designs. Our latest results with GPT-Ada suggest we\u2019ve reached an inflection point in AI\u2019s ability to design increasingly complex chips from scratch. Designing an out-of-order RISC-V CPU core from scratch In our work on complex prop",
+   "category": "Models & benchmarks"
+  },
+  "889819217": {
+   "tweets": [
+    "Coinbase reportedly disclosed a data breach at their vendor, AU10TIX. Attackers exploited a vulnerability in the vendor's system to access KYC info like names, ID details, and photos. Coinbase says no internal systems were breached. Developing story."
+   ],
+   "source": "Coinbase discloses vendor data breach exposing KYC verification info Home News Security Coinbase discloses vendor data breach exposing KYC verification info Coinbase discloses vendor data breach exposing KYC verification info By Sergiu Gatlan December 21, 2026 10:26 AM 0 Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information. AU10TIX said on December 5 that attackers exploited a vulnerability in its platform to access customer organizations' information. In data breach notification letters sent to affected individuals on Friday, the company said the threat actors didn't breach any Coinbase system and warned that the stolen information could be used to impersonate the crypto exchange in phishing attacks. While Coinbase didn't share the total number of customers affected by this data breach and a Coinbase spokesperson was not immediately available for comment when BleepingComputer reached out, the company said in a filing with the Office of the Texas Attorney General that 17,382 Texans had their data accessed in the incident. \"On November 25, 2026, Au10tix discovered that an unauthorized party exploited a vulnerability in one of Au10tix\u2019s systems and used it to access certain identity verification records associated with several of Au10tix\u2019s customers, including records for Coinbase customers,\" Coinbase said . \"After identifying this incident, Au10tix evaluated its impact, later notifying Coinbase that its customers\u2019 data was involved. The unauthorized access happened entirely on systems that Au10tix owns and runs, and this incident was not on or related to any Coinbase system.\" The exposed customer information includes affected individuals' names and details from government-issued IDs, such as ID numbers and dates of birth, as well as links to ID images and photos that customers submitted to verify their identity. However, Coinbase added that it found no evidence that the accessed information included Social Security numbers, credit card information, bank account numbers, usernames, passwords, or other data that \"would directly allow someone to access your Coinbase accounts.\" \"We are not aware of any misuse of your personal information as a result of this incident. However, the information accessed could be used to impersonate you, for example to open accounts or apply for services in your name, or to make fraudulent emails, calls, or messages more convincing,\" it added. This is the latest in a series of security incidents Coinbase disclosed in recent years, including one announced in May 2025 that affected 69,461 individuals after cybercriminals stole customer and corporate data. That same month, it revealed that cybercriminals working with rogue support agents also stole customer data and demanded a $20 million ransom to keep the stolen information from being published. Most recently, the crypto exchange said in February that a contractor accessed the data of approximately thirty customers without authorization in December 2025. Update December 21, 14:16 EST: Revised the title to clarify that the data breach was not due to a Coinbase incident. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Nestl\u00e9 data breach exposed information of 1 million accounts European railway operator Eurostar discloses data breach Konami breach impacts up to 2.24 million accounts dating back to 2003 Quest Diagnostics breach exposes health data of 2.45 million patients Deloitte data breach exposed info of nearly 390,000 employees Au10tix Coinbase Crypto Exchange Data Breach Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware Quest Diagnostics breach exposes health data of 2.45 million patients Deloitte data breach exposed info of nearly 390,000 employees S ponsor Posts Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. https://www.anaconda.com/lp/safetycheck Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a password health-check? Audit your Active Directory for free Human-led access reviews fail for AI agents. Book a Tok",
+   "category": "Security"
+  },
+  "889825532": {
+   "tweets": [
+    "Ivanti has reportedly taken its cloud ITSM service offline following a security incident where stolen credentials were used to access Microsoft 365 environments. The situation is developing and there is currently no estimate for when services will be restored."
+   ],
+   "source": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 \ue804 Swati Khandelwal \ue802 Dec 21, 2026 Incident Response / Enterprise Security Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory. Credentials harvested in the attack have been used against a limited number of customer environments, it said, and Nomios UK, a security firm and partner of the company, saw them used in sign-ins to customers' Microsoft 365. The company announced the suspension on its cloud status page at 03:22 UTC yesterday. \"To contain a security incident, Ivanti has proactively suspended ITSM service,\" the notice reads, and near-hourly updates through 18:05 UTC yesterday repeated it. There is no restoration estimate: the advisory says the company does not want to give customers \"a date we cannot stand behind.\" The credentials belong to integrations, the connections that tie the hosted service desk into a customer's own systems, such as email and directories. An integration signs in as an application with its own secret, so whoever holds a valid secret can authenticate without any user's password or multi-factor prompt. Nomios said in its SOC advisory that its monitoring detected misuse starting at about 01:38 UTC on Sunday: failed and successful sign-ins using application credentials against Microsoft Entra applications linked to Ivanti ITSM integrations. Where the sign-ins succeeded, Microsoft Graph requests followed, asking for directory information and other resources that the integrations could access. The access went no further than the permissions each application already held. The company says it is aware of only a handful of customers whose data may have been affected and that it has contacted them directly. It is not aware of any other customer data being affected, and whether any data was actually taken has not been established. The suspension capped four days of trouble. Ivanti's disruption timeline opened with a global VPN outage on Friday, and at 22:19 UTC that night the company cut access to all environments in its WAZ region, saying it did so \"to protect our customer environments.\" The advisory says the company itself stopped VPN and two other services during containment. On Saturday, it locked environments globally, then reported a fix in production and said it believed the suspicious activity was limited to WAZ at that point. The advisory now dates the first suspicious activity to last Thursday and says it reached other environments on Sunday. Early yesterday, four minutes after the suspension was announced, the earlier status threads were marked resolved and folded into the new incident notice . The resolved labels mean the threads were merged, not that service is back, and switching to disaster recovery infrastructure was not an option because of the nature of the attack, the advisory says. What Ivanti Customers Should Do Now The advisory and the Nomios guidance set the same priorities: List every integration and credential shared with the hosted service, starting with email and identity systems. Rotate those application secrets, API keys and service-account credentials, and confirm the old ones no longer work. Hunt for unusual application sign-ins and Microsoft Graph activity from December 17, last Thursday, onward, especially around apps holding Mail.ReadWrite, Mail.Send, User.Read.All or Directory.Read.All. Cut each application's permissions to what it needs, and preserve sign-in and audit logs for the investigation. According to the advisory, the suspicious sign-ins initially came from Hong Kong, China and Singapore and may shift to other regions. Customers can geofence those regions, and Tencent-based IP addresses can be blocked outright, because those will never be valid calls from the company's products. The advisory lists 23 suspected malicious IP addresses, last updated at 10:15 a.m. Mountain Time yesterday and reproduced defanged below. An address match alone does not confirm a compromise, Nomios cautions, and it says it found more suspicious infrastructure that it is sharing through private channels. IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP : 43[.]135[.]19[.]148 IP : 43[.]135[.]41[.]35 IP : 43[.]135[.]87[.]132 IP : 43[.]154[.]207[.]124 IP : 43[.]159[.]193[.]195 IP : 43[.]162[.]132[.]81 IP : 43[.]162[.]133[.]89 IP : 43[.]162[.]217[.]241 IP : 101[.]32[.]72[.]225 IP : 101[.]",
+   "category": "Security"
+  },
+  "889828528": {
+   "tweets": [
+    "GPT-Ada, the first model in the OpenAI (@OpenAI) Voyager program, is helping physicists solve decades-old problems. Researchers used it to build a simpler model of an accelerating universe in M-theory and simulate Standard Model particles without unwanted distortions."
+   ],
+   "source": "GPT-Ada is the first model available through the OpenAI Voyager program. Physicists used GPT-Ada to make progress on decades-old problems in physics. GPT-Ada helped develop a simpler model of an accelerating universe in M-theory. Physicist Nathaniel Craig worked with GPT-Ada to construct a way to simulate the full Standard Model over time. GPT-Ada produced a proof that unwanted particle partners could be kept out of lattice calculations at low energies. GPT-Ada helps physicists make progress on decades-old problems | OpenAI OpenAI December 21, 2026 Science GPT\u2011Ada helps physicists make progress on decades-old problems Share Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, physicists describe how they used GPT\u2011Ada, the first model available through the OpenAI Voyager \u2060 program, to make progress on problems that physicists have pursued for decades. One paper builds on previous research by many physicists to synthesize the simplest model yet of an accelerating universe in M-theory, a leading approach to unifying gravity and quantum mechanics. Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision. The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations. The advance brings physicists closer to simulating, in real-time, how all particles in the Standard Model interact. Cosmology A simpler model of an accelerating universe In a new preprint \u2060 (opens in a new window) , physicists G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba describe how GPT\u2011Ada helped them develop a simpler model of accelerated cosmic expansion than researchers had seen before. In 1998, astronomers studying distant exploding stars \u2060 (opens in a new window) discovered that the expansion of our universe is speeding up. For nearly three decades, physicists have investigated how that could happen within a theory that brings gravity and quantum mechanics together. One leading candidate, M\u2011theory, includes extra dimensions of space that could be curled up too tightly for us to notice. One of the challenges is finding the right balance of forces to keep those dimensions small while the three familiar dimensions expand faster and faster. Many researchers have contributed important work toward this goal. In earlier work \u2060 (opens in a new window) , physicists De Luca, Silverstein, and Torroba showed how a force arising from quantum fluctuations in empty space, known as the Casimir force, could help maintain that balance. For the new work, the model combined their approach with ideas developed over decades by several other groups of physicists highlighted in the preprint, including elements of early works by Giddings, Kachru, and Polchinski \u2060 (opens in a new window) ; Horava and Witten \u2060 (opens in a new window) ; and many others. The result was the simplest model yet of stable, accelerating expansion in M-theory. This simplicity, along with the gentle spacetime curvature of the model, enables relatively precise calculations of its behavior. The three physicists worked with the model to devise a series of checks on the model\u2019s stability and carry out the numerical calculations. If one of the extra dimensions stretched slightly, for example, would it return to its original size or keep growing? The result gives physicists a more precise way to study the phenomenon of accelerated expansion within a theory of quantum gravity. The goal is to move closer to a model that explains the accelerating expansion of our own universe. The surface shows how potential energy varies with two of the many variables in our cosmological model. The bright spot and waves are an artist\u2019s impression of the Casimir force, which helps stabilize the system at the bottom of the basin, where the energy is positive and drives accelerated expansion. Particle physics A step towards fully simulating fundamental forces In a new preprint \u2060 (opens in a new window) , physicist Nathaniel Craig describes how he worked with GPT\u2011Ada to construct a way to simulate the full Standard Model over time. The Standard Model describes the fundamental particles that make up matter and three of the four forces that act on them. For more than 50 years, physicists have worked to express the full theory on a grid of space and time, called a lattice. On it, they can calculate what theory predicts even when their usual approximations break down. Some particles have a property called handedness, left- or right-handed, much like a left-handed glove looks like a right-handed glove in a mirror. The simplest rules for putting a left-handed particle on a grid also introduce an unwanted right-handed partner. The weak force, which is responsible for some kinds of radioactive decay, treats the two differently, l",
+   "category": "Models & benchmarks"
+  },
+  "889835040": {
+   "tweets": [
+    "OpenAI (@OpenAI) just announced GPT-6.2 Cyber for autonomous research and patching. It hit 82.7% on ExploitBench Plus for arbitrary code execution. It can even patch binaries directly without source code, which is wild.",
+    "Daybreak Red customers get access to the new GPT-6.2 Cyber from OpenAI (@OpenAI) and a new general-purpose model with fewer refusals for security tasks. It\u2019s already been used internally to find vulnerabilities in routers, hardware, and OS software."
+   ],
+   "source": "OpenAI announced GPT\u20116.2 Cyber and cyber-critical models in Daybreak. GPT\u20116.2 Cyber is designed for autonomous cybersecurity research, finding exploits, and patching bugs. The model achieved arbitrary code execution in 82.7% of cases on ExploitBench Plus. GPT\u20116.2 Cyber can analyze and patch software binaries directly without source code. GPT\u20116.3 Astra is OpenAI's strongest general-purpose model with fewer refusals for cybersecurity tasks. GPT\u20116.2 Cyber completed 100% of tasks on RemoteExploitBench at maximum reasoning effort. The model was used internally to discover vulnerabilities in popular operating systems, hardware devices, and routers. Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak | OpenAI OpenAI December 21, 2026 Product Security Safety and Alignment Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak A leap forward in autonomous cybersecurity research, from working exploits to tested fixes, even without source code. How to request Daybreak We are introducing GPT\u20116.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches . We\u2019re also expanding access to three of our most capable general-purpose models with fewer refusals for cybersecurity tasks like finding, validating, and patching zero-day vulnerabilities. For Daybreak Red customers: We\u2019re making GPT\u20116.2 Cyber available to select customers, including through Amazon Bedrock. We\u2019re also giving all Daybreak Red customers access to GPT\u20116.3 Astra with fewer refusals. GPT\u20116.3 Astra is our strongest general-purpose model for tasks such as patching zero-day vulnerabilities, but it retains restrictions on certain offensive security tasks. For Daybreak Blue customers: We\u2019re inviting a larger set of individuals and companies to test GPT\u20116 Astra and GPT\u20116.1 Sol with fewer refusals as we prepare to expand access to our latest cyber-critical models. GPT\u20116.2 Cyber and GPT\u20116.3 Astra substantially outperform past models on cybersecurity evaluations. On ExploitBench Plus \u2060 (opens in a new window) , GPT\u20116.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model. ExploitBench Plus \u2060 (opens in a new window) tests whether models can use a known vulnerability to achieve arbitrary code execution (ACE) in Chrome\u2019s renderer. GPT\u20116.2 Cyber is also particularly strong at analyzing and patching software binaries, making it possible to \u201c scan what you ship.\u201d We\u2019ve seen the model identify vulnerabilities in compiled software and firmware, patch binaries directly, and even test its fixes on physical devices or in emulators it built itself. Aside from the model\u2019s strong benchmark scores, what struck us in our qualitative testing of GPT\u20116.2 Cyber was how little human guidance it required. We\u2019ve seen the model discover critical vulnerabilities and develop working patches with little more than a description of a threat model and a high-level objective. In just a few weeks of internal testing, we observed many results far beyond what we could achieve with past models: Greg Brockman used GPT\u20116.2 Cyber to discover exploitable chains of vulnerabilities in a popular operating system and a hardware security device. He also found remotely exploitable vulnerabilities in a router and a popular mobile phone running the latest software. The model patched the router\u2019s firmware directly. We discovered multiple vulnerabilities that allowed attackers connected to a guest Wi-Fi network to gain root access to the underlying enterprise wireless access point. Using an early precursor to GPT\u20116.2 Cyber, we discovered multiple vulnerabilities in a major mobile operating system that let ordinary apps execute code inside one of its most privileged processes. We discovered multiple vulnerabilities that allowed remote attackers to execute arbitrary commands as root on enterprise firewalls without needing credentials. These are just a few of the vulnerabilities we\u2019re working with maintainers to fix. With defenders already facing a flood of vulnerability reports, our goal with GPT\u20116.2 Cyber is to help them find and eliminate high-impact exploit chains that sophisticated attackers could use in the wild. Building on the strong coding, patching, and alignment capabilities of GPT\u20116.2 Astra \u2060 , GPT\u20116.2 Cyber and GPT\u20116.3 Astra can discover vulnerabilities, write fixes, and actively search for ways around their own patches. For full results from our capability and alignment evaluations, see the GPT\u20116.2 Cyber system card \u2060 (opens in a new window) . With stronger safeguards in place, we can bring these models to more defenders through Daybreak. We\u2019ve tightened account security, improved how we monitor for misuse, and added controls to block high-risk activity even for approved users. To get started today, apply for Daybreak \u2060 and explore our cyber skills, products, and partners \u2060 . 1 of ",
+   "category": "Models & benchmarks"
+  },
+  "889839868": {
+   "tweets": [
+    "Liquid AI just dropped the LFM3-DFlash2 drafter family. These are 338.8M parameter models designed to speed up 4-bit LFM3 inference on edge devices using speculative decoding.",
+    "The performance gains are wild. On an Apple M5 Max, you're looking at 1,353 tokens per second (3.4x faster). On a Samsung Galaxy S26 Ultra, it hits 178 tokens per second, which is 4.5x faster than running without a drafter. \ud83d\ude80"
+   ],
+   "source": "Liquid AI released the LFM3-DFlash2 drafter family including LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2. These are speculative-decoding draft models tuned for 4-bit versions of LFM3 for edge devices. On an Apple M5 Max, LFM3-1.7B with DFlash2 generates 1,353 tokens per second, 3.4x faster than without a drafter. On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter. Each drafter has 338.8M parameters and drafts the next 15 tokens in a single pass. The approach uses draft trees that adapt their shape based on drafter confidence. The lfm3-metal inference engine supports Apple silicon devices with Metal 4 Neural Accelerators. For devices with less spare compute like Apple M4 chips, DSpark drafters are also provided. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters Back to Articles Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters Team Article Published December 21, 2026 Upvote 15 +9 xx tugot17 Follow LiquidAI Leonie Monigatti iamleonie Follow LiquidAI Tarek Dakhran tdakhran Follow LiquidAI Yuri Khrustalev ykhrustalev Follow LiquidAI Today, we release the LFM3-DFlash2 drafter family : LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2 , speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B . We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone. Faster on laptops: On an Apple M5 Max, LFM3-1.7B generates 1,353 tokens per second with the recommended sampling, 3.4x faster than without a drafter. Faster on phones: On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter. How draft trees speed up decoding In speculative decoding, a small draft model guesses several upcoming tokens. The large target model then checks all of them in one pass and keeps the guesses up to the first one it disagrees with. DFlash drafts a whole block of tokens in a single pass instead of one at a time. DFlash2 extends this idea, but keeps several candidates for each position and uses a small selector to pick the most likely path. In our approach, we go one step further and build a tree from the most likely candidates. Each candidate is scored by the probability of its whole path from the current token, and the tree holds the top-scoring ones. So the tree's shape adapts to the drafter. When the drafter is confident, the tree is one long path. When it's unsure, the tree branches into several alternatives. The target model then verifies the whole tree in a single forward pass. For this, each node attends only to the prompt and its own ancestors. With greedy decoding, a drafted token is kept only if the target would have picked it. With sampling, a modified rejection sampling scheme ( Leviathan et al. , Chen et al. ) keeps the output distribution identical to the target model alone. The drafter only changes how fast the tokens arrive. How we trained the drafters Each drafter has 338.8M parameters and drafts the next 15 tokens in one pass (block size 16). We train the two drafters on rollouts from the BF16 versions of LFM3-1.7B and LFM3-VL-2B. At inference time, the drafters run against their 4-bit targets. That means, after each epoch, we measure the acceptance rate with the 4-bit model and pick the checkpoint based on this instead of the validation loss. The 4-bit target depends on the chip. On the M5 Max, it\u2019s the public LFM3 Q4_0 QAD checkpoint. On the Galaxy S26 Ultra, it is a 4-bit weight format built for the Snapdragon NPU. Both stay close enough to the BF16 model that one drafter works for both without retraining. Inference speed on laptops and phones We measure speed with our own inference engine, released for Apple silicon as lfm3-metal , at batch size 1 with 4-bit targets and the recommended LFM3 sampling settings (temperature 0.1, top-k 50, repetition penalty 1.1). The M5 Max verifies a tree of 15. The Galaxy S26 Ultra has about 8x less memory bandwidth, so it verifies a tree of 34. Text uses the five SpecForge sets and vision the MMSpec test split, with every set weighted equally. Apple M5 Max. With a tree of 15, LFM3-1.7B generates 1,353 tokens per second, 3.4x the 400 tokens per second without a drafter. Every text set stays above 1,000 tokens per second. LFM3-VL-2B reaches 1,283 tokens per second, 3.0x its baseline of 426. Greedy decoding is faster still, at 1,596 tokens per second for text and 1,389 for vision. Samsung Galaxy S26 Ultra. With a tree of 34, LFM3-1.7B generates 178 tokens per second, 4.5x the 40 tokens per second without a drafter. LFM3-VL-2B reaches 195 tokens per second, 3.8x its baseline of 51. Every forward pass runs on the NPU, and these are sustained speeds on a warm phone. The bigger tree pays off: the phone accepts 5.4 tokens per verifica",
+   "category": "Models & benchmarks"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 0,
-  "majors": 3,
+  "drafts": 3,
+  "majors": 6,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2026-12-21T13:28:27.318530+00:00",
-  "gemini-3.7-flash|0": "2026-12-21T13:28:31.948487+00:00",
-  "gemini-3.6-flash|0": "2026-12-21T13:28:40.015954+00:00",
-  "gemini-3.5-flash|0": "2026-12-21T13:29:01.676820+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-21T13:29:11.457695+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-21T13:29:11.002011+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-21T13:29:11.129959+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-21T13:29:11.253024+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-21T13:29:11.353069+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-21T13:29:11.464191+00:00",
   "search|gemini-2.5-flash|0": "2026-12-22T08:05:00+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-21T13:30:03.377039+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-21T13:30:01.490253+00:00",
-  "gemini-2.5-flash-lite|0": "2026-12-22T08:05:00+00:00"
+  "gemini-2.5-flash-lite|0": "2026-12-22T08:05:00+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-21T21:53:16.886213+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-21T21:53:16.967693+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-21T21:53:17.034909+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-21T21:53:17.119716+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-21T21:53:17.198331+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-21T21:55:01.256646+00:00",
+  "gemini-3.8-flash|0": "2026-12-21T21:55:10.008384+00:00",
+  "gemini-3.7-flash|0": "2026-12-21T21:55:12.844802+00:00",
+  "gemini-3.6-flash|0": "2026-12-21T21:55:18.026055+00:00",
+  "gemini-3.5-flash|0": "2026-12-21T21:55:18.510742+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-21T21:52:39.915445+00:00",
+  "gemini-3.1-flash-lite|0": "2026-12-21T21:52:41.035875+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1597,12 +1761,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-21T13:27:10.902963+00:00",
- "last_scan": "2026-12-21T13:27:11.464598+00:00",
+ "last_digest": "2026-12-21T21:50:27.815111+00:00",
+ "last_scan": "2026-12-21T21:51:06.470293+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   426
+   451
   ],
   "alerted": []
  },
@@ -1675,15 +1839,22 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-21",
-  "n": 0,
+  "n": 3,
   "min_done": false,
-  "sec_calls": 2
+  "sec_calls": 3,
+  "slots_done": [
+   7,
+   11,
+   14,
+   17,
+   20
+  ]
  },
  "last_release_watch": "2026-12-21",
- "web_note": "Last web scan: Hacker News: 17 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 3 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https | security watch failed: Gemini failed: no Gemini model is available right now (all a | release watch failed: no search-capable Gemini model is available right  | rumor watch failed: no search-capable Gemini model is available right ",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right ",
  "last_rumor": "2026-12-21",
- "q_idx": 1,
- "last_web": "2026-12-20T17:44:51.434295+00:00",
+ "q_idx": 3,
+ "last_web": "2026-12-21T21:51:14.843375+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -2019,7 +2190,25 @@
   "https://github.com/LEXUGE/robotic",
   "https://huggingface.co/apple/FLiTo",
   "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
-  "https://news.ycombinator.com/item?id=50977135"
+  "https://news.ycombinator.com/item?id=50977135",
+  "https://huggingface.co/LoyalAI/loyal-6gb",
+  "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "https://danclark.org/blog/anthropic-verified-ai-guardrails",
+  "https://twitter.com/hanoverr56/status/2134663585133412667",
+  "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+  "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+  "https://nitter.ip6arpa.uk/coldniko/status/2134318279757865235",
+  "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+  "https://openai.com/index/gpt-ada-physics/",
+  "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+  "https://news.ycombinator.com/item?id=50993690",
+  "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+  "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/",
+  "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+  "https://mitncpulse.dev/",
+  "https://news.ycombinator.com/item?id=50983558",
+  "https://legal.epicgames.com/epicgames/tos/preview"
  ],
  "styles": [
   {
@@ -2082,11 +2271,11 @@
   }
  ],
  "style_refresh": {
-  "Octoberry": "2026-12-14T13:06:38.816521+00:00",
+  "Octoberry": "2026-12-15T21:51:22.455362+00:00",
   "e1genqq": "2026-12-14T20:48:40.346640+00:00",
   "jony_palino": "2026-12-13T22:30:00.067729+00:00"
  },
- "last_cmp": "2026-12-20",
+ "last_cmp": "2026-12-21",
  "cmp_used": [
   "Create a single self-contained HTML file (no external dependencies, standard HTML5 Canvas) that simulates an interactive",
   "Generate a single-file playable 3D HTML game using Three.js via CDN. Theme: Synthwave Cyberpunk Endless Runner. Requirem",
@@ -4468,49 +4657,93 @@
     "Targeted training changes were made starting with Claude Fable 5.2 to slow down how quickly new models improve at LLM R&D.",
     "Coding and machine-learning work on models other than LLMs are not targeted by these blocks."
    ]
+  },
+  {
+   "t": "2026-12-21T21:47:55.732128+00:00",
+   "title": "Introducing OpenAI Voyager",
+   "url": "https://openai.com/index/voyager",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI announced Voyager, a new program connecting companies and research organizations with emerging AI capabilities.",
+    "The first model made available through Voyager is GPT-Ada.",
+    "GPT-Ada demonstrated strong performance on complex silicon design tasks, such as designing a 64-bit RISC-V CPU core from scratch.",
+    "90% of designs from GPT-Ada met criteria for outperforming the reference core on held-out workloads."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:22.862328+00:00",
+   "title": "GPT-Ada helps physicists make progress on decades-old problems",
+   "url": "https://openai.com/index/gpt-ada-physics",
+   "category": "Models & benchmarks",
+   "facts": [
+    "GPT-Ada is the first model available through the OpenAI Voyager program.",
+    "Physicists used GPT-Ada to make progress on decades-old problems in physics.",
+    "GPT-Ada helped develop a simpler model of an accelerating universe in M-theory.",
+    "Physicist Nathaniel Craig worked with GPT-Ada to construct a way to simulate the full Standard Model over time."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:28.984979+00:00",
+   "title": "The next generation of game development",
+   "url": "https://openai.com/index/next-generation-game-development",
+   "category": "Creative AI (3D, animation, design)",
+   "facts": [
+    "OpenAI announced the Voyager program giving select companies and research organizations early access to advanced AI capabilities.",
+    "The first model made available through Voyager is GPT-Ada, which can create fully editable 3D worlds.",
+    "OpenAI used GPT-Ada to build two games: 'CRITTERZ' and 'Bite Size Town'.",
+    "GPT-Ada created the geometry, textures, materials, and animations for the character Skye from the animated film CRITTERZ."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:30.209232+00:00",
+   "title": "Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI announced GPT\u20116.2 Cyber and cyber-critical models in Daybreak.",
+    "GPT\u20116.2 Cyber is designed for autonomous cybersecurity research, finding exploits, and patching bugs.",
+    "The model achieved arbitrary code execution in 82.7% of cases on ExploitBench Plus.",
+    "GPT\u20116.2 Cyber can analyze and patch software binaries directly without source code."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:35.845456+00:00",
+   "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+   "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Liquid AI released the LFM3-DFlash2 drafter family including LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2.",
+    "These are speculative-decoding draft models tuned for 4-bit versions of LFM3 for edge devices.",
+    "On an Apple M5 Max, LFM3-1.7B with DFlash2 generates 1,353 tokens per second, 3.4x faster than without a drafter.",
+    "On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:41.131443+00:00",
+   "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+   "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+   "category": "Agents",
+   "facts": [
+    "NVIDIA Isaac Sim now supports Microduck\u2019s native APIs for building and testing robot applications in simulation.",
+    "A Hermes agent uses NVIDIA Cosmos and Nemotron 3.5 Bolt on Jetson Orin Nano for scene understanding, navigation, and scene Q&A.",
+    "NVIDIA Jetson Orin Nano runs the agent application and Pollen\u2019s robot controller.",
+    "A GPU workstation runs Isaac Sim with Newton Physics Engine to simulate Microduck and its environment."
+   ]
+  },
+  {
+   "t": "2026-12-21T21:49:48.463430+00:00",
+   "title": "",
+   "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Anthropic published an updated version of Claude\u2019s constitution (v2).",
+    "The v2 constitution is broadly similar in approach to version 1 released in January 2026.",
+    "The document has been shortened significantly to make it clearer and easier to engage with.",
+    "A new section was added regarding autonomous work in collaboration with other AI agents."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "beam-2.0",
-   "t": "2026-12-12T04:33:01.380864+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "gpt-6.3-astra",
-   "t": "2026-12-12T04:33:02.507684+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "skydive",
-   "t": "2026-12-15T11:24:57.155036+00:00",
-   "urls": [
-    "https://openai.com/index/meet-skydive"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "lyria-4",
-   "t": "2026-12-16T05:11:14.032299+00:00",
-   "urls": [
-    "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "gemini 4",
-   "t": "2026-12-16T05:11:16.524128+00:00",
-   "urls": [
-    "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "gemini decision 2",
    "t": "2026-12-16T05:11:20.665805+00:00",
@@ -4710,19 +4943,59 @@
     "https://artificialanalysis.ai/articles/tinkerbench-aa"
    ],
    "bundled": true
+  },
+  {
+   "topic": "gpt-ada",
+   "t": "2026-12-21T21:47:55.732128+00:00",
+   "urls": [
+    "https://openai.com/index/voyager"
+   ],
+   "bundled": true
+  },
+  {
+   "topic": "gpt-ada",
+   "t": "2026-12-21T21:49:22.862328+00:00",
+   "urls": [
+    "https://openai.com/index/gpt-ada-physics"
+   ],
+   "bundled": true
+  },
+  {
+   "topic": "gpt-ada",
+   "t": "2026-12-21T21:49:28.984979+00:00",
+   "urls": [
+    "https://openai.com/index/next-generation-game-development"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "gpt-6.2 cyber",
+   "t": "2026-12-21T21:49:30.209232+00:00",
+   "urls": [
+    "https://openai.com/index/introducing-gpt-6-2-cyber"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "lfm3-dflash2",
+   "t": "2026-12-21T21:49:35.845456+00:00",
+   "urls": [
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 0,
+ "gem_fail": 1,
  "last_weekly": "2026-12-20T17:44:58.319459+00:00",
- "last_bundle": "2026-12-20",
+ "last_bundle": "2026-12-21",
  "job_err": {
-  "top picks": "2026-12-17",
-  "comparison ideas": "2026-12-19",
-  "free deals": "2026-12-20",
+  "top picks": "2026-12-21",
+  "comparison ideas": "2026-12-21",
+  "free deals": "2026-12-21",
   "security watch": "2026-12-21"
  },
  "avail": {
-  "t": "2026-12-20T20:48:12.838359+00:00",
+  "t": "2026-12-21T21:47:48.318390+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -5093,12 +5366,16 @@
   "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
   "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
   "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/",
-  "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
+  "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/",
+  "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
+  "https://www.bleepingcomputer.com/news/security/why-infostealer-stolen-passwords-outlive-the-infection/",
+  "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+  "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
+  "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
+  "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "githubgithub breach of 4,300 internal re",
-  "f5f5 big-ip apm and ai security zero-day",
   "us cyber commandhackers breach us cyber ",
   "fortinetexposed ransomware server reveal",
   "microsoft / citrixsharepoint 0-day explo",
@@ -5136,37 +5413,11 @@
   "1password1password breach via fake job i",
   "keycloakcritical keycloak flaw reportedl",
   "british tax agencybritish tax agency dat",
-  "guitar centerguitar center data breach h"
+  "guitar centerguitar center data breach h",
+  "coinbasecoinbase vendor data breach",
+  "ivantiivanti cloud itsm breach via stole"
  ],
  "repo_pool": [
-  {
-   "name": "lifan-builds/poe2brain",
-   "url": "https://github.com/lifan-builds/poe2brain",
-   "desc": "Agent-native Path of Exile 2 (0.5.5) intelligence engine & live web workbench: headless LuaJIT PoB2 dewatering, 353 sleeper builds, Trade2 upgrades, crafting EV",
-   "stars": 139,
-   "t": "2026-11-30T15:55:23.775297+00:00"
-  },
-  {
-   "name": "andrewngcanton-gif/MCP-SuperAssistant-G",
-   "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G",
-   "desc": "Turn Gemini Web & Google AI Studio into a local coding agent via MCP \u2014 read/edit local projects, run commands, and loop tool calls automatically. Enhanced MCP S",
-   "stars": 118,
-   "t": "2026-11-30T15:55:23.775307+00:00"
-  },
-  {
-   "name": "shifulegend/claude-ready",
-   "url": "https://github.com/shifulegend/claude-ready",
-   "desc": "One-command /claude-ready skill that audits any repo and scaffolds lean CLAUDE.md, scoped rules, permissions, and hooks.",
-   "stars": 107,
-   "t": "2026-11-30T15:55:23.775315+00:00"
-  },
-  {
-   "name": "op7418/guizang-magi2-skill",
-   "url": "https://github.com/op7418/guizang-magi2-skill",
-   "desc": "\u6b78\u85cf MAGI-2 Skill\uff1a\u6253\u901a Video to Code\uff08\u89c6\u9891\u8f6c\u4e00\u955c\u5230\u5e95\u4ea4\u4e92\u7f51\u9875\uff09\u4e0e Code to Video\uff08\u4ee3\u7801\u52a8\u4f5c\u9884\u6f14\u63a7\u5236 AI \u89c6\u9891\uff09\u7684 Agent Skill\uff0c\u5185\u7f6e MAGI-2 \u63d0\u793a\u8bcd\u4f18\u5316\u4e0e LibTV MCP \u4fee\u590d\u3002AI Agent Skill for Antigravity, Claude C",
-   "stars": 99,
-   "t": "2026-11-30T15:55:23.775324+00:00"
-  },
   {
    "name": "rinbayconra1977/mit-institute-free-ai-api",
    "url": "https://github.com/rinbayconra1977/mit-institute-free-ai-api",
@@ -5558,9 +5809,23 @@
    "desc": "GPT / Codex \u4e2d\u8f6c\u6d4b\u8bc4\uff5cAI\u4e2d\u8f6c\u7ad9\u4e03\u65e5\u8d70\u52bf\u4e0e API \u4ef7\u683c",
    "stars": 319,
    "t": "2026-12-20T17:44:54.249761+00:00"
+  },
+  {
+   "name": "ftooling/fcode",
+   "url": "https://github.com/ftooling/fcode",
+   "desc": "Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm",
+   "stars": 204,
+   "t": "2026-12-21T21:51:17.199104+00:00"
+  },
+  {
+   "name": "zhu-j-faceonlive/Chotu-TTS",
+   "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+   "desc": "One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for L",
+   "stars": 176,
+   "t": "2026-12-21T21:51:17.199142+00:00"
   }
  ],
- "last_deals": "2026-12-20",
+ "last_deals": "2026-12-21",
  "models_cache": {
   "t": "2026-12-20T13:06:38.817524+00:00",
   "names": [
@@ -5591,7 +5856,37 @@
    "nemotron 3.5 parse"
   ]
  },
- "outbox": [],
+ "outbox": [
+  {
+   "t": "2026-12-21T21:50:45.036753+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://huggingface.co/blog/LiquidAI/lfm3-dflash2\n(put it at the end of the post or in your first reply; the other links below are optional)\n\n\u27e6T\u27e7Liquid AI just dropped the LFM3-DFlash2 drafter family. These are 338.8M parameter models designed to speed up 4-bit LFM3 inference on edge devices using speculative decoding.\u27e6/T\u27e7\n\n\u27e6T\u27e7The performance gains are wild. On an Apple M5 Max, you're looking at 1,353 tokens per second (3.4x faster). On a Samsung Galaxy S26 Ultra, it hits 178 tokens per second, which is 4.5x faster than running without a drafter. \ud83d\ude80\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/LiquidAI/lfm3-dflash2\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:889839868"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:889839868"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:889839868"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:889839868"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  }
+ ],
  "ft_i": 1,
  "chart_sigs": [
   "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None",
@@ -5605,7 +5900,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "13:23 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "21:49 UTC official sources: 8 new posts, 1 major, 6 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6066,9 +6361,45 @@
   "guitar center": {
    "handle": "",
    "t": "2026-12-21T13:25:06.281554+00:00"
+  },
+  "amd": {
+   "handle": "",
+   "t": "2026-12-21T21:49:12.968607+00:00"
+  },
+  "shopify": {
+   "handle": "",
+   "t": "2026-12-21T21:49:12.968625+00:00"
+  },
+  "coinbase": {
+   "handle": "",
+   "t": "2026-12-21T21:50:24.031464+00:00"
+  },
+  "au10tix": {
+   "handle": "",
+   "t": "2026-12-21T21:50:24.031480+00:00"
+  },
+  "ivanti": {
+   "handle": "",
+   "t": "2026-12-21T21:50:27.460091+00:00"
+  },
+  "nomios uk": {
+   "handle": "",
+   "t": "2026-12-21T21:50:27.460106+00:00"
+  },
+  "nathaniel craig": {
+   "handle": "",
+   "t": "2026-12-21T21:50:30.353982+00:00"
+  },
+  "g. bruno de luca": {
+   "handle": "",
+   "t": "2026-12-21T21:50:30.353998+00:00"
+  },
+  "amazon bedrock": {
+   "handle": "",
+   "t": "2026-12-21T21:50:37.193380+00:00"
   }
  },
- "diag_digest": "13:27 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "21:51 UTC batch: 6 items in 6 groups -> 3 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6087,9 +6418,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-21T13:28:31.625434+00:00",
- "last_dur": 318,
- "last_sent": "2026-12-21T13:28:31.625439+00:00",
+ "last_run": "2026-12-21T21:51:45.491403+00:00",
+ "last_dur": 237,
+ "last_sent": "2026-12-21T21:51:45.491409+00:00",
  "paused": false,
- "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update' failed: HTTPSConnectionPool(host='api.weirapp.io', port=443): Max re | watchlist failed: HTTPSConnectionPool(host='api.weirapp.io', port=443): Max re | Google fallback failed: no search-capable Gemini model is available right now (None)"
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
 }

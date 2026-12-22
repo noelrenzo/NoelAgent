@@ -496,7 +496,9 @@
   "https://www.anthropic.com/news/piloting-a-speed-limit",
   "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
   "https://artificialanalysis.ai/articles/subq-savant-1-5",
-  "https://artificialanalysis.ai/articles/kimi-k3-2-flash"
+  "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+  "https://openai.com/index/opening-an-openai-office-in-canada",
+  "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
  ],
  "init": [
   "OpenAI",
@@ -612,6 +614,24 @@
    "category": "Agents",
    "topic": "microduck",
    "t": "2026-12-21T21:49:41.131443+00:00"
+  },
+  {
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "text": "Real-time security oversight for autonomous AI agents \u00e2\u0080\u0094 Google DeepMind Skip to main content December 21, 2026 Responsibility & Safety Bringing real-time security oversight to AI agents Pushmeet Kohli and Raluca Ada Popa Read the technical paper Share Securing agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools Unlike traditional chatbots, autonomous AI agents take real actions\u00e2\u0080\u0094running commands, reading external content, and accessing files across multi-step workflows. That creates a new attack surface: adversaries can hide malicious instructions inside ordinary content an agent encounters, such as a web page, document, or code repository, tricking it into misusing its own permissions to exfiltrate data or run unauthorized code. Because static security rules struggle with open-ended tasks and standalone AI monitors can themselves be fooled, defending agents calls for a hybrid approach\u00e2\u0080\u0094pairing rule-based code and security tools with selective AI reasoning. That\u00e2\u0080\u0099s why today we\u00e2\u0080\u0099re sharing an early assessment of Google DeepMind\u00e2\u0080\u0099s built-in security oversight agent, along with a technical white paper that describes how it defends against prompt injection attacks. Working alongside Google DeepMind\u00e2\u0080\u0099s existing model-level and system-level safeguards, our security oversight agent is an active defense that governs what an autonomous agent does before it acts\u00e2\u0080\u0094inspecting real actions across multi-step workflows rather than just checking prompts and outputs. Routine work passes silently, detected threats are designed to be blocked automatically, and high-stakes moves\u00e2\u0080\u0094like sending data to an unfamiliar site or deleting unsaved work\u00e2\u0080\u0094are designed to pause for approval or stop outright. It already protects tens of millions of live internal developer actions at Google, and we\u00e2\u0080\u0099ve begun an initial rollout for individuals in Google Antigravity\u00e2\u0080\u0099s Auto mode \u00e2\u0080\u0094starting with key actions like running commands and accessing web links\u00e2\u0080\u0094as well as for code execution in the Gemini app. Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: 4x fewer attacks than a purely AI-based monitor: When an adversarial agent targeted the system directly using an external open-source attack framework, attacks went through 4x less often than with a purely AI-based monitor. Nearly 3x fewer attacks in third-party testing: In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, pairing it with existing safeguards cut successful prompt injection attacks by nearly 3x compared to those safeguards alone. Increased resilience to automated red-teaming attacks: In tests based on our recent red-teaming research \u00e2\u0080\u0094where coordinated groups of AI agents collaborate to craft indirect prompt injection attacks\u00e2\u0080\u0094it cut successful attacks against an agent in half. Low interruption in live workflows: While helping catch attacks, the system lets nearly 99% of actions across Google\u00e2\u0080\u0099s live internal workflows pass without interruption. Advancing a key component of our defense-in-depth stack Even before introducing this security oversight agent, Google had already built a range of defense-in-depth protections for AI agents, guided by our AI Control Roadmap. Across our agentic systems, those layers include model-level safeguards, AI-based monitoring across multiple layers, isolation and sandboxing, data loss prevention policies, and identity and access controls\u00e2\u0080\u0094tailored to each product's architecture. This work advances one specific layer of that stack. As the results above show, it strengthens our ability to help detect and block risky agent actions while reducing unnecessary interruptions\u00e2\u0080\u0094bringing us closer to autonomous agents people can rely on safely while keeping humans in control. How it works: a hybrid, execution-time defense Fixed security rules handle well-defined risks clearly but struggle with open-ended actions; standalone AI monitors reason more flexibly, yet can still make mistakes, lose context on long tasks, or get misled by hidden instructions. The key advance behind our security oversight agent is to invoke AI selectively. Rather than delegating end-to-end security decisions to a single, monolithic AI monitor, it invokes AI for targeted tasks when needed and makes the majority of decisions in code\u00e2\u0080\u0094making those decisions more reliable and harder to evade. As needed, our security oversight agent also calls out to constantly updated Google tools like Open Source Insights to help block known malicious code before it runs. It can also track where files and data come from within a session to help catch multi-step attacks\u00e2\u0080\u0094and helps guard against everyday mistakes like accidentally deleting project files or running a hard-to-reverse command. Together, these checks make up the broader security oversight agent\u00e2\u0080\u0094evaluated end to end in our testing, and rolling out gradually across select internal and external products. What\u00e2\u0080\u0099s next No single safeguard stops every attack, and strengthening these defenses remains an active area of research. We\u00e2\u0080\u0099ll continue expanding security oversight gradually across Google Antigravity and the Gemini app\u00e2\u0080\u0094stay tuned for more to come. Read the full architecture, benchmark results, and open research questions in our white paper. Acknowledgements This work was co-led by Laurent Simon, Krishnamurthy (Dj) Dvijotham, and Kamalika Chaudhuri. We acknowledge the core security oversight agent team\u00e2\u0080\u0094Niklas Lauffer, Shuo Li, Julien Piet, Mayank Rathee, Francesco Pinto, Pramod Kaushik Mudrakarta, and Ruben Brunk\u00e2\u0080\u0094and thank Jen Ozmen, Lesly Miculicich, Long T Le, and Patrick Kon for their key contributions. We are also grateful to our product and engineering partners Michael Li, Rahul Sridhar, Nihal Balani, and Youssef Khalil for their collaboration. This project was sponsored and advised by Pushmeet Kohli, Raluca Ada Popa, and Four Flynn. Related posts Securing the future of AI agents June 2026 Responsibility & Safety Learn more Advancing Gemini's security safeguards May 2025 Responsibility & Safety Learn more",
+   "facts": [
+    "Google DeepMind introduced a security oversight agent for autonomous AI agents.",
+    "The system uses a hybrid approach combining AI reasoning with classic security rules.",
+    "It inspects real-time actions across multi-step workflows rather than just prompts.",
+    "The oversight agent is currently protecting internal developer actions at Google.",
+    "Initial rollout has begun for Google Antigravity Auto mode and Gemini code execution.",
+    "Testing showed 4x fewer successful attacks compared to purely AI-based monitors.",
+    "The system allows 99% of internal workflows to pass without interruption.",
+    "It integrates with Google tools like Open Source Insights to block malicious code."
+   ],
+   "category": "Agents",
+   "topic": "google deepmind security oversight agent",
+   "t": "2026-12-22T17:30:12.661539+00:00"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -1659,6 +1679,22 @@
     "Supports text, image, and video input with text output.",
     "Weights are not yet published but planned for release in coming weeks."
    ]
+  },
+  {
+   "t": "2026-12-22T17:30:12.661539+00:00",
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "category": "Agents",
+   "facts": [
+    "Google DeepMind introduced a security oversight agent for autonomous AI agents.",
+    "The system uses a hybrid approach combining AI reasoning with classic security rules.",
+    "It inspects real-time actions across multi-step workflows rather than just prompts.",
+    "The oversight agent is currently protecting internal developer actions at Google.",
+    "Initial rollout has begun for Google Antigravity Auto mode and Gemini code execution.",
+    "Testing showed 4x fewer successful attacks compared to purely AI-based monitors.",
+    "The system allows 99% of internal workflows to pass without interruption.",
+    "It integrates with Google tools like Open Source Insights to block malicious code."
+   ]
   }
  ],
  "fail": {
@@ -1671,7 +1707,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 85,
+  "Z.ai": 86,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1844,15 +1880,15 @@
   "chats": 0
  },
  "cool": {
-  "gemini-3.5-flash-lite|0": "2026-12-22T10:04:22.930081+00:00",
-  "gemini-3.8-flash|0": "2026-12-22T10:03:43.765834+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-22T10:03:58.203673+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-22T10:03:58.328717+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-22T10:03:58.437196+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-22T10:03:58.548047+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-22T10:03:58.663559+00:00",
   "search|gemini-2.5-flash|0": "2026-12-23T08:05:00+00:00",
-  "gemini-3.7-flash|0": "2026-12-22T10:08:32.715086+00:00"
+  "gemini-3.5-flash-lite|0": "2026-12-22T17:35:10.215200+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-22T17:34:28.153246+00:00",
+  "gemini-3.1-flash-lite|0": "2026-12-22T17:35:43.249521+00:00",
+  "gemini-2.5-flash-lite|0": "2026-12-23T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-22T17:37:47.230060+00:00",
+  "gemini-3.7-flash|0": "2026-12-22T17:38:03.918750+00:00",
+  "gemini-3.6-flash|0": "2026-12-22T17:38:04.850082+00:00",
+  "gemini-3.5-flash|0": "2026-12-22T17:38:06.902001+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1905,7 +1941,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-22T10:03:32.715155+00:00",
+ "last_digest": "2026-12-22T17:33:27.877336+00:00",
  "last_scan": "2026-12-21T21:51:06.470293+00:00",
  "credits": {
   "month": "2026-12",
@@ -1986,10 +2022,10 @@
   "n": 0,
   "min_done": false,
   "night_major": 1,
-  "sec_calls": 2
+  "sec_calls": 3
  },
  "last_release_watch": "2026-12-21",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right  | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right  | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: no Gemini model is available right now (all a",
  "last_rumor": "2026-12-21",
  "q_idx": 3,
  "last_web": "2026-12-21T21:51:14.843375+00:00",
@@ -4939,17 +4975,21 @@
     "Achieves 1,747 Elo on AA-Briefcase.",
     "FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises to 30%."
    ]
+  },
+  {
+   "t": "2026-12-22T17:30:12.661539+00:00",
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "category": "Agents",
+   "facts": [
+    "Google DeepMind introduced a security oversight agent for autonomous AI agents.",
+    "The system uses a hybrid approach combining AI reasoning with classic security rules.",
+    "It inspects real-time actions across multi-step workflows rather than just prompts.",
+    "The oversight agent is currently protecting internal developer actions at Google."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "diffusers.js",
-   "t": "2026-12-16T05:11:30.995047+00:00",
-   "urls": [
-    "https://huggingface.co/blog/diffusersjs"
-   ],
-   "bundled": false
-  },
   {
    "topic": "phonon",
    "t": "2026-12-16T05:11:34.983257+00:00",
@@ -5181,9 +5221,17 @@
     "https://artificialanalysis.ai/articles/kimi-k3-2-flash"
    ],
    "bundled": false
+  },
+  {
+   "topic": "google deepmind security oversight agent",
+   "t": "2026-12-22T17:30:12.661539+00:00",
+   "urls": [
+    "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 0,
+ "gem_fail": 2,
  "last_weekly": "2026-12-20T17:44:58.319459+00:00",
  "last_bundle": "2026-12-21",
  "job_err": {
@@ -5575,7 +5623,14 @@
   "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
   "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
   "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/",
-  "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/"
+  "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/",
+  "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+  "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+  "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html",
+  "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
+  "https://www.securityweek.com/1-million-email-addresses-exposed-in-nestle-data-breach/",
+  "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -6104,7 +6159,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "09:59 UTC official sources: 2 new posts, 0 major, 2 kept for the next batch, 0 skipped as not news",
+ "diag_check": "17:33 UTC official sources: 4 new posts, 0 major, 1 kept for the next batch, 1 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6619,7 +6674,7 @@
    "t": "2026-12-22T10:02:15.037998+00:00"
   }
  },
- "diag_digest": "10:03 UTC batch: 7 items in 7 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "17:34 UTC batch: 8 items in 8 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6638,9 +6693,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-22T10:03:42.528581+00:00",
- "last_dur": 275,
- "last_sent": "2026-12-22T10:03:42.528588+00:00",
+ "last_run": "2026-12-22T17:34:10.958917+00:00",
+ "last_dur": 247,
+ "last_sent": "2026-12-22T17:34:10.958926+00:00",
  "paused": false,
  "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
 }

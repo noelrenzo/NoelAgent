@@ -491,7 +491,10 @@
   "https://openai.com/index/introducing-gpt-6-2-cyber",
   "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
   "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-  "https://www.anthropic.com/news/updating-claudes-constitution"
+  "https://www.anthropic.com/news/updating-claudes-constitution",
+  "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+  "https://www.anthropic.com/news/piloting-a-speed-limit",
+  "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
  ],
  "init": [
   "OpenAI",
@@ -557,6 +560,41 @@
    "category": "Agents",
    "topic": "microduck",
    "t": "2026-12-21T21:49:41.131443+00:00"
+  },
+  {
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+   "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3 | OpenAI OpenAI December 21, 2026 Startup Hebbia gets the right answer in 40% fewer steps with GPT\u20116.3 With GPT\u20116.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Share Hebbia \u2060 (opens in a new window) builds AI agents for mergers and acquisitions. Bankers, investors, consultants and lawyers use Hebbia to analyze financial statements, review contracts, and trace each answer back to sourced citations. For Andoni Tsougarakis, Hebbia\u2019s Head of Go-to-Market Strategy, one advantage of GPT\u20116.3 Astra \u2060 is that investors can reach a verifiable answer in fewer steps. In Hebbia\u2019s tests, earlier OpenAI models typically took nine steps to complete certain financial analyses. GPT\u20116.3 Astra took about five. \u201cGPT-6.3 Astra was more decisive and required fewer turns to arrive at the right answers.\u201d \u2014Andoni Tsougarakis, Head of Go-to-Market Strategy, Hebbia How GPT\u20116.3 Astra works across documents Andoni spent years in investment banking and asset management before joining Hebbia\u2019s founding team. He says GPT\u20116.3 Astra is particularly good at applying a definition from one document to figures in another, such as a loan agreement\u2019s definition of leverage applied to numbers from a borrower\u2019s financial reporting. Hebbia\u2019s own machine learning models parse complex documents, identify relevant passages and figures, and pass them to GPT\u20116.3 Astra. Andoni says Hebbia can now give the model more source material and ask increasingly complex questions while maintaining the quality of its answers. Tracking loan covenants and amendments with GPT\u20116.3 Astra During a portfolio review, an asset manager asked Hebbia, \u201cHow much covenant headroom is left?\u201d The investor wanted to know how close a borrower had come to a limit in its loan agreement. The challenge was figuring out how later amendments changed the calculation. Hebbia read the agreement, its amendments, and the latest quarterly compliance package and cited the passages that defined leverage and interest coverage. GPT\u20116.3 Astra then recalculated the borrower\u2019s leverage ratios under the amended terms, showing how its debt compared with its earnings. GPT\u20116.3 Astra pinpointed \u201cthe exact quarter where the cushion got thin,\u201d Andoni says. The investor could go straight to that quarter and check the math against the terms of the loan. With GPT\u20116.3 Astra, Hebbia helps investors spend less time piecing together the numbers and more time weighing what they mean for a deal. OpenAI <3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading View all At CodeRabbit, a designer turns ideas into software with Codex Dec 14, 2026 Ollive AI keeps agents in check with the Decisions API and Codex Dec 14, 2026 Perplexity builds and secures AI search with Codex and Daybreak Startup Dec 8, 2026",
+   "facts": [
+    "OpenAI released GPT-6.3 Astra",
+    "Hebbia reported GPT-6.3 Astra completes financial analysis in 40% fewer steps",
+    "GPT-6.3 Astra reduced task steps from nine to five in internal tests",
+    "The model demonstrates improved ability to apply definitions across multiple documents",
+    "Hebbia uses the model for M&A financial analysis and loan covenant tracking",
+    "The model is capable of recalculating leverage ratios under amended loan terms",
+    "GPT-6.3 Astra allows for larger source material inputs while maintaining answer quality"
+   ],
+   "category": "Models & benchmarks",
+   "topic": "gpt-6.3",
+   "t": "2026-12-22T02:55:38.504957+00:00"
+  },
+  {
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "text": "Piloting a speed limit on AI self-improvement \\ Anthropic Skip to main content 01 Introduction Introduction On November 30, we announced a small step toward a \u201cspeed limit\u201d on using AI to build more advanced AI. As a pilot, we would adopt a 14-day waiting period, during which a new frontier model could be used for safety work but not capabilities research. We recently completed our first waiting period and are sharing what we learned. This pilot is part of a broader effort to keep humans in the loop as AI takes on more of its own development. The more capable AI models become at AI research and development, the faster they can build better models, creating a feedback loop called recursive self-improvement , or RSI. Left unchecked, this process could yield ever more capable models faster than humans can verify that they are safe. In time, it could enable AI to build new models entirely without human involvement or understanding. The faster each model follows the last, the less time there may be to catch problems. A flaw could pass unnoticed from one generation to the next, leaving us with systems that are at once more powerful and harder to correct or control. A waiting period creates deliberate space for human oversight as AI research speeds up. Even a short delay gives us more time to study a new model before using it to improve the next. Implementing this delay, however, isn\u2019t straightforward. Capabilities research and safety work can be hard to tell apart, as they involve similar tasks and teams. If we restrict access to a new model too broadly, we could slow the very work that a waiting period aims to make time for. For this pilot, we designed a policy to separate the two and a process to put it into practice. The waiting period met its core goals. Our preliminary results suggest that 0.3% of the new model\u2019s usage went directly to the types of capabilities research we set out to pause, compared with roughly 12% for our previous frontier model in the first 14 days of its use. We plan to keep improving our approach, and we hope our experience helps other AI developers considering similar waiting periods and policymakers considering writing them into law. Decision On December 3, we finished training a new model, which we\u2019ll call Model 8. We had committed to a waiting period for any model that \u201cadvances the frontier of capabilities,\u201d but at first we weren\u2019t sure Model 8 met that bar. In most early evaluations, it was no more capable overall than Model 7, an internal model described in our December risk update . But it was slightly better at machine learning research and substantially better at writing kernels (the code that runs models on AI chips). Under this uncertainty, because both skills are key to building new models, we erred on the side of restraint and started the 14-day waiting period. 1 In hindsight, this was the right call. Later testing provided more evidence that Model 8 advances the frontier in some areas of AI research. However, early results can be mixed, as ours were, and any future regulation would need clear rules for which models trigger a waiting period. 2 Operationalizing the waiting period into an internal policy Our pilot policy focused on slowing the capabilities work that most contributes to RSI without delaying critical safety work. To differentiate the two, we looked at the main goal of each task. If the goal was to make future frontier models better at solving harder problems, or faster and easier to train, we counted it as capabilities research. If the goal and primary effect were to prevent harm or help models behave as intended, we considered it safety work. The boundary wasn\u2019t always clear, as some safety work can improve capabilities as a side effect. For example, teaching a model when to proceed on its own and when to check with a human can make it safer, but also more useful. After a safety and alignment review, Model 8 became broadly available to staff for safety work. For capabilities research, they had to wait or use another model. In practice, the policy delayed four main kinds of capabilities work: Research on compute multipliers (CMs), which are improvements to algorithms and methods that let us train or run a more capable model with the same amount of computing power. If a new algorithm reaches the same capability with half the compute, this has a similar effect to doubling available chips. These gains compound across model generations, and so are strong contributors to RSI. The new model couldn\u2019t be used to look for CMs, whether by running automated searches, optimizing training data, conducting experiments, or developing new theory and algorithms. Speeding up training. The new model couldn\u2019t be used to write kernels or optimizations to train models faster or at larger scale. It could still fix reliability problems and improve how we serve existing models. Environments and data for capabilities. The new model couldn\u2019t be used to build reinforcement learning (RL) environments, make existing environments harder, or design datasets that would be used mainly to advance capabilities. Environments whose core objective was alignment, model behavior, interpretability, safeguards, or security were permitted. Directing other models to do this work. For example, the new model couldn\u2019t be used to manage another model\u2019s search for compute multipliers. Other work was allowed by default, including math and science research, fixing security issues, building products, and evaluating Model 8 itself. We also permitted some work that was closer to the line, such as: Fixing reward hacks. The new model could fix flaws in existing RL environments that reward a model for cheating instead of doing the task. This is critical for improving model alignment, but it can sometimes indirectly make future models more capable. Reviewing code. The new model could review code, including code for research. This catches bugs and security problems, but it also helps that research indirectly. The new model was not allowed to propose changes meant to make future models more capable. Understanding how models work. The new model could do interpretability research, which looks at what happens inside a model as it generates responses. This helps to check a model\u2019s safety, but a better understanding can also help improve models. Implementing the policy We primarily relied on our staff to follow the policy, with AI agents and automated monitoring as a second check. AI agents now assist with much of our research, which made it easier to apply the policy consistently: agents across the company read the same rules, checked the tasks they\u2019d been given against those rules, and told researchers to switch to another model if those tasks went against the policy. To enforce the policy and help people understand where it applied, we also: Asked for commitment. Before employees could use the new model on a project in key internal research tools, we required them to attest that they wouldn\u2019t use the new model for the paused kinds of work. Ruled on unclear cases. People and agents could ask questions about the policy, with a small team answering over 95% within 24 hours and adjudicating unclear cases. Looked for violations. The same team used groups of AI agents to search for any work that didn\u2019t follow the policy, then investigated potential problems. When we found violations (generally minor and unintentional, as described below), we asked the owners to stop the work or move it to another model. Revised the policy. We iterated on the policy in response to questions and issues. Not every case was clear, and some required substantial deliberation. One challenge was work that advances safety and capabilities. In those gray areas, we weighed how much the work would speed up RSI against how much delaying it would set back safety. We generally allowed useful safety work when any capability gain was an indirect side effect: for example, Model 8 could grade a model\u2019s behavior during alignment training, but couldn\u2019t judge which training changes would make it more capable. Our approach wasn\u2019t designed to stop someone determined to get around the rules, but it largely prevented Model 8 from being used for capabilities research, while allowing safety work to continue. Results from the pilot The waiting period was practical to implement, requiring mainly a clear written policy, a small team to interpret it, and AI agents to check compliance. The greatest cost, as intended, was the delay itself, which disrupted normal operations and meant many of our researchers went two weeks without a model that could have sped up their work. We think this approach can be replicated, at Anthropic and elsewhere. We estimate 0.3% of Model 8\u2019s usage as measured by compute went to capabilities work during the waiting period, compared with 12% during the first 14 days of Model 7\u2019s use, or a reduction of roughly 98%. 3 This estimate doesn\u2019t account for allowed work, such as s",
+   "facts": [
+    "Anthropic piloted a 14-day waiting period for new frontier models to slow recursive self-improvement.",
+    "The pilot restricted the use of 'Model 8' for capabilities research while allowing safety work.",
+    "Capabilities research usage dropped from 12% in the previous model to 0.3% for Model 8.",
+    "The policy restricted compute multiplier research, training optimizations, and capabilities-focused data/environments.",
+    "Safety work, interpretability research, and code review were permitted during the waiting period.",
+    "Compliance was managed through staff attestation, AI agent monitoring, and a dedicated adjudication team.",
+    "Model 8 showed improved performance in machine learning research and kernel writing.",
+    "Anthropic intends to share these findings to inform future AI industry standards and potential regulation."
+   ],
+   "category": "Industry",
+   "topic": "anthropic",
+   "t": "2026-12-22T02:55:40.387567+00:00"
   }
  ],
  "week_log": [
@@ -1510,6 +1548,53 @@
     "A new 'Context on Anthropic\u2019s views' section was added.",
     "The constitution is published under a Creative Commons CC0 1.0 license."
    ]
+  },
+  {
+   "t": "2026-12-22T02:55:38.504957+00:00",
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI released GPT-6.3 Astra",
+    "Hebbia reported GPT-6.3 Astra completes financial analysis in 40% fewer steps",
+    "GPT-6.3 Astra reduced task steps from nine to five in internal tests",
+    "The model demonstrates improved ability to apply definitions across multiple documents",
+    "Hebbia uses the model for M&A financial analysis and loan covenant tracking",
+    "The model is capable of recalculating leverage ratios under amended loan terms",
+    "GPT-6.3 Astra allows for larger source material inputs while maintaining answer quality"
+   ]
+  },
+  {
+   "t": "2026-12-22T02:55:40.387567+00:00",
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "category": "Industry",
+   "facts": [
+    "Anthropic piloted a 14-day waiting period for new frontier models to slow recursive self-improvement.",
+    "The pilot restricted the use of 'Model 8' for capabilities research while allowing safety work.",
+    "Capabilities research usage dropped from 12% in the previous model to 0.3% for Model 8.",
+    "The policy restricted compute multiplier research, training optimizations, and capabilities-focused data/environments.",
+    "Safety work, interpretability research, and code review were permitted during the waiting period.",
+    "Compliance was managed through staff attestation, AI agent monitoring, and a dedicated adjudication team.",
+    "Model 8 showed improved performance in machine learning research and kernel writing.",
+    "Anthropic intends to share these findings to inform future AI industry standards and potential regulation."
+   ]
+  },
+  {
+   "t": "2026-12-22T02:55:45.734266+00:00",
+   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of F",
+   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6",
+    "Claude Opus 5.6 reached #1 on the Artificial Analysis Intelligence Index",
+    "Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5",
+    "Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task",
+    "Opus 5.6 sets new highs in coding benchmarks like Terminal-Bench 4.1",
+    "Hallucination rate for Opus 5.6 (max) decreased to 31% from 50% in Opus 5.5",
+    "Context window remains at 1 million tokens with image and text input support",
+    "Pricing for Opus 5.6 and Sonnet 5.6 remains unchanged from 5.5 versions"
+   ]
   }
  ],
  "fail": {
@@ -1522,7 +1607,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 83,
+  "Z.ai": 84,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1534,14 +1619,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "678052732": {
-   "tweets": [
-    "OpenAI just dropped a report on human oversight of AI agents. The stats are wild: Codex made 16x more research design decisions in November than in April. \ud83d\udcc9",
-    "Even more concerning: when asked what their agent did, researchers only got it right 51% of the time for the most important decisions. Plus, they were unsure about agent actions 43% of the time. We really need to stay in the loop."
-   ],
-   "source": "OpenAI published a research report on measuring human oversight of agent-mediated AI research. The number of research design decisions made by Codex increased 16x from April to November. For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time. Codex disclosed just under half of the design decisions it made in its final answer. Researchers later objected to about 6 percent of all decisions their agent made. The median time from an agent making a decision to the researcher later objecting was 1.5 hours. Researchers self-reported being unsure what their agent had done 43 percent of the time in comprehension questions. Staying in the loop: Measuring human oversight of agent-mediated AI research | OpenAI OpenAI December 18, 2026 Research Publication Safety and Alignment Staying in the loop: Measuring human oversight of agent-mediated AI research Share We believe that people must remain in control of the future \u2060 \u2014including the future of AI development. If we continue to scale model capabilities without augmenting our capacity for understanding, we risk offloading \u2060 (opens in a new window) the key decisions shaping AI to AI itself. Making evidence-based decisions, especially regarding safety and alignment, is important for reducing l oss of control risks \u2060 . We recently published reports on the rapid \u2060 adoption \u2060 of AI agents to conduct research at OpenAI, and a piece on the importance of preserving human understanding \u2060 . Today, we build on that work by sharing investigations on the most impactful decisions agents make during the research process, how human researchers oversee them, and how well researchers understand the systems they use. Key takeaways At OpenAI, agents are not just carrying out experiments for researchers. They increasingly make design decisions that affect what research is testing and how the results should be interpreted. Excluding bulk workflows, the number of research design decisions Codex made increased 16\u00d7 from April to November, compared with an 8\u00d7 increase in traffic. As researchers leverage agents to carry out their work, they can struggle to understand the decisions their agents make and the details of the systems they rely on. We asked OpenAI researchers to answer multiple-choice questions on what their agents did in a recent Codex session. For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time (a random baseline would yield 33 percent correct). When quizzed on how internal research systems work, researchers who joined recently could answer fewer questions than those with longer tenure. We are interested in seeing how this evolves in the future. Agents can enable better oversight. Employees in charge of making consequential decisions expressed that agents allowed them to gather relevant information while retaining accountability over the final decision. From tasks to decisions At OpenAI, agents are used extensively \u2060 to write code, run experiments, and conduct data analysis. In doing so, agents make many implementation decisions to complete the researcher\u2019s task. Along the way, agents may also make decisions that alter what an experiment is testing and, as a result, how the results should be interpreted. Understanding the research design decisions agents make is especially important for researchers to draw sound conclusions from their experiments. To measure the frequency of agent-driven design decisions, we apply a prompted classifier over 150,000 internal context windows 1 spanning April 1 through November 30 2 . Due to the increased adoption of agents, Codex made 16\u00d7 more design decisions in November than in April. Among research staff, 20 percent of all conversations contained at least one agent-driven design decision. We are especially interested in understanding how consequential these decisions are. To do so, we categorized each design decision into one of five levels. Individual judgment (L1): a single degree of research freedom. For example, setting a hyperparameter for an experiment. Methodological judgment (L2): a small number of degrees of research freedom. For example, altering a loss function when requested based on results or applying one or more criteria across a population of samples. Experimental design (L3): deciding what experiment to run to answer a specified research question. For example, sequencing ablations to identify the cause of an emergent behavior. Research question (L4): determining the set of hypotheses to investigate to solve a broader problem. For example, methods to improve one aspect of model behavior. Research direction (L5): determining what problems are worth solving. For example, where to pursue fundamental improvements in core training methodology. We see large increases in individual, methodological, and experimental design decisions, but have yet to see many examples of the",
-   "category": "Agents"
-  },
   "678054427": {
    "tweets": [
     "OpenAI just launched ChatGPT for Marketing. It\u2019s a new plugin that connects ChatGPT directly to tools like Slack, Notion, Dropbox, Ahrefs, Asana, and Canva. You can use it to plan campaigns, write briefs, design visuals, and track results all in one place."
@@ -1684,31 +1761,36 @@
    ],
    "source": "Liquid AI released the LFM3-DFlash2 drafter family including LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2. These are speculative-decoding draft models tuned for 4-bit versions of LFM3 for edge devices. On an Apple M5 Max, LFM3-1.7B with DFlash2 generates 1,353 tokens per second, 3.4x faster than without a drafter. On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter. Each drafter has 338.8M parameters and drafts the next 15 tokens in a single pass. The approach uses draft trees that adapt their shape based on drafter confidence. The lfm3-metal inference engine supports Apple silicon devices with Metal 4 Neural Accelerators. For devices with less spare compute like Apple M4 chips, DSpark drafters are also provided. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters Back to Articles Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters Team Article Published December 21, 2026 Upvote 15 +9 xx tugot17 Follow LiquidAI Leonie Monigatti iamleonie Follow LiquidAI Tarek Dakhran tdakhran Follow LiquidAI Yuri Khrustalev ykhrustalev Follow LiquidAI Today, we release the LFM3-DFlash2 drafter family : LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2 , speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B . We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone. Faster on laptops: On an Apple M5 Max, LFM3-1.7B generates 1,353 tokens per second with the recommended sampling, 3.4x faster than without a drafter. Faster on phones: On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter. How draft trees speed up decoding In speculative decoding, a small draft model guesses several upcoming tokens. The large target model then checks all of them in one pass and keeps the guesses up to the first one it disagrees with. DFlash drafts a whole block of tokens in a single pass instead of one at a time. DFlash2 extends this idea, but keeps several candidates for each position and uses a small selector to pick the most likely path. In our approach, we go one step further and build a tree from the most likely candidates. Each candidate is scored by the probability of its whole path from the current token, and the tree holds the top-scoring ones. So the tree's shape adapts to the drafter. When the drafter is confident, the tree is one long path. When it's unsure, the tree branches into several alternatives. The target model then verifies the whole tree in a single forward pass. For this, each node attends only to the prompt and its own ancestors. With greedy decoding, a drafted token is kept only if the target would have picked it. With sampling, a modified rejection sampling scheme ( Leviathan et al. , Chen et al. ) keeps the output distribution identical to the target model alone. The drafter only changes how fast the tokens arrive. How we trained the drafters Each drafter has 338.8M parameters and drafts the next 15 tokens in one pass (block size 16). We train the two drafters on rollouts from the BF16 versions of LFM3-1.7B and LFM3-VL-2B. At inference time, the drafters run against their 4-bit targets. That means, after each epoch, we measure the acceptance rate with the 4-bit model and pick the checkpoint based on this instead of the validation loss. The 4-bit target depends on the chip. On the M5 Max, it\u2019s the public LFM3 Q4_0 QAD checkpoint. On the Galaxy S26 Ultra, it is a 4-bit weight format built for the Snapdragon NPU. Both stay close enough to the BF16 model that one drafter works for both without retraining. Inference speed on laptops and phones We measure speed with our own inference engine, released for Apple silicon as lfm3-metal , at batch size 1 with 4-bit targets and the recommended LFM3 sampling settings (temperature 0.1, top-k 50, repetition penalty 1.1). The M5 Max verifies a tree of 15. The Galaxy S26 Ultra has about 8x less memory bandwidth, so it verifies a tree of 34. Text uses the five SpecForge sets and vision the MMSpec test split, with every set weighted equally. Apple M5 Max. With a tree of 15, LFM3-1.7B generates 1,353 tokens per second, 3.4x the 400 tokens per second without a drafter. Every text set stays above 1,000 tokens per second. LFM3-VL-2B reaches 1,283 tokens per second, 3.0x its baseline of 426. Greedy decoding is faster still, at 1,596 tokens per second for text and 1,389 for vision. Samsung Galaxy S26 Ultra. With a tree of 34, LFM3-1.7B generates 178 tokens per second, 4.5x the 40 tokens per second without a drafter. LFM3-VL-2B reaches 195 tokens per second, 3.8x its baseline of 51. Every forward pass runs on the NPU, and these are sustained speeds on a warm phone. The bigger tree pays off: the phone accepts 5.4 tokens per verifica",
    "category": "Models & benchmarks"
+  },
+  "908292706": {
+   "tweets": [
+    "ANTHROPIC (@AnthropicAI) JUST DROPPED CLAUDE OPUS 5.6 AND SONNET 5.6.\n\nOpus 5.6 just took the #1 spot on the Artificial Analysis Intelligence Index at 65, up 10 points from Opus 5.5.\n\nIt literally matches Fable 5.2 level intelligence at ~10% of the cost per task ($3.35 vs $32.63).",
+    "Massive coding gains too\u201473% on Terminal-Bench 4.1 (beating Kimi K3.1 Pro at 68%).\n\nHallucination rate dropped from 50% down to 31%.\n\nContext stays at 1M tokens, and API pricing is unchanged: $4/$20 per 1M tokens for Opus 5.6 and $2/$10 for Sonnet 5.6."
+   ],
+   "source": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 Claude Opus 5.6 reached #1 on the Artificial Analysis Intelligence Index Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5 Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task Opus 5.6 sets new highs in coding benchmarks like Terminal-Bench 4.1 Hallucination rate for Opus 5.6 (max) decreased to 31% from 50% in Opus 5.5 Context window remains at 1 million tokens with image and text input support Pricing for Opus 5.6 and Sonnet 5.6 remains unchanged from 5.5 versions Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 | Artificial Analysis Artificial Analysis K All articles December 21, 2026 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 See model page Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). Key takeaways: \u27a4 Claude Opus 5.6 leads 3 of 9 evaluations in the Intelligence Index, setting new highs in coding: At max effort, Opus 5.6 sets the highest scores on Terminal-Bench 4.1 (73%, beating Kimi K3.1 Pro at 68%), FrontierCode-AA 2.0 (51%, beating Claude Fable 5.2 at 49%), and AutomationBench-AA (92%, beating Gemini 4 Neon at 89%). It also gains 19 points over Opus 5.5 on Terminal-Bench-Science and gains 10 points over Opus 5.5 on FrontierPhysics, though GPT-6.3 Astra still leads both \u27a4 Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task: Opus 5.6 (xhigh) scores level with Fable 5.2 (max) at ~10% of its Cost per Task ($3.35 vs $32.63). Additionally, Opus 5.6 (low) scores 4 points ahead of Opus 5.5 (max) at ~12% of its Cost per Task ($1.42 vs $12.22). Sonnet 5.6 (xhigh) scores 2 points ahead of Opus 5.5 (max) at ~23% of its Cost per Task ($2.80 vs $12.22). List prices are unchanged; the savings come from using fewer tokens per task \u27a4 Less progress in agentic knowledge work: Both models score below their predecessors on AA-Briefcase, and with mixed results on GDP.pdf. Opus 5.6 reaches 1758 Elo on AA-Briefcase, behind Opus 5.5 (1789) and outside its confidence interval. Sonnet 5.6 reaches 1732 Elo, behind Sonnet 5.5 (1804). On GDP.pdf, Opus 5.6 reaches 42% all-pass against 39% for Opus 5.5, and Sonnet 5.6 sees 39% vs 44% for Sonnet 5.5 Key model details: \u27a4 Context window: 1 million token context with image and text input support, unchanged from Opus 5.5/Sonnet 5.5 \u27a4 Pricing: Unchanged from the 5.5 models, with Opus 5.6 at $4/$20 per 1M input/output tokens and cache read/write at $0.20/$5 for the 5 minute TTL. Sonnet 5.6 sits at $2/$10, with cache read/write at $0.10/$2.50 \u27a4 Effort levels: Five levels (low, medium, high, xhigh, and max). Intelligence Index evaluations were run at all five with Anthropic's default fallback enabled Artificial Analysis Intelligence Index, and Intelligence Index vs. Cost per Task by model release All five effort levels of Claude Opus 5.6 sit on the Intelligence vs Cost per Task frontier. Opus 5.6 (xhigh) is level on intelligence with Claude Fable 5.2 (max), at a tenth of the Cost per Task. Opus 5.6 (xhigh) is also 1 point ahead on intelligence versus GPT-6.3 Astra (max), at less than half the Cost per Task. Sonnet 5.6 (high) sits on the frontier, at 54 for $1.40, but at lower effort levels is overshadowed by GPT-6.2 Sol, and at higher levels is overshadowed by Opus 5.6 Intelligence Index vs. Cost per Task Claude Opus 5.6's largest gains over Opus 5.5 in Intelligence Index v5.1 are in science, coding and agentic automation On FrontierPhysics, a new physics research benchmark from BenchFlow, it scores 34%, up 10 points from Opus 5.5 (max, 24%) On Terminal-Bench-Science it scores 78%, up 19 points from Opus 5.5 (max, 59%), but behind GPT-6.3 Astra (83%) On Terminal-Bench 4.1 it scores 73%, up 14 points from Opus 5.5 (max, 59%) On AutomationBench-AA, our run of Zapier's benchmark for SaaS workflows, it scores 92%, up 27 points from Opus 5.5 (max, 65%) FrontierPhysics, Terminal-Bench-Science 0.1, Terminal-Bench 4.1 and AutomationBench-AA scores In Claude Code, Opus 5.6 (max) scores 60 on the Artificial Analysis Coding Agent Index, ahead of Gemini 4 Neon (xhigh) in Antigravity CLI at 59 and 2 points above Opus 5.5 (max). Claude Sonnet 5.6 (max) scores 57, 1 point above Sonnet 5.5 (max) Artificial Analysis Coding Agent Index Claude Opus 5.6 and Sonnet 5.6 both recall more and hallucinate less compared to their predecessors. On AA-Omniscience, our proprietary evaluation for factual recall, Opus 5.6 (max) has a hallucination rate of 31%,",
+   "category": "Models & benchmarks"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 3,
-  "majors": 6,
+  "majors": 7,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-22T08:05:00+00:00",
   "gemini-2.5-flash-lite|0": "2026-12-22T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-21T21:53:16.886213+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-21T21:53:16.967693+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-21T21:53:17.034909+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-21T21:53:17.119716+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-21T21:53:17.198331+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-21T21:55:01.256646+00:00",
-  "gemini-3.8-flash|0": "2026-12-21T21:55:10.008384+00:00",
-  "gemini-3.7-flash|0": "2026-12-21T21:55:12.844802+00:00",
-  "gemini-3.6-flash|0": "2026-12-21T21:55:18.026055+00:00",
-  "gemini-3.5-flash|0": "2026-12-21T21:55:18.510742+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-21T21:52:39.915445+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-21T21:52:41.035875+00:00"
+  "gemini-3.5-flash-lite|0": "2026-12-22T03:00:37.509867+00:00",
+  "gemini-3.8-flash|0": "2026-12-22T03:00:00.804205+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-22T03:00:13.881941+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-22T03:00:14.004386+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-22T03:00:14.123561+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-22T03:00:14.242992+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-22T03:00:14.362858+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-22T03:02:30.287436+00:00",
+  "gemini-3.7-flash|0": "2026-12-22T03:05:39.828000+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1838,20 +1920,14 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-21",
-  "n": 3,
+  "day": "2026-12-22",
+  "n": 0,
   "min_done": false,
-  "sec_calls": 3,
-  "slots_done": [
-   7,
-   11,
-   14,
-   17,
-   20
-  ]
+  "night_major": 1,
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-21",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right ",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right  | security watch failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-21",
  "q_idx": 3,
  "last_web": "2026-12-21T21:51:14.843375+00:00",
@@ -4741,25 +4817,45 @@
     "The document has been shortened significantly to make it clearer and easier to engage with.",
     "A new section was added regarding autonomous work in collaboration with other AI agents."
    ]
+  },
+  {
+   "t": "2026-12-22T02:55:38.504957+00:00",
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+   "category": "Models & benchmarks",
+   "facts": [
+    "OpenAI released GPT-6.3 Astra",
+    "Hebbia reported GPT-6.3 Astra completes financial analysis in 40% fewer steps",
+    "GPT-6.3 Astra reduced task steps from nine to five in internal tests",
+    "The model demonstrates improved ability to apply definitions across multiple documents"
+   ]
+  },
+  {
+   "t": "2026-12-22T02:55:40.387567+00:00",
+   "title": "Piloting a speed limit on AI self-improvement",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "category": "Industry",
+   "facts": [
+    "Anthropic piloted a 14-day waiting period for new frontier models to slow recursive self-improvement.",
+    "The pilot restricted the use of 'Model 8' for capabilities research while allowing safety work.",
+    "Capabilities research usage dropped from 12% in the previous model to 0.3% for Model 8.",
+    "The policy restricted compute multiplier research, training optimizations, and capabilities-focused data/environments."
+   ]
+  },
+  {
+   "t": "2026-12-22T02:55:45.734266+00:00",
+   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of F",
+   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6",
+    "Claude Opus 5.6 reached #1 on the Artificial Analysis Intelligence Index",
+    "Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5",
+    "Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task"
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "gemini decision 2",
-   "t": "2026-12-16T05:11:20.665805+00:00",
-   "urls": [
-    "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "nvidia-kumo-labs-tlp",
-   "t": "2026-12-16T05:11:24.172579+00:00",
-   "urls": [
-    "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-   ],
-   "bundled": false
-  },
   {
    "topic": "ash-droid",
    "t": "2026-12-16T05:11:25.524763+00:00",
@@ -4983,16 +5079,32 @@
     "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
    ],
    "bundled": false
+  },
+  {
+   "topic": "gpt-6.3",
+   "t": "2026-12-22T02:55:38.504957+00:00",
+   "urls": [
+    "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "claude-opus-5.6",
+   "t": "2026-12-22T02:55:45.734266+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 1,
+ "gem_fail": 0,
  "last_weekly": "2026-12-20T17:44:58.319459+00:00",
  "last_bundle": "2026-12-21",
  "job_err": {
   "top picks": "2026-12-21",
   "comparison ideas": "2026-12-21",
   "free deals": "2026-12-21",
-  "security watch": "2026-12-21"
+  "security watch": "2026-12-22"
  },
  "avail": {
   "t": "2026-12-21T21:47:48.318390+00:00",
@@ -5372,7 +5484,8 @@
   "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
   "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
   "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
-  "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/"
+  "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/",
+  "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -5895,12 +6008,13 @@
   "bar|#fbecfa|#9b3f96|DejaVu Sans|-|..",
   "lollipop|#e5f3da|#65b155|DejaVu Serif|:|xx",
   "hbar|#21261c|#68a889|DejaVu Serif|:|//",
-  "lollipop|#19100e|#669d4b|DejaVu Sans|:|xx"
+  "lollipop|#19100e|#669d4b|DejaVu Sans|:|xx",
+  "bar|#e9edef|#3f629b|DejaVu Sans|None|.."
  ],
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "21:49 UTC official sources: 8 new posts, 1 major, 6 kept for the next batch, 0 skipped as not news",
+ "diag_check": "02:59 UTC official sources: 3 new posts, 1 major, 2 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6147,8 +6261,10 @@
    "t": "2026-12-11T11:40:48.858394+00:00"
   },
   "artificial analysis": {
-   "handle": "",
-   "t": "2026-12-12T04:33:36.990118+00:00"
+   "handle": "ArtificialAnlys",
+   "followers": 202264,
+   "verified": true,
+   "t": "2026-12-22T02:59:30.720866+00:00"
   },
   "ryanair": {
    "handle": "",
@@ -6418,9 +6534,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-21T21:51:45.491403+00:00",
- "last_dur": 237,
- "last_sent": "2026-12-21T21:51:45.491409+00:00",
+ "last_run": "2026-12-22T03:00:40.243766+00:00",
+ "last_dur": 308,
+ "last_sent": "2026-12-22T03:00:40.243773+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 5h 3m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

@@ -494,7 +494,9 @@
   "https://www.anthropic.com/news/updating-claudes-constitution",
   "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
   "https://www.anthropic.com/news/piloting-a-speed-limit",
-  "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+  "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+  "https://artificialanalysis.ai/articles/subq-savant-1-5",
+  "https://artificialanalysis.ai/articles/kimi-k3-2-flash"
  ],
  "init": [
   "OpenAI",
@@ -526,6 +528,56 @@
    "category": "Models & benchmarks",
    "topic": "claude constitution v2",
    "t": "2026-12-21T21:49:48.463430+00:00"
+  },
+  {
+   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+   "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3 | OpenAI OpenAI December 21, 2026 Startup Hebbia gets the right answer in 40% fewer steps with GPT\u20116.3 With GPT\u20116.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Share Hebbia \u2060 (opens in a new window) builds AI agents for mergers and acquisitions. Bankers, investors, consultants and lawyers use Hebbia to analyze financial statements, review contracts, and trace each answer back to sourced citations. For Andoni Tsougarakis, Hebbia\u2019s Head of Go-to-Market Strategy, one advantage of GPT\u20116.3 Astra \u2060 is that investors can reach a verifiable answer in fewer steps. In Hebbia\u2019s tests, earlier OpenAI models typically took nine steps to complete certain financial analyses. GPT\u20116.3 Astra took about five. \u201cGPT-6.3 Astra was more decisive and required fewer turns to arrive at the right answers.\u201d \u2014Andoni Tsougarakis, Head of Go-to-Market Strategy, Hebbia How GPT\u20116.3 Astra works across documents Andoni spent years in investment banking and asset management before joining Hebbia\u2019s founding team. He says GPT\u20116.3 Astra is particularly good at applying a definition from one document to figures in another, such as a loan agreement\u2019s definition of leverage applied to numbers from a borrower\u2019s financial reporting. Hebbia\u2019s own machine learning models parse complex documents, identify relevant passages and figures, and pass them to GPT\u20116.3 Astra. Andoni says Hebbia can now give the model more source material and ask increasingly complex questions while maintaining the quality of its answers. Tracking loan covenants and amendments with GPT\u20116.3 Astra During a portfolio review, an asset manager asked Hebbia, \u201cHow much covenant headroom is left?\u201d The investor wanted to know how close a borrower had come to a limit in its loan agreement. The challenge was figuring out how later amendments changed the calculation. Hebbia read the agreement, its amendments, and the latest quarterly compliance package and cited the passages that defined leverage and interest coverage. GPT\u20116.3 Astra then recalculated the borrower\u2019s leverage ratios under the amended terms, showing how its debt compared with its earnings. GPT\u20116.3 Astra pinpointed \u201cthe exact quarter where the cushion got thin,\u201d Andoni says. The investor could go straight to that quarter and check the math against the terms of the loan. With GPT\u20116.3 Astra, Hebbia helps investors spend less time piecing together the numbers and more time weighing what they mean for a deal. OpenAI <3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading View all At CodeRabbit, a designer turns ideas into software with Codex Dec 14, 2026 Ollive AI keeps agents in check with the Decisions API and Codex Dec 14, 2026 Perplexity builds and secures AI search with Codex and Daybreak Startup Dec 8, 2026",
+   "facts": [
+    "OpenAI released GPT-6.3 Astra",
+    "Hebbia reported GPT-6.3 Astra completes financial analysis in 40% fewer steps",
+    "GPT-6.3 Astra reduced task steps from nine to five in internal tests",
+    "The model demonstrates improved ability to apply definitions across multiple documents",
+    "Hebbia uses the model for M&A financial analysis and loan covenant tracking",
+    "The model is capable of recalculating leverage ratios under amended loan terms",
+    "GPT-6.3 Astra allows for larger source material inputs while maintaining answer quality"
+   ],
+   "category": "Models & benchmarks",
+   "topic": "gpt-6.3",
+   "t": "2026-12-22T02:55:38.504957+00:00"
+  },
+  {
+   "title": "SubQ Savant 1.5 scores 51 on the Coding Agent Index December 21, 2026",
+   "url": "https://artificialanalysis.ai/articles/subq-savant-1-5",
+   "text": "SubQ Savant 1.5 scores 51 on the Coding Agent Index | Artificial Analysis Artificial Analysis K All articles December 21, 2026 SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index, placing it on the Pareto frontier for score vs. Cost per Task See model page Congratulations to Subquadratic on the release! Key results \u27a4 Leading performance on SWE-Atlas-QnA-AA: Savant 1.5 in Claude Code ranks #1 on SWE-Atlas-QnA-AA at 74% vs. 69% for Muse Wonder Full (max) in Muse Code \u27a4 Artificial Analysis Intelligence Index: 37, level with GLM-5.4 (max) and Mistral 5 Flash (max) Key model details \u27a4 Context window: 4M tokens \u27a4 Pricing: $0.10 per 1M input tokens ($0.01 cached) and $0.50 per 1M output tokens Artificial Analysis Coding Agent Index and Index vs. Cost per Task Savant 1.5 (max) scores 37 on the Intelligence Index, level with GLM-5.4 (max) and Mistral 5 Flash (max), and close to GPT-6.1 Terra (high) Artificial Analysis Intelligence Index On SWE-Atlas-QnA-AA, Savant 1.5 (max) in Claude Code ranks #1 at 74%, followed by Muse Wonder Full (max) in Muse Code at 69% In three of the benchmark's four languages, Savant scores higher than every other public coding agent: Python (79%), Go (76%), and C (59%) SWE-Atlas-QnA-AA Benchmark Score At $0.49 per task, Savant 1.5 (max) in Claude Code is on the Pareto frontier for the Coding Agent Index and for two of its three benchmarks: 74% on SWE-Atlas-QnA-AA at $0.39 and 31% on FrontierCode-AA 2.0 at $0.32 It trails MAI Code 2.1 (max) on the third, Terminal-Bench 4.1 (49% vs. 54%) FrontierCode-AA 2.0 Benchmark Score Terminal-Bench 4.1 Benchmark Score Full results for SubQ Savant 1.5 across all nine evaluations in the Artificial Analysis Intelligence Index v5.1 and all three benchmarks in the Artificial Analysis Coding Agent Index v2.1 FrontierCode-AA 2.0 and Terminal-Bench 4.1 are run separately in the Claude Code harness for the Coding Agent Index, so those scores differ slightly Artificial Analysis Intelligence Index v5.1 evaluations Coding Agent Index score by benchmark Read the latest Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 Opus 5.6 (max) scores 65, up 10 points from Opus 5.5, and Opus 5.6 (xhigh) matches Claude Fable 5.2 (max) at ~10% of its Cost per Task and Sonnet 5.6 (max) scores 59, up 7 points from Sonnet 5.5 December 21, 2026 Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work Kimi K3.2 Flash scores level with Kimi K3.1 Pro (43) and MiniMax-M4 (max, 43), 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38) December 21, 2026 Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across models are ~3 points lower on average, but the top three models keep their order. December 18, 2026",
+   "facts": [
+    "SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index.",
+    "Savant 1.5 ranks #1 on SWE-Atlas-QnA-AA at 74% in Claude Code.",
+    "Artificial Analysis Intelligence Index score is 37.",
+    "Features a 4M token context window.",
+    "Pricing is $0.10 per 1M input tokens and $0.50 per 1M output tokens."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "subq-savant-1-5",
+   "t": "2026-12-22T09:59:15.551736+00:00"
+  },
+  {
+   "title": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.",
+   "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+   "text": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work | Artificial Analysis Artificial Analysis K All articles December 21, 2026 Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work See model page Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work Kimi K3.2 Flash scores level with Kimi K3.1 Pro (43) and MiniMax-M4 (max, 43), 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38) Key results: \u27a4 Strong on agentic knowledge work: 1,747 Elo on AA-Briefcase, approximately level with GPT-6.3 Astra (1,750) \u27a4 Gains in physics and coding over Kimi K3.1 Pro: FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises by 5 points to 30% \u27a4 High token usage: 277K output tokens per Intelligence Index task, 3.4x Kimi K3.1 Pro and among the highest of any model evaluated on Intelligence Index v5.1 Additional model details: \u27a4 Context window: 1M tokens \u27a4 Modalities: Text, image and video input, with text output \u27a4 Weights and license: Weights not yet published. Moonshot plans to release them in the coming weeks, with the license announced then Congratulations to the team at @Kimi_Moonshot on the release! Kimi K3.2 Flash is level with GPT-6.3 Astra on AA-Briefcase, the Artificial Analysis agentic knowledge work evaluation Kimi K3.2 Flash doubles Kimi K3.1 Pro's FrontierPhysics score, to 10% from 5%, with a smaller gain on FrontierCode-AA 2.0: 30% from 25% The main trade-off is token use: Kimi K3.2 Flash uses 277K output tokens per Intelligence Index task, 3.4x Kimi K3.1 Pro (81K) and more than Claude Opus 5.6 (max, 199K) Read the latest Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 Opus 5.6 (max) scores 65, up 10 points from Opus 5.5, and Opus 5.6 (xhigh) matches Claude Fable 5.2 (max) at ~10% of its Cost per Task and Sonnet 5.6 (max) scores 59, up 7 points from Sonnet 5.5 December 21, 2026 SubQ Savant 1.5 scores 51 on the Coding Agent Index SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index, placing it on the Pareto frontier for score vs. Cost per Task December 21, 2026 Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across models are ~3 points lower on average, but the top three models keep their order. December 18, 2026",
+   "facts": [
+    "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index.",
+    "Performance is equivalent to GPT-6.3 Astra on agentic knowledge work.",
+    "Achieves 1,747 Elo on AA-Briefcase.",
+    "FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises to 30%.",
+    "Uses 277K output tokens per Intelligence Index task.",
+    "Context window is 1M tokens.",
+    "Supports text, image, and video input with text output.",
+    "Weights are not yet published but planned for release in coming weeks."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "kimi-k3.2-flash",
+   "t": "2026-12-22T09:59:16.608833+00:00"
   },
   {
    "title": "The next generation of game development",
@@ -560,23 +612,6 @@
    "category": "Agents",
    "topic": "microduck",
    "t": "2026-12-21T21:49:41.131443+00:00"
-  },
-  {
-   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-   "text": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3 | OpenAI OpenAI December 21, 2026 Startup Hebbia gets the right answer in 40% fewer steps with GPT\u20116.3 With GPT\u20116.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean. Start building with OpenAI Company size: Startup Region: North America Industry: Technology Products: API Share Hebbia \u2060 (opens in a new window) builds AI agents for mergers and acquisitions. Bankers, investors, consultants and lawyers use Hebbia to analyze financial statements, review contracts, and trace each answer back to sourced citations. For Andoni Tsougarakis, Hebbia\u2019s Head of Go-to-Market Strategy, one advantage of GPT\u20116.3 Astra \u2060 is that investors can reach a verifiable answer in fewer steps. In Hebbia\u2019s tests, earlier OpenAI models typically took nine steps to complete certain financial analyses. GPT\u20116.3 Astra took about five. \u201cGPT-6.3 Astra was more decisive and required fewer turns to arrive at the right answers.\u201d \u2014Andoni Tsougarakis, Head of Go-to-Market Strategy, Hebbia How GPT\u20116.3 Astra works across documents Andoni spent years in investment banking and asset management before joining Hebbia\u2019s founding team. He says GPT\u20116.3 Astra is particularly good at applying a definition from one document to figures in another, such as a loan agreement\u2019s definition of leverage applied to numbers from a borrower\u2019s financial reporting. Hebbia\u2019s own machine learning models parse complex documents, identify relevant passages and figures, and pass them to GPT\u20116.3 Astra. Andoni says Hebbia can now give the model more source material and ask increasingly complex questions while maintaining the quality of its answers. Tracking loan covenants and amendments with GPT\u20116.3 Astra During a portfolio review, an asset manager asked Hebbia, \u201cHow much covenant headroom is left?\u201d The investor wanted to know how close a borrower had come to a limit in its loan agreement. The challenge was figuring out how later amendments changed the calculation. Hebbia read the agreement, its amendments, and the latest quarterly compliance package and cited the passages that defined leverage and interest coverage. GPT\u20116.3 Astra then recalculated the borrower\u2019s leverage ratios under the amended terms, showing how its debt compared with its earnings. GPT\u20116.3 Astra pinpointed \u201cthe exact quarter where the cushion got thin,\u201d Andoni says. The investor could go straight to that quarter and check the math against the terms of the loan. With GPT\u20116.3 Astra, Hebbia helps investors spend less time piecing together the numbers and more time weighing what they mean for a deal. OpenAI <3 startups Join the community Start building (opens in a new window) Get OpenAI for Business updates Product updates, practical guides, upcoming events, and more. Email address * By subscribing, you agree to receive emails from OpenAI. You can unsubscribe at any time. Read our Privacy Policy \u2060 . Subscribe Keep reading View all At CodeRabbit, a designer turns ideas into software with Codex Dec 14, 2026 Ollive AI keeps agents in check with the Decisions API and Codex Dec 14, 2026 Perplexity builds and secures AI search with Codex and Daybreak Startup Dec 8, 2026",
-   "facts": [
-    "OpenAI released GPT-6.3 Astra",
-    "Hebbia reported GPT-6.3 Astra completes financial analysis in 40% fewer steps",
-    "GPT-6.3 Astra reduced task steps from nine to five in internal tests",
-    "The model demonstrates improved ability to apply definitions across multiple documents",
-    "Hebbia uses the model for M&A financial analysis and loan covenant tracking",
-    "The model is capable of recalculating leverage ratios under amended loan terms",
-    "GPT-6.3 Astra allows for larger source material inputs while maintaining answer quality"
-   ],
-   "category": "Models & benchmarks",
-   "topic": "gpt-6.3",
-   "t": "2026-12-22T02:55:38.504957+00:00"
   },
   {
    "title": "Piloting a speed limit on AI self-improvement",
@@ -1595,6 +1630,35 @@
     "Context window remains at 1 million tokens with image and text input support",
     "Pricing for Opus 5.6 and Sonnet 5.6 remains unchanged from 5.5 versions"
    ]
+  },
+  {
+   "t": "2026-12-22T09:59:15.551736+00:00",
+   "title": "SubQ Savant 1.5 scores 51 on the Coding Agent Index December 21, 2026",
+   "url": "https://artificialanalysis.ai/articles/subq-savant-1-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index.",
+    "Savant 1.5 ranks #1 on SWE-Atlas-QnA-AA at 74% in Claude Code.",
+    "Artificial Analysis Intelligence Index score is 37.",
+    "Features a 4M token context window.",
+    "Pricing is $0.10 per 1M input tokens and $0.50 per 1M output tokens."
+   ]
+  },
+  {
+   "t": "2026-12-22T09:59:16.608833+00:00",
+   "title": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.",
+   "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index.",
+    "Performance is equivalent to GPT-6.3 Astra on agentic knowledge work.",
+    "Achieves 1,747 Elo on AA-Briefcase.",
+    "FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises to 30%.",
+    "Uses 277K output tokens per Intelligence Index task.",
+    "Context window is 1M tokens.",
+    "Supports text, image, and video input with text output.",
+    "Weights are not yet published but planned for release in coming weeks."
+   ]
   }
  ],
  "fail": {
@@ -1607,7 +1671,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 84,
+  "Z.ai": 85,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1619,13 +1683,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "678054427": {
-   "tweets": [
-    "OpenAI just launched ChatGPT for Marketing. It\u2019s a new plugin that connects ChatGPT directly to tools like Slack, Notion, Dropbox, Ahrefs, Asana, and Canva. You can use it to plan campaigns, write briefs, design visuals, and track results all in one place."
-   ],
-   "source": "OpenAI introduced ChatGPT for Marketing to help teams manage campaigns. The new Marketing plugin connects ChatGPT to existing marketing and research tools. It integrates with platforms like Slack, Notion, Dropbox, Ahrefs, Asana, and Canva. The feature allows users to plan campaigns, write briefs, design visuals, and measure results. Market beyond your means | OpenAI OpenAI December 18, 2026 Product Market beyond your means ChatGPT for Marketing helps you turn a single idea into an entire campaign, whatever the size of your team. Install the Marketing plugin (opens in a new window) Share As marketers, we\u2019ve learned to edit our ambition to fit our resources, often before we\u2019ve even written the brief. Today we\u2019re introducing ChatGPT for Marketing to help teams take on more ambitious work with the resources they have. The new Marketing plugin connects ChatGPT to the tools you already use and draws on your customer research, brand guidelines, and past campaigns to help you plan, create, and measure your next one. When you get started with ChatGPT for Marketing, the plugin helps ChatGPT learn how you run your process. You show ChatGPT where your context lives - guides, templates, design systems, research, and more. Every time you use the Marketing plugin, it pulls in the right context to ensure that all the work you produce is consistent and on brand. How the Marketing plugin helps teams do more Research Briefs Email Ads Video Find out what your customers really think See how ChatGPT uses interview notes from Slack, past projects, and a survey to suggest what to explore and how to reach your audience. What\u2019s stopping [audience] from trying [product]? Compare our customer interviews with recent public reviews. Show me where they disagree and link each finding to its source. Try this in ChatGPT (opens in a new window) Illustrative examples. App access depends on your setup and permissions. Connect your marketing tools to ChatGPT Partner plugins let you bring the tools you already use into ChatGPT, from the first question you ask about your audience to the results you review after launch. Gather brand guidelines and assets. Find the approved product photos in Dropbox or Brandfolder, check the voice guide in Notion , or catch up on the changes your team agreed to in Slack . Research customers and markets. Compare what people search for in Ahrefs or Profound with what they tell you in SurveyMonkey. Use Exa or Tinyfish to see how competitors answer the same questions. Plan campaigns and write briefs. Start with the launch plan in Asana, Airtable, Hightouch, or monday.com, then turn the brief into a pitch your team can review in Gamma or Beautiful.ai. Design visuals and landing pages. Explore ad concepts in Adobe Creative Cloud, Canva , or Figma. With Replit or Lovable you can mock up the page people see when they click. Create videos, audio, and ads. Explore a new opening shot with Higgsfield or Magnific, cut a shorter version with CapCut, vidIQ, Adobe Express, or Remotion, or try a different soundtrack with Suno. Manage channels and measure results . Draft emails for ActiveCampaign, Salesforce Marketing Cloud or HubSpot and social posts for Postiz. After launch, compare results with Adobe Customer Journey Analytics and Supermetrics to see which channels brought people back. Explore partner plugins How marketing teams are using ChatGPT 1 of 7 \u201c Adspirer with ChatGPT has changed how our marketing and Ads team works. Building a campaign used to take about one-two hours; now it takes under ten minutes. The same goes for analysis: instead of logging into each platform and building reports by hand, anyone on the team can ask what is driving conversions and where budget is being wasted, then decide what to do and make the change in the same conversation. That speed means reporting is quick and every campaign manager has in-depth analysis capabilities, so we make better decisions faster because the analysis is always there when we need it. \u201d \u2014Rima Mattok, Demand Generation Director, Taboola \u201c vidIQ in ChatGPT has quickly become a go-to part of our YouTube workflow at TheStreet. It helps us refine our packaging strategy and better understand what resonates with our audience so we can make smarter decisions to grow our channel. \u201d \u2014Sam Suzuki, Senior Producer and Content Strategist, TheStreet \u201c One of the biggest benefits of ChatGPT for Marketing has been the time it saves our team. We can quickly explore how a concept translates across different ad formats using our own branding, giving us more freedom to experiment with creative directions we might not have otherwise considered or had the time to pursue. \u201d \u2014Showpass \u201c We used ChatGPT for Marketing on a real client brief. It worked with our existing Notion template, followed the client\u2019s brand guidelines and kept the product details accurate as we revised the creative. \u201d \u2014Bryan Ribao, Director of Performance Management, Webistry \u201c The brief, our characters, the voices, the musi",
-   "category": "Agents"
-  },
   "695483780": {
    "tweets": [
     "Konami reportedly had a security breach on its Konami Style storefront affecting up to 2.24 million account records dating back to 2003.\n\nExposed data includes names, addresses, emails, and purchase history. Passwords and credit cards weren't leaked. Story is still developing. cc @billtoulas"
@@ -1769,28 +1826,33 @@
    ],
    "source": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 Claude Opus 5.6 reached #1 on the Artificial Analysis Intelligence Index Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5 Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task Opus 5.6 sets new highs in coding benchmarks like Terminal-Bench 4.1 Hallucination rate for Opus 5.6 (max) decreased to 31% from 50% in Opus 5.5 Context window remains at 1 million tokens with image and text input support Pricing for Opus 5.6 and Sonnet 5.6 remains unchanged from 5.5 versions Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 | Artificial Analysis Artificial Analysis K All articles December 21, 2026 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 See model page Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). Key takeaways: \u27a4 Claude Opus 5.6 leads 3 of 9 evaluations in the Intelligence Index, setting new highs in coding: At max effort, Opus 5.6 sets the highest scores on Terminal-Bench 4.1 (73%, beating Kimi K3.1 Pro at 68%), FrontierCode-AA 2.0 (51%, beating Claude Fable 5.2 at 49%), and AutomationBench-AA (92%, beating Gemini 4 Neon at 89%). It also gains 19 points over Opus 5.5 on Terminal-Bench-Science and gains 10 points over Opus 5.5 on FrontierPhysics, though GPT-6.3 Astra still leads both \u27a4 Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task: Opus 5.6 (xhigh) scores level with Fable 5.2 (max) at ~10% of its Cost per Task ($3.35 vs $32.63). Additionally, Opus 5.6 (low) scores 4 points ahead of Opus 5.5 (max) at ~12% of its Cost per Task ($1.42 vs $12.22). Sonnet 5.6 (xhigh) scores 2 points ahead of Opus 5.5 (max) at ~23% of its Cost per Task ($2.80 vs $12.22). List prices are unchanged; the savings come from using fewer tokens per task \u27a4 Less progress in agentic knowledge work: Both models score below their predecessors on AA-Briefcase, and with mixed results on GDP.pdf. Opus 5.6 reaches 1758 Elo on AA-Briefcase, behind Opus 5.5 (1789) and outside its confidence interval. Sonnet 5.6 reaches 1732 Elo, behind Sonnet 5.5 (1804). On GDP.pdf, Opus 5.6 reaches 42% all-pass against 39% for Opus 5.5, and Sonnet 5.6 sees 39% vs 44% for Sonnet 5.5 Key model details: \u27a4 Context window: 1 million token context with image and text input support, unchanged from Opus 5.5/Sonnet 5.5 \u27a4 Pricing: Unchanged from the 5.5 models, with Opus 5.6 at $4/$20 per 1M input/output tokens and cache read/write at $0.20/$5 for the 5 minute TTL. Sonnet 5.6 sits at $2/$10, with cache read/write at $0.10/$2.50 \u27a4 Effort levels: Five levels (low, medium, high, xhigh, and max). Intelligence Index evaluations were run at all five with Anthropic's default fallback enabled Artificial Analysis Intelligence Index, and Intelligence Index vs. Cost per Task by model release All five effort levels of Claude Opus 5.6 sit on the Intelligence vs Cost per Task frontier. Opus 5.6 (xhigh) is level on intelligence with Claude Fable 5.2 (max), at a tenth of the Cost per Task. Opus 5.6 (xhigh) is also 1 point ahead on intelligence versus GPT-6.3 Astra (max), at less than half the Cost per Task. Sonnet 5.6 (high) sits on the frontier, at 54 for $1.40, but at lower effort levels is overshadowed by GPT-6.2 Sol, and at higher levels is overshadowed by Opus 5.6 Intelligence Index vs. Cost per Task Claude Opus 5.6's largest gains over Opus 5.5 in Intelligence Index v5.1 are in science, coding and agentic automation On FrontierPhysics, a new physics research benchmark from BenchFlow, it scores 34%, up 10 points from Opus 5.5 (max, 24%) On Terminal-Bench-Science it scores 78%, up 19 points from Opus 5.5 (max, 59%), but behind GPT-6.3 Astra (83%) On Terminal-Bench 4.1 it scores 73%, up 14 points from Opus 5.5 (max, 59%) On AutomationBench-AA, our run of Zapier's benchmark for SaaS workflows, it scores 92%, up 27 points from Opus 5.5 (max, 65%) FrontierPhysics, Terminal-Bench-Science 0.1, Terminal-Bench 4.1 and AutomationBench-AA scores In Claude Code, Opus 5.6 (max) scores 60 on the Artificial Analysis Coding Agent Index, ahead of Gemini 4 Neon (xhigh) in Antigravity CLI at 59 and 2 points above Opus 5.5 (max). Claude Sonnet 5.6 (max) scores 57, 1 point above Sonnet 5.5 (max) Artificial Analysis Coding Agent Index Claude Opus 5.6 and Sonnet 5.6 both recall more and hallucinate less compared to their predecessors. On AA-Omniscience, our proprietary evaluation for factual recall, Opus 5.6 (max) has a hallucination rate of 31%,",
    "category": "Models & benchmarks"
+  },
+  "933710873": {
+   "tweets": [
+    "Apple just patched a zero-day flaw (CVE-2026-145459) in MobileBackup that may have been exploited in targeted attacks on versions before iOS 27.3. The issue allows arbitrary code execution via a crafted SQLite database, so make sure to update your devices. cc @maddiestone"
+   ],
+   "source": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks \ue804 Ravie Lakshmanan \ue802 Dec 22, 2026 Mobile Security / Vulnerability Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting folders where SQLite databases are processed during backup. \"Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3,\" the company said. Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab at The University of Toronto's Munk School have been credited with discovering and reporting the flaw. Although Apple has not disclosed any specifics about these attacks, the fact that it was reported by the Citizen Lab suggests that the security hole may have been exploited as part of mercenary spyware attacks targeting civil society members. Also addressed by Apple in iOS 27.3.1, iPadOS 27.3.1, macOS Golden Gate 27.3.1, and Safari 27.3.1 is a flaw in WebKit (CVE-2026-145443, CVSS score: 6.5) that could be exploited by a website to determine a user's IP address with Private Relay turned on. The patch resolves the vulnerability that security researchers Talal Haj Bakry and Tommy Mysk revealed last week. The defect, originally patched in iOS 26.6.1 and macOS 26.6.2 earlier this August, resurfaced with the release of iOS 27.3 last week. \"The IP leak is fixed in iOS 27.3.1 as Apple mentioned in the security release notes,\" Mysk told The Hacker News via email. \"However, the DNS prefetch requests still leak the iPhone's DNS settings.\" The third vulnerability patched by Apple relates to a certificate validation issue in BoringSSL (CVE-2026-114015, CVSS score: 8.1) that an attacker in a privileged network position can exploit to intercept network traffic. The tech giant said the flaw was addressed with improved certificate validation. Multiple security teams and researchers, including Substrate, Jeffrey Crowell with OpenAI Codex Security, Tyler Nighswander withAnthropic Research, and Tyler Nighswander, have been acknowledged for reporting the bug. The issue has been patched across all of Apple's products - iOS 27.3.1 and iPadOS 27.3.1 iPadOS 26.7.5 iOS 18.7.13 and iPadOS 18.7.13 iPadOS 17.7.12 macOS Golden Gate 27.3.1 macOS Tahoe 26.7.5 macOS Sequoia 15.8.5 macOS Sonoma 14.8.10 watchOS 27.3.1 tvOS 27.3.1 visionOS 27.3.1 Safari 27.3.1 HomePod Software 27.3.1 HomeView Software 27.3.1 Security researcher and Supernetworks founder Alex Radocea said that CVE-2026-114015 joins a number of other flaws in Apple iOS and macOS that could open the door to adversary-in-the-middle (AitM) attacks. These include CVE-2010-1802 , CVE-2011-0228 , and CVE-2014-1266 (aka Goto Fail ). CVE-2010-1802, rooted in the macOS libsecurity component, relates to an issue in the handling of certificate host names that could have allowed an attacker in a privileged network position and who can obtain a domain name that differs only in the last characters from the name of a legitimate domain to impersonate hosts in that domain. \"For host names containing three or more components, the last characters are not properly compared,\" Apple noted at the time. \"In the case of a name containing exactly three components, only the last character is not checked. For example, if an attacker in a privileged network position could obtain a certificate for www.example.con, the attacker can impersonate www.example.com.\" CVE-2011-0228, also described as a certificate chain validation issue, stemmed from Apple's incorrect handling of X.509 certificates. As a result, an attacker with a privileged network position could have captured or modified data in sessions protected by SSL/TLS. The issue was patched by Apple in iOS 4.3.5. Cybersecurity vendor Trustwave (now part of LevelBlue), which discovered and reported the issue independently alongside Recurity Labs' Gregor Kopf, said the method made it possible to sign an SSL certificate which was viewed as valid by iOS. \"Using this technique, an attacker who is able to intercept traffic from a vulnerable iOS device can craft an SSL certificate, and subsequently capture and decrypt the traffic from applications which utilize this certificate,\" Trustwave said . \"No notification is presented to the end user, which allows the attacker to perform this attack without detecti",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 3,
-  "majors": 7,
+  "majors": 8,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-22T08:05:00+00:00",
-  "gemini-2.5-flash-lite|0": "2026-12-22T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-22T03:00:37.509867+00:00",
-  "gemini-3.8-flash|0": "2026-12-22T03:00:00.804205+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-22T03:00:13.881941+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-22T03:00:14.004386+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-22T03:00:14.123561+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-22T03:00:14.242992+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-22T03:00:14.362858+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-22T03:02:30.287436+00:00",
-  "gemini-3.7-flash|0": "2026-12-22T03:05:39.828000+00:00"
+  "gemini-3.5-flash-lite|0": "2026-12-22T10:04:22.930081+00:00",
+  "gemini-3.8-flash|0": "2026-12-22T10:03:43.765834+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-22T10:03:58.203673+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-22T10:03:58.328717+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-22T10:03:58.437196+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-22T10:03:58.548047+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-22T10:03:58.663559+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-23T08:05:00+00:00",
+  "gemini-3.7-flash|0": "2026-12-22T10:08:32.715086+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1843,12 +1905,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-21T21:50:27.815111+00:00",
+ "last_digest": "2026-12-22T10:03:32.715155+00:00",
  "last_scan": "2026-12-21T21:51:06.470293+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   451
+   458
   ],
   "alerted": []
  },
@@ -1924,10 +1986,10 @@
   "n": 0,
   "min_done": false,
   "night_major": 1,
-  "sec_calls": 1
+  "sec_calls": 2
  },
  "last_release_watch": "2026-12-21",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right  | security watch failed: Gemini failed: run time budget used up",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right  | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-21",
  "q_idx": 3,
  "last_web": "2026-12-21T21:51:14.843375+00:00",
@@ -4853,25 +4915,33 @@
     "Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5",
     "Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task"
    ]
+  },
+  {
+   "t": "2026-12-22T09:59:15.551736+00:00",
+   "title": "SubQ Savant 1.5 scores 51 on the Coding Agent Index December 21, 2026",
+   "url": "https://artificialanalysis.ai/articles/subq-savant-1-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index.",
+    "Savant 1.5 ranks #1 on SWE-Atlas-QnA-AA at 74% in Claude Code.",
+    "Artificial Analysis Intelligence Index score is 37.",
+    "Features a 4M token context window."
+   ]
+  },
+  {
+   "t": "2026-12-22T09:59:16.608833+00:00",
+   "title": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.",
+   "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index.",
+    "Performance is equivalent to GPT-6.3 Astra on agentic knowledge work.",
+    "Achieves 1,747 Elo on AA-Briefcase.",
+    "FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises to 30%."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "ash-droid",
-   "t": "2026-12-16T05:11:25.524763+00:00",
-   "urls": [
-    "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "rad-tfm",
-   "t": "2026-12-16T05:11:27.480540+00:00",
-   "urls": [
-    "https://huggingface.co/blog/ibm-research/rad-tfm"
-   ],
-   "bundled": false
-  },
   {
    "topic": "diffusers.js",
    "t": "2026-12-16T05:11:30.995047+00:00",
@@ -5093,6 +5163,22 @@
    "t": "2026-12-22T02:55:45.734266+00:00",
    "urls": [
     "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "subq-savant-1-5",
+   "t": "2026-12-22T09:59:15.551736+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/subq-savant-1-5"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "kimi-k3.2-flash",
+   "t": "2026-12-22T09:59:16.608833+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/kimi-k3-2-flash"
    ],
    "bundled": false
   }
@@ -5485,11 +5571,14 @@
   "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html",
   "https://www.securityweek.com/quest-diagnostics-data-breach-impacts-2-45-million-people/",
   "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/",
-  "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+  "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+  "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+  "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+  "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/",
+  "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "us cyber commandhackers breach us cyber ",
   "fortinetexposed ransomware server reveal",
   "microsoft / citrixsharepoint 0-day explo",
   "applethai opposition leader's iphone hac",
@@ -5528,7 +5617,8 @@
   "british tax agencybritish tax agency dat",
   "guitar centerguitar center data breach h",
   "coinbasecoinbase vendor data breach",
-  "ivantiivanti cloud itsm breach via stole"
+  "ivantiivanti cloud itsm breach via stole",
+  "appleapple patches ios zero-day vulnerab"
  ],
  "repo_pool": [
   {
@@ -6014,7 +6104,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "02:59 UTC official sources: 3 new posts, 1 major, 2 kept for the next batch, 0 skipped as not news",
+ "diag_check": "09:59 UTC official sources: 2 new posts, 0 major, 2 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6513,9 +6603,23 @@
   "amazon bedrock": {
    "handle": "",
    "t": "2026-12-21T21:50:37.193380+00:00"
+  },
+  "maddie stone": {
+   "handle": "maddiestone",
+   "followers": 62527,
+   "verified": false,
+   "t": "2026-12-22T10:02:15.037962+00:00"
+  },
+  "apple": {
+   "handle": "",
+   "t": "2026-12-22T10:02:15.037990+00:00"
+  },
+  "the citizen lab": {
+   "handle": "",
+   "t": "2026-12-22T10:02:15.037998+00:00"
   }
  },
- "diag_digest": "21:51 UTC batch: 6 items in 6 groups -> 3 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "10:03 UTC batch: 7 items in 7 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6534,10 +6638,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-22T03:00:40.243766+00:00",
- "last_dur": 308,
- "last_sent": "2026-12-22T03:00:40.243773+00:00",
+ "last_run": "2026-12-22T10:03:42.528581+00:00",
+ "last_dur": 275,
+ "last_sent": "2026-12-22T10:03:42.528588+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
- "gap_pending": "\u26a0\ufe0f I was not running for about 5h 3m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
 }

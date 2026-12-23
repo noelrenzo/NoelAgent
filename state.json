@@ -502,7 +502,8 @@
   "https://openai.com/index/chatgpt-financial-services-updates",
   "https://openai.com/index/openai-safety-cases-update",
   "https://mistral.ai/news/mistral-discovery/",
-  "https://artificialanalysis.ai/articles/aa-inboxbench"
+  "https://artificialanalysis.ai/articles/aa-inboxbench",
+  "https://artificialanalysis.ai/articles/vials-aa-v2"
  ],
  "init": [
   "OpenAI",
@@ -705,6 +706,22 @@
    "category": "Agents",
    "topic": "microduck",
    "t": "2026-12-21T21:49:41.131443+00:00"
+  },
+  {
+   "title": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation December 22, 2026",
+   "url": "https://artificialanalysis.ai/articles/vials-aa-v2",
+   "text": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation | Artificial Analysis Artificial Analysis K All articles December 22, 2026 VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation We\u2019re launching VIALS-AA v2 in collaboration with Handshake AI, adding 50 private tasks to our benchmark for visual reasoning in life sciences research. VIALS-AA v2 leaderboard Read the methodology This is the original launch article and shows VIALS-AA v2 results as of launch. For live results across the latest models, see the VIALS-AA v2 leaderboard . What Changed in v2 VIALS-AA v2 is Artificial Analysis\u2019 implementation of Handshake AI\u2019s updated VIALS benchmark. It requires models to interpret scientific artifacts such as gel blots, flow cytometry plots, plasmid maps, and phylogenies, and draw a specific scientific conclusion from each. VIALS-AA v2 extends the existing public set of 161 tasks with 50 private tasks shared exclusively with Artificial Analysis. The private task set aligns with the public set on both subdomains and problem types. We report the same headline score (pass^3, the share of tasks a model answers correctly in all three repeats), aggregated across all 211 tasks, and also report results on the public and private sets separately. Nothing else changes from v1. We run each task three times in Stirrup, our open source agent harness, with code execution and image-viewing tools, and GPT-6 Luna (medium) grades each answer against the reference answer. Results As of launch, Gemini 4 Neon (xhigh) narrowly leads, with the top four models separated by ~2 points. Gemini 4 Neon (xhigh) scores 71%, followed by GPT-6.3 Astra (max) at 70%, and Claude Fable 5.2 (max) and Claude Sonnet 5.6 (max) tied at 69%. These scores differ from Handshake AI\u2019s own leaderboard , which tests models without tools. On the public tasks, average accuracy is 71% with tools and 30% without for Gemini 4 Neon (xhigh), and 70% and 62% for GPT-6.3 Astra (max). Under Anthropic\u2019s updated safeguards , blocked biology requests fall back to an older Claude model. This affected 20% of Claude Sonnet 5.6 (max) attempts, up from none for Claude Sonnet 5.5 (max), and 16% of Claude Opus 5.6 (max) attempts, down from 21% for Claude Opus 5.5 (max). VIALS-AA v2: Score Share of tasks answered correctly in all three repeats (pass^3) VIALS-AA v2: Score vs. Cost per Task VIALS-AA v2 score \u00b7 Cost per task (USD) \u00b7 Values are averaged across the 3 repeats per task Most attractive quadrant Pareto line Anthropic OpenAI Google MiniMax Kimi Meta Alibaba Z.ai StepFun SpaceXAI DeepSeek Thinking Machines Mistral Evaluation Cost per Task Average cost per task in the evaluation. Costs are split by input, cache hit, cache write, reasoning, and answer token pricing where canonical token counts are available. Tokens served by a fallback model are priced at that model\u2019s rates. Public vs. Private Tasks Compared to the public set, the private set is smaller and slightly easier on average: across the 24 models shown, the mean headline score is 52% on the private tasks and 48% on the public tasks. The two sets rank models alike; public and private scores correlate highly (r = 0.96), and Gemini 4 Neon (xhigh) ranks first on the public tasks and ties GPT-6.3 Astra (max) and Claude Sonnet 5.6 (max) for first on the private tasks. VIALS-AA v2: Public vs. Private Tasks Share of tasks answered correctly in all three repeats (pass^3) \u00b7 Across the 24 models shown, r = 0.96 and the mean public \u2212 private difference is \u22124.3 percentage points Most attractive quadrant Anthropic OpenAI Google MiniMax Kimi Meta Alibaba Z.ai StepFun SpaceXAI DeepSeek Thinking Machines Mistral Models respond to the private tasks differently. The 10 highest-scoring models score ~12 points higher on average on the private tasks than on the public tasks: Gemini 4 Neon (xhigh) scores 68% on the public tasks and 80% on the private tasks. The other 14 models score ~1 point lower on average. Six models score lower on the private set: DeepSeek V4.1 Flash 1017 (max) and Qwen4 Max have the largest drops, at ~10 points each. The private tasks widen the gap between the leading models and the rest. VIALS-AA v2 Score: Public to Private Tasks Share of tasks answered correctly in all three repeats (pass^3) \u00b7 Each model's score on the 161 public tasks, on the 50 private tasks, and on all of them combined Sort by Combined Private Public Difference Public Private Combined 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% Difference (pp) Gemini 4 Neon (xhigh) \u221212 GPT-6.3 Astra (max) \u221213 Claude Fable 5.2 (max) \u22129 Claude Sonnet 5.6 (max) \u221214 Claude Opus 5.6 (max) \u22128 Gemini 4 Carbon (high) \u221210 GPT-6.2 Sol (max) \u22129 Gemini 4 Hydrogen (xhigh) \u221217 GPT-6.1 Terra (max) \u221212 Muse Wonder (max) \u221213 Claude Haiku 5.5 (max) \u22127 Muse Ember (max) 0 MiniMax-M4 (max) 0 Kimi K3.1 Pro +3 Inkling 2 Small +3 GLM-5.3-Flash (max) 0 Grok 4.7 (xhigh) \u22124 DeepSeek V4.1 Flash 1017 (max) +10 GLM-5.4 (max) +7 Qwen4 Max +10 MiniMax-M3.1-Flash \u22122 GPT-6 Luna (max) +1 Mistral Large 4 (high) \u22126 Step 5 \u22122 Tokens, Time, Turns and Tool Calls OpenAI, Anthropic, and Google dominate the top end of the leaderboard; OpenAI models reach their scores with far less work. Models in the GPT-6.3, 6.2, and 6.1 families (Astra, Sol, Terra) use the fewest output tokens, turns and tool calls per task of all 24 models, and are amongst the fastest. GPT-6.3 Astra (max) averages 3.6k output tokens, 9 turns and 10 tool calls per task, and takes 1.0 minutes. Gemini 4 Neon (xhigh), one point ahead on score, uses ~15\u00d7 the output tokens and ~3\u00d7 the turns and tool calls, and takes 8.0 minutes. Claude Fable 5.2 (max), one point behind, uses ~20\u00d7 the output tokens and takes 11.3 minutes. Claude Opus 5.6 (max) and Claude Sonnet 5.6 (max) use ~6\u00d7 and ~7\u00d7 the output tokens, and take under 3 minutes. VIALS-AA v2: Effort per Task Relative to GPT-6.3 Astra (max) Output tokens, time, turns and tool calls per task as a multiple of GPT-6.3 Astra (max) \u00b7 The ten highest-scoring models, sorted by output tokens \u00b7 Lower is better Output Tokens Time Turns Tool Calls Output Tokens per Task Time per Task Turns per Task Tool Calls per Task Cost per Task VIALS-AA v2: Output Tokens per Task Mean reasoning and answer tokens consumed per VIALS-AA v2 task \u00b7 Values are averaged across the 3 repeats per task Answer Reasoning Evaluation Output Tokens per Task The average number of answer and reasoning tokens produced per benchmark task in this evaluation. Results by Domain Domain leads are narrow; most leads are shared or by one or two tasks. Gemini 4 Neon (xhigh), Gemini 4 Hydrogen (xhigh) and Gemini 4 Carbon (high) take the top three places on flow cytometry at 72% to 75%, ahead of Claude Sonnet 5.6 (max) at 69% and the best models from OpenAI at 63%. GPT-6.3 Astra (max) scores 72% on plasmid maps, ahead of Claude Sonnet 5.6 (max) and Gemini 4 Carbon (high) at 68%. VIALS-AA v2: Score by Domain Share of tasks answered correctly in all three repeats by artifact domain \u00b7 Colors are normalized within each domain across all models tested Thank You Thank you to the Handshake AI team for their work building this benchmark and collaborating with us to bring VIALS-AA v2 exclusively to Artificial Analysis! Read the latest AA-InboxBench: can a model handle a busy inbox consistently? AA-InboxBench gives a model ten minutes to respond to a busy day\u2019s worth of messages across email, chat, texts and voicemail. We run each scenario three times to measure how well models can consistently manage an inbox. December 21, 2026 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 Opus 5.6 (max) scores 65, up 10 points from Opus 5.5, and Opus 5.6 (xhigh) matches Claude Fable 5.2 (max) at ~10% of its Cost per Task and Sonnet 5.6 (max) scores 59, up 7 points from Sonnet 5.5 December 21, 2026 SubQ Savant 1.5 scores 51 on the Coding Agent Index SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index, placing it on the Pareto frontier for score vs. Cost per Task December 21, 2026",
+   "facts": [
+    "Artificial Analysis launched VIALS-AA v2 in collaboration with Handshake AI.",
+    "The benchmark adds 50 private tasks for a total 211-task life sciences evaluation.",
+    "Gemini 4 Neon (xhigh) leads the VIALS-AA v2 leaderboard scoring 71%.",
+    "GPT-6.3 Astra (max) scores 70%, while Claude Fable 5.2 and Claude Sonnet 5.6 tie at 69%.",
+    "The benchmark requires models to interpret scientific artifacts like gel blots, flow cytometry plots, and plasmid maps.",
+    "OpenAI models use significantly fewer output tokens, turns, and tool calls per task than competitors."
+   ],
+   "category": "Models & benchmarks",
+   "topic": "vials-aa-v2",
+   "t": "2026-12-23T02:46:48.497245+00:00"
   }
  ],
  "week_log": [
@@ -1811,6 +1828,20 @@
     "Most models show improved performance with higher reasoning effort.",
     "No model successfully passed all 15 scenarios on all three runs."
    ]
+  },
+  {
+   "t": "2026-12-23T02:46:48.497245+00:00",
+   "title": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation December 22, 2026",
+   "url": "https://artificialanalysis.ai/articles/vials-aa-v2",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis launched VIALS-AA v2 in collaboration with Handshake AI.",
+    "The benchmark adds 50 private tasks for a total 211-task life sciences evaluation.",
+    "Gemini 4 Neon (xhigh) leads the VIALS-AA v2 leaderboard scoring 71%.",
+    "GPT-6.3 Astra (max) scores 70%, while Claude Fable 5.2 and Claude Sonnet 5.6 tie at 69%.",
+    "The benchmark requires models to interpret scientific artifacts like gel blots, flow cytometry plots, and plasmid maps.",
+    "OpenAI models use significantly fewer output tokens, turns, and tool calls per task than competitors."
+   ]
   }
  ],
  "fail": {
@@ -1823,7 +1854,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 87,
+  "Z.ai": 88,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1835,13 +1866,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "719397070": {
-   "tweets": [
-    "1Password is reportedly ditching corporate Linux devices after a fake LinkedIn recruiter compromised a developer's machine. The breach resulted in stolen US customer data and private source code, but 1Password says encrypted vaults were not accessed. Situation is developing."
-   ],
-   "source": "1Password to ditch corporate Linux devices after bogus job interview led to breach Jump to main content REG AD security 1Password to ditch corporate Linux devices after bogus job interview led to breach Password manager's postmortem reveals holes in endpoint security and software release controls Carly Page Carly Page Published fri 18 Dec 2026 // 14:27 UTC Make us preferred on Google READ MORE Redis recovering after attackers creamed creds, boosted backups 2 days ago Cybercrooks go shopping for customer data at The Range, Homebase, and Wilko 3 days ago UK nuclear fusion agency pulls plug on Microsoft services after cyberattack 5 days ago Nvidia blames ransomware gang's leak on third-party supplier 9 days ago Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion 11 days ago 1Password is retiring Linux computers from its internal device fleet after a developer's encounter with a bogus recruiter led to the theft of customer data and the password manager's private source code. The Canadian security biz, which disclosed the breach last month , published its root cause analysis and a technical breakdown of the intrusion on Thursday, revealing a series of security shortcomings that allowed the intruder to get as far as its production environment. The trouble began when a 1Password developer was approached on LinkedIn by a bogus recruiter purporting to be hiring for a backend engineering role at a major European fintech firm. On November 14, the developer ran a malicious coding exercise supplied by the recruiter on their personal computer. REG AD The company's investigation indicates that the attacker used an existing SSH connection to move from the compromised personal computer to the developer's corporate Linux machine, which lacked the full suite of mandatory security tools. REG AD Having pinched the developer's GitHub authentication token, the intruder began downloading private source code repositories on November 17. Two days later, they got their own code running in production. While 1Password required code changes to be reviewed before they could be merged, its release process allowed code to be tagged for deployment without going through those same checks. The attacker was also able to get their hands on repository-level secrets through workflows running on unreviewed branches. The malicious code was live for 24 minutes before 1Password rolled back the affected backend service. That was enough time for the intruder to make off with customer names, email addresses, account metadata, and tokens used in some account recovery and invitation emails. 1Password still hasn't put a figure on the number of customers affected, although it confirmed the stolen records came exclusively from its US environment. Its European and Canadian environments run on separate infrastructure. The company says its investigation found no evidence that encrypted password vaults were accessed or downloaded and that none of the stolen data, including the recovery tokens, is sufficient on its own to access customer accounts. Recovery and provisioning also require a separate confirmation code sent by email, 1Password says. It has increased those codes from six numeric digits to ten alphanumeric characters. Until its corporate Linux machines are retired, 1Password says they must run the full mandatory security tooling stack to access sensitive company resources. Inbound remote connections to corporate devices, previously prohibited by company policy, are now technically blocked. 1Password has also tightened its release controls and restricted access to publishing credentials. REG AD The use of bogus job interviews to compromise developers' machines is a well-worn tactic among North Korean hackers , notably those behind the Contagious Interview campaign, although 1Password has not publicly attributed the intrusion. The password manager says its own investigation is complete, but has enlisted CrowdStrike to independently verify its findings and the effectiveness of its remediation efforts. That work is ongoing. \u00ae cybercrime security password management password Make us preferred on Google REG AD British space worms splash down to help long-term space missions Tiny wrigglers return from ISS as part of UK project to help improve human health in space flight Perplexity's new agent collaborates with a medley of models Perplexity for Engineering adds to its namesake company's confusing product lineup AWS European Sovereign Cloud: architecture, assurance, and compliance PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications Open-weight models as good as frontier LLMs for diagnosing outages Turns out LLMs are far better at pinning down problems when the clues are already in context The pundits are wrong \u2013 this year's AWS re:Invent was one of the best The ultra-mega cloud conference is a confusing multiheaded hydra, but this year had something for everyone Five charged with selling US security clearan",
-   "category": "Security"
-  },
   "749806544": {
    "tweets": [
     "AnthropicAI (@AnthropicAI) is expanding safeguards on AI research starting with the next Opus model to block pretraining work like tokenizers and architectures.",
@@ -1984,27 +2008,33 @@
    ],
    "source": "Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hacker Breaches W3C via Critical HTML Validator Flaw, Steals Account Password Hashes \ue804 Swati Khandelwal \ue802 Dec 22, 2026 Vulnerability / Data Breach The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or copied several staff and board mailboxes, and member records, internal documents, and source code were within reach. The flaw is in the Nu HTML Checker , the open-source software behind the validator, which organizations can also run as their own web service. Its maintainers released a fix today and told anyone running the checker as a web service to upgrade and to look for signs that their own servers were attacked. The flaw lets anyone who can send requests to a checker running as a web service run commands on the server, with no login or user interaction needed, the maintainers said in their security advisory . They rate it critical, with a CVSS score of 9.8. The flaw is tracked as GHSA-h42g-x9f9-rgvr and has no CVE identifier. The fix is in version 26.12.22. Running commands needs a Saxon build that allows its Java extension calls: the Saxon 9.1 bundled in vnu.jar, vnu.war, the npm package and the Docker image does, and so do the Saxon-PE and Saxon-EE editions. The Maven artifact comes with Saxon-HE, which refuses those calls, so an attacker there can read files on the server but not run commands. The attacker used the flaw to run commands on the validator's servers, then moved deeper with SSH keys and system passwords found along the way, including credentials the configuration and backup systems rely on, the organization said in its incident report . That gave the attacker read access to many of its servers, its configuration management system and its source code repositories. An alert about an access token the organization had not created led to the discovery the next day, and the attacker's access was cut off that same day. The copied directory is the one that stores account credentials, and the organization has not said how many password hashes it held. \"Passwords are not stored in plain text, but hashes can be attacked offline,\" the report says. The attacker searched the stolen mail for payment, banking and cryptocurrency terms, which the organization takes as a sign of a financial motive. Some of the messages relate to invoices and bank transfers, as does ordinary business mail. The organization has found no evidence to date that this information has been misused. Everything the attacker could read is treated as exposed: internal databases holding member and participant records; internal documents and support tickets, some of which are restricted to members and the board; source code; configuration; and the credentials that its servers use to communicate securely with each other. The organization verified that its specifications and published documents were unchanged and found no evidence that the attacker sent email from its systems. Every account holder now needs a new password. The organization recommends: Set a new password through the account recovery page , and change it on any other service where it was reused. Confirm any message that appears to come from the organization and asks for an urgent payment or new bank details through a channel you already trust. Watch for phishing that quotes real conversations: the organization never asks for a password by email. \"The attack spread because a single compromised public service could reach too much of our internal network, and because some long-standing credentials gave broad access,\" the report says. In response, every credential its systems use is being replaced, from database passwords to TLS certificates, and the affected servers have been cleaned or rebuilt. The organization plans to isolate services that process content from the internet, harden its backup and configuration systems, move secrets into a dedicated secrets manager and add alerting that catches unusual activity within minutes. The validator and five other checking services remain offline, according to their service status pages. The validator will stay down until the fix is in place and the service runs in a more isolated environment. What Self-Hosted Checker Operators Should Do The flaw that let the attacker into W3C comes down to how the checker service handled schemas, the rule files it checks documents against. The service fetched and compi",
    "category": "Security"
+  },
+  "994098982": {
+   "tweets": [
+    "Sompo Japan Insurance is reportedly dealing with a developing breach that exposed up to 27.57 million customer records via third-party provider Scala Communications.\n\nSompo says internal systems weren't compromised and no bank, credit card, or national ID data was leaked. cc @billtoulas"
+   ],
+   "source": "Insurance giant Sompo warns of breach exposing 27.6 million records Home News Security Insurance giant Sompo warns of breach exposing 27.6 million records Insurance giant Sompo warns of breach exposing 27.6 million records By Bill Toulas December 22, 2026 05:32 PM 0 Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. The customer data was leaked after unauthorized access to servers hosting its \u201ci-entry\u201d survey system, operated by the third-party service provider Scala Communications. The breach at Scala occurred on December 4. Sompo first announced a potential leak of customer information on December 7. This is a separate security incident from the one announced on October 7, which also involved Scala. However, in that case, the \u201ci-ask\u201d customer inquiry system was breached. According to the latest update from Sompo, the following data types have been confirmed as potentially affected: 11.62 million data records containing policyholder names, contact information, dates of birth, and insurance policy numbers. 2.39 million data records containing policyholder names, contact information, and policy numbers. 2.28 million data records containing insured individuals' names, contact information, and policy numbers. 960,000 data records containing free-text survey responses, potentially including health information. 3,000 containing other combinations of personal information. 620,000 with unknown policy numbers. 9.7 million data records containing information that cannot identify individuals without cross-referencing Sompo Japan's database. The company noted that no bank account information, credit card details, or Japanese national identification numbers were exposed in the incident. Sompo Japan Insurance is one of Japan's largest property and casualty insurance companies, providing automobile, property, liability, and other non-life insurance products. The company employs 20,000 people and works with 37,000 insurance agencies. It declares total assets of $46 billion, and reportedly holds 24% of Japan\u2019s non-life insurance market. Sompo Japan says its internal systems were not compromised and that its investigation has, so far, found no evidence that the exposed data has been publicly disclosed or misused. The investigation is still ongoing, and customers confirmed to be impacted will be notified directly by the company. Sompo says the October 2026 incident prompted them to reconsider their security practices and asked Scala Communications to strengthen its security framework too; however, despite these efforts, another incident occurred. \u201cWe will make every effort to strengthen further the security management frameworks of all external services we use and prevent recurrence,\u201d assured Sompo. At the time of writing, no ransomware group has claimed responsibility for the attack on Sompo or Scala Communications. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: New Balance Japan suffers breach exposing 3.7 million customer records Luxury watchmaker OMEGA discloses data breach impacting customers Hackers steal data of 1.6 million SBC Medical Group customers Baker Tilly notifies clients of data breach at third-party provider Notion says Fireworks breach exposed customer AI chat transcripts Customer Data Data Breach Insurance Japan Sompo Japan Insurance Third-Party Data Breach Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware Critical Keycloak flaw reportedly exploited to hijack accounts Konami breach impacts up to 2.24 million accounts dating back to 2003 S ponsor Posts Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Overdue a password health-check? Audit your Active Directory for free Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Insu",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 3,
-  "majors": 11,
+  "majors": 12,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-23T08:05:00+00:00",
   "gemini-2.5-flash-lite|0": "2026-12-23T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-22T22:26:50.165227+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-22T22:26:50.259453+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-22T22:26:50.329670+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-22T22:26:50.409941+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-22T22:26:50.494817+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-22T22:30:00.674106+00:00",
-  "gemini-3.8-flash|0": "2026-12-22T22:29:27.938413+00:00",
-  "gemini-3.7-flash|0": "2026-12-22T22:30:43.049996+00:00"
+  "gemini-3.8-flash|0": "2026-12-23T02:51:53.771912+00:00",
+  "gemini-3.7-flash|0": "2026-12-23T02:51:08.875089+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-23T02:50:20.616849+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-23T02:50:20.731766+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-23T02:50:20.848359+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-23T02:50:20.971920+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-23T02:50:21.087291+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -2134,11 +2164,10 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "n": 0,
   "min_done": false,
-  "night_major": 1,
-  "sec_calls": 4
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-21",
  "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 18 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | bundle failed: Gemini failed: no Gemini model is available right  | bundle failed: Gemini failed: no Gemini model is available right  | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: run time budget used up | security watch failed: Gemini failed: no Gemini model is available right now (all a",
@@ -5151,6 +5180,18 @@
     "GPT-6.3 Astra (max) leads the leaderboard with a 60.0% pass rate on all three runs.",
     "Claude Opus 5.6 (max) follows with a 53.3% pass rate."
    ]
+  },
+  {
+   "t": "2026-12-23T02:46:48.497245+00:00",
+   "title": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation December 22, 2026",
+   "url": "https://artificialanalysis.ai/articles/vials-aa-v2",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis launched VIALS-AA v2 in collaboration with Handshake AI.",
+    "The benchmark adds 50 private tasks for a total 211-task life sciences evaluation.",
+    "Gemini 4 Neon (xhigh) leads the VIALS-AA v2 leaderboard scoring 71%.",
+    "GPT-6.3 Astra (max) scores 70%, while Claude Fable 5.2 and Claude Sonnet 5.6 tie at 69%."
+   ]
   }
  ],
  "releases": [
@@ -5797,11 +5838,11 @@
   "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/",
   "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/",
   "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
-  "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+  "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "applethai opposition leader's iphone hac",
   "microsoftmicrosoft emergency patch for a",
   "fbihack of fbi jobs portal compromises p",
   "ryanairryanair data breach at payment pr",
@@ -5840,7 +5881,8 @@
   "ivantiivanti cloud itsm breach via stole",
   "appleapple patches ios zero-day vulnerab",
   "dicker data / microsofthackers breach mi",
-  "w3chacker breaches w3c via critical html"
+  "w3chacker breaches w3c via critical html",
+  "somposompo insurance data breach"
  ],
  "repo_pool": [
   {
@@ -6326,7 +6368,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-21T01:06:58.345244+00:00",
  "img_warned": "2026-12-20",
- "diag_check": "22:25 UTC official sources: 4 new posts, 1 major, 3 kept for the next batch, 0 skipped as not news",
+ "diag_check": "02:46 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6843,6 +6885,14 @@
   "evercore": {
    "handle": "",
    "t": "2026-12-22T22:24:52.014607+00:00"
+  },
+  "sompo japan insurance": {
+   "handle": "",
+   "t": "2026-12-23T02:48:21.507125+00:00"
+  },
+  "scala communications": {
+   "handle": "",
+   "t": "2026-12-23T02:48:21.507147+00:00"
   }
  },
  "diag_digest": "22:29 UTC batch: 11 items in 11 groups -> 0 drafts queued, 3 kept for later (daily limit of 8)",
@@ -6864,9 +6914,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-22T22:29:26.521514+00:00",
- "last_dur": 289,
- "last_sent": "2026-12-22T22:29:26.521521+00:00",
+ "last_run": "2026-12-23T02:48:26.952631+00:00",
+ "last_dur": 108,
+ "last_sent": "2026-12-23T02:48:26.952636+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 17m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

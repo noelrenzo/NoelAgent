@@ -503,7 +503,8 @@
   "https://openai.com/index/openai-safety-cases-update",
   "https://mistral.ai/news/mistral-discovery/",
   "https://artificialanalysis.ai/articles/aa-inboxbench",
-  "https://artificialanalysis.ai/articles/vials-aa-v2"
+  "https://artificialanalysis.ai/articles/vials-aa-v2",
+  "https://openai.com/index/animating-worlds"
  ],
  "init": [
   "OpenAI",
@@ -1547,6 +1548,20 @@
     "The benchmark requires models to interpret scientific artifacts like gel blots, flow cytometry plots, and plasmid maps.",
     "OpenAI models use significantly fewer output tokens, turns, and tool calls per task than competitors."
    ]
+  },
+  {
+   "t": "2026-12-23T21:39:28.796894+00:00",
+   "title": "Animating worlds",
+   "url": "https://openai.com/index/animating-worlds",
+   "category": "Creative AI (3D, animation, design)",
+   "facts": [
+    "OpenAI announced a preview of OpenAI Voyager for creating and refining fully editable animations.",
+    "One of the first models in the program is GPT-Ada, which can write code and use professional 3D tools.",
+    "GPT-Ada can create characters, environments, and camera movements for animated films.",
+    "Artists can edit each element independently to revisit creative decisions throughout production.",
+    "GPT-Ada can simulate physics, lighting, and material interactions using code.",
+    "The underlying 3D world built by the model can also be adapted for game development."
+   ]
   }
  ],
  "fail": {
@@ -1559,7 +1574,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 90,
+  "Z.ai": 91,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1571,51 +1586,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "889835040": {
-   "tweets": [
-    "OpenAI (@OpenAI) just announced GPT-6.2 Cyber for autonomous research and patching. It hit 82.7% on ExploitBench Plus for arbitrary code execution. It can even patch binaries directly without source code, which is wild.",
-    "Daybreak Red customers get access to the new GPT-6.2 Cyber from OpenAI (@OpenAI) and a new general-purpose model with fewer refusals for security tasks. It\u2019s already been used internally to find vulnerabilities in routers, hardware, and OS software."
-   ],
-   "source": "OpenAI announced GPT\u20116.2 Cyber and cyber-critical models in Daybreak. GPT\u20116.2 Cyber is designed for autonomous cybersecurity research, finding exploits, and patching bugs. The model achieved arbitrary code execution in 82.7% of cases on ExploitBench Plus. GPT\u20116.2 Cyber can analyze and patch software binaries directly without source code. GPT\u20116.3 Astra is OpenAI's strongest general-purpose model with fewer refusals for cybersecurity tasks. GPT\u20116.2 Cyber completed 100% of tasks on RemoteExploitBench at maximum reasoning effort. The model was used internally to discover vulnerabilities in popular operating systems, hardware devices, and routers. Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak | OpenAI OpenAI December 21, 2026 Product Security Safety and Alignment Introducing GPT\u20116.2 Cyber and cyber-critical models in Daybreak A leap forward in autonomous cybersecurity research, from working exploits to tested fixes, even without source code. How to request Daybreak We are introducing GPT\u20116.2 Cyber, our strongest model for finding exploits, patching associated bugs, and redteaming the robustness of its own patches . We\u2019re also expanding access to three of our most capable general-purpose models with fewer refusals for cybersecurity tasks like finding, validating, and patching zero-day vulnerabilities. For Daybreak Red customers: We\u2019re making GPT\u20116.2 Cyber available to select customers, including through Amazon Bedrock. We\u2019re also giving all Daybreak Red customers access to GPT\u20116.3 Astra with fewer refusals. GPT\u20116.3 Astra is our strongest general-purpose model for tasks such as patching zero-day vulnerabilities, but it retains restrictions on certain offensive security tasks. For Daybreak Blue customers: We\u2019re inviting a larger set of individuals and companies to test GPT\u20116 Astra and GPT\u20116.1 Sol with fewer refusals as we prepare to expand access to our latest cyber-critical models. GPT\u20116.2 Cyber and GPT\u20116.3 Astra substantially outperform past models on cybersecurity evaluations. On ExploitBench Plus \u2060 (opens in a new window) , GPT\u20116.2 Cyber achieved arbitrary code execution in 82.7% of cases, compared with 63.5% for Gemini Titanium and 36.5% for Mythos 5.2, while using more than 5x fewer output tokens than the Gemini model. ExploitBench Plus \u2060 (opens in a new window) tests whether models can use a known vulnerability to achieve arbitrary code execution (ACE) in Chrome\u2019s renderer. GPT\u20116.2 Cyber is also particularly strong at analyzing and patching software binaries, making it possible to \u201c scan what you ship.\u201d We\u2019ve seen the model identify vulnerabilities in compiled software and firmware, patch binaries directly, and even test its fixes on physical devices or in emulators it built itself. Aside from the model\u2019s strong benchmark scores, what struck us in our qualitative testing of GPT\u20116.2 Cyber was how little human guidance it required. We\u2019ve seen the model discover critical vulnerabilities and develop working patches with little more than a description of a threat model and a high-level objective. In just a few weeks of internal testing, we observed many results far beyond what we could achieve with past models: Greg Brockman used GPT\u20116.2 Cyber to discover exploitable chains of vulnerabilities in a popular operating system and a hardware security device. He also found remotely exploitable vulnerabilities in a router and a popular mobile phone running the latest software. The model patched the router\u2019s firmware directly. We discovered multiple vulnerabilities that allowed attackers connected to a guest Wi-Fi network to gain root access to the underlying enterprise wireless access point. Using an early precursor to GPT\u20116.2 Cyber, we discovered multiple vulnerabilities in a major mobile operating system that let ordinary apps execute code inside one of its most privileged processes. We discovered multiple vulnerabilities that allowed remote attackers to execute arbitrary commands as root on enterprise firewalls without needing credentials. These are just a few of the vulnerabilities we\u2019re working with maintainers to fix. With defenders already facing a flood of vulnerability reports, our goal with GPT\u20116.2 Cyber is to help them find and eliminate high-impact exploit chains that sophisticated attackers could use in the wild. Building on the strong coding, patching, and alignment capabilities of GPT\u20116.2 Astra \u2060 , GPT\u20116.2 Cyber and GPT\u20116.3 Astra can discover vulnerabilities, write fixes, and actively search for ways around their own patches. For full results from our capability and alignment evaluations, see the GPT\u20116.2 Cyber system card \u2060 (opens in a new window) . With stronger safeguards in place, we can bring these models to more defenders through Daybreak. We\u2019ve tightened account security, improved how we monitor for misuse, and added controls to block high-risk activity even for approved users. To get started today, apply for Daybreak \u2060 and explore our cyber skills, products, and partners \u2060 . 1 of ",
-   "category": "Models & benchmarks"
-  },
-  "889839868": {
-   "tweets": [
-    "Liquid AI just dropped the LFM3-DFlash2 drafter family. These are 338.8M parameter models designed to speed up 4-bit LFM3 inference on edge devices using speculative decoding.",
-    "The performance gains are wild. On an Apple M5 Max, you're looking at 1,353 tokens per second (3.4x faster). On a Samsung Galaxy S26 Ultra, it hits 178 tokens per second, which is 4.5x faster than running without a drafter. \ud83d\ude80"
-   ],
-   "source": "Liquid AI released the LFM3-DFlash2 drafter family including LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2. These are speculative-decoding draft models tuned for 4-bit versions of LFM3 for edge devices. On an Apple M5 Max, LFM3-1.7B with DFlash2 generates 1,353 tokens per second, 3.4x faster than without a drafter. On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter. Each drafter has 338.8M parameters and drafts the next 15 tokens in a single pass. The approach uses draft trees that adapt their shape based on drafter confidence. The lfm3-metal inference engine supports Apple silicon devices with Metal 4 Neural Accelerators. For devices with less spare compute like Apple M4 chips, DSpark drafters are also provided. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters Back to Articles Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters Team Article Published December 21, 2026 Upvote 15 +9 xx tugot17 Follow LiquidAI Leonie Monigatti iamleonie Follow LiquidAI Tarek Dakhran tdakhran Follow LiquidAI Yuri Khrustalev ykhrustalev Follow LiquidAI Today, we release the LFM3-DFlash2 drafter family : LFM3-1.7B-DFlash2 and LFM3-VL-2B-DFlash2 , speculative-decoding draft models for LFM3-1.7B and LFM3-VL-2B . We tuned them for the 4-bit versions of LFM3, because that is how you most likely run LFM3 on an edge device. We also validated them with the recommended LFM3 sampling settings. As a result, you get much faster decoding on laptops and phones, with the same output as the target model alone. Faster on laptops: On an Apple M5 Max, LFM3-1.7B generates 1,353 tokens per second with the recommended sampling, 3.4x faster than without a drafter. Faster on phones: On a Samsung Galaxy S26 Ultra, LFM3-1.7B generates 178 tokens per second, 4.5x faster than without a drafter. How draft trees speed up decoding In speculative decoding, a small draft model guesses several upcoming tokens. The large target model then checks all of them in one pass and keeps the guesses up to the first one it disagrees with. DFlash drafts a whole block of tokens in a single pass instead of one at a time. DFlash2 extends this idea, but keeps several candidates for each position and uses a small selector to pick the most likely path. In our approach, we go one step further and build a tree from the most likely candidates. Each candidate is scored by the probability of its whole path from the current token, and the tree holds the top-scoring ones. So the tree's shape adapts to the drafter. When the drafter is confident, the tree is one long path. When it's unsure, the tree branches into several alternatives. The target model then verifies the whole tree in a single forward pass. For this, each node attends only to the prompt and its own ancestors. With greedy decoding, a drafted token is kept only if the target would have picked it. With sampling, a modified rejection sampling scheme ( Leviathan et al. , Chen et al. ) keeps the output distribution identical to the target model alone. The drafter only changes how fast the tokens arrive. How we trained the drafters Each drafter has 338.8M parameters and drafts the next 15 tokens in one pass (block size 16). We train the two drafters on rollouts from the BF16 versions of LFM3-1.7B and LFM3-VL-2B. At inference time, the drafters run against their 4-bit targets. That means, after each epoch, we measure the acceptance rate with the 4-bit model and pick the checkpoint based on this instead of the validation loss. The 4-bit target depends on the chip. On the M5 Max, it\u2019s the public LFM3 Q4_0 QAD checkpoint. On the Galaxy S26 Ultra, it is a 4-bit weight format built for the Snapdragon NPU. Both stay close enough to the BF16 model that one drafter works for both without retraining. Inference speed on laptops and phones We measure speed with our own inference engine, released for Apple silicon as lfm3-metal , at batch size 1 with 4-bit targets and the recommended LFM3 sampling settings (temperature 0.1, top-k 50, repetition penalty 1.1). The M5 Max verifies a tree of 15. The Galaxy S26 Ultra has about 8x less memory bandwidth, so it verifies a tree of 34. Text uses the five SpecForge sets and vision the MMSpec test split, with every set weighted equally. Apple M5 Max. With a tree of 15, LFM3-1.7B generates 1,353 tokens per second, 3.4x the 400 tokens per second without a drafter. Every text set stays above 1,000 tokens per second. LFM3-VL-2B reaches 1,283 tokens per second, 3.0x its baseline of 426. Greedy decoding is faster still, at 1,596 tokens per second for text and 1,389 for vision. Samsung Galaxy S26 Ultra. With a tree of 34, LFM3-1.7B generates 178 tokens per second, 4.5x the 40 tokens per second without a drafter. LFM3-VL-2B reaches 195 tokens per second, 3.8x its baseline of 51. Every forward pass runs on the NPU, and these are sustained speeds on a warm phone. The bigger tree pays off: the phone accepts 5.4 tokens per verifica",
-   "category": "Models & benchmarks"
-  },
-  "908292706": {
-   "tweets": [
-    "ANTHROPIC (@AnthropicAI) JUST DROPPED CLAUDE OPUS 5.6 AND SONNET 5.6.\n\nOpus 5.6 just took the #1 spot on the Artificial Analysis Intelligence Index at 65, up 10 points from Opus 5.5.\n\nIt literally matches Fable 5.2 level intelligence at ~10% of the cost per task ($3.35 vs $32.63).",
-    "Massive coding gains too\u201473% on Terminal-Bench 4.1 (beating Kimi K3.1 Pro at 68%).\n\nHallucination rate dropped from 50% down to 31%.\n\nContext stays at 1M tokens, and API pricing is unchanged: $4/$20 per 1M tokens for Opus 5.6 and $2/$10 for Sonnet 5.6."
-   ],
-   "source": "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 Claude Opus 5.6 reached #1 on the Artificial Analysis Intelligence Index Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5 Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task Opus 5.6 sets new highs in coding benchmarks like Terminal-Bench 4.1 Hallucination rate for Opus 5.6 (max) decreased to 31% from 50% in Opus 5.5 Context window remains at 1 million tokens with image and text input support Pricing for Opus 5.6 and Sonnet 5.6 remains unchanged from 5.5 versions Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 | Artificial Analysis Artificial Analysis K All articles December 21, 2026 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 See model page Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). Key takeaways: \u27a4 Claude Opus 5.6 leads 3 of 9 evaluations in the Intelligence Index, setting new highs in coding: At max effort, Opus 5.6 sets the highest scores on Terminal-Bench 4.1 (73%, beating Kimi K3.1 Pro at 68%), FrontierCode-AA 2.0 (51%, beating Claude Fable 5.2 at 49%), and AutomationBench-AA (92%, beating Gemini 4 Neon at 89%). It also gains 19 points over Opus 5.5 on Terminal-Bench-Science and gains 10 points over Opus 5.5 on FrontierPhysics, though GPT-6.3 Astra still leads both \u27a4 Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task: Opus 5.6 (xhigh) scores level with Fable 5.2 (max) at ~10% of its Cost per Task ($3.35 vs $32.63). Additionally, Opus 5.6 (low) scores 4 points ahead of Opus 5.5 (max) at ~12% of its Cost per Task ($1.42 vs $12.22). Sonnet 5.6 (xhigh) scores 2 points ahead of Opus 5.5 (max) at ~23% of its Cost per Task ($2.80 vs $12.22). List prices are unchanged; the savings come from using fewer tokens per task \u27a4 Less progress in agentic knowledge work: Both models score below their predecessors on AA-Briefcase, and with mixed results on GDP.pdf. Opus 5.6 reaches 1758 Elo on AA-Briefcase, behind Opus 5.5 (1789) and outside its confidence interval. Sonnet 5.6 reaches 1732 Elo, behind Sonnet 5.5 (1804). On GDP.pdf, Opus 5.6 reaches 42% all-pass against 39% for Opus 5.5, and Sonnet 5.6 sees 39% vs 44% for Sonnet 5.5 Key model details: \u27a4 Context window: 1 million token context with image and text input support, unchanged from Opus 5.5/Sonnet 5.5 \u27a4 Pricing: Unchanged from the 5.5 models, with Opus 5.6 at $4/$20 per 1M input/output tokens and cache read/write at $0.20/$5 for the 5 minute TTL. Sonnet 5.6 sits at $2/$10, with cache read/write at $0.10/$2.50 \u27a4 Effort levels: Five levels (low, medium, high, xhigh, and max). Intelligence Index evaluations were run at all five with Anthropic's default fallback enabled Artificial Analysis Intelligence Index, and Intelligence Index vs. Cost per Task by model release All five effort levels of Claude Opus 5.6 sit on the Intelligence vs Cost per Task frontier. Opus 5.6 (xhigh) is level on intelligence with Claude Fable 5.2 (max), at a tenth of the Cost per Task. Opus 5.6 (xhigh) is also 1 point ahead on intelligence versus GPT-6.3 Astra (max), at less than half the Cost per Task. Sonnet 5.6 (high) sits on the frontier, at 54 for $1.40, but at lower effort levels is overshadowed by GPT-6.2 Sol, and at higher levels is overshadowed by Opus 5.6 Intelligence Index vs. Cost per Task Claude Opus 5.6's largest gains over Opus 5.5 in Intelligence Index v5.1 are in science, coding and agentic automation On FrontierPhysics, a new physics research benchmark from BenchFlow, it scores 34%, up 10 points from Opus 5.5 (max, 24%) On Terminal-Bench-Science it scores 78%, up 19 points from Opus 5.5 (max, 59%), but behind GPT-6.3 Astra (83%) On Terminal-Bench 4.1 it scores 73%, up 14 points from Opus 5.5 (max, 59%) On AutomationBench-AA, our run of Zapier's benchmark for SaaS workflows, it scores 92%, up 27 points from Opus 5.5 (max, 65%) FrontierPhysics, Terminal-Bench-Science 0.1, Terminal-Bench 4.1 and AutomationBench-AA scores In Claude Code, Opus 5.6 (max) scores 60 on the Artificial Analysis Coding Agent Index, ahead of Gemini 4 Neon (xhigh) in Antigravity CLI at 59 and 2 points above Opus 5.5 (max). Claude Sonnet 5.6 (max) scores 57, 1 point above Sonnet 5.5 (max) Artificial Analysis Coding Agent Index Claude Opus 5.6 and Sonnet 5.6 both recall more and hallucinate less compared to their predecessors. On AA-Omniscience, our proprietary evaluation for factual recall, Opus 5.6 (max) has a hallucination rate of 31%,",
-   "category": "Models & benchmarks"
-  },
-  "933710873": {
-   "tweets": [
-    "Apple just patched a zero-day flaw (CVE-2026-145459) in MobileBackup that may have been exploited in targeted attacks on versions before iOS 27.3. The issue allows arbitrary code execution via a crafted SQLite database, so make sure to update your devices. cc @maddiestone"
-   ],
-   "source": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks \ue804 Ravie Lakshmanan \ue802 Dec 22, 2026 Mobile Security / Vulnerability Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting folders where SQLite databases are processed during backup. \"Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3,\" the company said. Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab at The University of Toronto's Munk School have been credited with discovering and reporting the flaw. Although Apple has not disclosed any specifics about these attacks, the fact that it was reported by the Citizen Lab suggests that the security hole may have been exploited as part of mercenary spyware attacks targeting civil society members. Also addressed by Apple in iOS 27.3.1, iPadOS 27.3.1, macOS Golden Gate 27.3.1, and Safari 27.3.1 is a flaw in WebKit (CVE-2026-145443, CVSS score: 6.5) that could be exploited by a website to determine a user's IP address with Private Relay turned on. The patch resolves the vulnerability that security researchers Talal Haj Bakry and Tommy Mysk revealed last week. The defect, originally patched in iOS 26.6.1 and macOS 26.6.2 earlier this August, resurfaced with the release of iOS 27.3 last week. \"The IP leak is fixed in iOS 27.3.1 as Apple mentioned in the security release notes,\" Mysk told The Hacker News via email. \"However, the DNS prefetch requests still leak the iPhone's DNS settings.\" The third vulnerability patched by Apple relates to a certificate validation issue in BoringSSL (CVE-2026-114015, CVSS score: 8.1) that an attacker in a privileged network position can exploit to intercept network traffic. The tech giant said the flaw was addressed with improved certificate validation. Multiple security teams and researchers, including Substrate, Jeffrey Crowell with OpenAI Codex Security, Tyler Nighswander withAnthropic Research, and Tyler Nighswander, have been acknowledged for reporting the bug. The issue has been patched across all of Apple's products - iOS 27.3.1 and iPadOS 27.3.1 iPadOS 26.7.5 iOS 18.7.13 and iPadOS 18.7.13 iPadOS 17.7.12 macOS Golden Gate 27.3.1 macOS Tahoe 26.7.5 macOS Sequoia 15.8.5 macOS Sonoma 14.8.10 watchOS 27.3.1 tvOS 27.3.1 visionOS 27.3.1 Safari 27.3.1 HomePod Software 27.3.1 HomeView Software 27.3.1 Security researcher and Supernetworks founder Alex Radocea said that CVE-2026-114015 joins a number of other flaws in Apple iOS and macOS that could open the door to adversary-in-the-middle (AitM) attacks. These include CVE-2010-1802 , CVE-2011-0228 , and CVE-2014-1266 (aka Goto Fail ). CVE-2010-1802, rooted in the macOS libsecurity component, relates to an issue in the handling of certificate host names that could have allowed an attacker in a privileged network position and who can obtain a domain name that differs only in the last characters from the name of a legitimate domain to impersonate hosts in that domain. \"For host names containing three or more components, the last characters are not properly compared,\" Apple noted at the time. \"In the case of a name containing exactly three components, only the last character is not checked. For example, if an attacker in a privileged network position could obtain a certificate for www.example.con, the attacker can impersonate www.example.com.\" CVE-2011-0228, also described as a certificate chain validation issue, stemmed from Apple's incorrect handling of X.509 certificates. As a result, an attacker with a privileged network position could have captured or modified data in sessions protected by SSL/TLS. The issue was patched by Apple in iOS 4.3.5. Cybersecurity vendor Trustwave (now part of LevelBlue), which discovered and reported the issue independently alongside Recurity Labs' Gregor Kopf, said the method made it possible to sign an SSL certificate which was viewed as valid by iOS. \"Using this technique, an attacker who is able to intercept traffic from a vulnerable iOS device can craft an SSL certificate, and subsequently capture and decrypt the traffic from applications which utilize this certificate,\" Trustwave said . \"No notification is presented to the end user, which allows the attacker to perform this attack without detecti",
-   "category": "Security"
-  },
-  "978289241": {
-   "tweets": [
-    "OpenAI (@OpenAI) updated ChatGPT for Financial Services with GPT-6.3 Astra.\n\nOn 56 internal investment banking tasks, Astra scored 50.9% vs 46.8% for Claude Fable 5.2 (at ~70% lower cost per task).\n\nPulls consensus estimates from LSEG, private data from Grata, plus new Office add-ins."
-   ],
-   "source": "OpenAI announced ChatGPT for Financial Services powered by GPT-6.3 Astra. GPT-6.3 Astra brings stronger financial reasoning, judgment, and improved financial search. Evaluated on 56 internal investment banking tasks, GPT-6.3 Astra scored 50.9% compared to 46.8% for Claude Fable 5.2. Introduced Company Screeners and email integration for investment term sheet comparisons. Added consensus estimates from LSEG and private company data from Grata Intelligence. Updated Excel, Word, and PowerPoint add-ins with shared ChatGPT history and capabilities. Includes Earnings Calls & Live Events to link text transcripts directly to audio recordings. Enterprise security controls allow firms to manage access, data retention, and workspace isolation. The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra | OpenAI OpenAI December 22, 2026 Product The new ChatGPT for Financial Services gets smarter with GPT\u20116.3 Astra Stronger financial reasoning and judgment, improved financial search, and new tools help financial professionals evaluate more opportunities in greater depth. Contact sales Share Earlier this month, we released GPT\u20116.3 Astra \u2060 , which brings significant improvements in financial reasoning and judgment. As part of developing the model, we also trained it to use financial search tools more effectively, helping it find and synthesize information across complex financial documents. Today, we\u2019re building on those advances with an update to ChatGPT for Financial Services. Company Screeners and more precise financial search help investors find companies that meet their investment criteria and understand what\u2019s driving their performance. We\u2019re also adding consensus estimates from LSEG and private company data from Grata Intelligence. Through our work with leading financial institutions and investment firms, such as BBVA \u2060 , Evercore, Millennium \u2060 , Cantor Fitzgerald, and a16z, we know that one of the biggest challenges in delivering value from AI is applying frontier intelligence to the nuances of financial work. To close that gap, we partner closely with financial experts to bring their insights into how we train our models, evaluate performance, and build the tools financial professionals use every day. \u201c At Evercore, we believe financial services requires more than just powerful technology. It requires tools built around the way financial professionals work. We are working with OpenAI to help their models become a more natural extension of our teams, integrated into how we work and helping us deliver the best advice to our clients. \u201d Sandeep Saini \u2013 Chief Information Officer, Evercore Stronger financial reasoning with GPT\u20116.3 Astra Financial analysis often requires looking beyond a company\u2019s reported results. A company might report double-digit revenue growth, for example, with much of that growth coming from a recent acquisition. Understanding how much of that growth came from the underlying business can materially change an analyst\u2019s assessment of the company. GPT\u20116.3 Astra brings stronger reasoning and judgment to these questions, helping analysts connect information across financial documents to better understand what\u2019s driving a company\u2019s performance. We evaluated GPT\u20116.3 Astra on 56 internal investment banking tasks. Each model received all the information needed to complete the assignments, allowing us to focus on its ability to reason through financial problems and exercise judgment. GPT\u20116.3 Astra scored 50.9% on average, compared with 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task. Internal investment banking eval \u201c Financial teams don\u2019t need another place to look for information. They need a better way to turn it into analysis they can check and use. That\u2019s what we want to solve with ChatGPT for Financial Services at BBVA. \u201d Elena Alfaro \u2013 Head of Global AI Adoption, BBVA Improved financial search Financial research often requires finding and connecting information scattered across hundreds of pages of filings, earnings call transcripts, and investor presentations. A single footnote can materially change an analyst\u2019s understanding of a company\u2019s financial position. For example, a company\u2019s annual report might show $800 million in debt coming due the following year. A footnote in a subsequent quarterly filing could reveal that $500 million of that debt has since been refinanced, extending its maturity by five years. Finding that disclosure gives the analyst a more accurate picture of the company\u2019s near-term refinancing needs. We\u2019ve built a new financial search index on the same infrastructure that powers ChatGPT\u2019s web search. Within ChatGPT for Financial Services, our models now spend more time processing and summarizing financial documents before users search them, making it easier for ChatGPT to find relevant information, including details buried in lengthy filings and footnotes. We also trained GPT\u20116.3 Astra to search our financial index more effectively. Through tasks ",
-   "category": "Models & benchmarks"
-  },
-  "978519684": {
-   "tweets": [
-    "Dicker Data reportedly had 62 Microsoft CSP tenancies breached across 53 partners between Dec 19-20. Attackers used stolen credentials and abused Temporary Access Passes to bypass MFA. No data loss found yet and internal systems are fine. Story is still developing."
-   ],
-   "source": "Hackers breach Microsoft Cloud Partner environments at Dicker Data Home News Security Hackers breach Microsoft Cloud Partner environments at Dicker Data Hackers breach Microsoft Cloud Partner environments at Dicker Data By Bill Toulas December 22, 2026 04:25 PM 0 Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. The intrusion occurred between December 19 and 20 and targeted 62 tenancies managed by 53 partners. Dicker Data confirmed that attackers successfully accessed several of these tenancies, although it has not yet found any evidence of data theft or loss. \u201cThe unauthorized party used stolen credentials to sign in to the environments we use to administer our partners' Microsoft services,\u201d the company says. \u201cThey bypassed the multi-factor authentication (MFA) enforced across our tenancies by using Temporary Access Passes, a Microsoft sign-in feature.\u201d \u201cThey then used our delegated administrative access to create user accounts, assign administrator privileges and reset user passwords in the affected tenancies.\u201d A Temporary Access Pass (TAP) is a time-limited passcode issued by an authorized Microsoft Entra ID administrator that allows a user to sign in without their usual authentication method. Abuse of TAPs is a documented security risk , and Microsoft Defender offers dedicated detection mechanisms and alerts for suspicious TAP-based sign-ins. Dicker Data is Australia\u2019s largest technology distributor , offering hardware, software licensing, cloud infrastructure, cybersecurity solutions, and technical support for partners such as Microsoft, Cisco, Dell, HPE, Lenovo, HP, and VMware. The company acts as an intermediary between major technology vendors and IT resellers or managed service providers (MSPs), who subsequently serve businesses and organizations. The security breach targeted Microsoft tenancies that likely belonged to Dicker Data customers, such as its reseller and MSP partners and their end customers. BleepingComputer contacted the company for clarification and further details about the incident. In response, Dicker Data shared a best-practice guide it had sent to customers who were not identified as affected by the cyberattack. The document includes checks for signs of compromise in Microsoft 365, Entra ID, or Azure from any source, as well as indicators of compromise (IoCs) specific to the investigated incident, such as: usernames starting with zz, zed, or gdapops, usually followed by a 4- or 5-digit number (e.g., zzpt7046, zz7906probe, zedop7619, gdapops10758) Microsoft Azure CLI, application ID 04b07795-8ddb-461a-bbee-02f9e1bf7b46 IP addresses in the 38.179.74.0/24, 149.126.93.0/24, 154.64.155.0/24 ranges user agents: python-requests/2.34.2, Python-urllib/3.12, curl/7.88.1, curl/8.21.0, Mozilla/5.0 (X11; Linux x86_64; rv:120.0) Gecko/20100101 Firefox/120.0 Dicker Data says it has notified all affected partners directly and noted that the investigation to determine the full scope of the incident is still underway. The company said the incident did not affect its internal systems, billing platform, or website. As part of its response, Dicker Data revoked active sessions, rotated account credentials, temporarily disabled TAP creation, and tightened administrative controls. Despite those measures, the firm warned that attackers may have established persistent access to affected tenants through rogue admin accounts or app registrations, and recommended that affected companies conduct additional investigations. Partners, even those not contacted by Dicker Data, are advised to audit their Microsoft tenants for unauthorized accounts, privilege changes, application registrations, password resets, and changes to authentication settings. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Microsoft\u2019s Agent Framework PyPI package compromised to steal credentials Vercel removes 9,100 malicious AI skills stealing Windows credentials Hackers hijack AOMEI update servers to secretly spread malware Microsoft: Windows IIS2Bleed flaw now exploited in attacks Microsoft: Users may need to reinstall Windows to fix update failures Australia Dicker Data Microsoft Supply Chain Attack Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popul",
-   "category": "Security"
-  },
   "978553473": {
    "tweets": [
     "W3C was reportedly breached through a critical flaw in its public HTML validator, allowing an attacker to steal account password hashes.\n\nW3C has reset all user passwords following the incident. This is a developing situation."
@@ -1720,29 +1690,74 @@
    ],
    "source": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Japanese insurance giant Sompo says more than 27 million customer records might have been compromised in a data breach involving third-party service provider Scala Communications. The incident occurred on December 4, when hackers breached servers hosting i-entry, a customer survey system operated by Scala. Sompo\u2019s own systems were not breached. The attackers had access to the system for roughly 15 hours. They accessed and potentially exfiltrated personal information such as names, addresses, phone numbers, email addresses, dates of birth, policy numbers, and survey responses, Sompo says in a notice (PDF). The information is related to contract procedures, insurance claim services, and other surveys and forms for customers and agencies, Sompo says. Additionally, the hackers may have accessed information related to the company\u2019s and group companies\u2019 employees, including names, email addresses, survey responses, and employee IDs. Both current and former employees are potentially affected. Sompo says it is still cross-referencing the potentially exposed data with its internal records, but estimates that approximately 27.57 million records may have been affected. Advertisement. Scroll to continue reading. Up to 16.3 million records contain names, contact details, and policy numbers of policyholders and insured persons, and 11.62 million of them also include dates of birth. Another 960,000 are free-text survey responses that may include health-related information, while up to 9.7 million cannot be linked to specific individuals without access to Sompo\u2019s internal database. According to the company, the potentially compromised information does not include bank account details, credit card information, or national IDs. The insurance giant also points out that the data breach is a separate event from an October 2026 incident involving Scala\u2019s i-ask service. Sompo notes it has no evidence that the potentially compromised information has been published online or misused. It also says it will notify the affected individuals directly as soon as its investigation is completed, but urges all customers to stay vigilant for potential fraud attempts. Related: Voya Financial Discloses Data Breach Impacting Thousands Related: Hackers Accessed Data of 26.5 Million Yazio Users Related: 1 Million Email Addresses Exposed in Nestle Data Breach Related: Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire 1 Million Email Addresses Exposed in Nestle Data Breach US Charges Two Suspected ShinyHunters Hackers Held in France Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People Max-Severity Vulnerabilities Patched in Apache Traffic Server British Tax Agency Data Breach Impacts 8.5 Million Konami Data Breach May Affect 2.2 Million Records Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Latest News AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Voya Financial Discloses Data Breach Impacting Thousands Critical Trellix Vulnerabilities Linked to Zero-Day Attacks Hackers Accessed Data of 26.5 Million Yazio Users Game Over: Continue? OpenAI\u2019s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks Trending Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Guitar Center Data Breach Hits Nearly 4.4 Million People 2026: The Year Cybersecurity Changed Speed British Tax Agency Data Breach Impacts 8.5 Million Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware an",
    "category": "Security"
+  },
+  "062014247": {
+   "tweets": [
+    "Casio has confirmed a data breach via third-party vendor Yotpo, as reported by @billtoulas, potentially exposing 1.35 million customer records across Japan, the US, and UK. Casio states its own systems and credit card data were not compromised. The story is developing."
+   ],
+   "source": "Casio says Yotpo breach exposed 1.35 million customer records Home News Security Casio says Yotpo breach exposed 1.35 million customer records Casio says Yotpo breach exposed 1.35 million customer records By Bill Toulas December 23, 2026 03:56 PM 0 Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. Yotpo is an e-commerce marketing platform that provides online retailers with tools to collect product reviews, manage customer loyalty programs, and drive customer engagement. On December 10, Yotpo announced that shopper information from retailers using its platform was exposed after hackers accessed some of its systems. The incident impacted multiple companies worldwide, including Kmart, hardware cryptocurrency wallet maker Ledger, clothing brand Bonds, and US retail bookstore chain giant Barnes & Noble . The Japanese watchmaker and electronics manufacturer is the most recent company to confirm impact from the Yotpo breach, highlighting that its own systems were not compromised. The potentially exposed data belongs to customers who provided their information through Casio's online stores in Japan, the United States, and the United Kingdom. It includes the following: Full names Email addresses Phone numbers According to Casio's notification , a total of 1,350,867 records were potentially affected. The company says that credit card information was not affected by the incident, as it did not store this data or share it with Yotpo. Casio continues to assess the incident's potential impact and advises customers to remain vigilant against suspicious emails and text messages. It is unclear how many customers have been affected, but the company said that it will contact them individually over email. Customers who made purchases through Casio's official online stores and have accounts on the platforms should be cautious of unsolicited communications, avoid clicking suspicious links or downloading attachments, and never share their passwords or payment details with unknown senders. In 2025, Casio\u2019s UK online store was infected with a credit card skimmer that stole payment details entered on the checkout page for about ten days. In October 2024, the Underground ransomware group launched an attack against Casio that caused an IT systems failure . The company later confirmed that the data of 8,500 people , mostly employees and partners, had been exposed as a result of the attack. A year before, in October, Casio suffered a breach on its ClassPad education platform, impacting customers across 149 countries. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Insurance giant Sompo warns of breach exposing 27.6 million records Luxury watchmaker OMEGA discloses data breach impacting customers New Balance Japan suffers breach exposing 3.7 million customer records Baker Tilly notifies clients of data breach at third-party provider Notion says Fireworks breach exposed customer AI chat transcripts Casio Customer Data Data Breach Third-Party Data Breach Yotpo Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Apple patches MobileBackup zero-day flaw exploited in attacks Coinbase discloses vendor data breach exposing KYC verification info S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Overdue a password health-check? Audit your Active Directory for free Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Casio says Yotpo breach exposed 1.35 million customer records",
+   "category": "Security"
+  },
+  "062045063": {
+   "tweets": [
+    "W3C has reset all account passwords following a security breach involving an RCE vulnerability in its Nu HTML Checker, as reported by @billtoulas. Internal databases, password hashes, and emails were exposed, and validation services are currently down. The situation is developing."
+   ],
+   "source": "W3C resets all account passwords after hackers breach its systems Home News Security W3C resets all account passwords after hackers breach its systems W3C resets all account passwords after hackers breach its systems By Bill Toulas December 23, 2026 01:33 PM 0 The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. The attack occurred between December 19 and 20, when a threat actor exploited a critical remote code execution (RCE) vulnerability in the Nu HTML Checker, which powers W3C's HTML validation service. Over the next 32 hours, the attacker used compromised SSH keys and account passwords to access backup and configuration management systems, which allowed them to move laterally across W3C\u2019s infrastructure. According to W3C, this activity may have compromised the following data: W3C account password hashes Internal databases containing member and participant records. Staff and board members' emails Internal documents and support tickets, including restricted member and board documents Source code, system configurations, and internal communication credentials The World Wide Web Consortium (W3C) is an international standards organization that develops many of the technical standards supporting the modern web, such as HTML, CSS, SVG, and WebAuthn. The organization was founded by Tim Berners-Lee in 1994, and its membership includes major technology companies, academic institutions, government organizations, and research bodies. Although W3C has verified that its published specifications were not modified, internal databases containing member and participant records were exposed. \u201cThe attacker searched through the stolen mail for payment, banking and cryptocurrency terms, which suggests a financial motive,\u201d W3C says . \u201cSome of the messages relate to invoices and bank transfers, as normal business mail does.\u201d W3C says it detected the intrusion on December 20 following an alert about an unauthorized access token and cut off the attacker's access that same day, observing no follow-up activity since 16:40 UTC. In response to this breach, W3C has reset all W3C account passwords, revoked compromised SSH keys, access tokens, and sessions, and started rebuilding affected servers. The exploited vulnerability, which currently has no assigned CVE ID, stems from the checker accepting arbitrary schema URLs through its schema and preset request parameters. A security advisory published on GitHub explains that malicious Schematron schemas could exploit Java extension functions in bundled Saxon components to execute arbitrary commands and read files accessible to the service. The flaw affects versions of the Nu HTML Checker before 26.12.22 and was addressed by restricting the service to preloaded schemas and removing Schematron support. Administrators of publicly accessible Nu HTML Checker instances are advised to upgrade immediately, investigate potential compromises, and rotate credentials accessible to the checker service. Currently, W3C\u2019s validation services are unavailable , but the rest of the platform\u2019s services and its main website are operational. W3C has not disclosed the number of affected individuals or identified the attacker, but promised to provide a more comprehensive incident report when its investigation is complete. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Deloitte data breach exposed info of nearly 390,000 employees Deloitte discloses data breach affecting employee payroll info Woolworths discloses data breach affecting up to 14 million Australians pCloud confirms hackers accessed encrypted password vaults New Boston Scientific data breach exposes personal, medical info Cybersecurity Data Breach Security Breach W3C Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Apple patches MobileBackup zero-day flaw exploited in attacks Coinbase discloses vendor data breach exposing KYC verification info S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a password health-check? Audit your Active Directory for free Login User",
+   "category": "Security"
+  },
+  "062144956": {
+   "tweets": [
+    "Third-party scripts used by DigiCert and Barnes & Noble were reportedly compromised to steal customer credit card data at checkout, according to researchers at Sansec.\n\nThe breach involved malicious code injected through software providers Clarip and TransPerfect. This story is developing."
+   ],
+   "source": "DigiCert, Barnes & Noble sites compromised to steal credit cards Home News Security DigiCert, Barnes & Noble sites compromised to steal credit cards DigiCert, Barnes & Noble sites compromised to steal credit cards By Bill Toulas December 23, 2026 12:40 PM 0 Hackers compromised third-party scripts used by companies including DigiCert and Barnes & Noble, planting malicious code that stole payment card data from DigiCert's checkout page. The campaign has been attributed to a threat actor tracked as QuickFetch, which has been active since at least June and targeted retailers such as Gap and Lowe's, as well as online ticketing service Fandango and telecommunications provider Spectrum. Historical data collected by e-commerce security company Sansec revealed that QuickFetch began by compromising 72 small online stores, then shifted to supply chain attacks in October, and in December started targeting major businesses On December 21, the attacker compromised two scripts hosted by privacy software provider Clarip, affecting Barnes & Noble, SparkNotes, Paper Source, Music & Arts, and Musician's Friend, the researchers say. All five websites loaded JavaScript files hosted by Clarip, and Sansec says both scripts were reported and cleaned up the same day. On December 22, Sansec discovered a payment card skimmer on DigiCert's shopping cart, injected through TransPerfect\u2019s OneLink translation service. Activity timeline Source: Sansec The skimmer captured sensitive data, including credit card numbers, expiration dates, CVVs, names, addresses, phone numbers, and email addresses. The skimmer encrypts stolen data using an RSA public key and transmits it to the attackers via WebRTC. Sansec says that it found no malicious code in the configuration files of 77 other OneLink customers, suggesting that QuickFetch specifically targeted DigiCert. The cybersecurity company suspects that QuickFetch compromises legitimate JavaScript files hosted on cloud platforms like Amazon S3, Microsoft Azure, and Google Cloud, leveraging stolen or compromised credentials or security misconfigurations in these environments. When a customer visited DigiCert\u2019s shopping cart, their browser loaded the modified OneLink configuration to retrieve the poisoned JavaScript file and execute it on DigiCert\u2019s website, loading the card skimmer. Attack overview Source: Sansec By linking the threat actor\u2019s activity through a recurring RSA encryption key, shared command-and-control infrastructure, and batches of domains registered seconds apart, Sansec uncovered past targets. These include Fandango, Gap and its subsidiaries, Lowe's, Spectrum, PacSun, Uworld, Penn Station, UserWay, SeatEngine, Boletia, and The Children's Place. Aside from Fandango, which alerted customers to the incident in mid-November, the presence of a card skimmer and its success in stealing data at the other brands remain unverified. The researchers also discovered preparations for attacks targeting additional prominent businesses, including StubHub, Samsonite, American Tourister, Brooks Running, and Jersey Mike's, but have not confirmed the presence of a card skimmer on the sites. Consumers can protect their funds by using one-time virtual cards when shopping online or by setting a spending limit. Sansec has shared a list of indicators of compromise that can help defenders detect the servers and domains used in attacks attributed to QuickFetch. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Hackers hijack Convertr analytics script to steal payment card data Fandango says hackers stole payment card details from checkout pages Hackers breach Microsoft Cloud Partner environments at Dicker Data Vercel removes 9,100 malicious AI skills stealing Windows credentials Hackers hijack AOMEI update servers to secretly spread malware Barnes & Noble DigiCert Payment card Skimmer Supply Chain Attack Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Apple patches MobileBackup zero-day flaw exploited in attacks Coinbase discloses vendor data breach exposing KYC verification info S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a passw",
+   "category": "Security"
+  },
+  "062159084": {
+   "tweets": [
+    "OpenAI (@OpenAI) just previewed Voyager and GPT-Ada looks impressive. It writes code and uses pro 3D tools to generate characters, environments, physics, lighting, and camera movements for animated films.",
+    "Artists can edit each element independently during production, and the underlying 3D worlds can even be adapted for game development. Access to this technology from OpenAI (@OpenAI) is currently open to select companies and research orgs."
+   ],
+   "source": "OpenAI announced a preview of OpenAI Voyager for creating and refining fully editable animations. One of the first models in the program is GPT-Ada, which can write code and use professional 3D tools. GPT-Ada can create characters, environments, and camera movements for animated films. Artists can edit each element independently to revisit creative decisions throughout production. GPT-Ada can simulate physics, lighting, and material interactions using code. The underlying 3D world built by the model can also be adapted for game development. Animating worlds | OpenAI OpenAI What you are about to see was created by humans using one of our Voyager models. Unmute video 00:00 Scroll to continue Animating worlds A deeper preview of how artists can use AI to create and refine fully editable animations. We\u2019re sharing a deeper preview of how artists can use our most advanced models to help them create fully editable animations. One of the things that excites us most about building more intelligent models is the possibility of helping more people make something beautiful. Advances in coding and tool use have made it possible for these models to build and animate entire worlds, while giving artists precise control over everything from the lighting of a scene to the timing of a character\u2019s smile. Through OpenAI Voyager \u2060 , we\u2019re giving select companies and research organizations earlier access to these most advanced AI capabilities. One of the first models in the program is GPT\u2011Ada, a model that can write code and use professional 3D tools to create the characters, environments, and camera movements that make up an animated film. Because artists can edit each of these elements independently, they can revisit their creative decisions throughout production, experiment with different directions, and preserve the details of a scene they want to keep. Animation studies The opening film and the following studies offer a first look at how artists can use our models for animation. Each study explores a different aspect of the creative process, from building detailed environments and animating characters to experimenting with composition, lighting, and camera movement. Turn on JavaScript to explore the film gallery. Use the arrow keys to choose a film, then press Enter to compare the render and mesh. From code to screen Building an animated world requires reasoning about how objects move, how light interacts with different materials, and how changes in one part of a scene affect everything around it. Our models can use code to simulate these interactions. The same underlying 3D world can be adapted for other creative projects. In game development \u2060 , for example, we\u2019ve used GPT\u2011Ada to turn the world of an animated film into a playable game, giving players the freedom to explore environments and interact with characters beyond the original story. The film couldn\u2019t load. Loading\u2026 Example direction Carry a red scarf from a market stall to a mountain goat\u2019s horns. Drape scarf / costume.py :27 26 def draw ( s , times): 27 p , q = map ( cloth , times) 28 n , m = normals ( p) , normals ( q) 29 s .mesh ( p , TRI , mat , end=q , normal=n , normal_end=m , uv=UV) Drape scarf / costume.py :29 26 def draw ( s , times): 27 p , q = map ( cloth , times) 28 n , m = normals ( p) , normals ( q) 29 s .mesh ( p , TRI , mat , end=q , normal=n , normal_end=m , uv=UV) Camera shot.py :211 208 def eye ( t): 210 at = _boom ( t) 211 az , el = np .radians ( _head ( t)) 215 focal = _zoom ( t) / 36. Ikat pattern scarf / costume.py :10 9 def scarf ( s): 10 color , feature = ikat .swatch ( ) Example direction Carry a red scarf from a market stall to a mountain goat\u2019s horns. Drape scarf / costume.py 26 def draw ( s , times): 27 p , q = map ( cloth , times) 28 n , m = normals ( p) , normals ( q) 29 s .mesh ( p , TRI , mat , end=q , normal=n , normal_end=m , uv=UV) Camera shot.py 208 def eye ( t): 210 at = _boom ( t) 211 az , el = np .radians ( _head ( t)) 215 focal = _zoom ( t) / 36. Ikat pattern scarf / costume.py 9 def scarf ( s): 10 color , feature = ikat .swatch ( ) Scene Materials Film Scene Materials Film Scene Materials Film GPT\u2011Ada choreographed the forces acting on the scarf, and the physics simulation worked out how the fabric would respond throughout its journey. Even the moment it catches on the goat\u2019s horns happens within that same continuous simulation. The film couldn\u2019t load. Loading\u2026 Example direction Follow a handrail down to a city beneath the ice. Handrails shot / rail.cpp :440 440 barrier ( r , in); 441 barrier ( r , out); Handrails shot / rail.cpp :441 440 barrier ( r , in); 441 barrier ( r , out); Platform shot / station.cpp :396 395 Station kit ( s); 396 kit .build ( Build ( a) , portSign ( s)); 397 a .finish ( s) .place ( s , translate ( { -1 7 , 14 , 268})*rotateZ ( 8*deg)); Camera camera.py :200 196 lens = zoom_at ( t) * breathing 200 return Camera ( track ( t) , rotation , 201 lens=lens , aperture = lens/5. , inv_focus=focus) Ice walls",
+   "category": "Creative AI (3D, animation, design)"
+  },
+  "062223591": {
+   "tweets": [
+    "quick evening look at the latest Artificial Analysis leaderboard stats for GPT-6.3 Astra Max\n\nit scores a 61 on the Intelligence Index, putting it right behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62)\n\ncost per task sits at $8.06 with a 1M context window",
+    "speed specs for Astra Max:\n\n- time per task: 16.7 mins\n- time to first answer token: 175.34s\n\nfaster per task than Opus 5.6 (26 min) and Fable 5.2 (51 min), though Sonnet 5.6 is right nearby at 59 intelligence for $7.89. specific provider access details aren't listed in the data"
+   ],
+   "source": "[] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Opus 5.6 (max) and Claude Opus 5.6 (xhigh) are the highest intelligence models, followed by Claude Fable 5.2 (max) and GPT-6.3 Astra (max). Time per Task GPT-6 Luna (low) and Gemini Helium (minimal) have the lowest time per task, followed by Gemini Helium (low) and GPT-6.3 Astra (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Nemotron 3 Nano (non-reasoning) and Qwen3 Next 80B A3B. Cost per Task Command A+ and North Mini Code have the lowest cost per task, followed by GPT-6 Luna (low) and GPT-6 Luna (medium). Context Window Llama 4 Scout and SubQ Savant 1.5 support the largest context windows, followed by GPT-6 Sol (Daybreak Blue, max) and Kimi K3.2 Flash (Max). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Opus 5.6 Max, Default Fallback 65 $11.56 26.0 137.56 1M Model Providers Claude Fable 5.2 Max, Default Fallback 62 $32.63 51.0 253.16 1M Model Providers GPT-6.3 Astra Max 61 $8.06 16.7 175.34 1M Model Providers Claude Sonnet 5.6 Max, Default Fallback 59 $7.89 21.7 134.51 1M Model Providers Gemini 4 Neon Xhigh 59 $7.52 19.9 57.86 1M Model Providers Gemini 4 Carbon High 55 $8.80 25.1 65.70 1M Model Providers Gemini Helium Xhigh 55 $3.80 11.8 27.42 1M Model Providers GPT-6.2 Sol Max 54 $1.14 11.6 102.12 1M Model Providers Gemini 4 Hydrogen Xhigh 50 $3.61 12.8 38.76 1M Model Providers GPT-6.1 Terra Max 47 $1.08 17.5 172.30 1M Model Providers Muse Wonder Full Max 46 -- -- -- 1M Model Providers Kimi K3.1 Pro Max 43 $4.59 41.0 168.56 1M Model Providers Kimi K3.2 Flash Max 43 $1.54 -- -- 1M Model Providers MiniMax-M4 Max 43 $1.91 32.1 119.10 1M Model Providers Muse Wonder Max 40 $7.83 16.4 22.72 1M Model Providers Qwen4 Max 39 $3.72 23.6 72.19 984k Model Providers DeepSeek V4.1 Flash 1214 Max 38 $0.97 18.1 33.43 1M Model Providers SubQ Savant 1.5 37 $0.92 29.1 77.02 4M Model Providers GLM-5.4 Max 37 $6.62 14.5 42.18 1M Model Providers Muse Ember 1.1 Max 37 $0.0882 6.4 14.04 1M Model Providers Mistral 5 Flash Max 37 $0.99 15.6 53.78 1M Model Providers Step 5 36 $1.93 6.3 25.02 1M Model Providers Amazon Ergo 35 $2.12 8.9 18.51 1M Model Providers Claude Haiku 5.5 Max 34 $2.28 18.3 172.87 1M Model Providers Grok 4.7 Xhigh 34 $14.89 29.9 75.04 500k Model Providers Mistral 5 Nano Max 33 $0.58 7.9 27.72 1M Model Providers Tencent Hy4 32 $1.19 14.8 65.70 1M Model Providers Muse Glimmer 1.5 Xhigh 31 $2.77 25.1 167.15 1M Model Providers Ling 3.2 Flash 29 $4.20 38.3 30.07 1M Model Providers ERNIE 5.5 Flash Preview 29 $1.29 11.5 11.91 1M Model Providers Inkling 2 Small 28 $1.37 23.4 33.57 1M Model Providers MiMo-V2.6-Pro 27 $0.32 49.3 38.84 1M Model Providers GLM-5.3-Flash Max 26 $0.81 35.1 92.56 1M Model Providers Mistral Large 4 High 24 $2.77 15.3 37.87 1M Model Providers GPT-6 Luna Max 24 $0.27 10.5 61.03 1M Model Providers Qwen4 35B A3B Xhigh 24 $0.71 46.3 47.30 984k Model Providers Solar Mini 4.5 23 $1.16 15.1 23.16 524k Model Providers Tencent Hy4 Flash 22 $0.0675 6.3 37.85 1M Model Providers Inkling 2 Mini 19 $0.71 40.1 54.57 1M Model Providers Beam 1.0 15 $0.50 1.6 4.94 1M Model Providers Nemotron 3.5 Super VL 13 $0.87 4.9 8.74 1M Model Providers Command A+ 6 $0.00 3.3 12.07 192k Model Providers North Mini Code 3 $0.00 2.2 3.97 256k Model Providers JT-35B-Flash -- -- -- -- 256k Model Providers Qwen3.5 Omni Plus -- -- -- 2.80 256k Model Providers Nova 2.0 Omni Medium -- -- -- -- 1M Model Providers Qwen3.5 122B A10B Non-reasoning -- -- -- 4.47 262k Model Providers Gemma 4 12B Non-reasoning -- -- -- -- 262k Model Providers Gemma 3 270M -- -- -- -- 32k Model Providers Apodex 1.1 -- -- -- 23.69 256k Model Providers Gemini 3.5 Flash-Lite -- -- -- 4.42 1M Model Providers Nemotron 3.5 Bolt E4B (Q4_K_M) 64K Context -- -- -- -- 131k Model Providers Qwen3.5 2B Non-reasoning -- -- -- -- 262k Model Providers Qwen3 Omni 30B A3B Instruct -- -- -- 1.33 66k Model Providers Granite 4.2 3B -- -- -- -- 131k Model Providers Nova 2.0 Pro Preview Medium -- -- -- 13.76 256k Model Providers Inkling Xhigh -- -- -- 15.45 1M Model Providers Qwen3.5 397B A17B Reasoning -- -- -- 50.78 262k Model Providers Granite 4.2 30B -- -- -- -- 131k Model Providers K2 Horizon 7B -- -- -- -- 524k Model Providers MiM",
+   "category": "Release roundup"
+  },
+  "062257852": {
+   "tweets": [
+    "Mistral just launched Mistral Discovery, a new research team focused on scientific AI, alongside previews for Mistral 5 Flash and Nano.\n\nMistral 5 Flash is a 422B model (24B active), while Nano is 95B (7B active) designed to run on a single NVIDIA Hopper GPU.",
+    "How they stack up on the Artificial Analysis Intelligence Index:\n\n\u2022 Flash scores 37 ($0.99 cost per task)\n\u2022 Nano scores 33 ($0.58 cost per task)\n\nThey lag top frontier models like Claude Opus 5.6 (score 65, $11.56/task), but run much cheaper.",
+    "Mistral says Flash and Nano lead open-weight models on math and physics benchmarks, though specific benchmark scores weren't disclosed in the post.\n\nNano can carry out research-grade math reasoning on a single laptop, and both models feature a 1M token context window."
+   ],
+   "source": "[{\"t\": \"2026-12-03T01:03:01.490473+00:00\", \"title\": \"GLM-5.4 is now available on Mistral Cloud, on day zero.\", \"url\": \"https://mistral.ai/news/glm-5-4/\", \"category\": \"Models & benchmarks\", \"facts\": [\"GLM-5.4 is now available on Mistral Cloud on day zero.\", \"It is Z.ai\\u2019s latest flagship coding and agentic model.\", \"Built on Z.ai\\u2019s Loop Transformer architecture for deeper reasoning without added parameters.\", \"Supports a 1M-token context window and up to 128K output tokens.\"]}, {\"t\": \"2026-12-04T02:01:44.915085+00:00\", \"title\": \"Introducing Mistral Crash Dynamics.\", \"url\": \"https://mistral.ai/news/mistral-crash-dynamics/\", \"category\": \"Models & benchmarks\", \"facts\": [\"Mistral announced Crash Dynamics (Crashtral), a physics foundation model for engineering and manufacturing.\", \"Crashtral predicts a vehicle's full crash trajectory and structural deformation in seconds with millimeter-scale accuracy.\", \"The model is pre-trained on 40,000 full-vehicle crash simulations across eight vehicle designs.\", \"The largest version of the model contains 1.5 billion parameters.\"]}, {\"t\": \"2026-12-04T02:05:20.977398+00:00\", \"title\": \"GLM-5.4 is now available on Mistral Cloud, on day zero.\", \"url\": \"https://mistral.ai/news/glm-5-4/\", \"category\": \"Models & benchmarks\", \"facts\": [\"GLM-5.4 is now available on Mistral Cloud on day zero.\", \"It is Z.ai\\u2019s latest flagship coding and agentic model.\", \"Built on Z.ai\\u2019s Loop Transformer architecture for deeper reasoning without added parameters.\", \"Features a 1M-token context window and supports up to 128K output tokens.\"]}, {\"t\": \"2026-12-04T13:50:31.505419+00:00\", \"title\": \"Introducing Mistral Crash Dynamics.\", \"url\": \"https://mistral.ai/news/mistral-crash-dynamics/\", \"category\": \"Models & benchmarks\", \"facts\": [\"Mistral announced Mistral Crash Dynamics (Crashtral), a physics foundation model for engineering and manufacturing.\", \"Crashtral predicts vehicle crash trajectories and structural deformation in a frontal impact in seconds.\", \"The model is part of Mistral's Forged models family and will be released with open weights on Hugging Face in January 2027.\", \"It was pre-trained on 40,000 full-vehicle crash simulations across eight vehicle designs.\"]}, {\"t\": \"2026-12-04T13:52:12.728699+00:00\", \"title\": \"GLM-5.4 is now available on Mistral Cloud, on day zero.\", \"url\": \"https://mistral.ai/news/glm-5-4/\", \"category\": \"Models & benchmarks\", \"facts\": [\"GLM-5.4 is now available on Mistral Cloud on day zero.\", \"It is Z.ai\\u2019s latest flagship coding and agentic model.\", \"Built on Z.ai\\u2019s Loop Transformer architecture, it adds reasoning depth without adding parameters.\", \"Supports a 1M-token context window and up to 128K output tokens.\"]}, {\"t\": \"2026-12-11T11:39:04.819335+00:00\", \"title\": \"The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word December 10, 2026\", \"url\": \"https://artificialanalysis.ai/articles/artificial-analysis-diarization-index\", \"category\": \"Models & benchmarks\", \"facts\": [\"Artificial Analysis launched a speaker diarization leaderboard for Speech to Text APIs.\", \"The index ranks models on Word Diarization Error Rate (WDER).\", \"NVIDIA's Nemotron 3.5 Transcribe leads the index at 3.6% WDER.\", \"Mistral's Voxtral Small Transcribe 3 is second at 7.6% WDER.\"]}, {\"t\": \"2026-12-17T20:44:56.632554+00:00\", \"title\": \"Mistral 5. Nano and Flash\", \"url\": \"https://mistral.ai/news/mistral-5/\", \"category\": \"Models & benchmarks\", \"facts\": [\"Mistral AI announced the preview of the Mistral 5 model family, comprising Mistral 5 Nano and Mistral 5 Flash.\", \"Mistral 5 Nano is a 95B parameter model (7B active) designed to run on a single NVIDIA Hopper GPU.\", \"Mistral 5 Flash is a 422B parameter model (24B active) targeting general intelligence and enterprise workloads.\", \"Models were developed in partnership with NVIDIA and the Nemotron Coalition on the DSX AI Factory Platform.\"]}, {\"t\": \"2026-12-17T23:57:43.468016+00:00\", \"title\": \"Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China December 17,\", \"url\": \"https://artificialanalysis.ai/articles/mistral-5-flash-and-nano\", \"category\": \"Models & benchmarks\", \"facts\": [\"Mistral has released previews of Mistral 5 Flash and Mistral 5 Nano open weights models.\", \"Mistral 5 Flash has 422B total and 24B active parameters.\", \"Mistral 5 Nano has 95B total and 7B active parameters.\", \"Mistral 5 Flash scores 40 on the Artificial Analysis Intelligence Index.\"]}, {\"t\": \"2026-12-19T00:11:49.942890+00:00\", \"title\": \"Muse Glimmer 1.5 is the highest scoring open weights model under 40B parameters December 18, 2026\", \"url\": \"https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5\", \"category\": \"Models & benchmarks\", \"facts\": [\"Meta released Muse Glimmer 1.5, a 30B open weights model under Apache 2.0.\", \"It scores 31 on the Artificial Analysis Intelligence Index v5.1.\", \"It is the highest scoring open weights model under 40B parameters.\", \"It out",
+   "category": "Release roundup"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 10,
-  "majors": 17,
+  "drafts": 11,
+  "majors": 20,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-24T08:05:00+00:00",
   "gemini-2.5-flash-lite|0": "2026-12-24T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-23T16:48:55.248608+00:00",
-  "gemini-3.7-flash|0": "2026-12-23T16:50:58.061817+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-23T16:51:21.559219+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-23T16:51:23.397788+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-23T16:48:24.428290+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-23T16:48:24.511251+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-23T16:48:24.605865+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-23T16:48:24.705317+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-23T16:48:24.787406+00:00",
-  "gemini-3.6-flash|0": "2026-12-23T16:51:29.849045+00:00"
+  "gemini-3.5-flash-lite|0": "2026-12-23T21:45:15.480757+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-23T21:44:25.863940+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-23T21:44:25.938870+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-23T21:44:26.010500+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-23T21:44:26.078849+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-23T21:44:26.155818+00:00",
+  "gemini-3.8-flash|0": "2026-12-23T21:45:21.747763+00:00",
+  "gemini-3.7-flash|0": "2026-12-23T21:46:37.667543+00:00",
+  "gemini-3.6-flash|0": "2026-12-23T21:46:41.176178+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1795,8 +1810,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-23T16:48:52.905325+00:00",
- "last_scan": "2026-12-23T09:16:41.490919+00:00",
+ "last_digest": "2026-12-23T21:42:27.124946+00:00",
+ "last_scan": "2026-12-23T21:43:27.656969+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1873,17 +1888,17 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-23",
-  "n": 7,
+  "n": 10,
   "min_done": false,
-  "sec_calls": 3,
+  "sec_calls": 4,
   "slots_done": [
    7
   ]
  },
  "last_release_watch": "2026-12-23",
- "web_note": "Last web scan: Hacker News: 19 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a",
+ "web_note": "Last web scan: Hacker News: 19 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
  "last_rumor": "2026-12-23",
- "q_idx": 5,
+ "q_idx": 0,
  "last_web": "2026-12-23T09:16:56.030759+00:00",
  "web": {
   "subreddits": [
@@ -2322,7 +2337,7 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-17T09:17:12.233947+00:00",
-  "e1genqq": "2026-12-14T20:48:40.346640+00:00",
+  "e1genqq": "2026-12-17T21:43:29.741238+00:00",
   "jony_palino": "2026-12-13T22:30:00.067729+00:00"
  },
  "last_cmp": "2026-12-23",
@@ -2369,18 +2384,6 @@
   "Write a single self-contained HTML file containing a fully playable 2D cyberpunk rooftop parkour platformer game (pure H"
  ],
  "month_log": [
-  {
-   "t": "2026-11-22T20:26:56.976116+00:00",
-   "title": "Perplexity and Intelligence",
-   "url": "https://openai.com/index/perplexity-and-intelligence",
-   "category": "Industry",
-   "facts": [
-    "OpenAI proposes perplexity (cross-entropy loss) as a shared industry metric for AI progress and safety.",
-    "Jakub Pachocki argues that training better compressors is key to understanding AI capability advancement.",
-    "OpenAI published internal perplexity measurements to encourage industry-wide transparency.",
-    "Perplexity measures the average next-token prediction accuracy of a model."
-   ]
-  },
   {
    "t": "2026-11-23T01:00:58.741961+00:00",
    "title": "DeepSeek-V4.1-Flash-1017 Release 2026/10/17",
@@ -4923,17 +4926,21 @@
     "Gemini 4 Neon (xhigh) leads the VIALS-AA v2 leaderboard scoring 71%.",
     "GPT-6.3 Astra (max) scores 70%, while Claude Fable 5.2 and Claude Sonnet 5.6 tie at 69%."
    ]
+  },
+  {
+   "t": "2026-12-23T21:39:28.796894+00:00",
+   "title": "Animating worlds",
+   "url": "https://openai.com/index/animating-worlds",
+   "category": "Creative AI (3D, animation, design)",
+   "facts": [
+    "OpenAI announced a preview of OpenAI Voyager for creating and refining fully editable animations.",
+    "One of the first models in the program is GPT-Ada, which can write code and use professional 3D tools.",
+    "GPT-Ada can create characters, environments, and camera movements for animated films.",
+    "Artists can edit each element independently to revisit creative decisions throughout production."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "nemotron 3.5 decision",
-   "t": "2026-12-16T05:11:51.965953+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision"
-   ],
-   "bundled": false
-  },
   {
    "topic": "gemini titanium",
    "t": "2026-12-16T16:02:27.482555+00:00",
@@ -5156,7 +5163,7 @@
    "urls": [
     "https://openai.com/index/chatgpt-financial-services-updates"
    ],
-   "bundled": false
+   "bundled": true
   },
   {
    "topic": "mistral discovery",
@@ -5164,12 +5171,20 @@
    "urls": [
     "https://mistral.ai/news/mistral-discovery/"
    ],
+   "bundled": true
+  },
+  {
+   "topic": "gpt-ada",
+   "t": "2026-12-23T21:39:28.796894+00:00",
+   "urls": [
+    "https://openai.com/index/animating-worlds"
+   ],
    "bundled": false
   }
  ],
  "gem_fail": 0,
  "last_weekly": "2026-12-20T17:44:58.319459+00:00",
- "last_bundle": "2026-12-21",
+ "last_bundle": "2026-12-23",
  "job_err": {
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-23",
@@ -5584,13 +5599,14 @@
   "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
   "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
   "https://news.ycombinator.com/item?id=51020354",
-  "https://github.com/minimaxir/hacker-news-undocumented"
+  "https://github.com/minimaxir/hacker-news-undocumented",
+  "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
+  "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
+  "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
+  "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog"
  ],
  "sec_init": true,
  "sec_sent": [
-  "hashicorphashicorp hcp terraform breach",
-  "microsoftshadowwraith windows backdoor d",
-  "redsyshackers breach redsys payment gate",
   "citrixcitrix netscaler exploitation by a",
   "vmwarecritical vmware vcenter server vul",
   "allstate, metlife, athenecyberattack wav",
@@ -5627,7 +5643,10 @@
   "trellixcritical trellix vulnerabilities ",
   "voya financialvoya financial data breach",
   "servicenowservicenow ai platform zero-da",
-  "somposompo vendor breach putting million"
+  "somposompo vendor breach putting million",
+  "casiocasio customer records exposed in y",
+  "w3cw3c resets all account passwords foll",
+  "digicert / barnes & nobledigicert and ba"
  ],
  "repo_pool": [
   {
@@ -6311,6 +6330,35 @@
    "kind": "news",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-23T21:43:25.718022+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Creative AI (3D, animation, design)\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://openai.com/index/animating-worlds\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @OpenAI (OpenAI, Affected company)\n\n\u27e6T\u27e7OpenAI (@OpenAI) just previewed Voyager and GPT-Ada looks impressive. It writes code and uses pro 3D tools to generate characters, environments, physics, lighting, and camera movements for animated films.\u27e6/T\u27e7\n\n\u27e6T\u27e7Artists can edit each element independently during production, and the underlying 3D worlds can even be adapted for game development. Access to this technology from OpenAI (@OpenAI) is currently open to select companies and research orgs.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7OpenAI just previewed OpenAI Voyager and GPT-Ada looks crazy ngl.\n\nIt writes code and uses pro 3D tools to generate characters, environments, physics, lighting, and camera movements for animated films.\u27e6/T\u27e7\n\n\u27e6T\u27e7Artists can edit each element independently during production, and the underlying 3D worlds can even be adapted for game development.\n\nAccess is currently open to select companies and research orgs.\u27e6/T\u27e7\n\nSources:\nhttps://openai.com/index/animating-worlds\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:062159084"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:062159084"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:062159084"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:062159084"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -6323,12 +6371,14 @@
   "hbar|#21261c|#68a889|DejaVu Serif|:|//",
   "lollipop|#19100e|#669d4b|DejaVu Sans|:|xx",
   "bar|#e9edef|#3f629b|DejaVu Sans|None|..",
-  "bar|#0a131a|#73b2e3|DejaVu Serif|None|None"
+  "bar|#0a131a|#73b2e3|DejaVu Serif|None|None",
+  "bar|#f4ece6|#987256|DejaVu Serif|:|None",
+  "dot|#dbfae1|#5abe85|DejaVu Sans Mono|None|.."
  ],
  "img_reason": "off",
- "img_off_until": "2026-12-23T21:17:24.130378+00:00",
+ "img_off_until": "2026-12-24T09:43:44.999093+00:00",
  "img_warned": "2026-12-23",
- "diag_check": "16:44 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "21:39 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6903,30 +6953,54 @@
   "servicenow": {
    "handle": "",
    "t": "2026-12-23T16:47:09.898255+00:00"
+  },
+  "casio": {
+   "handle": "",
+   "t": "2026-12-23T21:40:16.886839+00:00"
+  },
+  "yotpo": {
+   "handle": "",
+   "t": "2026-12-23T21:40:16.886856+00:00"
+  },
+  "w3c": {
+   "handle": "",
+   "t": "2026-12-23T21:40:49.428404+00:00"
+  },
+  "digicert": {
+   "handle": "",
+   "t": "2026-12-23T21:42:26.762016+00:00"
+  },
+  "barnes & noble": {
+   "handle": "",
+   "t": "2026-12-23T21:42:26.762032+00:00"
+  },
+  "sansec": {
+   "handle": "",
+   "t": "2026-12-23T21:42:26.762036+00:00"
   }
  },
- "diag_digest": "16:48 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "21:43 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
-   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-   "category": "Industry",
-   "why": "Combines two top AI labs collaborating on a critical security issue, maximizing industry-wide curiosity and engagement.",
-   "angle": "Highlight the unprecedented collaboration between fierce rivals to secure internet infrastructure."
+   "title": "Animating worlds",
+   "url": "https://openai.com/index/animating-worlds",
+   "category": "Creative AI (3D, animation, design)",
+   "why": "This represents a massive leap in democratizing high-end 3D animation through natural language.",
+   "angle": "The death of complex 3D software? How OpenAI's new Voyager tool is turning simple prompts into professional-grade animated films."
   }
  ],
- "picks_t": "2026-12-06T08:45:52.978590+00:00",
+ "picks_t": "2026-12-23T21:43:27.315874+00:00",
  "skipped_jobs": [
-  "daily ideas",
   "comparison ideas",
   "weekly recap",
   "monthly article",
   "evening roundup",
+  "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-23T16:48:52.905436+00:00",
- "last_dur": 274,
- "last_sent": "2026-12-23T16:48:52.905440+00:00",
+ "last_run": "2026-12-23T21:44:19.030323+00:00",
+ "last_dur": 292,
+ "last_sent": "2026-12-23T21:44:19.030330+00:00",
  "paused": false,
- "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
+ "scan_note": "Last scan: 'AI video model new' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)"
 }

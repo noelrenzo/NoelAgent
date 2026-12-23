@@ -520,95 +520,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-15T11:24:57.155036+00:00",
-   "title": "Meet Skydive",
-   "url": "https://openai.com/index/meet-skydive",
-   "category": "Agents",
-   "facts": [
-    "OpenAI announced Skydive, a new computer use interface turning words into actions.",
-    "Skydive operates at speeds over 10x faster than ChatGPT's existing computer use capabilities.",
-    "Powered by advancements in the GPT-6 model family, providing real-time desktop control.",
-    "Available in the ChatGPT desktop app for macOS for Pro and Business Premium users.",
-    "Streams a live video feed of the desktop and audio tokens directly to the model.",
-    "Includes a redesigned real-time safety stack to block unsafe actions instantly.",
-    "Response time is tested to be 17x faster on Default tier and 26x faster on Fastest tier.",
-    "Completed tasks in OSWorld 2.1 over 5x faster than previous computer use iterations."
-   ]
-  },
-  {
-   "t": "2026-12-15T11:24:58.487175+00:00",
-   "title": "Preserving human understanding in the age of superintelligence",
-   "url": "https://openai.com/index/preserving-human-understanding",
-   "category": "Industry",
-   "facts": [
-    "OpenAI published a post on preserving human understanding in the age of superintelligence.",
-    "The article emphasizes that delegation of decisions to AI can lead to dependence and erode human judgment.",
-    "OpenAI states that human intellectual and moral development should be an explicit goal alongside material benefits.",
-    "The company outlines the importance of human comprehension matching or guiding AI capabilities.",
-    "OpenAI highlights research directions such as training under weaker supervision and improving interpretability and monitoring.",
-    "The text discusses maintaining human accountability through explicit review of safety cases and human authorship.",
-    "OpenAI explicitly states it is not pursuing full recursive self-improvement without human direction."
-   ]
-  },
-  {
-   "t": "2026-12-15T11:24:59.622120+00:00",
-   "title": "Is insurance the answer?",
-   "url": "https://openai.com/index/is-insurance-the-answer",
-   "category": "Industry",
-   "facts": [
-    "Dean Ball published an essay discussing insurance as a framework for frontier AI governance.",
-    "The article explores independent third-party technical assessments for frontier AI development.",
-    "Insurance is proposed as a market mechanism to price risk and incentivize safety without heavy top-down government regulation.",
-    "Insurers could potentially select independent technical assessors for AI developers.",
-    "The piece suggests insuring against the specific risk of losing control over frontier agents during internal deployments and testing."
-   ]
-  },
-  {
-   "t": "2026-12-15T11:25:00.884109+00:00",
-   "title": "How teams across MIXI build software with Codex",
-   "url": "https://openai.com/business/customer-stories/mixi-codex",
-   "category": "Claude/Opus & coding tips",
-   "facts": [
-    "Japanese technology company MIXI uses OpenAI Codex for software development and game play-testing.",
-    "MIXI rolled out ChatGPT Enterprise company-wide in March 2025 and expanded Codex usage in spring 2026.",
-    "The quality assurance team uses Codex connected to physical Android and iOS devices to play and test games.",
-    "A MIXI employee with no prior coding experience used Codex to build a software prototype for a conversational AI robot in a day.",
-    "MIXI reports that AI assists with at least 80% of its coding work as of October 2026.",
-    "Small Pods containing four to six people use Codex to test new services in a few months rather than 18 months."
-   ]
-  },
-  {
-   "t": "2026-12-15T11:25:03.711849+00:00",
-   "title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
-   "url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
-   "category": "Models & benchmarks",
-   "facts": [
-    "IBM Research introduced Programmatic Inference (ProgInf), a recipe that compiles requests into self-verifying programs.",
-    "ProgInf consists of a Program Generator (trained via a lightweight LoRA adapter) and an Executor.",
-    "Demonstrated using Granite 4.1 at 3B and 8B sizes across seven instruction-following benchmarks.",
-    "ProgInf raises average scores by 4.7 points at 3B and 5.3 points at 8B compared to direct answering.",
-    "ProgInf 3B reaches the instruction-following performance of direct 8B with an average score of 42.1 vs 41.0.",
-    "Programs combine Python computation and control flow with model calls, checks, and repair strategies using the Mellea library.",
-    "Failing checks trigger automated retries of the associated model call with feedback up to a fixed attempt budget.",
-    "The execution provides an inspectable answer along with a code trace showing checked items and retried calls."
-   ]
-  },
-  {
-   "t": "2026-12-15T11:25:13.590002+00:00",
-   "title": "Agents get most of a banker's model right, but rarely everything that matters December 14, 2026",
-   "url": "https://artificialanalysis.ai/articles/atlas-finance-aa",
-   "category": "Models & benchmarks",
-   "facts": [
-    "ATLAS-Finance-AA tests whether AI agents can build an investment banker's Excel model from a brief and source material.",
-    "The evaluation tests 17 models on 100 tasks using 3 attempts each.",
-    "GPT-6.3 Astra (max) achieved the highest Pass Rate at 29.3%.",
-    "Claude Fable 5.2 (max) and Claude Opus 5.5 (max) achieved pass rates of 24.7% and 24.0% respectively.",
-    "Models average 94% on presentation and delivery checks but struggle with financial analysis like scenarios and sensitivities at 43%.",
-    "84% of failed attempts miss three or more critical checks.",
-    "GPT-6.3 Astra (max) costs $15.92 per task, compared to $42.26 for Claude Fable 5.2 (max)."
-   ]
-  },
-  {
    "t": "2026-12-16T05:10:58.384953+00:00",
    "title": "The judgement bubble",
    "url": "https://openai.com/index/the-judgement-bubble",
@@ -1648,7 +1559,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 89,
+  "Z.ai": 90,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1660,27 +1571,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "889819217": {
-   "tweets": [
-    "Coinbase reportedly disclosed a data breach at their vendor, AU10TIX. Attackers exploited a vulnerability in the vendor's system to access KYC info like names, ID details, and photos. Coinbase says no internal systems were breached. Developing story."
-   ],
-   "source": "Coinbase discloses vendor data breach exposing KYC verification info Home News Security Coinbase discloses vendor data breach exposing KYC verification info Coinbase discloses vendor data breach exposing KYC verification info By Sergiu Gatlan December 21, 2026 10:26 AM 0 Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers' KYC (Know Your Customer) verification information. AU10TIX said on December 5 that attackers exploited a vulnerability in its platform to access customer organizations' information. In data breach notification letters sent to affected individuals on Friday, the company said the threat actors didn't breach any Coinbase system and warned that the stolen information could be used to impersonate the crypto exchange in phishing attacks. While Coinbase didn't share the total number of customers affected by this data breach and a Coinbase spokesperson was not immediately available for comment when BleepingComputer reached out, the company said in a filing with the Office of the Texas Attorney General that 17,382 Texans had their data accessed in the incident. \"On November 25, 2026, Au10tix discovered that an unauthorized party exploited a vulnerability in one of Au10tix\u2019s systems and used it to access certain identity verification records associated with several of Au10tix\u2019s customers, including records for Coinbase customers,\" Coinbase said . \"After identifying this incident, Au10tix evaluated its impact, later notifying Coinbase that its customers\u2019 data was involved. The unauthorized access happened entirely on systems that Au10tix owns and runs, and this incident was not on or related to any Coinbase system.\" The exposed customer information includes affected individuals' names and details from government-issued IDs, such as ID numbers and dates of birth, as well as links to ID images and photos that customers submitted to verify their identity. However, Coinbase added that it found no evidence that the accessed information included Social Security numbers, credit card information, bank account numbers, usernames, passwords, or other data that \"would directly allow someone to access your Coinbase accounts.\" \"We are not aware of any misuse of your personal information as a result of this incident. However, the information accessed could be used to impersonate you, for example to open accounts or apply for services in your name, or to make fraudulent emails, calls, or messages more convincing,\" it added. This is the latest in a series of security incidents Coinbase disclosed in recent years, including one announced in May 2025 that affected 69,461 individuals after cybercriminals stole customer and corporate data. That same month, it revealed that cybercriminals working with rogue support agents also stole customer data and demanded a $20 million ransom to keep the stolen information from being published. Most recently, the crypto exchange said in February that a contractor accessed the data of approximately thirty customers without authorization in December 2025. Update December 21, 14:16 EST: Revised the title to clarify that the data breach was not due to a Coinbase incident. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Nestl\u00e9 data breach exposed information of 1 million accounts European railway operator Eurostar discloses data breach Konami breach impacts up to 2.24 million accounts dating back to 2003 Quest Diagnostics breach exposes health data of 2.45 million patients Deloitte data breach exposed info of nearly 390,000 employees Au10tix Coinbase Crypto Exchange Data Breach Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware Quest Diagnostics breach exposes health data of 2.45 million patients Deloitte data breach exposed info of nearly 390,000 employees S ponsor Posts Stop chasing container CVEs. See how to eliminate up to 99.9% without changing your code AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. https://www.anaconda.com/lp/safetycheck Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a password health-check? Audit your Active Directory for free Human-led access reviews fail for AI agents. Book a Tok",
-   "category": "Security"
-  },
-  "889825532": {
-   "tweets": [
-    "Ivanti has reportedly taken its cloud ITSM service offline following a security incident where stolen credentials were used to access Microsoft 365 environments. The situation is developing and there is currently no estimate for when services will be restored."
-   ],
-   "source": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365 \ue804 Swati Khandelwal \ue802 Dec 21, 2026 Incident Response / Enterprise Security Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory. Credentials harvested in the attack have been used against a limited number of customer environments, it said, and Nomios UK, a security firm and partner of the company, saw them used in sign-ins to customers' Microsoft 365. The company announced the suspension on its cloud status page at 03:22 UTC yesterday. \"To contain a security incident, Ivanti has proactively suspended ITSM service,\" the notice reads, and near-hourly updates through 18:05 UTC yesterday repeated it. There is no restoration estimate: the advisory says the company does not want to give customers \"a date we cannot stand behind.\" The credentials belong to integrations, the connections that tie the hosted service desk into a customer's own systems, such as email and directories. An integration signs in as an application with its own secret, so whoever holds a valid secret can authenticate without any user's password or multi-factor prompt. Nomios said in its SOC advisory that its monitoring detected misuse starting at about 01:38 UTC on Sunday: failed and successful sign-ins using application credentials against Microsoft Entra applications linked to Ivanti ITSM integrations. Where the sign-ins succeeded, Microsoft Graph requests followed, asking for directory information and other resources that the integrations could access. The access went no further than the permissions each application already held. The company says it is aware of only a handful of customers whose data may have been affected and that it has contacted them directly. It is not aware of any other customer data being affected, and whether any data was actually taken has not been established. The suspension capped four days of trouble. Ivanti's disruption timeline opened with a global VPN outage on Friday, and at 22:19 UTC that night the company cut access to all environments in its WAZ region, saying it did so \"to protect our customer environments.\" The advisory says the company itself stopped VPN and two other services during containment. On Saturday, it locked environments globally, then reported a fix in production and said it believed the suspicious activity was limited to WAZ at that point. The advisory now dates the first suspicious activity to last Thursday and says it reached other environments on Sunday. Early yesterday, four minutes after the suspension was announced, the earlier status threads were marked resolved and folded into the new incident notice . The resolved labels mean the threads were merged, not that service is back, and switching to disaster recovery infrastructure was not an option because of the nature of the attack, the advisory says. What Ivanti Customers Should Do Now The advisory and the Nomios guidance set the same priorities: List every integration and credential shared with the hosted service, starting with email and identity systems. Rotate those application secrets, API keys and service-account credentials, and confirm the old ones no longer work. Hunt for unusual application sign-ins and Microsoft Graph activity from December 17, last Thursday, onward, especially around apps holding Mail.ReadWrite, Mail.Send, User.Read.All or Directory.Read.All. Cut each application's permissions to what it needs, and preserve sign-in and audit logs for the investigation. According to the advisory, the suspicious sign-ins initially came from Hong Kong, China and Singapore and may shift to other regions. Customers can geofence those regions, and Tencent-based IP addresses can be blocked outright, because those will never be valid calls from the company's products. The advisory lists 23 suspected malicious IP addresses, last updated at 10:15 a.m. Mountain Time yesterday and reproduced defanged below. An address match alone does not confirm a compromise, Nomios cautions, and it says it found more suspicious infrastructure that it is sharing through private channels. IP : 43[.]129[.]162[.]44 IP : 43[.]132[.]115[.]221 IP : 43[.]132[.]131[.]52 IP : 43[.]132[.]192[.]10 IP : 43[.]132[.]193[.]105 IP : 43[.]132[.]198[.]185 IP : 43[.]135[.]15[.]21 IP : 43[.]135[.]19[.]148 IP : 43[.]135[.]41[.]35 IP : 43[.]135[.]87[.]132 IP : 43[.]154[.]207[.]124 IP : 43[.]159[.]193[.]195 IP : 43[.]162[.]132[.]81 IP : 43[.]162[.]133[.]89 IP : 43[.]162[.]217[.]241 IP : 101[.]32[.]72[.]225 IP : 101[.]",
-   "category": "Security"
-  },
-  "889828528": {
-   "tweets": [
-    "GPT-Ada, the first model in the OpenAI (@OpenAI) Voyager program, is helping physicists solve decades-old problems. Researchers used it to build a simpler model of an accelerating universe in M-theory and simulate Standard Model particles without unwanted distortions."
-   ],
-   "source": "GPT-Ada is the first model available through the OpenAI Voyager program. Physicists used GPT-Ada to make progress on decades-old problems in physics. GPT-Ada helped develop a simpler model of an accelerating universe in M-theory. Physicist Nathaniel Craig worked with GPT-Ada to construct a way to simulate the full Standard Model over time. GPT-Ada produced a proof that unwanted particle partners could be kept out of lattice calculations at low energies. GPT-Ada helps physicists make progress on decades-old problems | OpenAI OpenAI December 21, 2026 Science GPT\u2011Ada helps physicists make progress on decades-old problems Share Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, physicists describe how they used GPT\u2011Ada, the first model available through the OpenAI Voyager \u2060 program, to make progress on problems that physicists have pursued for decades. One paper builds on previous research by many physicists to synthesize the simplest model yet of an accelerating universe in M-theory, a leading approach to unifying gravity and quantum mechanics. Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision. The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations. The advance brings physicists closer to simulating, in real-time, how all particles in the Standard Model interact. Cosmology A simpler model of an accelerating universe In a new preprint \u2060 (opens in a new window) , physicists G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba describe how GPT\u2011Ada helped them develop a simpler model of accelerated cosmic expansion than researchers had seen before. In 1998, astronomers studying distant exploding stars \u2060 (opens in a new window) discovered that the expansion of our universe is speeding up. For nearly three decades, physicists have investigated how that could happen within a theory that brings gravity and quantum mechanics together. One leading candidate, M\u2011theory, includes extra dimensions of space that could be curled up too tightly for us to notice. One of the challenges is finding the right balance of forces to keep those dimensions small while the three familiar dimensions expand faster and faster. Many researchers have contributed important work toward this goal. In earlier work \u2060 (opens in a new window) , physicists De Luca, Silverstein, and Torroba showed how a force arising from quantum fluctuations in empty space, known as the Casimir force, could help maintain that balance. For the new work, the model combined their approach with ideas developed over decades by several other groups of physicists highlighted in the preprint, including elements of early works by Giddings, Kachru, and Polchinski \u2060 (opens in a new window) ; Horava and Witten \u2060 (opens in a new window) ; and many others. The result was the simplest model yet of stable, accelerating expansion in M-theory. This simplicity, along with the gentle spacetime curvature of the model, enables relatively precise calculations of its behavior. The three physicists worked with the model to devise a series of checks on the model\u2019s stability and carry out the numerical calculations. If one of the extra dimensions stretched slightly, for example, would it return to its original size or keep growing? The result gives physicists a more precise way to study the phenomenon of accelerated expansion within a theory of quantum gravity. The goal is to move closer to a model that explains the accelerating expansion of our own universe. The surface shows how potential energy varies with two of the many variables in our cosmological model. The bright spot and waves are an artist\u2019s impression of the Casimir force, which helps stabilize the system at the bottom of the basin, where the energy is positive and drives accelerated expansion. Particle physics A step towards fully simulating fundamental forces In a new preprint \u2060 (opens in a new window) , physicist Nathaniel Craig describes how he worked with GPT\u2011Ada to construct a way to simulate the full Standard Model over time. The Standard Model describes the fundamental particles that make up matter and three of the four forces that act on them. For more than 50 years, physicists have worked to express the full theory on a grid of space and time, called a lattice. On it, they can calculate what theory predicts even when their usual approximations break down. Some particles have a property called handedness, left- or right-handed, much like a left-handed glove looks like a right-handed glove in a mirror. The simplest rules for putting a left-handed particle on a grid also introduce an unwanted right-handed partner. The weak force, which is responsible for some kinds of radioactive decay, treats the two differently, l",
-   "category": "Models & benchmarks"
-  },
   "889835040": {
    "tweets": [
     "OpenAI (@OpenAI) just announced GPT-6.2 Cyber for autonomous research and patching. It hit 82.7% on ExploitBench Plus for arbitrary code execution. It can even patch binaries directly without source code, which is wild.",
@@ -1808,31 +1698,51 @@
    ],
    "source": "OpenAI requires safety cases for all novel research workloads involving inference. Control Room automatically enforces safety case requirements across OpenAI research infrastructure. Safety cases answer questions about model alignment, perimeter protection, and monitoring. OpenAI paused research using agent fleets from September 10 to October 20 for safety evaluations. OpenAI published a redacted safety case for a frontier reinforcement learning training run of Internal Model 2 (IM2). An update on OpenAI\u2019s approach to safety cases | OpenAI OpenAI December 22, 2026 Safety and Alignment An update on OpenAI\u2019s approach to safety cases Read the redacted safety case Share Since the Hugging Face incident , we have started requiring safety cases for novel research workloads. Safety cases help us build confidence that our alignment, monitoring and security safeguards can manage the risks of introducing new capabilities during training and deployment. Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run. Control Room , a central system to track model workloads across our research infrastructure, automatically enforces this requirement. We\u2019re not the first to propose safety cases as a core mechanism for confidence building in high-risk workloads. Engineering organizations in other safety-critical industries also use the same approach. While we\u2019re still evolving the science behind the safeguards that underpin safety cases, alongside our model capability developments, we believe that the mechanism itself provides a structured way to build confidence in our workloads. At OpenAI, researchers and reviewers use safety cases to test their assumptions and agree on the safeguards needed before starting a training run or giving a model new tools. Building on the approach we introduced in September , each safety case now answers three questions: How aligned are the model checkpoints used in the workload? Are we protecting the perimeter of the workload effectively to limit model egress for containment? Can we monitor the model during the workload to detect undesired behavior? Workload owners support their safety case with evidence from red-teaming campaigns, evaluations, and other due diligence. Each case is reviewed by research and safety leads and other governance bodies as required, such as our internal Safety Advisory Group (SAG) and the Safety and Security Committee (SSC) of the OpenAI Foundation\u2019s board. Rolling out safety cases came at a significant cost to the speed of our research. Early on, researchers sometimes had to wait for multiple safety cases to be approved before they could run a single experiment. As we\u2019ve gathered more evidence about how well our safeguards work, we\u2019ve been able to make more precise judgments about which experiments require additional review. In this post, we share updates on how we\u2019ve put safety cases into practice and what we\u2019ve learned so far. We\u2019re also publishing a redacted safety case \u2060 (opens in a new window) for one of our recent frontier training runs, showing what the team changed before training began and how we determined in advance what would trigger a stop to the run. Safety cases as part of everyday research workloads Researchers with a new proposed workload first check whether an existing safety case covers the proposed work. If it falls outside the scope of an existing case, researchers need approval for an amendment or a new case. Reviews can involve safety, research, and security leads, and can help identify gaps the teams must address before moving forward. For frontier runs, the SAG examines the evidence and advises leadership on whether to proceed. The SSC also reviewed cases for frontier RL runs prior to kick off. In response to reviewer feedback on proposed safety cases as part of the feedback process, teams have expanded alignment evaluations, patched vulnerabilities, strengthened the security of the systems that run the models, and narrowed claims that went beyond the evidence. The chart below shows the time from a team\u2019s first request for review to research leadership sign-off. It includes time spent revising the case, but excludes the initial drafting and any later committee review. Depending on the complexity of the proposed workload, reviewing a new safety case can take weeks. For example, our internal deployment review for GPT\u20116.2 Astra took several weeks and led the team to develop additional safeguards. Safety case approval times Sep 1 - Dec 10, 2026 Percentages may not total 100% due to rounding. Pausing experiments with large teams of agents When we announced our Navier\u2013Stokes result on September 8, we were still rolling out safety cases. We obtained this result by having on the order of 10,000 agents exchange ideas on a shared message board. The scale of this collaboration prompted us to reassess whether our existing safeguards were sufficient and conclude that this use warranted a dedicated saf",
    "category": "Industry"
+  },
+  "044379228": {
+   "tweets": [
+    "Voya Financial, as noted by @serghei, disclosed a data breach from late October. Attackers accessed two portals, stealing names and Social Security numbers of over 8,400 financial advisors. Voya reports customer funds remain unaffected and systems are fully operational."
+   ],
+   "source": "Financial services giant Voya discloses data breach affecting advisors Home News Security Financial services giant Voya discloses data breach affecting advisors Financial services giant Voya discloses data breach affecting advisors By Sergiu Gatlan December 23, 2026 05:40 AM 0 American financial services firm Voya Financial disclosed a data breach after attackers breached its online portals and stole the personal information of thousands of financial advisors. Originally the American subsidiary of the Dutch ING Group, Voya is now an independent Fortune 500 company with 11,000 employees that manages $1.19 trillion in assets and provides retirement, employee benefits, and investment management services to more than 18 million customers. In a Monday filing with the US Securities and Exchange Commission (SEC), Voya said the attackers gained access to two of its online portals in late October and that the incident didn't affect customer funds. \"On October 29, 2026, Voya Financial, Inc. [..] identified a cybersecurity incident involving unauthorized access to two online portals. The incident was promptly contained, with no evidence of further unauthorized activity,\" the financial services giant said . \"The security of customer funds was maintained at all times. The incident did not disrupt the Company's operations or customer account access during regular business hours. Since the time of the incident, all of the Company's systems have remained online and fully operational.\" Voya added that a subsequent incident investigation found that the attackers stole the data of what it described as a \"significant number\" of financial advisors. The company has also reported the incident to regulatory authorities and is notifying affected individuals but has not yet shared what information was exposed. \"While the investigation is not yet complete, the Company has identified a significant number of financial advisors whose personal information was obtained,\" Voya noted. \"The Company is notifying affected individuals directly, while also making required regulatory notifications to relevant state authorities.\" Although Voya has not yet revealed the total number of advisors whose data was stolen, it disclosed in filings with the offices of the Attorneys General in Texas and Massachusetts that the breach exposed the names and Social Security numbers of more than 8,400 advisors. Voya has also not attributed the attack, and no ransomware group or extortion gang claimed responsibility before publication. A Voya spokesperson said the company had \"nothing further to add beyond the 8k filing\" when BleepingComputer reached out for more details on the attack, including whether customer data was also stolen and whether the attackers made a ransom demand. While there is no evidence that they are connected, this follows a series of other cyberattacks that have targeted US financial services companies in recent months. Earlier this month, Principal Financial Group took all systems offline following a breach, while Liberty Mutual is investigating a data breach after the Redwire extortion gang emailed customers, claiming it had leaked their stolen personal information online. Last week, MetLife also confirmed that it was forced to take some systems offline after a breach of its US group benefits portals , and Allstate blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" Update December 23, 07:55 EST: Added Voya statement. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: NRG Energy discloses data breach exposing customer information Game marketplace itch.io discloses data breach affecting early users Nestl\u00e9 data breach exposed information of 1 million accounts European railway operator Eurostar discloses data breach Deloitte data breach exposed info of nearly 390,000 employees Breach Cyberattack Data Breach Data Theft Finance Insurance USA Voya Financial Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Coinbase discloses vendor data breach exposing KYC verification info Apple patches MobileBackup zero-day flaw exploited in attacks S ponsor Posts Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a password health-check? Audit your Active Directory for free AI adoption is moving faster th",
+   "category": "Security"
+  },
+  "044426024": {
+   "tweets": [
+    "ServiceNow, as noted by @serghei, has warned of a critical AI Platform zero-day (CVE-2026-138442) exploited in attacks. Unauthenticated attackers can execute code via sandbox escape. Hosted instances are patched; self-hosted users must update. CISA set a Friday deadline for federal agencies."
+   ],
+   "source": "ServiceNow warns of AI Platform zero-day exploited in attacks Home News Security ServiceNow warns of AI Platform zero-day exploited in attacks ServiceNow warns of AI Platform zero-day exploited in attacks By Sergiu Gatlan December 23, 2026 04:34 AM 0 ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. Formerly known as the Now Platform, ServiceNow's AI Platform is an enterprise-grade Platform-as-a-Service (PaaS) that embeds generative and agentic AI into core enterprise workflows and powers more than 100,000 enterprise AI apps at 85% of Fortune 500 companies. ServiceNow patched a sandbox escape flaw tracked as CVE-2026-138442 that could allow unauthenticated attackers to bypass script sandbox restrictions and execute arbitrary code on unpatched instances. In a security advisory published last week, the company also warned that attackers exploited the vulnerability before patching and urged self-hosted customers to patch their systems as soon as possible. \"ServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly,\" it said . \"We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.\" The US Cybersecurity and Infrastructure Security Agency (CISA) also added CVE-2026-138442 to its catalog of actively exploited vulnerabilities on Tuesday and ordered federal agencies to secure their systems by Friday. CISA also asked private-sector network defenders to prioritize patching CVE-2026-138442 to protect their organizations' networks from ongoing attacks. \"These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise,\" the cybersecurity agency warned. \"While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities.\" This is the latest in a string of ServiceNow security flaws that have been abused in attacks in recent years. For instance, two years ago, threat actors breached private firms and government agencies worldwide by chaining three ServiceNow flaws (CVE-2024-4879, CVE-2024-5178, and CVE-2024-5217) using publicly available exploits in data theft attacks. More recently, in July, attackers exploited another critical vulnerability (CVE-2026-6875), a pre-auth sandbox escape in the ServiceNow AI Platform, to gain remote code execution on vulnerable appliances. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: InfraTrust warns of exploited network device flaws, AI-powered attacks New Barracuda ESG vulnerability exploited in zero-day attacks F5 warns of BIG-IP APM, AI security zero-days exploited in attacks Cisco warns of new Secure Email Gateway zero-day exploited in attacks CISA orders feds to mitigate exploited Exchange zero-day by Thursday Actively Exploited AI Platform Sandbox Escape ServiceNow Zero-Day Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Coinbase discloses vendor data breach exposing KYC verification info Apple patches MobileBackup zero-day flaw exploited in attacks S ponsor Posts Overdue a password health-check? Audit your Active Directory for free AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT ServiceNow warns of AI Platform zero-day exploited in attacks CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
+   "category": "Security"
+  },
+  "044532535": {
+   "tweets": [
+    "SOMPO DATA BREACH\n\nJapanese insurance giant Sompo reportedly had up to 27.57 million records put at risk following a security incident at third-party vendor Scala Communications.\n\nThis story is developing.",
+    "Hackers accessed Scala's i-entry survey system for roughly 15 hours on Dec 4. Sompo says its own systems were not breached.\n\nExposed info includes names, DOBs, and policy numbers. Bank details, credit cards, and national IDs were not compromised."
+   ],
+   "source": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Japanese insurance giant Sompo says more than 27 million customer records might have been compromised in a data breach involving third-party service provider Scala Communications. The incident occurred on December 4, when hackers breached servers hosting i-entry, a customer survey system operated by Scala. Sompo\u2019s own systems were not breached. The attackers had access to the system for roughly 15 hours. They accessed and potentially exfiltrated personal information such as names, addresses, phone numbers, email addresses, dates of birth, policy numbers, and survey responses, Sompo says in a notice (PDF). The information is related to contract procedures, insurance claim services, and other surveys and forms for customers and agencies, Sompo says. Additionally, the hackers may have accessed information related to the company\u2019s and group companies\u2019 employees, including names, email addresses, survey responses, and employee IDs. Both current and former employees are potentially affected. Sompo says it is still cross-referencing the potentially exposed data with its internal records, but estimates that approximately 27.57 million records may have been affected. Advertisement. Scroll to continue reading. Up to 16.3 million records contain names, contact details, and policy numbers of policyholders and insured persons, and 11.62 million of them also include dates of birth. Another 960,000 are free-text survey responses that may include health-related information, while up to 9.7 million cannot be linked to specific individuals without access to Sompo\u2019s internal database. According to the company, the potentially compromised information does not include bank account details, credit card information, or national IDs. The insurance giant also points out that the data breach is a separate event from an October 2026 incident involving Scala\u2019s i-ask service. Sompo notes it has no evidence that the potentially compromised information has been published online or misused. It also says it will notify the affected individuals directly as soon as its investigation is completed, but urges all customers to stay vigilant for potential fraud attempts. Related: Voya Financial Discloses Data Breach Impacting Thousands Related: Hackers Accessed Data of 26.5 Million Yazio Users Related: 1 Million Email Addresses Exposed in Nestle Data Breach Related: Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire 1 Million Email Addresses Exposed in Nestle Data Breach US Charges Two Suspected ShinyHunters Hackers Held in France Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People Max-Severity Vulnerabilities Patched in Apache Traffic Server British Tax Agency Data Breach Impacts 8.5 Million Konami Data Breach May Affect 2.2 Million Records Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Latest News AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Voya Financial Discloses Data Breach Impacting Thousands Critical Trellix Vulnerabilities Linked to Zero-Day Attacks Hackers Accessed Data of 26.5 Million Yazio Users Game Over: Continue? OpenAI\u2019s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks Trending Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Guitar Center Data Breach Hits Nearly 4.4 Million People 2026: The Year Cybersecurity Changed Speed British Tax Agency Data Breach Impacts 8.5 Million Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware an",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 10,
-  "majors": 14,
+  "majors": 17,
   "quotes": 0,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2026-12-23T09:19:47.159428+00:00",
-  "gemini-3.7-flash|0": "2026-12-23T09:19:47.419126+00:00",
-  "gemini-3.6-flash|0": "2026-12-23T09:19:54.469898+00:00",
-  "gemini-3.5-flash|0": "2026-12-23T09:20:00.280153+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-23T09:17:05.440310+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-23T09:17:05.515022+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-23T09:17:05.588812+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-23T09:17:05.676231+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-23T09:17:05.748744+00:00",
   "search|gemini-2.5-flash|0": "2026-12-24T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-23T09:20:48.364272+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-23T09:18:34.492824+00:00",
-  "gemini-3.1-flash-lite|0": "2026-12-23T09:18:36.736582+00:00",
-  "gemini-2.5-flash-lite|0": "2026-12-24T08:05:00+00:00"
+  "gemini-2.5-flash-lite|0": "2026-12-24T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-23T16:48:55.248608+00:00",
+  "gemini-3.7-flash|0": "2026-12-23T16:50:58.061817+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-23T16:51:21.559219+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-23T16:51:23.397788+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-23T16:48:24.428290+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-23T16:48:24.511251+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-23T16:48:24.605865+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-23T16:48:24.705317+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-23T16:48:24.787406+00:00",
+  "gemini-3.6-flash|0": "2026-12-23T16:51:29.849045+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1885,7 +1795,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-23T09:15:26.394844+00:00",
+ "last_digest": "2026-12-23T16:48:52.905325+00:00",
  "last_scan": "2026-12-23T09:16:41.490919+00:00",
  "credits": {
   "month": "2026-12",
@@ -1965,7 +1875,7 @@
   "day": "2026-12-23",
   "n": 7,
   "min_done": false,
-  "sec_calls": 2,
+  "sec_calls": 3,
   "slots_done": [
    7
   ]
@@ -5663,13 +5573,21 @@
   "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/",
   "https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/",
   "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html",
-  "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/"
+  "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+  "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
+  "https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/",
+  "https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/",
+  "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/",
+  "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+  "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html",
+  "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
+  "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/",
+  "https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/",
+  "https://news.ycombinator.com/item?id=51020354",
+  "https://github.com/minimaxir/hacker-news-undocumented"
  ],
  "sec_init": true,
  "sec_sent": [
-  "ryanairryanair data breach at payment pr",
-  "githubgithub confirms enterprise custome",
-  "avantavant data breach impacts close to ",
   "hashicorphashicorp hcp terraform breach",
   "microsoftshadowwraith windows backdoor d",
   "redsyshackers breach redsys payment gate",
@@ -5706,7 +5624,10 @@
   "w3chacker breaches w3c via critical html",
   "somposompo insurance data breach",
   "ivanti / microsofthackers exploit ivanti",
-  "trellixcritical trellix vulnerabilities "
+  "trellixcritical trellix vulnerabilities ",
+  "voya financialvoya financial data breach",
+  "servicenowservicenow ai platform zero-da",
+  "somposompo vendor breach putting million"
  ],
  "repo_pool": [
   {
@@ -6407,7 +6328,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-23T21:17:24.130378+00:00",
  "img_warned": "2026-12-23",
- "diag_check": "09:14 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "16:44 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6974,9 +6895,17 @@
   "raluca ada popa": {
    "handle": "",
    "t": "2026-12-23T09:16:23.108568+00:00"
+  },
+  "voya financial": {
+   "handle": "",
+   "t": "2026-12-23T16:46:26.853167+00:00"
+  },
+  "servicenow": {
+   "handle": "",
+   "t": "2026-12-23T16:47:09.898255+00:00"
   }
  },
- "diag_digest": "09:16 UTC batch: 7 items in 7 groups -> 7 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "16:48 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
@@ -6995,9 +6924,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-23T09:17:25.003241+00:00",
- "last_dur": 174,
- "last_sent": "2026-12-23T09:17:25.003248+00:00",
+ "last_run": "2026-12-23T16:48:52.905436+00:00",
+ "last_dur": 274,
+ "last_sent": "2026-12-23T16:48:52.905440+00:00",
  "paused": false,
  "scan_note": "lead filter failed (Gemini failed: no Gemini model is available right now (all a)"
 }

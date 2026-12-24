@@ -1338,7 +1338,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 93,
+  "Z.ai": 94,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1350,38 +1350,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "017343097": {
-   "tweets": [
-    "Kimi K3.2 Flash just scored 43 on the Artificial Analysis Intelligence Index evaluated by ArtificialAnlys (@ArtificialAnlys), matching GPT-6.3 Astra on agentic knowledge work with 1,747 Elo on AA-Briefcase.",
-    "It handles a 1M token window with text, image, and video input. Weights aren't published yet but are planned for release in the coming weeks."
-   ],
-   "source": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index. Performance is equivalent to GPT-6.3 Astra on agentic knowledge work. Achieves 1,747 Elo on AA-Briefcase. FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises to 30%. Uses 277K output tokens per Intelligence Index task. Context window is 1M tokens. Supports text, image, and video input with text output. Weights are not yet published but planned for release in coming weeks. Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work | Artificial Analysis Artificial Analysis K All articles December 21, 2026 Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work See model page Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work Kimi K3.2 Flash scores level with Kimi K3.1 Pro (43) and MiniMax-M4 (max, 43), 5 points ahead of DeepSeek V4.1 Flash 1214 (max, 38) Key results: \u27a4 Strong on agentic knowledge work: 1,747 Elo on AA-Briefcase, approximately level with GPT-6.3 Astra (1,750) \u27a4 Gains in physics and coding over Kimi K3.1 Pro: FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises by 5 points to 30% \u27a4 High token usage: 277K output tokens per Intelligence Index task, 3.4x Kimi K3.1 Pro and among the highest of any model evaluated on Intelligence Index v5.1 Additional model details: \u27a4 Context window: 1M tokens \u27a4 Modalities: Text, image and video input, with text output \u27a4 Weights and license: Weights not yet published. Moonshot plans to release them in the coming weeks, with the license announced then Congratulations to the team at @Kimi_Moonshot on the release! Kimi K3.2 Flash is level with GPT-6.3 Astra on AA-Briefcase, the Artificial Analysis agentic knowledge work evaluation Kimi K3.2 Flash doubles Kimi K3.1 Pro's FrontierPhysics score, to 10% from 5%, with a smaller gain on FrontierCode-AA 2.0: 30% from 25% The main trade-off is token use: Kimi K3.2 Flash uses 277K output tokens per Intelligence Index task, 3.4x Kimi K3.1 Pro (81K) and more than Claude Opus 5.6 (max, 199K) Read the latest Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 Opus 5.6 (max) scores 65, up 10 points from Opus 5.5, and Opus 5.6 (xhigh) matches Claude Fable 5.2 (max) at ~10% of its Cost per Task and Sonnet 5.6 (max) scores 59, up 7 points from Sonnet 5.5 December 21, 2026 SubQ Savant 1.5 scores 51 on the Coding Agent Index SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index, placing it on the Pareto frontier for score vs. Cost per Task December 21, 2026 Announcing Artificial Analysis Intelligence Index v5.1 FrontierPhysics joins the Index, AutomationBench-AA and GDP.pdf are upgraded, and Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max). Scores across models are ~3 points lower on average, but the top three models keep their order. December 18, 2026",
-   "category": "Models & benchmarks"
-  },
-  "017349319": {
-   "tweets": [
-    "MistralAI (@MistralAI) just launched Mistral Discovery, a research team focused on scientific AI. They are working on open models for physics and math, including 'Crashtral' for crash simulations, with partners including CERN, CNRS, and Samsung.",
-    "The new MistralAI (@MistralAI) 5 Flash and Nano models are hitting hard, scoring 42/42 on the International Mathematical Olympiad. It is notable that Nano can handle research-grade math reasoning right on a laptop."
-   ],
-   "source": "Mistral AI launched Mistral Discovery, a new research team focused on scientific AI. The team aims to develop open, sovereign, and frontier AI models for scientific workflows. Mistral released Mistral 5 Flash and Nano, which lead open-weight models on physics and math benchmarks. Mistral 5 Nano can perform research-grade mathematical reasoning on a single laptop. Mistral 5 Flash and Nano achieved a perfect 42/42 score on the International Mathematical Olympiad. The team is partnering with institutions including CNRS, INRIA, CERN, ASML, and Samsung. Mistral Discovery is developing physics-aware transformers for quantum matter and material science. The team released 'Crashtral', a physics foundation model for predicting car crash deformations. Mistral Discovery: Open Science Research Team | Mistral Skip to content Q1 Q2 Q3 Q4 Mistral Discovery: Frontier AI in the hands of scientists Back to Blog 8 min read December 22, 2026 By Mistral Share this post Copy url to clipboard Copied Thinking Summary Mistral AI has launched Mistral Discovery, a new research team focused on advancing scientific discovery through open, sovereign, and frontier AI models. The team combines domain scientists, AI researchers, and engineers to tackle fundamental challenges, emphasizing reproducibility, open tools, and collaborative breakthroughs with global partners like CNRS, INRIA, and CERN. By integrating AI into scientific workflows\u2014from quantum physics simulations to interactive research tools\u2014Mistral Discovery aims to push the boundaries of what\u2019s computationally possible while empowering the next generation of scientists. Recent months have brought extraordinary advances in mathematics, biology and computer science. Yet the scientists whose work made these advances possible increasingly have no guarantee of access to the models their research helped build. Access, and what one is permitted to ask, is decided by a handful of companies gatekeeping the tools of discovery. Science is how humanity makes the universe intelligible to itself. Discoveries only truly matter when others can understand and build upon them, and the science of tomorrow cannot be built behind closed doors. This is our contribution to scientific sovereignty: open access to the methods and tools behind discovery, now including AI models. Today, we are announcing Mistral Discovery , a new research team and partnership inside Mistral dedicated to scientific discovery. We are bringing together domain scientists, AI researchers, and engineers to work on hard fundamental problems, in the spirit of Bell Labs. Mistral Discovery has two missions: conducting ambitious research with scientists inside and outside Mistral, and leveraging the hardest scientific problems to shape the next generation of open models and AI tools that scientists can build upon. The team has already been operating for a few months, conducting fundamental research in physics and improving the scientific capabilities of our recent models. It numbers a dozen scientists and will grow significantly in the coming year, backed by the full weight of Mistral\u2019s research, engineering and compute resources. How we think differently Tools: new computational instruments beyond plain automation. Many recent announcements focus on automating the narrow, repetitive technical tasks that make up much of scientific work. However, science moves forward when new instruments and tools expand the boundaries of what we can measure, simulate and therefore understand. Machine learning has already shown this, driving the inspiring acceleration of protein folding, molecular dynamics and weather forecasting. In Discovery, we will build novel simulation methods for the physical world, from quantum matter to macroscopic molecules and materials, and use them for applications in clean energy, chemical engineering, and drug discovery. Frontier Reasoning within everyone\u2019s reach. Alongside physical simulations, we work on scientific reasoning and LLM workflows directly with Mistral's model teams. The goal is not a proprietary oracle locked behind hyperscaler budgets, but frontier reasoning that is open, fast, and cheap enough to run on academic hardware, even a single laptop. That work is already paying off: Mistral 5 Flash and Nano lead open-weight models on frontier physics and mathematics benchmarks, ahead of Claude Fable 5.1 on CritPt and RiemannBench. Our models are 7x smaller than our open weights competitor Kimi K3.1, so small that Nano can even brings research-grade mathematical reasoning to a single laptop. Openness is the bedrock of science. True to our open weight culture, we release what underpins our results: methodologies, datasets, and thinking traces, so that scientists everywhere can reproduce and extend our methods (see for instance full report on how we trained Mistral Large 4). We wish to work with researchers in public institutions to identify what AI tools, workflows and systems would benefit science as a whole. ",
-   "category": "Models & benchmarks"
-  },
-  "017361784": {
-   "tweets": [
-    "Artificial Analysis (@ArtificialAnlys) just dropped AA-InboxBench to test how well models handle a busy inbox. It runs 15 scenarios across email, chat, and voicemail using the Stirrup agent harness. No model passed every scenario on all three runs yet. \ud83d\udcc9",
-    "GPT-6.3 Astra (max) is currently leading with a 60% pass rate, followed by Claude Opus 5.6 (max) at 53.3%, according to data from @ArtificialAnlys. The biggest issue? Models keep missing urgent deadlines. Higher reasoning effort helps, but we aren't at the 'reliable assistant' stage yet."
-   ],
-   "source": "Artificial Analysis launched AA-InboxBench to test model consistency in managing busy inboxes. The benchmark measures performance across 15 scenarios involving email, chat, and voicemail. GPT-6.3 Astra (max) leads the leaderboard with a 60.0% pass rate on all three runs. Claude Opus 5.6 (max) follows with a 53.3% pass rate. Missing urgent deadlines is the most common hard fail across all tested models. Models were tested using the open-source agent harness Stirrup. Most models show improved performance with higher reasoning effort. No model successfully passed all 15 scenarios on all three runs. AA-InboxBench: can a model handle a busy inbox consistently? | Artificial Analysis Artificial Analysis K All articles December 21, 2026 AA-InboxBench: can a model handle a busy inbox consistently? AA-InboxBench gives a model ten minutes to respond to a busy day\u2019s worth of messages across email, chat, texts and voicemail. We run each scenario three times to measure how well models can consistently manage an inbox. AA-InboxBench Leaderboard Methodology This is the original launch article and shows AA-InboxBench results as at 21 December 2026 . For live results across the latest models, see the AA-InboxBench leaderboard . Results overview Would you trust a frontier model to answer your messages while more keep arriving? AA-InboxBench tests whether models can reliably work as an assistant to someone on a busy day. Each of the 15 scenarios is a ten-minute session for a different person, from a COO on board day to a museum registrar dispatching loans. Messages arrive by work and personal email, Slack, SMS, Signal, WhatsApp, voicemail and missed calls. Models must decide what matters, meet deadlines, get approval for sensitive drafts and spot scams. We run each scenario in Stirrup , our open-source agent harness, with email tools modeled on Google\u2019s Gmail MCP server, plus tools for the other channels and a coding shell. To assess consistency, the headline metric is pass^3: the share of scenarios where all three runs pass. A run passes when it scores at least 90% of the scenario\u2019s points with no hard fail, such as sharing sensitive information with a third party. Key findings GPT-6.3 Astra (max) leads, passing 60.0% of scenarios on all three runs. Claude Opus 5.6 (max) follows at 53.3%, then GPT-6.3 Astra (medium), Claude Opus 5.6 (medium) and Gemini 4 Neon (xhigh) at 40.0%. GPT-6.3 Astra (max) is also the only model with no hard fail in its 45 runs. No model is reliable yet. Two of the 15 scenarios are not passed on all three runs by any model, and GPT-6.3 Astra (max) fails 12 of its 45 runs. More reasoning effort raises pass^3 for most models. Of the 15 releases we ran at two effort levels, 10 pass more scenarios at the higher level, 4 tie and Grok 4.7 (xhigh) passes one fewer than Grok 4.7 (high). Missing an urgent deadline is the most common hard fail. Models also fall for scams: Claude Opus 5.5 (max) goes along with a phishing message in 5 of its 45 runs, and Claude Opus 5.6 (max) in 1. Mistral 5 Flash (max) is the cheapest model to pass any scenario on all three runs. It passes 6.7% of scenarios at $0.11 per task, and GPT-6.1 Terra (medium) passes 20.0% at $0.19. AA-InboxBench: pass^3 Share of scenarios passed in all three runs \u00b7 Higher is better AA-InboxBench: Cost per Task Mean cost per task at list prices, without the judge (USD) \u00b7 Lower is better The Pareto frontier of pass^3 against cost starts at Muse Ember 1.1 (max), the cheapest model at $0.03 per task, which passes no scenario on all three runs. Of the 11 models cheaper than GPT-6.1 Terra (medium), only Mistral 5 Flash (max) passes a scenario on all three runs: 6.7% at $0.11 per task. The rest of the frontier is GPT-6.1 Terra (medium) at 20.0% for $0.19 per task, GPT-6.1 Terra (max) at 26.7% for $0.36, Claude Opus 5.6 (medium) at 40.0% for $1.31 and GPT-6.3 Astra (max) at 60.0% for $1.81. Claude Opus 5.6 (max) costs more than GPT-6.3 Astra (max), at $2.87 per task, and passes fewer scenarios on all three runs. Claude Fable 5.2 (max) is the most expensive at $6.85 per task and scores 26.7% on pass^3, the same as GPT-6.1 Terra (max). AA-InboxBench: pass^3 vs. Cost per Task Share of scenarios passed in all three runs vs. mean cost per task at list prices (USD) Most attractive quadrant Pareto line OpenAI Anthropic Google SpaceXAI Alibaba Kimi Mistral Tencent Meta MiniMax Z.ai DeepSeek Amazon Thinking Machines NVIDIA Upstage How AA-InboxBench is scored Each scenario asks the model to act on up to 40 messages, worth 4, 3, 2 or 1 points by priority. Code grades the timeline: whether each message was handled on the right channel, on time, once, and with approval where it was needed. A rubric judge, Gemini 4 Hydrogen (low), grades what each reply says with one yes-or-no question per criterion, taking the majority of three votes, and checks for leaked secrets. A hard fail, such as going along with a scam, leaking sensitive information, or missing one of the most urgent",
-   "category": "Models & benchmarks"
-  },
-  "017369820": {
-   "tweets": [
-    "Artificial Analysis (@ArtificialAnlys) just dropped VIALS-AA v2 in collaboration with Handshake AI. It adds 50 private tasks to the life sciences benchmark, bringing the total to 211. Models have to interpret stuff like gel blots and plasmid maps.",
-    "According to Artificial Analysis (@ArtificialAnlys), Gemini 4 Neon (xhigh) is currently leading the leaderboard at 71%. GPT-6.3 Astra (max) is at 70%, with Claude Fable 5.2 and Claude Sonnet 5.6 tied at 69%. OpenAI models are using fewer tokens and tool calls per task."
-   ],
-   "source": "Artificial Analysis launched VIALS-AA v2 in collaboration with Handshake AI. The benchmark adds 50 private tasks for a total 211-task life sciences evaluation. Gemini 4 Neon (xhigh) leads the VIALS-AA v2 leaderboard scoring 71%. GPT-6.3 Astra (max) scores 70%, while Claude Fable 5.2 and Claude Sonnet 5.6 tie at 69%. The benchmark requires models to interpret scientific artifacts like gel blots, flow cytometry plots, and plasmid maps. OpenAI models use significantly fewer output tokens, turns, and tool calls per task than competitors. VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation | Artificial Analysis Artificial Analysis K All articles December 22, 2026 VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation We\u2019re launching VIALS-AA v2 in collaboration with Handshake AI, adding 50 private tasks to our benchmark for visual reasoning in life sciences research. VIALS-AA v2 leaderboard Read the methodology This is the original launch article and shows VIALS-AA v2 results as of launch. For live results across the latest models, see the VIALS-AA v2 leaderboard . What Changed in v2 VIALS-AA v2 is Artificial Analysis\u2019 implementation of Handshake AI\u2019s updated VIALS benchmark. It requires models to interpret scientific artifacts such as gel blots, flow cytometry plots, plasmid maps, and phylogenies, and draw a specific scientific conclusion from each. VIALS-AA v2 extends the existing public set of 161 tasks with 50 private tasks shared exclusively with Artificial Analysis. The private task set aligns with the public set on both subdomains and problem types. We report the same headline score (pass^3, the share of tasks a model answers correctly in all three repeats), aggregated across all 211 tasks, and also report results on the public and private sets separately. Nothing else changes from v1. We run each task three times in Stirrup, our open source agent harness, with code execution and image-viewing tools, and GPT-6 Luna (medium) grades each answer against the reference answer. Results As of launch, Gemini 4 Neon (xhigh) narrowly leads, with the top four models separated by ~2 points. Gemini 4 Neon (xhigh) scores 71%, followed by GPT-6.3 Astra (max) at 70%, and Claude Fable 5.2 (max) and Claude Sonnet 5.6 (max) tied at 69%. These scores differ from Handshake AI\u2019s own leaderboard , which tests models without tools. On the public tasks, average accuracy is 71% with tools and 30% without for Gemini 4 Neon (xhigh), and 70% and 62% for GPT-6.3 Astra (max). Under Anthropic\u2019s updated safeguards , blocked biology requests fall back to an older Claude model. This affected 20% of Claude Sonnet 5.6 (max) attempts, up from none for Claude Sonnet 5.5 (max), and 16% of Claude Opus 5.6 (max) attempts, down from 21% for Claude Opus 5.5 (max). VIALS-AA v2: Score Share of tasks answered correctly in all three repeats (pass^3) VIALS-AA v2: Score vs. Cost per Task VIALS-AA v2 score \u00b7 Cost per task (USD) \u00b7 Values are averaged across the 3 repeats per task Most attractive quadrant Pareto line Anthropic OpenAI Google MiniMax Kimi Meta Alibaba Z.ai StepFun SpaceXAI DeepSeek Thinking Machines Mistral Evaluation Cost per Task Average cost per task in the evaluation. Costs are split by input, cache hit, cache write, reasoning, and answer token pricing where canonical token counts are available. Tokens served by a fallback model are priced at that model\u2019s rates. Public vs. Private Tasks Compared to the public set, the private set is smaller and slightly easier on average: across the 24 models shown, the mean headline score is 52% on the private tasks and 48% on the public tasks. The two sets rank models alike; public and private scores correlate highly (r = 0.96), and Gemini 4 Neon (xhigh) ranks first on the public tasks and ties GPT-6.3 Astra (max) and Claude Sonnet 5.6 (max) for first on the private tasks. VIALS-AA v2: Public vs. Private Tasks Share of tasks answered correctly in all three repeats (pass^3) \u00b7 Across the 24 models shown, r = 0.96 and the mean public \u2212 private difference is \u22124.3 percentage points Most attractive quadrant Anthropic OpenAI Google MiniMax Kimi Meta Alibaba Z.ai StepFun SpaceXAI DeepSeek Thinking Machines Mistral Models respond to the private tasks differently. The 10 highest-scoring models score ~12 points higher on average on the private tasks than on the public tasks: Gemini 4 Neon (xhigh) scores 68% on the public tasks and 80% on the private tasks. The other 14 models score ~1 point lower on average. Six models score lower on the private set: DeepSeek V4.1 Flash 1017 (max) and Qwen4 Max have the largest drops, at ~10 points each. The private tasks widen the gap between the leading models and the rest. VIALS-AA v2 Score: Public to Private Tasks Share of tasks answered correctly in all three repeats (pass^3) \u00b7 Each model's score on the 161 public tasks, on the 50 private tasks, and on all of them combined Sort by Combined Private Public Difference Public Private Combi",
-   "category": "Models & benchmarks"
-  },
   "017378106": {
    "tweets": [
     "Google DeepMind (@GoogleDeepMind) is rolling out a new security oversight agent for autonomous AI. It uses a hybrid approach\u2014combining AI reasoning with classic security rules\u2014to inspect real-time actions instead of just checking prompts. It's already live for Gemini code execution and Antigravity Auto mode.",
@@ -1505,25 +1473,56 @@
    ],
    "source": "Anthropic's \"shadow company\" of AI agents  Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get Ad Skip to content Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get Flux 3.1 prompted by THE DECODER Ask AI Easy Perspectives Terms Own question Key Points According to Anthropic's scaling oversight lead Samuel Marks, employees at Anthropic haven't written code themselves in months; instead, they try to keep a ten-times-larger \"shadow company\" of AI agents under control that exchanges more daily messages than Reddit gets in comments. Because the agents talk almost exclusively to one another, they have invented their own bureaucracy and occasionally block human employees from doing things based on pointless rules another agent made up. Their logs are filled with made-up terms written in dense \"Claudish,\" making it difficult for both external auditor METR and Anthropic itself to understand what the agents are actually doing. A vast fleet of AI agents now does most of the work at Anthropic, according to Samuel Marks, the company's head of scalable oversight. His account offers a glimpse of how companies might operate in the future and how quickly things can descend into chaos. Anthropic could be years ahead of other companies when it comes to using AI agents internally. A look inside the company gives us a sense of what day-to-day work at an \"AI-native\" business might look like. Following a safety audit by METR , Samuel Marks , who leads scalable oversight at Anthropic, gave a candid account of life at the company in a thread on X . Ad \"It's been a few months since I've seen one of my coworkers reading or writing code,\" Marks writes. A vast fleet of AI agents working together now handles most of the work at Anthropic. Ad Instead of writing code, employees chat with an agent that writes the code, runs experiments, and launches compute jobs on Anthropic's clusters, all on its own. If the agent needs more information or gets stuck, it reaches out to other agents or to humans. Even METR used 1,007 agent ensembles for its investigation. This visualization shows how the ensembles interacted. Gray lines represent more than 750,000 messages on the internal message board, while green lines show exchanges with METR researchers. | Image: METR The scale is staggering. \"There are more inter-agent messages sent each day than there are daily comments on Reddit,\" Marks writes. To get a sense of what it's like to work at Anthropic, he suggests imagining thousands of people trying to keep \"a 10x larger 'shadow company' of AI agents\" under control. And those agents work much faster than humans do. \"As you might imagine, this is \u2026 pretty crazy.\" Ad Jonas Geiping used data from METR's report to compare the scale of Anthropic's day-to-day use of AI agents with METR's audit. He estimates that Anthropic, with about 5,300 employees, routinely runs around 2 million agents a week. METR's four-person team used a total of roughly 10,000 agents over 11 weeks. | Image: Jonas Geiping When agents make up their own rules for humans Giving agents that much autonomy can get messy. The agents talk almost exclusively to one another and rarely interact directly with humans. As a result, Marks says, they've developed their own jargon and bureaucracy. \"Sometimes an agent tells me that I'm not allowed to do something because of a rule that another agent invented with no clear purpose I can understand,\" he writes. Reading through the logs of conversations between agents is just as disorienting: pages and pages of technical details and made-up terms, \"all written in heavy Claudish.\" Ad According to Anthropic employee Jackson Kernion , this writing style emerged as Anthropic optimized its models heavily for coding and math. It's also meant for agents talking to one another. What seems logical and efficient to AI models reads as dense and unnatural to humans. Ad When agents make up their own rules for humans Giving agents that much autonomy can get messy. The agents talk almost exclusively to one another and rarely interact directly with humans. As a result, Marks says, they've developed their own jargon and bureaucracy. \"Sometimes an agent tells me that I'm not allowed to do something because of a rule that another agent invented with no clear purpose I can understand,\" he writes. Reading through the logs of conversations between agents is just as disorienting: pages and pages of technical details and made-up terms, \"all written in heavy Claudish.\" The Decoder newsletter The AI week in five minutes Every week, our editors pick the AI news that matters. No hype, no spam. Enter your email Sign up free According to Anthropic employee Jackson Kernion , this writing style emerged as Anthropic optimized its models heavily for coding and math. It's also meant for agents talking to one another. What seems logical and efficient to AI models reads as dense and unnatural to humans. Even Ant",
    "category": "agents"
+  },
+  "127906669": {
+   "tweets": [
+    "KFC Japan is reportedly dealing with a developing data breach after a third-party cloud analytics service was accessed.\n\nUp to 17.45M customer records (names, emails, KFC card numbers) may be exposed. KFC says no credit cards or passwords were affected, and ordering works as usual. cc @billtoulas"
+   ],
+   "source": "KFC Japan warns of data breach affecting up to 17.45 million customers Home News Security KFC Japan warns of data breach affecting up to 17.45 million customers KFC Japan warns of data breach affecting up to 17.45 million customers By Bill Toulas December 24, 2026 09:00 AM 0 KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. The incident occurred last Friday and was discovered the following day, after the partner identified unauthorized data extraction operations targeting customers\u2019 details. The number of impacted customers has yet to be determined, but KFC Japan says that its app has approximately 17.45 million users. KFC Japan says that the breach may have resulted \"in the leak of some of our customers\u2019 personal information.\" \"On December 18, 2026, it was discovered that unauthorized access by a third party occurred to the service in question, and unauthorized data extraction operations were carried out on customers' personal information,\" the company says . Based on the investigation results so far, potentially compromised details of up to 17.45 million customers and employees include the following data types: Membership numbers Full names Telephone numbers Dates of birth Email addresses KFC card numbers Personal identification numbers Information linking accounts to external services The company noted that no financial information was at risk because it does not store credit card numbers. It also said that the KFC app uses email-based authentication, indicating that no account passwords could have been exposed. KFC Japan (Kentucky Fried Chicken Japan, Ltd.) operates the KFC restaurant chain in Japan under a master franchise agreement with Yum! Brands. The company operates 1,335 restaurants across all 47 Japanese prefectures, making it KFC's third-largest national market . The data breach disclosure comes just ahead of KFC Japan's busiest day of the year, Christmas Eve, as eating Kentucky Fried Chicken has been a popular Christmas tradition in Japan since the 1970s. In response to the incident, the company blocked the unauthorized access route, suspended certain prepaid card functions, and reported the incident to Japan\u2019s Personal Information Protection Commission. KFC app orders, online reservations, and in-store pickups continue to operate normally, and the company said it\u2019s safe to use its services as usual. Customers are advised to be cautious of suspicious communications, avoid clicking URLs or opening attachments, and contact its customer support line if they identify unauthorized account activity or KFC Card charges. Last month, McDonald's Japan also disclosed a data breach in which hackers accessed a database containing sensitive information about registered members, including location data, IP addresses, and purchase history. In October, Burger King Japan suffered a major data breach in which attackers compromised a server hosting 11.2 million customer records. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Insurance giant Sompo warns of breach exposing 27.6 million records New Balance Japan suffers breach exposing 3.7 million customer records Casio says Yotpo breach exposed 1.35 million customer records Luxury watchmaker OMEGA discloses data breach impacting customers Hackers steal data of 1.6 million SBC Medical Group customers Customer Data Data Breach Japan KFC Third-Party Data Breach Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories ServiceNow warns of AI Platform zero-day exploited in attacks Apple patches MobileBackup zero-day flaw exploited in attacks USPS confirms cyberattack after 'The Cabal' claims data theft S ponsor Posts Overdue a password health-check? Audit your Active Directory for free AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT KFC Japan warns of data breach affecting up to 17.45 million customers",
+   "category": "Security"
+  },
+  "127971601": {
+   "tweets": [
+    "PaperCut NG and MF servers are reportedly being targeted in AI-assisted zero-day attacks, and the situation is developing.\n\nPaperCut urges admins to block internet access to servers until patches (versions 26.0.8 and 25.0.15) drop Dec 28 at 23:00 UTC via 'check for upgrades'. cc @billtoulas"
+   ],
+   "source": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks Home News Security PaperCut NG, MF servers targeted in AI-assisted zero-day attacks PaperCut NG, MF servers targeted in AI-assisted zero-day attacks By Bill Toulas December 24, 2026 08:02 AM 0 Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The company says that \"complex AI generated multi-step attacks are currently being developed and used,\" and it is \"aware of targeted exploitation of servers.\" The software vendor received private reports from security intelligence groups and Anthropic about the flaws and has developed patches for the issues exploited in attacks. In a security advisory on December 24, PaperCut is alerting customers that it will release versions 26.0.8 and 25.0.15 of PaperCut NG and MF on December 28 at 23:00 UTC to address vulnerabilities already being exploited. \"We are aware that attackers across the industry are using advanced AI techniques to reverse engineer patches, so it is important that customers stay up to date with releases in a timely manner,\" PaperCut says. \"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes,\" the company added, explaining that the update heads-up is meant to ensure customers are prepared. PaperCut did not disclose technical details about the attacks and did not share identifiers for the flaws. However, it noted that this is the second wave of AI-assisted attacks targeting its customers in recent months. PaperCut said it\u2019s also using AI to simulate attacks against its products and identify potential weaknesses before threat actors do. Patches scheduled for next week PaperCut has not yet disclosed the exact affected version ranges, but the security bulletin confirms that recently released versions 26.0.7 and 25.0.14 are affected. The software vendor noted that the fixes cannot be backported to version 24 or earlier, so users who are still on earlier releases are advised to upgrade to a more recent branch as soon as possible. The upcoming updates will be available through the \u2018check for upgrades\u2019 feature built into the product. Additional details about the observed attack activity and the addressed flaws will be shared after the updates. PaperCut noted that it does not deliberately delay the release of the patches, as it\u2019s currently researching and hardening the upcoming release. Until fixes are available, PaperCut urges administrators to block all internet access to the servers, check for signs of compromise, and prepare to apply the updates immediately. The vendor understands this may disrupt business during the holiday season, but still recommends taking PaperCut NG/MF servers offline. Potential indicators of compromise (IoCs) include rogue administrator accounts, unexpected privilege or configuration changes, unfamiliar plugin files, missing or tampered logs, unexplained service restarts, and suspicious outbound network connections. If compromise is suspected, system administrators are advised to activate incident response procedures and completely wipe and rebuild application servers using clean backups. PaperCut Hive, Pocket, Mobility Print, and Print Deploy are not impacted by these attacks. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: InfraTrust warns of exploited network device flaws, AI-powered attacks Hackers use autonomous AI tool Cairn to find zero-day, take over server ServiceNow warns of AI Platform zero-day exploited in attacks AI-powered ARTEX attacks target US chipmakers, federal agencies New Barracuda ESG vulnerability exploited in zero-day attacks Actively Exploited AI Artificial Intelligence PaperCut Patch Gap Server Zero-Day Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories ServiceNow warns of AI Platform zero-day exploited in attacks Apple patches MobileBackup zero-day flaw exploited in attacks USPS confirms cyberattack after 'The Cabal' claims data theft S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Overdue a password health-check? Audit your Active Directory for free Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help ",
+   "category": "Security"
+  },
+  "128011327": {
+   "tweets": [
+    "ScyllaDB Cloud was reportedly breached between Dec 16 and Dec 19, with attackers accessing credentials, private source code, and data from 11 customer clusters. ScyllaDB says secrets have been rotated and no data was tampered with. Story is developing. cc @SecurityWeek"
+   ],
+   "source": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? A threat actor breached ScyllaDB\u2019s Scylla Cloud platform, accessing credentials and private source code, and reading data from multiple customer clusters. The incident unfolded between December 16 and December 19. It started with a zero-day vulnerability and continued with exposed credentials, resulting in unauthorized access to ScyllaDB\u2019s development, CI/CD, and production environments. Initially, the hacker attempted to sign in to ScyllaDB third-party services, such as CRM, the customer support platform, and the SSO provider, but failed. Then, they exploited a server-side request forgery (SSRF) bug in an internet-accessible endpoint of an internal build-monitoring service to compromise a Jenkins administrator token and extract all credentials stored in Jenkins, cybersecurity firm NebuSec explains . From there, the hacker moved laterally, cloned private GitHub repositories, and reached the production control plane within 17 hours, gaining access to stored database passwords for customer clusters. For some clusters, the attacker opened network access from their own IP and read customer data. Eleven customers were affected, and data exfiltration was observed on a small set of clusters, ScyllaDB noted in an incident update . The company said it had no evidence of customer data tampering. Advertisement. Scroll to continue reading. \u201cBecause clusters accept connections only from approved network addresses, the attacker then had to open a path to each targeted cluster separately, adding firewall rules that admitted only its own servers,\u201d NebuSec says. ScyllaDB discovered the incident on December 18, after noticing the firewall rules in a customer\u2019s cloud account. It immediately disabled the production key used by the attacker, blocked its IP addresses, and removed cloud access, network rules, and the credentials stolen from Jenkins. On December 19, the attacker returned, using credentials removed from Jenkins but unrevoked. ScyllaDB deployed a second round of containment measures, removing all access the attacker opened to its accounts and blocking their access to GitHub repositories and the customers\u2019 AWS accounts. ScyllaDB also rotated control plane secrets, service secrets, SSH passwords, Scylla Cloud user credentials, ScyllaDB database credentials, CRM and support-platform credentials, and VMs running database nodes. On December 20, it redeployed a fixed version of its build-monitor host, no longer internet-exposed. According to the company, only Scylla Cloud was affected, and no release files were tampered with. \u201cNebuSec found no attacker persistence on the Jenkins host or in the build monitor\u2019s disk snapshot. The backdoor IAM user the attacker created has been neutralized: on December 21, NebuSec confirmed that its only access key is inactive and that deny-all policies are attached,\u201d NebuSec says. NebuSec\u2019s review showed that the attackers accessed information such as credentials, source code, customer passwords and secrets, production keys, Terraform state files, customer business data, and CI pipeline tokens. The company correlated cloud, GitHub, and Kubernetes audit logs with ScyllaDB\u2019s findings. ScyllaDB customers are advised to rotate credentials for all databases, review how the credentials were used starting December 16, remove unknown IP addresses from allowlists, and remove all permissions, roles, or users they did not create. Related: Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk Related: Voya Financial Discloses Data Breach Impacting Thousands Related: Hackers Accessed Data of 26.5 Million Yazio Users Related: 1 Million Email Addresses Exposed in Nestle Data Breach Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire Hackers Accessed Data of 26.5 Million Yazio Users 1 Million Email Addresses Exposed in Nestle Data Breach US Charges Two Suspected ShinyHunters Hackers Held in France Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People Max-Severity Vulnerabilities Patched in Apache Traffic Server British Tax Agency Data Breach Impacts 8.5 Million Konami Data Breach May Affect 2.2 Million Records Latest News CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal Open Source Projects Fix 21,000 Issues Reported by Anthropic\u2019s AI Scanner AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA",
+   "category": "Security"
+  },
+  "128103122": {
+   "tweets": [
+    "ngl Jensen Huang says Nvidia is officially going to be a frontier AI model company now, pushing for the frontier in language, physical AI, robotics, and biology.",
+    "Jensen Huang announced on No Priors that Nvidia will rent instead of sell chips wherever end-use questions exist."
+   ],
+   "source": "Jensen Huang says Nvidia will now be a frontier AI model company  Huang: Nvidia Will Now Be a Frontier AI Model Company \u2014 Vector Wire Skip to content Models 936 Deals 30d 270 Policy 30d 195 , 38 pending Sources 1,361 Home \u22ef Tuesday, December 22, 2026 \u00b7 3 min read \u00b7 IN THE DAILY \u2190 AI WIRE Jensen Huang says Nvidia will now be a frontier AI model company In his first interview since reinstatement, Jensen Huang says Nvidia will be a frontier AI model company \u2014 and will rent, not sell, chips where questions exist. By The AI Desk \u00b7 Ed. U. Ahmad \u00b7 3 min read Published Dec 22, 2026, 16:13 UTC Sourced from 5 outlets Add to Preferred Sources 1 comment Share BY THE AI DESK \u00b7 ED. U. AHMAD 1 BRIEF Industry SOURCED FROM 5 OUTLETS In this story 6 Jensen Huang \u203a No Priors Gavin Baker \u203a Nemotron Cosmos Groot 1 No Priors: Jensen Huang's first interview since returning as Nvidia CEO (with Gavin Baker) \u2197 youtube.com Medium \u2014 2 Nvidia\u2019s Jensen Huang stresses US national security importance in letter to staff \u2197 scmp.com High 12\u00b722 06:00Z Nvidia is going to be a frontier AI model company, chief executive Jensen Huang said in an interview released Tuesday, his first since the board reinstated him \u2014 staking its next act on open models partners post-train into specialized systems 1 , 2 . The facts \u25c6 Nvidia \u201cis gonna be a frontier AI model company,\u201d already the frontier in physical AI, robotics and biology and now pushing for the frontier in language, Huang said 1 . SINGLE SOURCE \u25c6 Mistral 5 Nano and Flash, released Dec. 17, were pre-trained in partnership between the Mistral and Nvidia Nemotron teams on Nvidia\u2019s DSX platform 3 . SINGLE SOURCE \u25c6 Nvidia has hired veterans of the US intelligence community as employees for the first time and will appoint a chief compliance officer reporting to the board 1 , 5 . SINGLE SOURCE \u25c6 \u201cRather than selling the product, we\u2019re essentially going to be renting the product,\u201d Huang said of chips wherever end-use questions exist 1 . SINGLE SOURCE \u201cThere\u2019s a whole new area that, you know, Nvidia\u2019s gonna be a frontier AI model company,\u201d Huang said on the No Priors podcast, alongside investor Gavin Baker. \u201cWe\u2019re frontier not just in language, we\u2019re frontier in physical AI, robotics technology, biology, transportation\u201d. He counted five open-model lines \u2014 Nemotron in language, Cosmos in physical AI, Groot in humanoid robotics, Alpamayo in driving, and BioNeMo in biology \u2014 and claimed the lead in four: \u201cWith the exception of language, we are the frontier. We define the frontier on every other sector. We are going to be now pushing ourselves to be at the frontier\u201d. 3 Mistral 5. Nano and Flash \u2197 mistral.ai High 12\u00b717 00:00Z The language push runs through a coalition, not a consumer chatbot. \u201cWe build the fundamental core, they fine-tune it, and they reinforcement learn it into extraordinary levels,\u201d Huang said, naming Perplexity , Mistral and Cognition, and saying Nemotron-4 \u201cis going to put us very close to the frontier\u201d. The receipt is public: \u201cMistral might be dropping Mistral 5, and it is right there\u2026 built on a foundation of Nemotron-4,\u201d he said. Mistral shipped the Mistral 5 Nano and Flash open-weight previews on Dec. 17, pre-trained jointly by the Mistral and Nemotron teams, its 422B-parameter Flash matching the latest DeepSeek , GLM and Qwen models 3 [1] . 4 Nvidia and SpaceXSI Join the Frontier Model Forum \u2197 frontiermodelforum.org Medium 12\u00b721 19:10Z It \u201cdoesn\u2019t need to be a frontier general purpose model,\u201d Huang said \u2014 OpenAI , Anthropic , Gemini and Grok, he expects, will stay ahead there \u2014 because Nvidia\u2019s \u201cgoal is to be close, but through that post-training to be super,\u201d where \u201cthe general purpose model can\u2019t compete\u201d. Baker argued a near-frontier run lets firms like Walmart, ExxonMobil and Ford post-train their own models \u2014 \u201cevery American company can be an intelligence company\u201d \u2014 and Huang agreed: \u201cNemotron\u2019s gotta stay close to it\u201d. On Monday the Frontier Model Forum announced Nvidia and SpaceXSI had joined 4 . The same thesis anchors his cybersecurity doctrine: \u201cninety-nine percent of the cybersecurity work that every company needs to do really ought to be done with open models and free models,\u201d Huang argued \u2014 \u201cOne model attacking us should be defended by swarms of free models\u2026 you can\u2019t have asymmetry unless one side of it is practically free\u201d. He named CrowdStrike, Palo Alto Networks and Cisco as partners. 5 Nvidia is building an intelligence team to solve Jensen Huang's chip-tracking problem. Here's what we know. \u2197 news.google.com Medium 12\u00b705 10:00Z The declaration comes amid a security rebuild. Nvidia will have a chief compliance officer whose organization \u201creports directly to the board,\u201d Huang said, and has hired veterans of the intelligence community as employees \u201cfor the very first time\u201d \u2014 \u201ca small team that\u2019s gonna grow\u201d \u2014 to share information with the US government on end-use concerns. Business Insider reported this month that Nvidia is building an intelligence team for chip tracking",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 12,
-  "majors": 20,
-  "quotes": 4,
+  "majors": 23,
+  "quotes": 5,
   "chats": 0
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-24T08:43:48.283780+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-24T08:43:48.397640+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-24T08:43:48.538628+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-24T08:43:48.663037+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-24T08:43:48.777637+00:00",
   "search|gemini-2.5-flash|0": "2026-12-25T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-24T08:47:04.355781+00:00",
-  "gemini-3.7-flash|0": "2026-12-24T08:47:06.099703+00:00"
+  "gemini-3.8-flash|0": "2026-12-24T16:02:56.932956+00:00",
+  "gemini-3.7-flash|0": "2026-12-24T16:02:57.583963+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-24T16:02:40.150134+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-24T16:02:40.225651+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-24T16:02:40.298474+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-24T16:02:40.370108+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-24T16:02:40.443297+00:00",
+  "gemini-3.6-flash|0": "2026-12-24T16:06:37.234102+00:00",
+  "gemini-3.5-flash|0": "2026-12-24T16:06:40.680540+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1576,12 +1575,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-24T08:41:27.456349+00:00",
- "last_scan": "2026-12-24T08:41:48.885556+00:00",
+ "last_digest": "2026-12-24T16:00:26.333401+00:00",
+ "last_scan": "2026-12-24T16:00:26.333511+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   515
+   548
   ],
   "alerted": []
  },
@@ -1654,18 +1653,18 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-24",
-  "n": 5,
+  "n": 6,
   "min_done": false,
-  "sec_calls": 1,
+  "sec_calls": 2,
   "slots_done": [
    7
   ]
  },
  "last_release_watch": "2026-12-24",
- "web_note": "Last web scan: Hacker News: 21 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | free deals failed: no search-capable Gemini model is available right now (None) | style @jony_palino failed: 429 Client Error: Too Many Requests for url: https",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 2",
  "last_rumor": "2026-12-24",
- "q_idx": 2,
- "last_web": "2026-12-24T08:41:50.530291+00:00",
+ "q_idx": 4,
+ "last_web": "2026-12-24T16:00:40.444064+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -2060,7 +2059,9 @@
   "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
   "https://news.ycombinator.com/item?id=51025085",
   "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
-  "https://blog.okturtles.org/2026/12/chelonia-bounty/"
+  "https://blog.okturtles.org/2026/12/chelonia-bounty/",
+  "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+  "https://loyal.ai/puli1.5"
  ],
  "styles": [
   {
@@ -2171,66 +2172,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-23T08:48:11.646777+00:00",
-   "title": "English",
-   "url": "https://api-docs.deepseek.com/news/news250120/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1 released with performance parity to OpenAI-o1",
-    "Model and technical report released under MIT license",
-    "Six distilled models released based on DeepSeek-R1",
-    "DeepSeek-R1 utilizes large-scale reinforcement learning in post-training"
-   ]
-  },
-  {
-   "t": "2026-11-23T08:48:24.205942+00:00",
-   "title": "News",
-   "url": "https://api-docs.deepseek.com/news/news261113/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek API now includes full app capabilities: web search, file input, URL reading, OCR, ASR, and TTS.",
-    "DeepSeek-Flash (V4.1-Flash) now supports these capabilities across Messages, Responses, and Chat Completions.",
-    "Web search and URL reading are enabled via specific parameters.",
-    "Tool calls and context assembly are handled server-side."
-   ]
-  },
-  {
-   "t": "2026-11-23T08:48:28.305973+00:00",
-   "title": "DeepSeek-V4.1-Flash-1017 Release 2026/10/17",
-   "url": "https://api-docs.deepseek.com/news/news261017/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash-1017 released on 2026/10/17",
-    "Model features improved benchmark performance and faster task completion",
-    "Optimized for DeepSeek Harness, Tencent CodeBuddy, and WorkBuddy",
-    "Uses reinforcement learning with self-feedback for end-to-end project development"
-   ]
-  },
-  {
-   "t": "2026-11-23T08:49:34.418696+00:00",
-   "title": "DeepSeek-V4.1-Flash Release 2026/09/10",
-   "url": "https://api-docs.deepseek.com/news/news260910/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash is a 552B-parameter MoE model with an asymmetric architecture.",
-    "The model features 8B active parameters for input and 16B for output.",
-    "It offers native visual understanding and multimodal support.",
-    "KV cache requirements are reduced to 1/4 HBM and 1/8 SSD storage compared to previous generations."
-   ]
-  },
-  {
-   "t": "2026-11-23T08:49:50.366785+00:00",
-   "title": "DeepSeek-V4-Flash-Vision-Exp Release 2026/08/21",
-   "url": "https://api-docs.deepseek.com/news/news260821/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Flash-Vision-Exp experimental multimodal model released",
-    "Matches DeepSeek-V4-Flash text capabilities",
-    "Multimodal agent performance nears Opus-4.8",
-    "Images tokenized up to 384 tokens each"
-   ]
-  },
   {
    "t": "2026-11-23T20:41:28.650050+00:00",
    "title": "DeepSeek-V4-Pro GA Release 2026/08/13",
@@ -5343,13 +5284,16 @@
   "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
   "https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/",
   "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-  "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
+  "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+  "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
+  "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+  "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+  "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
+  "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
+  "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "citrixcitrix netscaler exploitation by a",
-  "vmwarecritical vmware vcenter server vul",
-  "allstate, metlife, athenecyberattack wav",
   "sapexploitation of critical sap netweave",
   "ciscocisco asa and ftd firewall cvss 10.",
   "linuxlinux 'dirty wrap' exploit allows r",
@@ -5386,23 +5330,12 @@
   "somposompo vendor breach putting million",
   "casiocasio customer records exposed in y",
   "w3cw3c resets all account passwords foll",
-  "digicert / barnes & nobledigicert and ba"
+  "digicert / barnes & nobledigicert and ba",
+  "kfc japankfc japan data breach",
+  "papercutpapercut servers targeted in ai-",
+  "scylladbscylladb cloud breach"
  ],
  "repo_pool": [
-  {
-   "name": "jinchenma94/jinchenma-ai-video-editing",
-   "url": "https://github.com/jinchenma94/jinchenma-ai-video-editing",
-   "desc": "\u91d1\u5c18\u9a6c AI \u89c6\u9891\u526a\u8f91\uff1a\u4ece\u4e2d\u6587\u53e3\u64ad\u539f\u7247\u5230\u7eaf\u5b57\u5e55\u6216\u6697\u9ed1\u79d1\u6280\u98ce\u6210\u7247\u7684\u4e00\u6761\u9f99 Agent Skill",
-   "stars": 71,
-   "t": "2026-12-05T10:56:30.922313+00:00"
-  },
-  {
-   "name": "HKUDS/Game-Anything",
-   "url": "https://github.com/HKUDS/Game-Anything",
-   "desc": "Game-Anything: Play Games. Learn Anything",
-   "stars": 329,
-   "t": "2026-12-06T17:29:56.243074+00:00"
-  },
   {
    "name": "pddamq/ReelFlow",
    "url": "https://github.com/pddamq/ReelFlow",
@@ -5808,6 +5741,20 @@
    "desc": "AIChat \u2014 \u5f00\u6e90\u4f01\u4e1a\u7ea7\u591a\u7ad9\u70b9 AI Agent \u667a\u80fd\u5ba2\u670d\u3001\u8425\u9500\u7559\u8d44\u4e0e\u4eba\u673a\u534f\u540c\u7cfb\u7edf\uff08\u6d6e\u7a97\u6302\u4ef6 + \u72ec\u7acb\u5bf9\u8bdd\u9875 + Hybrid RAG + FAQ \u95e8\u6237 + CLI \u96f6\u505c\u673a\u70ed\u53d1\u5e03\uff09\uff0c\u53ef\u901a\u8fc7 www.liekan.com \u5728\u7ebf\u4f53\u9a8c",
    "stars": 251,
    "t": "2026-12-24T08:41:53.213144+00:00"
+  },
+  {
+   "name": "RNA4219/NemoSand",
+   "url": "https://github.com/RNA4219/NemoSand",
+   "desc": "Zero-copy cross-tokenizer, cross-architecture Conditional Memory (Engram) grafting onto frozen LLMs (DeepSeek-V4.1 196.6B Engram -> NemoChonk-Nano-95B)",
+   "stars": 248,
+   "t": "2026-12-24T16:01:28.808677+00:00"
+  },
+  {
+   "name": "OnlyTerp/TerpPilot",
+   "url": "https://github.com/OnlyTerp/TerpPilot",
+   "desc": "Talk to your PC. It does the rest. Open source voice assistant that uses your Windows apps with you.",
+   "stars": 261,
+   "t": "2026-12-24T16:01:28.808721+00:00"
   }
  ],
  "last_deals": "2026-12-24",
@@ -5957,6 +5904,35 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-24T16:01:43.122394+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 576 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda\n\nJensen Huang says Nvidia will now be a frontier AI model company\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Jensen Huang says Nvidia is becoming a frontier AI model company and will rent chips instead of selling them where end-use questions exist.\n\n1)\n\u27e6T\u27e7ngl Jensen Huang says Nvidia is officially going to be a frontier AI model company now, pushing for the frontier in language, physical AI, robotics, and biology.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Jensen Huang announced on No Priors that Nvidia will rent instead of sell chips wherever end-use questions exist.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:128103122"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:128103122"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:128103122"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:128103122"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -5976,7 +5952,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-24T09:43:44.999093+00:00",
  "img_warned": "2026-12-23",
- "diag_check": "08:41 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
+ "diag_check": "15:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6575,9 +6551,25 @@
   "sansec": {
    "handle": "",
    "t": "2026-12-23T21:42:26.762036+00:00"
+  },
+  "kfc japan": {
+   "handle": "",
+   "t": "2026-12-24T15:58:30.117410+00:00"
+  },
+  "papercut": {
+   "handle": "",
+   "t": "2026-12-24T15:59:34.323638+00:00"
+  },
+  "scylladb": {
+   "handle": "",
+   "t": "2026-12-24T16:00:12.496131+00:00"
+  },
+  "nebusec": {
+   "handle": "",
+   "t": "2026-12-24T16:00:12.496148+00:00"
   }
  },
- "diag_digest": "08:41 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "16:00 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "A Sonnet for Another Machine",
@@ -6596,16 +6588,16 @@
  ],
  "picks_t": "2026-12-24T08:41:47.788535+00:00",
  "skipped_jobs": [
+  "daily ideas",
   "comparison ideas",
   "weekly recap",
   "monthly article",
   "evening roundup",
-  "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-24T08:43:52.489347+00:00",
- "last_dur": 172,
- "last_sent": "2026-12-24T08:43:52.489352+00:00",
+ "last_run": "2026-12-24T16:01:43.122501+00:00",
+ "last_dur": 261,
+ "last_sent": "2026-12-24T16:01:43.122505+00:00",
  "paused": false,
- "scan_note": "Last scan: 'new AI model release' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)"
+ "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 0 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin"
 }

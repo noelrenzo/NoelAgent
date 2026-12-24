@@ -1574,7 +1574,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 91,
+  "Z.ai": 92,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1748,16 +1748,7 @@
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-24T08:05:00+00:00",
-  "gemini-2.5-flash-lite|0": "2026-12-24T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-23T21:45:15.480757+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-23T21:44:25.863940+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-23T21:44:25.938870+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-23T21:44:26.010500+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-23T21:44:26.078849+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-23T21:44:26.155818+00:00",
-  "gemini-3.8-flash|0": "2026-12-23T21:45:21.747763+00:00",
-  "gemini-3.7-flash|0": "2026-12-23T21:46:37.667543+00:00",
-  "gemini-3.6-flash|0": "2026-12-23T21:46:41.176178+00:00"
+  "gemini-2.5-flash-lite|0": "2026-12-24T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1887,13 +1878,9 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-23",
-  "n": 10,
-  "min_done": false,
-  "sec_calls": 4,
-  "slots_done": [
-   7
-  ]
+  "day": "2026-12-24",
+  "n": 0,
+  "min_done": false
  },
  "last_release_watch": "2026-12-23",
  "web_note": "Last web scan: Hacker News: 19 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 20 | filter failed: Gemini failed: no Gemini model is available right  | free deals failed: no search-capable Gemini model is available right now (None) | style @Octoberry failed: Gemini failed: no Gemini model is available right  | comparison ideas failed: Gemini failed: no Gemini model is available right now (all a | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
@@ -2384,66 +2371,6 @@
   "Write a single self-contained HTML file containing a fully playable 2D cyberpunk rooftop parkour platformer game (pure H"
  ],
  "month_log": [
-  {
-   "t": "2026-11-23T01:00:58.741961+00:00",
-   "title": "DeepSeek-V4.1-Flash-1017 Release 2026/10/17",
-   "url": "https://api-docs.deepseek.com/news/news261017",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash-1017 released on 2026/10/17",
-    "Model features improved benchmark performance and faster task completion",
-    "Supports reinforcement learning with self-feedback for end-to-end project development",
-    "Search & Fetch APIs are now open to all users"
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:07.659450+00:00",
-   "title": "DeepSeek-V4.1-Flash Release 2026/09/10",
-   "url": "https://api-docs.deepseek.com/news/news260910",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4.1-Flash released with native visual understanding.",
-    "Features a 552B-parameter MoE with asymmetric architecture.",
-    "Uses 8B active parameters for input and 16B for output.",
-    "KV cache requirements reduced to 1/4 HBM and 1/8 SSD storage."
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:26.758831+00:00",
-   "title": "DeepSeek-V4-Flash-Vision-Exp Release 2026/08/21",
-   "url": "https://api-docs.deepseek.com/news/news260821",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Flash-Vision-Exp experimental multimodal model released",
-    "Matches DeepSeek-V4-Flash text capabilities",
-    "Multimodal agent performance nears Opus-4.8",
-    "Supports mixed text and image input"
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:27.905009+00:00",
-   "title": "DeepSeek-V4-Pro GA Release 2026/08/13",
-   "url": "https://api-docs.deepseek.com/news/news260813",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Pro is now generally available.",
-    "DeepSeek API now supports web search, file input, and URL reading.",
-    "DeepSeek-flash is now served by the DeepSeek-V4.1-Flash-1017 model.",
-    "API format is compatible with OpenAI and Anthropic SDKs."
-   ]
-  },
-  {
-   "t": "2026-11-23T01:01:40.963024+00:00",
-   "title": "DeepSeek-V4 Preview Release 2026/04/24",
-   "url": "https://api-docs.deepseek.com/news/news260424",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4 released with Pro and Flash variants",
-    "DeepSeek-V4-Pro features 1.6T total and 49B active parameters",
-    "DeepSeek-V4-Flash features 284B total and 13B active parameters",
-    "Both models support 1M context length"
-   ]
-  },
   {
    "t": "2026-11-23T08:48:11.646777+00:00",
    "title": "English",
@@ -5192,7 +5119,7 @@
   "security watch": "2026-12-22"
  },
  "avail": {
-  "t": "2026-12-22T22:24:36.897787+00:00",
+  "t": "2026-12-24T01:57:45.193658+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -6378,7 +6305,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-24T09:43:44.999093+00:00",
  "img_warned": "2026-12-23",
- "diag_check": "21:39 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
+ "diag_check": "01:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6998,9 +6925,10 @@
   "posting windows",
   "posting windows"
  ],
- "last_run": "2026-12-23T21:44:19.030323+00:00",
- "last_dur": 292,
+ "last_run": "2026-12-24T01:57:53.981995+00:00",
+ "last_dur": 8,
  "last_sent": "2026-12-23T21:44:19.030330+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI video model new' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)"
+ "scan_note": "Last scan: 'AI video model new' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 13m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

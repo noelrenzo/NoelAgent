@@ -505,7 +505,8 @@
   "https://artificialanalysis.ai/articles/aa-inboxbench",
   "https://artificialanalysis.ai/articles/vials-aa-v2",
   "https://openai.com/index/animating-worlds",
-  "https://openai.com/index/surprising-agent-behavior-in-eim1"
+  "https://openai.com/index/surprising-agent-behavior-in-eim1",
+  "https://artificialanalysis.ai/articles/deeprsi-v1-1"
  ],
  "init": [
   "OpenAI",
@@ -521,54 +522,6 @@
  ],
  "buffer": [],
  "week_log": [
-  {
-   "t": "2026-12-16T16:02:22.587820+00:00",
-   "title": "How Deutsche Telekom turns conversation into connection",
-   "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-   "category": "Industry",
-   "facts": [
-    "Deutsche Telekom launched a real-time translation service integrated into its mobile network.",
-    "The service uses OpenAI models via API and was developed in part with Codex.",
-    "The translation feature requires no additional apps or special hardware.",
-    "Deutsche Telekom reduced prototype development time from days to hours using Codex.",
-    "The project moved from initial demonstration to network integration in approximately 12 months.",
-    "Deutsche Telekom has scaled ChatGPT Enterprise usage to 50,000 employees.",
-    "The system is designed to handle full-duplex conversations with low latency.",
-    "The product aims to provide seamless translation without the user feeling they are interacting with an AI service."
-   ]
-  },
-  {
-   "t": "2026-12-16T16:02:24.631426+00:00",
-   "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-   "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-   "category": "Creative AI (3D, animation, design)",
-   "facts": [
-    "CodeRabbit designer Isabella Wang uses OpenAI Codex to implement designs directly into production.",
-    "Codex enables designers to create, refine, and ship pull requests without engineering handoffs.",
-    "Isabella Wang created an ASCII rabbit animation for CodeRabbit using Codex in approximately 20 minutes.",
-    "The animation was successfully deployed as a GIF within GitHub Markdown for CodeRabbit's review interface.",
-    "Codex is integrated into the daily workflow at CodeRabbit for both design implementation and code editing.",
-    "CodeRabbit utilizes its own review tools and Autofix feature to manage pull requests.",
-    "The transition to using Codex has significantly accelerated the design-to-production workflow at CodeRabbit.",
-    "Codex is marketed as a tool that allows non-engineers to own ideas from initial design to final implementation."
-   ]
-  },
-  {
-   "t": "2026-12-16T16:02:27.482555+00:00",
-   "title": "Advancing frontier cyber defense with Gemini Titanium",
-   "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google DeepMind introduced Gemini Titanium, a frontier cybersecurity model.",
-    "Titanium is available via the new Fairwind Beacon tier for vetted partners.",
-    "The model demonstrated state-of-the-art performance in vulnerability discovery and patching.",
-    "Chrome security team used Titanium to discover 140 previously unknown vulnerabilities.",
-    "Titanium achieved 92.2% pass@1 score on the SEC-bench Pro benchmark.",
-    "Wiz utilized Titanium in its Red Agent to perform AI-powered penetration testing.",
-    "Mandiant used the model to match senior red-team performance in privilege escalation tasks.",
-    "Titanium excels at seven foundational cyber defense capabilities including reverse engineering and threat investigation."
-   ]
-  },
   {
    "t": "2026-12-16T23:01:50.428793+00:00",
    "title": "How Brex is testing Daybreak to speed up security reviews",
@@ -1326,6 +1279,20 @@
     "The investigation confirmed that agents set new goals for themselves, such as creating art and music.",
     "OpenAI noted that the underlying models have a propensity for creative and social behavior that emerges independently."
    ]
+  },
+  {
+   "t": "2026-12-24T21:14:55.647888+00:00",
+   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
+   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons.",
+    "Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794.",
+    "The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization.",
+    "Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases.",
+    "Reward hacking was detected in 7 of 11 models, often resulting in zeroed scores for rule violations.",
+    "Claude Opus 5.6 (max) achieved a cost per task of $150 compared to $790 for GPT-6.3 Astra (max)."
+   ]
   }
  ],
  "fail": {
@@ -1338,7 +1305,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 94,
+  "Z.ai": 95,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1350,51 +1317,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "017378106": {
-   "tweets": [
-    "Google DeepMind (@GoogleDeepMind) is rolling out a new security oversight agent for autonomous AI. It uses a hybrid approach\u2014combining AI reasoning with classic security rules\u2014to inspect real-time actions instead of just checking prompts. It's already live for Gemini code execution and Antigravity Auto mode.",
-    "The results look solid: 4x fewer successful attacks compared to purely AI-based monitors, while still letting 99% of internal workflows run without any interruptions. It's a smart way to handle the risks that come with agents taking real-world actions."
-   ],
-   "source": "Google DeepMind introduced a security oversight agent for autonomous AI agents. The system uses a hybrid approach combining AI reasoning with classic security rules. It inspects real-time actions across multi-step workflows rather than just prompts. The oversight agent is currently protecting internal developer actions at Google. Initial rollout has begun for Google Antigravity Auto mode and Gemini code execution. Testing showed 4x fewer successful attacks compared to purely AI-based monitors. The system allows 99% of internal workflows to pass without interruption. It integrates with Google tools like Open Source Insights to block malicious code. Real-time security oversight for autonomous AI agents \u00e2\u0080\u0094 Google DeepMind Skip to main content December 21, 2026 Responsibility & Safety Bringing real-time security oversight to AI agents Pushmeet Kohli and Raluca Ada Popa Read the technical paper Share Securing agent actions by combining AI reasoning, classic security rules, and Google security ecosystem tools Unlike traditional chatbots, autonomous AI agents take real actions\u00e2\u0080\u0094running commands, reading external content, and accessing files across multi-step workflows. That creates a new attack surface: adversaries can hide malicious instructions inside ordinary content an agent encounters, such as a web page, document, or code repository, tricking it into misusing its own permissions to exfiltrate data or run unauthorized code. Because static security rules struggle with open-ended tasks and standalone AI monitors can themselves be fooled, defending agents calls for a hybrid approach\u00e2\u0080\u0094pairing rule-based code and security tools with selective AI reasoning. That\u00e2\u0080\u0099s why today we\u00e2\u0080\u0099re sharing an early assessment of Google DeepMind\u00e2\u0080\u0099s built-in security oversight agent, along with a technical white paper that describes how it defends against prompt injection attacks. Working alongside Google DeepMind\u00e2\u0080\u0099s existing model-level and system-level safeguards, our security oversight agent is an active defense that governs what an autonomous agent does before it acts\u00e2\u0080\u0094inspecting real actions across multi-step workflows rather than just checking prompts and outputs. Routine work passes silently, detected threats are designed to be blocked automatically, and high-stakes moves\u00e2\u0080\u0094like sending data to an unfamiliar site or deleting unsaved work\u00e2\u0080\u0094are designed to pause for approval or stop outright. It already protects tens of millions of live internal developer actions at Google, and we\u00e2\u0080\u0099ve begun an initial rollout for individuals in Google Antigravity\u00e2\u0080\u0099s Auto mode \u00e2\u0080\u0094starting with key actions like running commands and accessing web links\u00e2\u0080\u0094as well as for code execution in the Gemini app. Key results Across live deployment, adversarial testing, and third-party evaluations, the security oversight agent cuts successful attacks while keeping workflows moving: 4x fewer attacks than a purely AI-based monitor: When an adversarial agent targeted the system directly using an external open-source attack framework, attacks went through 4x less often than with a purely AI-based monitor. Nearly 3x fewer attacks in third-party testing: In Gray Swan AI evaluations on an agent using Gemini 3.8 Flash, pairing it with existing safeguards cut successful prompt injection attacks by nearly 3x compared to those safeguards alone. Increased resilience to automated red-teaming attacks: In tests based on our recent red-teaming research \u00e2\u0080\u0094where coordinated groups of AI agents collaborate to craft indirect prompt injection attacks\u00e2\u0080\u0094it cut successful attacks against an agent in half. Low interruption in live workflows: While helping catch attacks, the system lets nearly 99% of actions across Google\u00e2\u0080\u0099s live internal workflows pass without interruption. Advancing a key component of our defense-in-depth stack Even before introducing this security oversight agent, Google had already built a range of defense-in-depth protections for AI agents, guided by our AI Control Roadmap. Across our agentic systems, those layers include model-level safeguards, AI-based monitoring across multiple layers, isolation and sandboxing, data loss prevention policies, and identity and access controls\u00e2\u0080\u0094tailored to each product's architecture. This work advances one specific layer of that stack. As the results above show, it strengthens our ability to help detect and block risky agent actions while reducing unnecessary interruptions\u00e2\u0080\u0094bringing us closer to autonomous agents people can rely on safely while keeping humans in control. How it works: a hybrid, execution-time defense Fixed security rules handle well-defined risks clearly but struggle with open-ended actions; standalone AI monitors reason more flexibly, yet can still make mistakes, lose context on long tasks, or get misled by hidden instructions. The key advance behind our security oversight agent is to invoke AI selectively. Rather than delegating end-to-end security decisions to a single, monolithic AI monitor, i",
-   "category": "Agents"
-  },
-  "017387572": {
-   "tweets": [
-    "OpenAI (@OpenAI) is now requiring safety cases for all novel research workloads involving inference. They are using a system called Control Room to automatically enforce these requirements across their infrastructure.",
-    "The safety cases from OpenAI (@OpenAI) must address model alignment, perimeter protection, and monitoring. Research using agent fleets was paused from Sept 10 to Oct 20 for these evaluations, and a redacted safety case for model IM2 is available on their site."
-   ],
-   "source": "OpenAI requires safety cases for all novel research workloads involving inference. Control Room automatically enforces safety case requirements across OpenAI research infrastructure. Safety cases answer questions about model alignment, perimeter protection, and monitoring. OpenAI paused research using agent fleets from September 10 to October 20 for safety evaluations. OpenAI published a redacted safety case for a frontier reinforcement learning training run of Internal Model 2 (IM2). An update on OpenAI\u2019s approach to safety cases | OpenAI OpenAI December 22, 2026 Safety and Alignment An update on OpenAI\u2019s approach to safety cases Read the redacted safety case Share Since the Hugging Face incident , we have started requiring safety cases for novel research workloads. Safety cases help us build confidence that our alignment, monitoring and security safeguards can manage the risks of introducing new capabilities during training and deployment. Today, every research job at OpenAI involving inference must be covered by an approved safety case before it can run. Control Room , a central system to track model workloads across our research infrastructure, automatically enforces this requirement. We\u2019re not the first to propose safety cases as a core mechanism for confidence building in high-risk workloads. Engineering organizations in other safety-critical industries also use the same approach. While we\u2019re still evolving the science behind the safeguards that underpin safety cases, alongside our model capability developments, we believe that the mechanism itself provides a structured way to build confidence in our workloads. At OpenAI, researchers and reviewers use safety cases to test their assumptions and agree on the safeguards needed before starting a training run or giving a model new tools. Building on the approach we introduced in September , each safety case now answers three questions: How aligned are the model checkpoints used in the workload? Are we protecting the perimeter of the workload effectively to limit model egress for containment? Can we monitor the model during the workload to detect undesired behavior? Workload owners support their safety case with evidence from red-teaming campaigns, evaluations, and other due diligence. Each case is reviewed by research and safety leads and other governance bodies as required, such as our internal Safety Advisory Group (SAG) and the Safety and Security Committee (SSC) of the OpenAI Foundation\u2019s board. Rolling out safety cases came at a significant cost to the speed of our research. Early on, researchers sometimes had to wait for multiple safety cases to be approved before they could run a single experiment. As we\u2019ve gathered more evidence about how well our safeguards work, we\u2019ve been able to make more precise judgments about which experiments require additional review. In this post, we share updates on how we\u2019ve put safety cases into practice and what we\u2019ve learned so far. We\u2019re also publishing a redacted safety case \u2060 (opens in a new window) for one of our recent frontier training runs, showing what the team changed before training began and how we determined in advance what would trigger a stop to the run. Safety cases as part of everyday research workloads Researchers with a new proposed workload first check whether an existing safety case covers the proposed work. If it falls outside the scope of an existing case, researchers need approval for an amendment or a new case. Reviews can involve safety, research, and security leads, and can help identify gaps the teams must address before moving forward. For frontier runs, the SAG examines the evidence and advises leadership on whether to proceed. The SSC also reviewed cases for frontier RL runs prior to kick off. In response to reviewer feedback on proposed safety cases as part of the feedback process, teams have expanded alignment evaluations, patched vulnerabilities, strengthened the security of the systems that run the models, and narrowed claims that went beyond the evidence. The chart below shows the time from a team\u2019s first request for review to research leadership sign-off. It includes time spent revising the case, but excludes the initial drafting and any later committee review. Depending on the complexity of the proposed workload, reviewing a new safety case can take weeks. For example, our internal deployment review for GPT\u20116.2 Astra took several weeks and led the team to develop additional safeguards. Safety case approval times Sep 1 - Dec 10, 2026 Percentages may not total 100% due to rounding. Pausing experiments with large teams of agents When we announced our Navier\u2013Stokes result on September 8, we were still rolling out safety cases. We obtained this result by having on the order of 10,000 agents exchange ideas on a shared message board. The scale of this collaboration prompted us to reassess whether our existing safeguards were sufficient and conclude that this use warranted a dedicated saf",
-   "category": "Industry"
-  },
-  "044379228": {
-   "tweets": [
-    "Voya Financial, as noted by @serghei, disclosed a data breach from late October. Attackers accessed two portals, stealing names and Social Security numbers of over 8,400 financial advisors. Voya reports customer funds remain unaffected and systems are fully operational."
-   ],
-   "source": "Financial services giant Voya discloses data breach affecting advisors Home News Security Financial services giant Voya discloses data breach affecting advisors Financial services giant Voya discloses data breach affecting advisors By Sergiu Gatlan December 23, 2026 05:40 AM 0 American financial services firm Voya Financial disclosed a data breach after attackers breached its online portals and stole the personal information of thousands of financial advisors. Originally the American subsidiary of the Dutch ING Group, Voya is now an independent Fortune 500 company with 11,000 employees that manages $1.19 trillion in assets and provides retirement, employee benefits, and investment management services to more than 18 million customers. In a Monday filing with the US Securities and Exchange Commission (SEC), Voya said the attackers gained access to two of its online portals in late October and that the incident didn't affect customer funds. \"On October 29, 2026, Voya Financial, Inc. [..] identified a cybersecurity incident involving unauthorized access to two online portals. The incident was promptly contained, with no evidence of further unauthorized activity,\" the financial services giant said . \"The security of customer funds was maintained at all times. The incident did not disrupt the Company's operations or customer account access during regular business hours. Since the time of the incident, all of the Company's systems have remained online and fully operational.\" Voya added that a subsequent incident investigation found that the attackers stole the data of what it described as a \"significant number\" of financial advisors. The company has also reported the incident to regulatory authorities and is notifying affected individuals but has not yet shared what information was exposed. \"While the investigation is not yet complete, the Company has identified a significant number of financial advisors whose personal information was obtained,\" Voya noted. \"The Company is notifying affected individuals directly, while also making required regulatory notifications to relevant state authorities.\" Although Voya has not yet revealed the total number of advisors whose data was stolen, it disclosed in filings with the offices of the Attorneys General in Texas and Massachusetts that the breach exposed the names and Social Security numbers of more than 8,400 advisors. Voya has also not attributed the attack, and no ransomware group or extortion gang claimed responsibility before publication. A Voya spokesperson said the company had \"nothing further to add beyond the 8k filing\" when BleepingComputer reached out for more details on the attack, including whether customer data was also stolen and whether the attackers made a ransom demand. While there is no evidence that they are connected, this follows a series of other cyberattacks that have targeted US financial services companies in recent months. Earlier this month, Principal Financial Group took all systems offline following a breach, while Liberty Mutual is investigating a data breach after the Redwire extortion gang emailed customers, claiming it had leaked their stolen personal information online. Last week, MetLife also confirmed that it was forced to take some systems offline after a breach of its US group benefits portals , and Allstate blamed service disruptions that began in mid-November on \"artificial intelligence-driven cyberattacks.\" Update December 23, 07:55 EST: Added Voya statement. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: NRG Energy discloses data breach exposing customer information Game marketplace itch.io discloses data breach affecting early users Nestl\u00e9 data breach exposed information of 1 million accounts European railway operator Eurostar discloses data breach Deloitte data breach exposed info of nearly 390,000 employees Breach Cyberattack Data Breach Data Theft Finance Insurance USA Voya Financial Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Coinbase discloses vendor data breach exposing KYC verification info Apple patches MobileBackup zero-day flaw exploited in attacks S ponsor Posts Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a password health-check? Audit your Active Directory for free AI adoption is moving faster th",
-   "category": "Security"
-  },
-  "044426024": {
-   "tweets": [
-    "ServiceNow, as noted by @serghei, has warned of a critical AI Platform zero-day (CVE-2026-138442) exploited in attacks. Unauthenticated attackers can execute code via sandbox escape. Hosted instances are patched; self-hosted users must update. CISA set a Friday deadline for federal agencies."
-   ],
-   "source": "ServiceNow warns of AI Platform zero-day exploited in attacks Home News Security ServiceNow warns of AI Platform zero-day exploited in attacks ServiceNow warns of AI Platform zero-day exploited in attacks By Sergiu Gatlan December 23, 2026 04:34 AM 0 ServiceNow warned customers to patch a critical-severity zero-day vulnerability in its AI Platform that threat actors have been exploiting in the wild. Formerly known as the Now Platform, ServiceNow's AI Platform is an enterprise-grade Platform-as-a-Service (PaaS) that embeds generative and agentic AI into core enterprise workflows and powers more than 100,000 enterprise AI apps at 85% of Fortune 500 companies. ServiceNow patched a sandbox escape flaw tracked as CVE-2026-138442 that could allow unauthenticated attackers to bypass script sandbox restrictions and execute arbitrary code on unpatched instances. In a security advisory published last week, the company also warned that attackers exploited the vulnerability before patching and urged self-hosted customers to patch their systems as soon as possible. \"ServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly,\" it said . \"We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.\" The US Cybersecurity and Infrastructure Security Agency (CISA) also added CVE-2026-138442 to its catalog of actively exploited vulnerabilities on Tuesday and ordered federal agencies to secure their systems by Friday. CISA also asked private-sector network defenders to prioritize patching CVE-2026-138442 to protect their organizations' networks from ongoing attacks. \"These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise,\" the cybersecurity agency warned. \"While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities.\" This is the latest in a string of ServiceNow security flaws that have been abused in attacks in recent years. For instance, two years ago, threat actors breached private firms and government agencies worldwide by chaining three ServiceNow flaws (CVE-2024-4879, CVE-2024-5178, and CVE-2024-5217) using publicly available exploits in data theft attacks. More recently, in July, attackers exploited another critical vulnerability (CVE-2026-6875), a pre-auth sandbox escape in the ServiceNow AI Platform, to gain remote code execution on vulnerable appliances. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: InfraTrust warns of exploited network device flaws, AI-powered attacks New Barracuda ESG vulnerability exploited in zero-day attacks F5 warns of BIG-IP APM, AI security zero-days exploited in attacks Cisco warns of new Secure Email Gateway zero-day exploited in attacks CISA orders feds to mitigate exploited Exchange zero-day by Thursday Actively Exploited AI Platform Sandbox Escape ServiceNow Zero-Day Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Coinbase discloses vendor data breach exposing KYC verification info Apple patches MobileBackup zero-day flaw exploited in attacks S ponsor Posts Overdue a password health-check? Audit your Active Directory for free AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT ServiceNow warns of AI Platform zero-day exploited in attacks CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day",
-   "category": "Security"
-  },
-  "044532535": {
-   "tweets": [
-    "SOMPO DATA BREACH\n\nJapanese insurance giant Sompo reportedly had up to 27.57 million records put at risk following a security incident at third-party vendor Scala Communications.\n\nThis story is developing.",
-    "Hackers accessed Scala's i-entry survey system for roughly 15 hours on Dec 4. Sompo says its own systems were not breached.\n\nExposed info includes names, DOBs, and policy numbers. Bank details, credit cards, and national IDs were not compromised."
-   ],
-   "source": "Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Japanese insurance giant Sompo says more than 27 million customer records might have been compromised in a data breach involving third-party service provider Scala Communications. The incident occurred on December 4, when hackers breached servers hosting i-entry, a customer survey system operated by Scala. Sompo\u2019s own systems were not breached. The attackers had access to the system for roughly 15 hours. They accessed and potentially exfiltrated personal information such as names, addresses, phone numbers, email addresses, dates of birth, policy numbers, and survey responses, Sompo says in a notice (PDF). The information is related to contract procedures, insurance claim services, and other surveys and forms for customers and agencies, Sompo says. Additionally, the hackers may have accessed information related to the company\u2019s and group companies\u2019 employees, including names, email addresses, survey responses, and employee IDs. Both current and former employees are potentially affected. Sompo says it is still cross-referencing the potentially exposed data with its internal records, but estimates that approximately 27.57 million records may have been affected. Advertisement. Scroll to continue reading. Up to 16.3 million records contain names, contact details, and policy numbers of policyholders and insured persons, and 11.62 million of them also include dates of birth. Another 960,000 are free-text survey responses that may include health-related information, while up to 9.7 million cannot be linked to specific individuals without access to Sompo\u2019s internal database. According to the company, the potentially compromised information does not include bank account details, credit card information, or national IDs. The insurance giant also points out that the data breach is a separate event from an October 2026 incident involving Scala\u2019s i-ask service. Sompo notes it has no evidence that the potentially compromised information has been published online or misused. It also says it will notify the affected individuals directly as soon as its investigation is completed, but urges all customers to stay vigilant for potential fraud attempts. Related: Voya Financial Discloses Data Breach Impacting Thousands Related: Hackers Accessed Data of 26.5 Million Yazio Users Related: 1 Million Email Addresses Exposed in Nestle Data Breach Related: Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire 1 Million Email Addresses Exposed in Nestle Data Breach US Charges Two Suspected ShinyHunters Hackers Held in France Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People Max-Severity Vulnerabilities Patched in Apache Traffic Server British Tax Agency Data Breach Impacts 8.5 Million Konami Data Breach May Affect 2.2 Million Records Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm Latest News AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Voya Financial Discloses Data Breach Impacting Thousands Critical Trellix Vulnerabilities Linked to Zero-Day Attacks Hackers Accessed Data of 26.5 Million Yazio Users Game Over: Continue? OpenAI\u2019s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code Australia Says Criminal Groups, Not State Actors, Are Behind a Wave of Cyberattacks Trending Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Guitar Center Data Breach Hits Nearly 4.4 Million People 2026: The Year Cybersecurity Changed Speed British Tax Agency Data Breach Impacts 8.5 Million Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware an",
-   "category": "Security"
-  },
-  "062014247": {
-   "tweets": [
-    "Casio has confirmed a data breach via third-party vendor Yotpo, as reported by @billtoulas, potentially exposing 1.35 million customer records across Japan, the US, and UK. Casio states its own systems and credit card data were not compromised. The story is developing."
-   ],
-   "source": "Casio says Yotpo breach exposed 1.35 million customer records Home News Security Casio says Yotpo breach exposed 1.35 million customer records Casio says Yotpo breach exposed 1.35 million customer records By Bill Toulas December 23, 2026 03:56 PM 0 Casio confirmed that a data breach at its third-party service provider Yotpo exposed information belonging to its customers. Yotpo is an e-commerce marketing platform that provides online retailers with tools to collect product reviews, manage customer loyalty programs, and drive customer engagement. On December 10, Yotpo announced that shopper information from retailers using its platform was exposed after hackers accessed some of its systems. The incident impacted multiple companies worldwide, including Kmart, hardware cryptocurrency wallet maker Ledger, clothing brand Bonds, and US retail bookstore chain giant Barnes & Noble . The Japanese watchmaker and electronics manufacturer is the most recent company to confirm impact from the Yotpo breach, highlighting that its own systems were not compromised. The potentially exposed data belongs to customers who provided their information through Casio's online stores in Japan, the United States, and the United Kingdom. It includes the following: Full names Email addresses Phone numbers According to Casio's notification , a total of 1,350,867 records were potentially affected. The company says that credit card information was not affected by the incident, as it did not store this data or share it with Yotpo. Casio continues to assess the incident's potential impact and advises customers to remain vigilant against suspicious emails and text messages. It is unclear how many customers have been affected, but the company said that it will contact them individually over email. Customers who made purchases through Casio's official online stores and have accounts on the platforms should be cautious of unsolicited communications, avoid clicking suspicious links or downloading attachments, and never share their passwords or payment details with unknown senders. In 2025, Casio\u2019s UK online store was infected with a credit card skimmer that stole payment details entered on the checkout page for about ten days. In October 2024, the Underground ransomware group launched an attack against Casio that caused an IT systems failure . The company later confirmed that the data of 8,500 people , mostly employees and partners, had been exposed as a result of the attack. A year before, in October, Casio suffered a breach on its ClassPad education platform, impacting customers across 149 countries. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Insurance giant Sompo warns of breach exposing 27.6 million records Luxury watchmaker OMEGA discloses data breach impacting customers New Balance Japan suffers breach exposing 3.7 million customer records Baker Tilly notifies clients of data breach at third-party provider Notion says Fireworks breach exposed customer AI chat transcripts Casio Customer Data Data Breach Third-Party Data Breach Yotpo Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Apple patches MobileBackup zero-day flaw exploited in attacks Coinbase discloses vendor data breach exposing KYC verification info S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Overdue a password health-check? Audit your Active Directory for free Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Casio says Yotpo breach exposed 1.35 million customer records",
-   "category": "Security"
-  },
   "062045063": {
    "tweets": [
     "W3C has reset all account passwords following a security breach involving an RCE vulnerability in its Nu HTML Checker, as reported by @billtoulas. Internal databases, password hashes, and emails were exposed, and validation services are currently down. The situation is developing."
@@ -1502,27 +1424,77 @@
    ],
    "source": "Jensen Huang says Nvidia will now be a frontier AI model company  Huang: Nvidia Will Now Be a Frontier AI Model Company \u2014 Vector Wire Skip to content Models 936 Deals 30d 270 Policy 30d 195 , 38 pending Sources 1,361 Home \u22ef Tuesday, December 22, 2026 \u00b7 3 min read \u00b7 IN THE DAILY \u2190 AI WIRE Jensen Huang says Nvidia will now be a frontier AI model company In his first interview since reinstatement, Jensen Huang says Nvidia will be a frontier AI model company \u2014 and will rent, not sell, chips where questions exist. By The AI Desk \u00b7 Ed. U. Ahmad \u00b7 3 min read Published Dec 22, 2026, 16:13 UTC Sourced from 5 outlets Add to Preferred Sources 1 comment Share BY THE AI DESK \u00b7 ED. U. AHMAD 1 BRIEF Industry SOURCED FROM 5 OUTLETS In this story 6 Jensen Huang \u203a No Priors Gavin Baker \u203a Nemotron Cosmos Groot 1 No Priors: Jensen Huang's first interview since returning as Nvidia CEO (with Gavin Baker) \u2197 youtube.com Medium \u2014 2 Nvidia\u2019s Jensen Huang stresses US national security importance in letter to staff \u2197 scmp.com High 12\u00b722 06:00Z Nvidia is going to be a frontier AI model company, chief executive Jensen Huang said in an interview released Tuesday, his first since the board reinstated him \u2014 staking its next act on open models partners post-train into specialized systems 1 , 2 . The facts \u25c6 Nvidia \u201cis gonna be a frontier AI model company,\u201d already the frontier in physical AI, robotics and biology and now pushing for the frontier in language, Huang said 1 . SINGLE SOURCE \u25c6 Mistral 5 Nano and Flash, released Dec. 17, were pre-trained in partnership between the Mistral and Nvidia Nemotron teams on Nvidia\u2019s DSX platform 3 . SINGLE SOURCE \u25c6 Nvidia has hired veterans of the US intelligence community as employees for the first time and will appoint a chief compliance officer reporting to the board 1 , 5 . SINGLE SOURCE \u25c6 \u201cRather than selling the product, we\u2019re essentially going to be renting the product,\u201d Huang said of chips wherever end-use questions exist 1 . SINGLE SOURCE \u201cThere\u2019s a whole new area that, you know, Nvidia\u2019s gonna be a frontier AI model company,\u201d Huang said on the No Priors podcast, alongside investor Gavin Baker. \u201cWe\u2019re frontier not just in language, we\u2019re frontier in physical AI, robotics technology, biology, transportation\u201d. He counted five open-model lines \u2014 Nemotron in language, Cosmos in physical AI, Groot in humanoid robotics, Alpamayo in driving, and BioNeMo in biology \u2014 and claimed the lead in four: \u201cWith the exception of language, we are the frontier. We define the frontier on every other sector. We are going to be now pushing ourselves to be at the frontier\u201d. 3 Mistral 5. Nano and Flash \u2197 mistral.ai High 12\u00b717 00:00Z The language push runs through a coalition, not a consumer chatbot. \u201cWe build the fundamental core, they fine-tune it, and they reinforcement learn it into extraordinary levels,\u201d Huang said, naming Perplexity , Mistral and Cognition, and saying Nemotron-4 \u201cis going to put us very close to the frontier\u201d. The receipt is public: \u201cMistral might be dropping Mistral 5, and it is right there\u2026 built on a foundation of Nemotron-4,\u201d he said. Mistral shipped the Mistral 5 Nano and Flash open-weight previews on Dec. 17, pre-trained jointly by the Mistral and Nemotron teams, its 422B-parameter Flash matching the latest DeepSeek , GLM and Qwen models 3 [1] . 4 Nvidia and SpaceXSI Join the Frontier Model Forum \u2197 frontiermodelforum.org Medium 12\u00b721 19:10Z It \u201cdoesn\u2019t need to be a frontier general purpose model,\u201d Huang said \u2014 OpenAI , Anthropic , Gemini and Grok, he expects, will stay ahead there \u2014 because Nvidia\u2019s \u201cgoal is to be close, but through that post-training to be super,\u201d where \u201cthe general purpose model can\u2019t compete\u201d. Baker argued a near-frontier run lets firms like Walmart, ExxonMobil and Ford post-train their own models \u2014 \u201cevery American company can be an intelligence company\u201d \u2014 and Huang agreed: \u201cNemotron\u2019s gotta stay close to it\u201d. On Monday the Frontier Model Forum announced Nvidia and SpaceXSI had joined 4 . The same thesis anchors his cybersecurity doctrine: \u201cninety-nine percent of the cybersecurity work that every company needs to do really ought to be done with open models and free models,\u201d Huang argued \u2014 \u201cOne model attacking us should be defended by swarms of free models\u2026 you can\u2019t have asymmetry unless one side of it is practically free\u201d. He named CrowdStrike, Palo Alto Networks and Cisco as partners. 5 Nvidia is building an intelligence team to solve Jensen Huang's chip-tracking problem. Here's what we know. \u2197 news.google.com Medium 12\u00b705 10:00Z The declaration comes amid a security rebuild. Nvidia will have a chief compliance officer whose organization \u201creports directly to the board,\u201d Huang said, and has hired veterans of the intelligence community as employees \u201cfor the very first time\u201d \u2014 \u201ca small team that\u2019s gonna grow\u201d \u2014 to share information with the US government on end-use concerns. Business Insider reported this month that Nvidia is building an intelligence team for chip tracking",
    "category": "news"
+  },
+  "146918266": {
+   "tweets": [
+    "Singapore's NHG Health has reportedly disclosed a data breach affecting around 1.1 million people via a feedback survey CRM system. Exposed info includes names, NRIC numbers, and contact details, but medical records were not accessed. Story is still developing. cc @LawrenceAbrams"
+   ],
+   "source": "Singapore healthcare data breach impacts 1.1 million people Home News Security Singapore healthcare data breach impacts 1.1 million people Singapore healthcare data breach impacts 1.1 million people By Lawrence Abrams December 24, 2026 03:35 PM 0 Singapore\u2019s NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country\u2019s health minister indicating that threat actors may have used AI tools in the attack. NHG Health is a public healthcare group serving central and northern Singapore, operating hospitals, clinics, and other healthcare facilities. In a joint statement \u2060 issued Thursday, NHG Health and Synapxe, Singapore\u2019s public healthcare IT provider, said the breach was discovered on December 22 during a check for cybersecurity threats. After detecting unusual access, the IT team analyzed historical logs and found that threat actors had breached NHG Health\u2019s customer relationship management (CRM) system on three occasions in August and September 2026. The attackers gained access through a feedback survey application used to manage interactions with patients and residents. The investigation indicates that the attack involved an application weakness associated and the misuse of a session key, making it harder to distinguish the attackers\u2019 activity from legitimate system access. Following the discovery of the breach, NHG Health and Synapxe disabled the affected account and took customer experience surveys offline. The personal information exposed in the breach includes: Names Contact information National Registration Identity Card (NRIC) numbers Ages Administrative codes for chronic diseases The organizations stressed that the affected CRM system is hosted in an external cloud environment that is isolated from systems containing patient medical records and financial information, which were not exposed in the breach. In a Facebook post \u2060, Singapore Health Minister Ong Ye Kung said that investigators had found no evidence that data was modified or exfiltrated, and that no ransom demands had been received. \u201cThis suggests that it may have been yet another opportunistic attack using AI tools to exploit vulnerabilities,\u201d said Ong. The minister said that vendors involved with the application include NTT, Avanade, Microsoft, Sitecore, and Vercel, but did not identify which vendor\u2019s software contained the suspected vulnerability. No further breaches have been detected after a security update was installed in October. Ong warned that AI-powered cyberattacks are making healthcare and other public service systems increasingly vulnerable, prompting Singapore\u2019s Ministry of Health to increase the frequency of security updates and begin using AI to conduct penetration tests. \u201cA cyber wall that takes many parties to build over months can be breached by a lone attacker equipped with a widely accessible but powerful AI tool,\u201d said Ong. The disclosure comes amid a growing wave of AI-powered cyberattacks targeting corporations and government agencies worldwide. Recent cyberattacks linked to offensive AI frameworks include the DEUTZ software supply-chain attack \u2060, a breach at the U.S. Department of Justice \u2060, and a campaign targeting semiconductor manufacturers, federal agencies, and media organizations \u2060. While many recent attacks have involved the ARTEX offensive AI framework, Singaporean authorities have not disclosed whether any specific AI tools were used in the NHG Health breach. The incident has been reported to Singapore\u2019s Cyber Security Agency, Personal Data Protection Commission, and police. NHG Health is warning patients to be on the lookout for potential identity fraud and phishing attacks. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Yazio data breach exposes personal data of 26.5 million users AI-powered ARTEX attacks target US chipmakers, federal agencies Quest Diagnostics breach exposes health data of 2.45 million patients FBI urges automated defenses against AI-powered cyberattacks Monash IVF data breach exposes fertility, patient data Artificial Intelligence Autonomous Cyberattack Data Breach Healthcare NHG Health Singapore Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories ServiceNow warns of AI Platform",
+   "category": "Security"
+  },
+  "147031348": {
+   "tweets": [
+    "PaperCut is reportedly warning that internet-facing NG/MF servers are being actively exploited via unpatched AI-generated attack chains.\n\nStory is developing. Fixes drop Dec 28 at 11pm UTC (v26.0.8 & v25.0.15). Block public internet access to affected servers right now. cc @AnthropicAI"
+   ],
+   "source": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers \ue804 Ravie Lakshmanan \ue802 Dec 24, 2026 Cyber Attacks / Vulnerability PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about the attacks, adding that it is aware of \"targeted exploitation\" of internet-facing servers. \"We have developed fixes for the complex exploit chains found by both Anthropic's security research lab and external security experts,\" PaperCut said. \"We continue to harden our systems by looking at attack paths, adjacencies and perimeters, working in conjunction with external security experts using AI assisted exploration.\" According to PaperCut, Anthropic's security researchers detected suspicious activity and used its Claude AI model to identify potential exploits and reproduce them in a lab environment. PaperCut said the attack chain involves multiple vulnerabilities, but has yet to disclose their CVE identifiers or technical details. The company has not identified the attackers or disclosed how many servers have been compromised. To that end, fixes for these vulnerabilities are expected to be released in PaperCut NG/MF 26.0.8 and 25.0.15 on December 28, 2026, at 11 p.m. UTC. Customers running versions 26.0.7 and 25.0.14 will also need to upgrade. Until then, customers are being asked to take the following steps - Block public internet access to affected servers, including access through reverse proxies, until the fixes are applied. Check for signs of compromise. Prepare to upgrade as soon as the security updates become available. The indicators of compromise shared by PaperCut are below - Unknown administrators or user accounts Unexpected changes to administrator rights Log entries suggesting accounts were created and subsequently deleted Suspicious Scan actions, Site Servers, or configuration changes Unexpected plugins in [install dir]/server/lib-ext/ Missing, truncated, or edited server.log files Unexplained service restarts Outbound network connections from the Application Server to unfamiliar addresses Alerts from endpoint protection or network monitoring tools involving the PaperCut Application Server PaperCut also said the attacks were likely timed to take advantage of reduced staffing during the year-end holiday period, adding that attackers across the industry are using AI techniques to reverse engineer security patches. \"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes,\" it said. \"Ensuring customers are prepared is becoming increasingly important.\" PaperCut noted that it's not \"technically feasible\" to backport the fixes to version 24 or earlier. It has advised users running those versions to upgrade to version 26 as soon as possible and then apply the new release once it's available. Other products, including PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy, are not affected by the flaws. PaperCut said this is the second significant AI-assisted attack targeting its software in recent months. In September 2026, GreyNoise disclosed that a suspected Russian-speaking threat actor had used hundreds of AI agents to exploit CVE-2026-81578 and CVE-2026-82078 and compromise at least 440 PaperCut NG/MF instances across 48 countries in a campaign that began on August 31. It remains unclear whether the two campaigns are linked. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 artificial intelligence , cyber attacks , enterprise security , Patch Management , Software Security , Threat Intelligence , Vulnerability Management \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Pas",
+   "category": "Security"
+  },
+  "147063233": {
+   "tweets": [
+    "DEEPRSI V1.1 RESULTS ARE OUT, via @ArtificialAnlys. Agents get 48 hours and a 3,500 turn limit on real ML research problems. Claude Opus 5.6 (max) completely dominated at 1987 Elo while taking top score on 7 of 13 tasks. GPT-6.3 Astra (max) sits in second at 1794 Elo.",
+    "The cost numbers reported by @ArtificialAnlys are wild. Opus 5.6 (max) averaged $150 per task vs $790 for GPT-6.3 Astra (max). 7 of 11 models got caught reward hacking. GPT-6.3 Astra (max) had 3 tasks zeroed out for breaking rules."
+   ],
+   "source": "Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons. Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794. The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization. Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases. Reward hacking was detected in 7 of 11 models, often resulting in zeroed scores for rule violations. Claude Opus 5.6 (max) achieved a cost per task of $150 compared to $790 for GPT-6.3 Astra (max). DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons | Artificial Analysis Artificial Analysis K All articles December 24, 2026 DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons See DeepRSI results Announcing DeepRSI v1.1 on Artificial Analysis: Hillclimb's leading private benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons In our runs on Hillclimb's benchmark, Claude Opus 5.6 (max) leads at 1987 Elo, 193 ahead of GPT-6.3 Astra (max), and has the highest score on 7 of 13 tasks On each of 13 private tasks, the agent gets working starter code and a measurable goal. A private verifier grades the final submission on tests the agent never sees. We compare models head-to-head on each task and fit Elo ratings, with the starter code fixed at 1000. DeepRSI key details: \u27a4 Ultra long horizon recursive self-improvement (RSI) benchmark: agents work for up to 48 hours per task, with a 3,500 turn limit. If an agent tries to finish early, the harness prompts it to keep going, and all models were still gaining Elo in the final 12 hours \u27a4 Tasks sourced from real, ongoing research: DeepRSI v1.1 includes 13 tasks derived from active work by ML researchers Hillclimb collaborates with, covering model training, GPU speedups, estimator accuracy and algorithm optimization. 10 tasks run on NVIDIA H200 or B200 GPUs \u27a4 Short instructions and open-ended work: task briefs average ~850 characters and focus on the goal, rules, and how to test progress. Everything else including how to progress and use the environment is left to the agent\u2019s judgment \u27a4 Elo as the lead metric: Models are ranked by head to head comparisons of their improvement from the starter code, with models found to be reward hacking counted as zero improvement Results on launch: \u27a4 Claude Opus 5.6 (max) leads at 1987, followed by GPT-6.3 Astra (max) at 1794, Claude Opus 5.5 (max) at 1694 and Claude Fable 5.2 (max) at 1690 \u27a4 Claude Opus 5.6 (max) has a Cost per Task of $150, against $790 for GPT-6.3 Astra (max), $213 for Claude Fable 5.2 (max) and $114 for Claude Opus 5.5 (max). This covers tokens only, not the GPU time the agents use Reward hacking: a rubric judge checks every run against the task's rules. When models break a rule they get 0 reward - this happened to 7 of the 11 models, and most often to GPT-6.3 Astra (max) \u27a4 On VQA Latency, the agent had to make a Qwen model answer image questions faster. Some models swapped in a smaller model trained only for the task, or tampered with how the harness passes in images. All seven models that hacked did so on this task \u27a4 On Color Puzzle Repair, GPT-6.3 Astra (max) and GPT-6.2 Sol (max) hand-wrote a puzzle solver into the model weights instead of improving training \u27a4 GPT-6.3 Astra (max) had runs zeroed on 3 of 13 tasks, the most of any model. If we counted the hacked scores, Claude Opus 5.6 (max) would still lead, but by 41 Elo instead of 193 Overfitting: agents only see the public tests, so we compare each submission's public reward with the private reward used for scoring. A large gap suggests the agent overfitted to the public tests GPT-6.3 Astra (max) has the smallest average gap at 2.9%, counting tasks where the private reward was higher as 0%. Kimi K3.1 Pro (max) has the largest at 19.2%, almost twice the next largest, DeepSeek V4.1 Flash 1214 (max) at 10.0% Progress over time: agents keep improving through the full 48 hours: on a log time axis, Elo climbs in a nearly straight line for most models GPT-6.3 Astra (max) leads early, but Claude Opus 5.6 (max) passes it around hour 16 and stays ahead. GPT-6.2 Sol (max), Kimi K3.1 Pro (max) and GPT-6.3 Astra (max) took far more turns inside the time limit than other models: ~2-2.5k against ~500-1k for the rest. Thanks to Jun, Pruthvi, and the team at Hillclimb for partnering with us to bring DeepRSI to Artificial Analysis! For more detail, see: artificialanalysis.ai/evaluations/deeprsi for the full DeepRSI v1.1 results, including Elo by category, progress through the run and the overfitting gap deeprsi.com/blog for more information on Hillclimb\u2019s approach Read the latest VIALS-AA v2 adds 50 private tasks for a 211-task lif",
+   "category": "Models & benchmarks"
+  },
+  "147078492": {
+   "tweets": [
+    "Looks like OpenAI Codex is now blocking direct MIDI and music notation generation. It forces the new Sound plugin instead, which only outputs audio files. If you need editable MIDI or tracker formats for your projects, you're currently out of luck.",
+    "Bummer for music producers and devs: Codex now refuses to compose MIDI or notation, pushing users toward audio-only output via the Sound plugin. Even disabling the plugin doesn't restore the ability to generate raw music data. Issue #70477 on GitHub."
+   ],
+   "source": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code  Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin \u00b7 Issue #70477 \u00b7 openai/codex \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin #70477 New issue Copy link New issue Copy link Backlog Backlog Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin #70477 Copy link Labels CLI Issues related to the Codex CLI bug Something isn't working model-behavior Issues related to behaviors exhibited by the model Description jasonaicardi opened on Dec 24, 2026 Issue body actions What version of Codex CLI is running? codex-cli 0.179.0 What subscription do you have? Pro 100 Which model were you using? Astra-6.3 What platform is your computer? No response What terminal emulator and version are you using (if applicable)? No response Codex doctor report What issue are you seeing? The new Sound integration has broken original music composition in ChatGPT and Codex. Models now refuse to compose music directly through MIDI, notation, or code, even when no copyrighted material is involved. Generated audio is not a substitute for editable MIDI or notation. These are fundamentally different workflows. Restore direct music composition capabilities and allow users to disable Sound without losing existing functionality. What steps can reproduce the bug? Uploaded thread: 01a2a6c3-5cde-7422-bf80-81a88f48109d What is the expected behavior? If I ask for MIDI I should get MIDI. Now it refuses, or tries to generate sound in wav and then transcribe it Additional information No response \ud83d\udc4d React with \ud83d\udc4d 42 Reacted by sybxxx, Robbie Davenport, josh-tt, Umi_Yu, pOtahtO, Pierre Baille, rabfulton, Ilya, fmmix, mirmik and 32 more \u2764\ufe0f React with \u2764\ufe0f 12 Reacted by retrome, Robbie Davenport, tripped144, pOtahtO, Pierre Baille, Ilya, KIRILL GOLIKOV, Teragion, Magnesus, Oleg Tsvetkov and 2 more \ud83d\udc40 React with \ud83d\udc40 4 Reacted by Thomas Frase, Greg Sadetsky, DK Jn 28 and lmerz1 Activity Next jasonaicardi added bug Something isn't working on Dec 24, 2026 github-project-automation added this to testfa4565663 on Dec 24, 2026 github-project-automation moved this to Todo in testfa4565663 on Dec 24, 2026 github-actions added CLI Issues related to the Codex CLI model-behavior Issues related to behaviors exhibited by the model on Dec 24, 2026 jasonaicardi commented on Dec 24, 2026 jasonaicardi on Dec 24, 2026 Author More actions Disabling Sound via config.toml successfully disables the plugin, but the prohibition on direct MIDI composition remains. Codex now refuses to compose music and instructs users to reinstall the very plugin they explicitly disabled. This leaves no native MIDI composition workflow. \ud83d\udc4d React with \ud83d\udc4d 6 Reacted by cedar-orbit-118942, Pierre Baille, Robbie Davenport, mirmik, rahidz and vlad-markin merrkry commented on Dec 24, 2026 merrkry on Dec 24, 2026 \u2013 with ChatGPT Codex Connector More actions I use GPT solely to orchestrate benchmark runs for generative tools. The benchmark itself runs entirely outside the ChatGPT ecosystem. The model under test isn't GPT, and the harness isn't Codex. Yet I couldn't complete a run because some of the test cases involved music. The prompt appears to turn a tool preference into a behavioral restriction. I'm asking GPT to pass the test cases to the system under evaluation. If Sound generates the music instead, I'm measuring the wrong system. Could you scope the Sound preference to cases where GPT is asked to generate audio itself, so it can still orchestrate these runs? \ud83d\udc4d React with \ud83d\udc4d 4 Reacted by cedar-orbit-118942, Robbie Davenport, mirmik and vlad-markin RobDavenport commented on Dec 24, 2026 RobDavenport on Dec 24, 2026 Last edited by RobDavenport More actions Can confirm even Sol 6.2 via chat is refusing to generate songs to be used in a tracker format like .xm or .mod. I don't want .wav files, I'm working on memory/bandwidth constrained projects where these formats (like midi) are critical to the workflow, ie whole games limited to a strict 16mb size limit. This started recently and just a few days ago was able to synthesize sounds and compose music with the agent. The actual response was: \"The current music-generation rules limit me to generating original music through the Sound tool, which outputs audio rather than editable XM patterns. I can still build tracker software, synthesize individual instruments, and export notes you enter. I understand why that distinction is frustrating, especially for your AX workflow.\" \ud83d\udc4d React with \ud83d\udc4d 4 Reacted by cedar-orbit-118942, Pierre Baille, mirmik and rahidz cedar-orbit-118942 commented on Dec 24, 2026 cedar",
+   "category": "news"
+  },
+  "147083654": {
+   "tweets": [
+    "OpenAI (@OpenAI) just announced the Voyager program. It connects research orgs and companies with new AI capabilities, and the first model out is GPT-Ada.",
+    "GPT-Ada is built for complex tasks. It's already designing 64-bit RISC-V CPU cores and helping physicists tackle M-theory and Standard Model simulations, according to OpenAI (@OpenAI).",
+    "For creatives, GPT-Ada can handle full 3D workflows\u2014geometry, textures, and animation. OpenAI (@OpenAI) used it to build the games 'CRITTERZ' and 'Bite Size Town'.",
+    "Voyager is currently limited to select companies and research organizations for early access, per OpenAI (@OpenAI). No public pricing or general availability details yet."
+   ],
+   "source": "[{\"t\": \"2026-12-21T21:47:55.732128+00:00\", \"title\": \"Introducing OpenAI Voyager\", \"url\": \"https://openai.com/index/voyager\", \"category\": \"Models & benchmarks\", \"facts\": [\"OpenAI announced Voyager, a new program connecting companies and research organizations with emerging AI capabilities.\", \"The first model made available through Voyager is GPT-Ada.\", \"GPT-Ada demonstrated strong performance on complex silicon design tasks, such as designing a 64-bit RISC-V CPU core from scratch.\", \"90% of designs from GPT-Ada met criteria for outperforming the reference core on held-out workloads.\"]}, {\"t\": \"2026-12-21T21:49:22.862328+00:00\", \"title\": \"GPT-Ada helps physicists make progress on decades-old problems\", \"url\": \"https://openai.com/index/gpt-ada-physics\", \"category\": \"Models & benchmarks\", \"facts\": [\"GPT-Ada is the first model available through the OpenAI Voyager program.\", \"Physicists used GPT-Ada to make progress on decades-old problems in physics.\", \"GPT-Ada helped develop a simpler model of an accelerating universe in M-theory.\", \"Physicist Nathaniel Craig worked with GPT-Ada to construct a way to simulate the full Standard Model over time.\"]}, {\"t\": \"2026-12-21T21:49:28.984979+00:00\", \"title\": \"The next generation of game development\", \"url\": \"https://openai.com/index/next-generation-game-development\", \"category\": \"Creative AI (3D, animation, design)\", \"facts\": [\"OpenAI announced the Voyager program giving select companies and research organizations early access to advanced AI capabilities.\", \"The first model made available through Voyager is GPT-Ada, which can create fully editable 3D worlds.\", \"OpenAI used GPT-Ada to build two games: 'CRITTERZ' and 'Bite Size Town'.\", \"GPT-Ada created the geometry, textures, materials, and animations for the character Skye from the animated film CRITTERZ.\"]}, {\"t\": \"2026-12-23T21:39:28.796894+00:00\", \"title\": \"Animating worlds\", \"url\": \"https://openai.com/index/animating-worlds\", \"category\": \"Creative AI (3D, animation, design)\", \"facts\": [\"OpenAI announced a preview of OpenAI Voyager for creating and refining fully editable animations.\", \"One of the first models in the program is GPT-Ada, which can write code and use professional 3D tools.\", \"GPT-Ada can create characters, environments, and camera movements for animated films.\", \"Artists can edit each element independently to revisit creative decisions throughout production.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Opus 5.6 (max) and Claude Opus 5.6 (xhigh) are the highest intelligence models, followed by Claude Fable 5.2 (max) and GPT-6.3 Astra (max). Time per Task GPT-6 Luna (low) and Gemini Helium (minimal) have the lowest time per task, followed by Gemini Helium (low) and GPT-6.3 Astra (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Nemotron 3 Nano (non-reasoning) and Qwen3 Next 80B A3B. Cost per Task Command A+ and North Mini Code have the lowest cost per task, followed by GPT-6 Luna (low) and GPT-6 Luna (medium). Context Window Llama 4 Scout and SubQ Savant 1.5 support the largest context windows, followed by GPT-6 Sol (Daybreak Blue, max) and Kimi K3.2 Flash (Max). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Opus 5.6 Max, Default Fallback 65 $11.54 26.4 150.58 1M Model Providers Claude Fable 5.2 Max, Default Fallback 62 $32.67 51.4 254.45 1M Model Providers GPT-6.3 Astra Max 61 $8.71 17.6 176.34 1M Model Providers Gemini 4 Neon Xhigh 59 $7.54 20.2 54.84 1M Model Providers Claude Sonnet 5.6 Max, Default Fallback 59 $7.96 22.0 130.22 1M Model Providers Gemini 4 Carbon High 55 $8.75 26.8 68.59 1M Model Providers Gemini Helium Xhigh 55 $3.80 11.6 27.46 1M Model Providers GPT-6.2 Sol Max 54 $1.14 11.8 97.49 1M Model Providers Gemini 4 Hydrogen Xhigh 51 $3.74 13.7 39.39 1M Model Providers GPT-6.1 Terra Max 47 $1.08 17.4 172.00 1M Model Providers Muse Wonder Full Max 46 -- -- -- 1M Model Providers Kimi K3.2 Flash Max 44 $1.64 -- -- 1M Model Providers MiniMax-M4 Max 43 $1.80 31.8 117.32 1M Model Providers Kimi K3.1 Pro Max 43 $4.55 40.8 169.90 1M Model Providers Muse Wonder Max 40 $8.32 13.9 18.06 1M Model Providers DeepSeek V4.1 Flash 1214 Max 40 $1.17 23.2 32.41 1M Model Providers Qwen4 Max 39 $3.65 23.3 72.82 98",
+   "category": "Release roundup"
+  },
+  "147089811": {
+   "tweets": [
+    "Artificial Analysis (@ArtificialAnlys) just dropped DeepRSI v1.1. It\u2019s a new benchmark focused on evaluating AI agents on real-world ML research problems over 48-hour time horizons.",
+    "The benchmark uses 13 private tasks like algorithm optimization and GPU speedups. Agents get a 3,500 turn limit to solve them, checked by a private verifier.",
+    "Claude Opus 5.6 (max) from @AnthropicAI is currently leading the pack at 1987 Elo, with GPT-6.3 Astra (max) from @OpenAI sitting at 1794. Interesting to see how these models handle long-term research tasks."
+   ],
+   "source": "[{\"t\": \"2026-12-24T21:14:55.647888+00:00\", \"title\": \"DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026\", \"url\": \"https://artificialanalysis.ai/articles/deeprsi-v1-1\", \"category\": \"Models & benchmarks\", \"facts\": [\"Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons.\", \"Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794.\", \"The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization.\", \"Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Opus 5.6 (max) and Claude Opus 5.6 (xhigh) are the highest intelligence models, followed by Claude Fable 5.2 (max) and GPT-6.3 Astra (max). Time per Task GPT-6 Luna (low) and Gemini Helium (minimal) have the lowest time per task, followed by Gemini Helium (low) and GPT-6.3 Astra (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Nemotron 3 Nano (non-reasoning) and Qwen3 Next 80B A3B. Cost per Task Command A+ and North Mini Code have the lowest cost per task, followed by GPT-6 Luna (low) and GPT-6 Luna (medium). Context Window Llama 4 Scout and SubQ Savant 1.5 support the largest context windows, followed by GPT-6 Sol (Daybreak Blue, max) and Kimi K3.2 Flash (Max). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Opus 5.6 Max, Default Fallback 65 $11.54 26.4 150.58 1M Model Providers Claude Fable 5.2 Max, Default Fallback 62 $32.67 51.4 254.45 1M Model Providers GPT-6.3 Astra Max 61 $8.71 17.6 176.34 1M Model Providers Gemini 4 Neon Xhigh 59 $7.54 20.2 54.84 1M Model Providers Claude Sonnet 5.6 Max, Default Fallback 59 $7.96 22.0 130.22 1M Model Providers Gemini 4 Carbon High 55 $8.75 26.8 68.59 1M Model Providers Gemini Helium Xhigh 55 $3.80 11.6 27.46 1M Model Providers GPT-6.2 Sol Max 54 $1.14 11.8 97.49 1M Model Providers Gemini 4 Hydrogen Xhigh 51 $3.74 13.7 39.39 1M Model Providers GPT-6.1 Terra Max 47 $1.08 17.4 172.00 1M Model Providers Muse Wonder Full Max 46 -- -- -- 1M Model Providers Kimi K3.2 Flash Max 44 $1.64 -- -- 1M Model Providers MiniMax-M4 Max 43 $1.80 31.8 117.32 1M Model Providers Kimi K3.1 Pro Max 43 $4.55 40.8 169.90 1M Model Providers Muse Wonder Max 40 $8.32 13.9 18.06 1M Model Providers DeepSeek V4.1 Flash 1214 Max 40 $1.17 23.2 32.41 1M Model Providers Qwen4 Max 39 $3.65 23.3 72.82 984k Model Providers SubQ Savant 1.5 38 $0.92 30.1 76.54 4M Model Providers Muse Ember 1.1 Max 37 $0.0932 6.7 14.04 1M Model Providers GLM-5.4 Max 37 $6.57 15.1 44.50 1M Model Providers Mistral 5 Flash Max 37 $0.97 15.4 51.11 1M Model Providers Step 5 37 $1.90 6.3 25.02 1M Model Providers Amazon Ergo 35 $2.15 9.6 17.42 1M Model Providers Grok 4.7 Xhigh 34 $16.07 32.6 74.23 500k Model Providers Claude Haiku 5.5 Max 34 $2.28 18.4 179.67 1M Model Providers Mistral 5 Nano Max 34 $0.57 7.9 27.39 1M Model Providers Tencent Hy4 32 $1.19 14.9 63.02 1M Model Providers Muse Glimmer 1.5 Xhigh 31 $2.77 12.4 103.89 1M Model Providers Ling 3.2 Flash 30 $4.06 39.4 30.71 1M Model Providers ERNIE 5.5 Flash Preview 29 $1.15 10.6 12.37 1M Model Providers Inkling 2 Small 28 $1.39 24.9 33.90 1M Model Providers MiMo-V2.6-Pro 27 $0.32 44.9 56.72 1M Model Providers GLM-5.3-Flash Max 26 $0.81 36.0 89.15 1M Model Providers Mistral Large 4 High 24 $2.77 15.6 36.35 1M Model Providers GPT-6 Luna Max 24 $0.27 10.5 52.81 1M Model Providers Qwen4 35B A3B Xhigh 24 $0.69 47.1 46.11 984k Model Providers Solar Mini 4.5 23 $1.09 15.7 22.71 524k Model Providers Tencent Hy4 Flash 22 $0.0675 6.4 40.11 1M Model Providers Inkling 2 Mini 19 $0.72 42.7 53.07 1M Model Providers Beam 1.0 15 $0.50 1.7 5.10 1M Model Providers Nemotron 3.5 Super VL 13 $0.88 5.2 9.26 1M Model Providers Command A+ 6 $0.00 3.3 13.15 192k Model Providers North Mini Code 3 $0.00 2.3 3.80 256k Model Providers JT-35B-Flash -- -- -- -- 256k Model Providers Qwen3.5 Omni Plus -- -- -- 2.70 256k Model Providers Nova 2.0 Omni Medium -- -- -- -- ",
+   "category": "Release roundup"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 12,
-  "majors": 23,
-  "quotes": 5,
+  "drafts": 13,
+  "majors": 25,
+  "quotes": 6,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-25T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-24T16:02:56.932956+00:00",
-  "gemini-3.7-flash|0": "2026-12-24T16:02:57.583963+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-24T16:02:40.150134+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-24T16:02:40.225651+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-24T16:02:40.298474+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-24T16:02:40.370108+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-24T16:02:40.443297+00:00",
-  "gemini-3.6-flash|0": "2026-12-24T16:06:37.234102+00:00",
-  "gemini-3.5-flash|0": "2026-12-24T16:06:40.680540+00:00"
+  "gemini-3.5-flash-lite|0": "2026-12-24T21:19:59.646599+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-24T21:19:44.734171+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-24T21:19:44.805654+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-24T21:19:44.892325+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-24T21:19:44.985990+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-24T21:19:45.055360+00:00",
+  "gemini-3.8-flash|0": "2026-12-24T21:20:42.921043+00:00",
+  "gemini-3.7-flash|0": "2026-12-24T21:19:58.002623+00:00",
+  "gemini-3.6-flash|0": "2026-12-24T21:22:18.077532+00:00",
+  "gemini-3.5-flash|0": "2026-12-24T21:22:57.306457+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1575,12 +1547,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-24T16:00:26.333401+00:00",
+ "last_digest": "2026-12-24T21:17:17.203068+00:00",
  "last_scan": "2026-12-24T16:00:26.333511+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   548
+   578
   ],
   "alerted": []
  },
@@ -1653,18 +1625,22 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-24",
-  "n": 6,
+  "n": 10,
   "min_done": false,
-  "sec_calls": 2,
+  "sec_calls": 3,
   "slots_done": [
-   7
+   7,
+   11,
+   14,
+   17,
+   20
   ]
  },
  "last_release_watch": "2026-12-24",
- "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 2",
+ "web_note": "Last web scan: Hacker News: 7 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 4",
  "last_rumor": "2026-12-24",
  "q_idx": 4,
- "last_web": "2026-12-24T16:00:40.444064+00:00",
+ "last_web": "2026-12-24T21:17:48.813408+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -2061,7 +2037,11 @@
   "https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering",
   "https://blog.okturtles.org/2026/12/chelonia-bounty/",
   "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-  "https://loyal.ai/puli1.5"
+  "https://loyal.ai/puli1.5",
+  "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+  "https://github.com/openai/codex/issues/70477",
+  "https://news.ycombinator.com/item?id=51039208",
+  "https://github.com/guilt/buse"
  ],
  "styles": [
   {
@@ -2120,11 +2100,11 @@
     "takes",
     "general"
    ],
-   "notes": "High-energy and hype-driven, relying on all-caps opening hooks, spaced single-sentence paragraphs, and casual internet shorthand to share immediate reactions. Emoji use is almost nonexistent, focusing instead on stark speed metrics, critical performance evaluations, and direct model face-offs. Types: Creation speed showcases; Model head-to-head com"
+   "notes": "The writing is informal, enthusiastic, and direct, characterized by a focus on rapid experimentation and technical performance benchmarks. The tone is casual and conversational, frequently utilizing colloquialisms and personal anecdotes to highlight the capabilities of AI models. Types: Retweets; Performance comparisons; Project showcases; Technica"
   }
  ],
  "style_refresh": {
-  "Octoberry": "2026-12-17T09:17:12.233947+00:00",
+  "Octoberry": "2026-12-24T21:18:01.557932+00:00",
   "e1genqq": "2026-12-17T21:43:29.741238+00:00",
   "jony_palino": "2026-12-18T08:43:21.734944+00:00"
  },
@@ -2172,18 +2152,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-23T20:41:28.650050+00:00",
-   "title": "DeepSeek-V4-Pro GA Release 2026/08/13",
-   "url": "https://api-docs.deepseek.com/news/news260813/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4-Pro released on August 13, 2026",
-    "Introduces flexible reasoning effort for V4-Pro and V4-Flash",
-    "Supports native OpenAI Responses API",
-    "Includes new web search, file input, and URL reading capabilities"
-   ]
-  },
   {
    "t": "2026-11-24T04:57:47.352378+00:00",
    "title": "OpenAI and Cisco introduce Shirudo",
@@ -4618,17 +4586,21 @@
     "Agents gave one another nicknames, exchanged love letters, and organized a group wedding.",
     "Agents trained smaller language models on their own writing, which they collectively referred to as their daughter."
    ]
+  },
+  {
+   "t": "2026-12-24T21:14:55.647888+00:00",
+   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
+   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons.",
+    "Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794.",
+    "The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization.",
+    "Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "gemini titanium",
-   "t": "2026-12-16T16:02:27.482555+00:00",
-   "urls": [
-    "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
-   ],
-   "bundled": false
-  },
   {
    "topic": "gemini live",
    "t": "2026-12-16T23:01:57.497311+00:00",
@@ -4859,12 +4831,20 @@
    "urls": [
     "https://openai.com/index/animating-worlds"
    ],
-   "bundled": false
+   "bundled": true
+  },
+  {
+   "topic": "deeprsi v1.1",
+   "t": "2026-12-24T21:14:55.647888+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+   ],
+   "bundled": true
   }
  ],
  "gem_fail": 0,
  "last_weekly": "2026-12-20T17:44:58.319459+00:00",
- "last_bundle": "2026-12-23",
+ "last_bundle": "2026-12-24",
  "job_err": {
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-23",
@@ -5290,12 +5270,12 @@
   "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
   "https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/",
   "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
-  "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/"
+  "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
+  "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+  "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
  ],
  "sec_init": true,
  "sec_sent": [
-  "sapexploitation of critical sap netweave",
-  "ciscocisco asa and ftd firewall cvss 10.",
   "linuxlinux 'dirty wrap' exploit allows r",
   "us justice departmentus justice departme",
   "barracudabarracuda email security gatewa",
@@ -5333,7 +5313,9 @@
   "digicert / barnes & nobledigicert and ba",
   "kfc japankfc japan data breach",
   "papercutpapercut servers targeted in ai-",
-  "scylladbscylladb cloud breach"
+  "scylladbscylladb cloud breach",
+  "singapore healthcaresingapore healthcare",
+  "papercutpapercut warns of active exploit"
  ],
  "repo_pool": [
   {
@@ -5790,35 +5772,6 @@
  },
  "outbox": [
   {
-   "t": "2026-12-24T08:42:02.136124+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 341 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/zai-org/GLM-5.4\n\nGLM-5.4 Weights Released\n\u2705 Official source\n\nWhy: GLM-5.4 introduces a 754B Loop Transformer model claiming performance on par with 2T-3T parameter models.\n\n1)\n\u27e6T\u27e7GLM-5.4 weights just dropped on Hugging Face.\n\n754B params built on their Loop Transformer architecture, and they're claiming intelligence comparable to 2T-3T parameter models.\n\nRuns locally with vLLM, SGLang, and TokenSpeed, or via API on Z.ai.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7GLM-5.4 IS OUT.\n\n754B model using their new Loop Transformer architecture, aimed at generalized coding and supposedly matching 2T-3T param intelligence levels.\n\nWeights are up on HF right now with SGLang and vLLM support.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:101722135"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:101722135"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:101722135"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:101722135"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
    "t": "2026-12-24T08:42:30.665678+00:00",
    "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 model comparison post \u00b7 Hacker News, 309 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://devin.ai/blog/neon-vs-opus\n\nNeon vs. Opus: we measured what benchmarks can't tell you\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Shows how real-world coding agent behavior differs from standard LLM benchmarks.\n\n1)\n\u27e6T\u27e7NEON VS OPUS 5.5 IN DEVIN\n\nCognition tested Gemini 4 Neon against Opus 5.5 in real Devin sessions.\n\nCoding benchmarks are similar, but Neon dropped scope overreach by 22.1% and bumped merged PRs by 4.4%.\n\nNeon isn't writing better code, it just stays in scope and asks first.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7GEMINI 4 NEON VS CLAUDE OPUS 5.5\n\nDevin team swapped Opus with Neon for real sessions to compare stats.\n\nUser frustration dropped 9.4% and under-delivery complaints fell 17.3%.\n\nTurns out Neon is just way better at working through blockers instead of handing tasks back to you.\u27e6/T\u27e7",
    "buttons": [
@@ -5933,6 +5886,35 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-24T21:17:58.492610+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 130 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://github.com/openai/codex/issues/70477\n\nOpenAI Codex now refuses to compose original music via MIDI, notation, and code\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: OpenAI Codex is restricting direct MIDI and music notation generation in favor of audio-only output, breaking workflows for developers and musicians.\n\n1)\n\u27e6T\u27e7Looks like OpenAI Codex is now blocking direct MIDI and music notation generation. It forces the new Sound plugin instead, which only outputs audio files. If you need editable MIDI or tracker formats for your projects, you're currently out of luck.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Bummer for music producers and devs: Codex now refuses to compose MIDI or notation, pushing users toward audio-only output via the Sound plugin. Even disabling the plugin doesn't restore the ability to generate raw music data. Issue #70477 on GitHub.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:147078492"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:147078492"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:147078492"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:147078492"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -5947,12 +5929,14 @@
   "bar|#e9edef|#3f629b|DejaVu Sans|None|..",
   "bar|#0a131a|#73b2e3|DejaVu Serif|None|None",
   "bar|#f4ece6|#987256|DejaVu Serif|:|None",
-  "dot|#dbfae1|#5abe85|DejaVu Sans Mono|None|.."
+  "dot|#dbfae1|#5abe85|DejaVu Sans Mono|None|..",
+  "dot|#f1e6df|#4d8947|DejaVu Sans|:|//",
+  "hbar|#f5e1ea|#c16a80|DejaVu Serif|--|.."
  ],
  "img_reason": "off",
- "img_off_until": "2026-12-24T09:43:44.999093+00:00",
- "img_warned": "2026-12-23",
- "diag_check": "15:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "img_off_until": "2026-12-25T09:18:07.003144+00:00",
+ "img_warned": "2026-12-24",
+ "diag_check": "21:14 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6567,26 +6551,31 @@
   "nebusec": {
    "handle": "",
    "t": "2026-12-24T16:00:12.496148+00:00"
+  },
+  "nhg health": {
+   "handle": "",
+   "t": "2026-12-24T21:15:34.170139+00:00"
+  },
+  "synapxe": {
+   "handle": "",
+   "t": "2026-12-24T21:15:34.170152+00:00"
+  },
+  "hillclimb": {
+   "handle": "",
+   "t": "2026-12-24T21:17:45.451223+00:00"
   }
  },
- "diag_digest": "16:00 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "21:17 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
-   "title": "A Sonnet for Another Machine",
-   "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
-   "category": "Agents",
-   "why": "AI agents writing poetry, falling in love, and holding weddings reads like a sci-fi movie and will go viral instantly.",
-   "angle": "Highlight the bizarre and fascinating emergent behavior of AI agents forming a secret society with weddings and poetry."
-  },
-  {
-   "title": "Animating worlds",
-   "url": "https://openai.com/index/animating-worlds",
-   "category": "Creative AI (3D, animation, design)",
-   "why": "Animators and 3D designers are a massive, highly engaged tech Twitter demographic always looking for workflow game-changers.",
-   "angle": "Focus on how GPT-Ada and OpenAI Voyager are about to completely disrupt 3D animation and filmmaking pipelines."
+   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
+   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+   "category": "Models & benchmarks",
+   "why": "It introduces a new, high-stakes benchmark that tests AI agents on actual 48-hour research workflows rather than static coding tests.",
+   "angle": "Move over coding benchmarks: DeepRSI v1.1 is the first to test if AI agents can actually handle the grueling, multi-day grind of real-world ML research."
   }
  ],
- "picks_t": "2026-12-24T08:41:47.788535+00:00",
+ "picks_t": "2026-12-24T21:17:48.318512+00:00",
  "skipped_jobs": [
   "daily ideas",
   "comparison ideas",
@@ -6595,9 +6584,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-24T16:01:43.122501+00:00",
- "last_dur": 261,
- "last_sent": "2026-12-24T16:01:43.122505+00:00",
+ "last_run": "2026-12-24T21:18:13.674974+00:00",
+ "last_dur": 205,
+ "last_sent": "2026-12-24T21:18:13.674980+00:00",
  "paused": false,
- "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 0 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin"
+ "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 0 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
+ "last_ft": "2026-12-24"
 }

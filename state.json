@@ -1233,7 +1233,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 96,
+  "Z.ai": 97,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1245,13 +1245,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "062045063": {
-   "tweets": [
-    "W3C has reset all account passwords following a security breach involving an RCE vulnerability in its Nu HTML Checker, as reported by @billtoulas. Internal databases, password hashes, and emails were exposed, and validation services are currently down. The situation is developing."
-   ],
-   "source": "W3C resets all account passwords after hackers breach its systems Home News Security W3C resets all account passwords after hackers breach its systems W3C resets all account passwords after hackers breach its systems By Bill Toulas December 23, 2026 01:33 PM 0 The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. The attack occurred between December 19 and 20, when a threat actor exploited a critical remote code execution (RCE) vulnerability in the Nu HTML Checker, which powers W3C's HTML validation service. Over the next 32 hours, the attacker used compromised SSH keys and account passwords to access backup and configuration management systems, which allowed them to move laterally across W3C\u2019s infrastructure. According to W3C, this activity may have compromised the following data: W3C account password hashes Internal databases containing member and participant records. Staff and board members' emails Internal documents and support tickets, including restricted member and board documents Source code, system configurations, and internal communication credentials The World Wide Web Consortium (W3C) is an international standards organization that develops many of the technical standards supporting the modern web, such as HTML, CSS, SVG, and WebAuthn. The organization was founded by Tim Berners-Lee in 1994, and its membership includes major technology companies, academic institutions, government organizations, and research bodies. Although W3C has verified that its published specifications were not modified, internal databases containing member and participant records were exposed. \u201cThe attacker searched through the stolen mail for payment, banking and cryptocurrency terms, which suggests a financial motive,\u201d W3C says . \u201cSome of the messages relate to invoices and bank transfers, as normal business mail does.\u201d W3C says it detected the intrusion on December 20 following an alert about an unauthorized access token and cut off the attacker's access that same day, observing no follow-up activity since 16:40 UTC. In response to this breach, W3C has reset all W3C account passwords, revoked compromised SSH keys, access tokens, and sessions, and started rebuilding affected servers. The exploited vulnerability, which currently has no assigned CVE ID, stems from the checker accepting arbitrary schema URLs through its schema and preset request parameters. A security advisory published on GitHub explains that malicious Schematron schemas could exploit Java extension functions in bundled Saxon components to execute arbitrary commands and read files accessible to the service. The flaw affects versions of the Nu HTML Checker before 26.12.22 and was addressed by restricting the service to preloaded schemas and removing Schematron support. Administrators of publicly accessible Nu HTML Checker instances are advised to upgrade immediately, investigate potential compromises, and rotate credentials accessible to the checker service. Currently, W3C\u2019s validation services are unavailable , but the rest of the platform\u2019s services and its main website are operational. W3C has not disclosed the number of affected individuals or identified the attacker, but promised to provide a more comprehensive incident report when its investigation is complete. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Deloitte data breach exposed info of nearly 390,000 employees Deloitte discloses data breach affecting employee payroll info Woolworths discloses data breach affecting up to 14 million Australians pCloud confirms hackers accessed encrypted password vaults New Boston Scientific data breach exposes personal, medical info Cybersecurity Data Breach Security Breach W3C Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Critical Keycloak flaw reportedly exploited to hijack accounts Apple patches MobileBackup zero-day flaw exploited in attacks Coinbase discloses vendor data breach exposing KYC verification info S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Think a patch ended the NemesIIS risk? Learn what attackers may leave behind. Overdue a password health-check? Audit your Active Directory for free Login User",
-   "category": "Security"
-  },
   "062144956": {
    "tweets": [
     "Third-party scripts used by DigiCert and Barnes & Noble were reportedly compromised to steal customer credit card data at checkout, according to researchers at Sansec.\n\nThe breach involved malicious code injected through software providers Clarip and TransPerfect. This story is developing."
@@ -1401,18 +1394,33 @@
    ],
    "source": "[{\"t\": \"2026-12-24T21:14:55.647888+00:00\", \"title\": \"DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026\", \"url\": \"https://artificialanalysis.ai/articles/deeprsi-v1-1\", \"category\": \"Models & benchmarks\", \"facts\": [\"Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons.\", \"Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794.\", \"The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization.\", \"Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases.\"]}] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Opus 5.6 (max) and Claude Opus 5.6 (xhigh) are the highest intelligence models, followed by Claude Fable 5.2 (max) and GPT-6.3 Astra (max). Time per Task GPT-6 Luna (low) and Gemini Helium (minimal) have the lowest time per task, followed by Gemini Helium (low) and GPT-6.3 Astra (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Nemotron 3 Nano (non-reasoning) and Qwen3 Next 80B A3B. Cost per Task Command A+ and North Mini Code have the lowest cost per task, followed by GPT-6 Luna (low) and GPT-6 Luna (medium). Context Window Llama 4 Scout and SubQ Savant 1.5 support the largest context windows, followed by GPT-6 Sol (Daybreak Blue, max) and Kimi K3.2 Flash (Max). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Opus 5.6 Max, Default Fallback 65 $11.54 26.4 150.58 1M Model Providers Claude Fable 5.2 Max, Default Fallback 62 $32.67 51.4 254.45 1M Model Providers GPT-6.3 Astra Max 61 $8.71 17.6 176.34 1M Model Providers Gemini 4 Neon Xhigh 59 $7.54 20.2 54.84 1M Model Providers Claude Sonnet 5.6 Max, Default Fallback 59 $7.96 22.0 130.22 1M Model Providers Gemini 4 Carbon High 55 $8.75 26.8 68.59 1M Model Providers Gemini Helium Xhigh 55 $3.80 11.6 27.46 1M Model Providers GPT-6.2 Sol Max 54 $1.14 11.8 97.49 1M Model Providers Gemini 4 Hydrogen Xhigh 51 $3.74 13.7 39.39 1M Model Providers GPT-6.1 Terra Max 47 $1.08 17.4 172.00 1M Model Providers Muse Wonder Full Max 46 -- -- -- 1M Model Providers Kimi K3.2 Flash Max 44 $1.64 -- -- 1M Model Providers MiniMax-M4 Max 43 $1.80 31.8 117.32 1M Model Providers Kimi K3.1 Pro Max 43 $4.55 40.8 169.90 1M Model Providers Muse Wonder Max 40 $8.32 13.9 18.06 1M Model Providers DeepSeek V4.1 Flash 1214 Max 40 $1.17 23.2 32.41 1M Model Providers Qwen4 Max 39 $3.65 23.3 72.82 984k Model Providers SubQ Savant 1.5 38 $0.92 30.1 76.54 4M Model Providers Muse Ember 1.1 Max 37 $0.0932 6.7 14.04 1M Model Providers GLM-5.4 Max 37 $6.57 15.1 44.50 1M Model Providers Mistral 5 Flash Max 37 $0.97 15.4 51.11 1M Model Providers Step 5 37 $1.90 6.3 25.02 1M Model Providers Amazon Ergo 35 $2.15 9.6 17.42 1M Model Providers Grok 4.7 Xhigh 34 $16.07 32.6 74.23 500k Model Providers Claude Haiku 5.5 Max 34 $2.28 18.4 179.67 1M Model Providers Mistral 5 Nano Max 34 $0.57 7.9 27.39 1M Model Providers Tencent Hy4 32 $1.19 14.9 63.02 1M Model Providers Muse Glimmer 1.5 Xhigh 31 $2.77 12.4 103.89 1M Model Providers Ling 3.2 Flash 30 $4.06 39.4 30.71 1M Model Providers ERNIE 5.5 Flash Preview 29 $1.15 10.6 12.37 1M Model Providers Inkling 2 Small 28 $1.39 24.9 33.90 1M Model Providers MiMo-V2.6-Pro 27 $0.32 44.9 56.72 1M Model Providers GLM-5.3-Flash Max 26 $0.81 36.0 89.15 1M Model Providers Mistral Large 4 High 24 $2.77 15.6 36.35 1M Model Providers GPT-6 Luna Max 24 $0.27 10.5 52.81 1M Model Providers Qwen4 35B A3B Xhigh 24 $0.69 47.1 46.11 984k Model Providers Solar Mini 4.5 23 $1.09 15.7 22.71 524k Model Providers Tencent Hy4 Flash 22 $0.0675 6.4 40.11 1M Model Providers Inkling 2 Mini 19 $0.72 42.7 53.07 1M Model Providers Beam 1.0 15 $0.50 1.7 5.10 1M Model Providers Nemotron 3.5 Super VL 13 $0.88 5.2 9.26 1M Model Providers Command A+ 6 $0.00 3.3 13.15 192k Model Providers North Mini Code 3 $0.00 2.3 3.80 256k Model Providers JT-35B-Flash -- -- -- -- 256k Model Providers Qwen3.5 Omni Plus -- -- -- 2.70 256k Model Providers Nova 2.0 Omni Medium -- -- -- -- ",
    "category": "Release roundup"
+  },
+  "185862458": {
+   "tweets": [
+    "Google researchers reportedly discovered a backdoor in Linux's anacron package (versions 2.3-46 through 2.3-53), tracked as CVE-2026-159651. It allows local root code execution via a specific 4 KB file in /tmp. The fix is out in version 2.3-53.1. Situation is developing."
+   ],
+   "source": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian \ue804 Ravie Lakshmanan \ue802 Dec 25, 2026 Linux / Supply Chain Attacks Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job scheduler that ensures recurring tasks are executed even if the system is powered off during the scheduled time. \"During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53,\" Schaezlein said. \"This backdoor allows an attacker to run a 4 KB payload matching a specific sha256 hash as root. The specific payload is unknown, but presumably is a stager that runs additional code.\" The implant was added in a commit on December 16, 2025, to address an issue reported by the author of the commit nearly a month before. Specifically, the bug fix ostensibly adds support for checking the hashes of anacron files, but conceals a backdoor in the new code within \"readtab.c.\" \"The backdoor adds code to read_tab that checks if a specific /tmp/anacron-XXXXXXX file exists and is exactly 4 KB,\" Schaezlein explained. \"If this check passes, the backdoor loads a hidden hash from the error message in env_hash_line and calls the new parse_line function to Base64-decode the error into a SHA-256 hash.\" The env_hash_line function then stores a backdoor job in sen_job_rec, which is later copied to first_job_rec in check_hash_env. A separate change in \"main.c\" hides this job when printing log messages. \"In launch_job, the backdoor adds a new setup_mail function that calls a new message_id_header function that performs the actual hash checking,\" Schaezlein noted. \"If the tmp file matches the hash embedded in the error message, a 'mailer command' is created using the contents of this tmp file as the command.\" In the next stage, the attacker's payload is executed as root. The payload, whose exact functionality remains unknown, has the following SHA-256 hash - d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d It's suspected to be a stager that allows the attacker to run arbitrary code as root, Google's security team said. The incident has been assigned the CVE identifier CVE-2026-159651 (CVSS score: 7.0), and the code change has been reverted with version 2.3-53.1. \"While still not known what the specific payload would be, we have reverted the introduced code,\" Debian maintainer Salvatore Bonaccorso said . \"anacron 2.3-46 through 2.3-53, including 2.3-50ubuntu1 in Ubuntu 26.10 (Stonking), has a local code-execution backdoor, exploitable by a user able to create /tmp content that matches a specific SHA-256 hash,\" reads the description of the flaw on CVE.org. \"This backdoored software executes by default, as root, in a current production non-LTS Linux desktop distribution. A mitigating factor is that exploitation generally requires local access, and the content that matches the specific hash may realistically only be known by the backdoor's author.\" The discovery has its echoes in the XZ Utils backdoor incident in late March 2024, indicating how surreptitious changes introduced through trusted channels can become a vector for supply chain attacks. \"Nobody knows who's behind and whether/how was it used,\" security researcher Lukasz Olejnik said in an X post. \"To be fair, the backdoor is very well secured. Merry Christmas!\" Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Linux security , Malware , Open Source Security , Supply Chain Security , Vulnerabilities \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Atta",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 13,
-  "majors": 25,
-  "quotes": 6,
+  "majors": 26,
+  "quotes": 8,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-25T08:05:00+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-26T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-25T08:08:10.780532+00:00",
+  "gemini-3.7-flash|0": "2026-12-25T08:08:11.352277+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-25T08:06:25.032161+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-25T08:06:25.126647+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-25T08:06:25.211896+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-25T08:06:25.307738+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-25T08:06:25.431686+00:00",
+  "gemini-3.6-flash|0": "2026-12-25T08:09:37.846834+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1465,12 +1473,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-24T21:17:17.203068+00:00",
- "last_scan": "2026-12-24T16:00:26.333511+00:00",
+ "last_digest": "2026-12-25T08:04:27.891077+00:00",
+ "last_scan": "2026-12-25T08:04:27.891243+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   578
+   605
   ],
   "alerted": []
  },
@@ -1531,7 +1539,10 @@
   "2131779023445594551",
   "2131806015339233548",
   "2134293493237362854",
-  "2134430783687499789"
+  "2134430783687499789",
+  "2136222634945790377",
+  "2136262993071751595",
+  "2136160980694397263"
  ],
  "style_accounts": [
   "Octoberry",
@@ -1544,12 +1555,13 @@
  "daily": {
   "day": "2026-12-25",
   "n": 0,
-  "min_done": false
+  "min_done": false,
+  "sec_calls": 1
  },
- "last_release_watch": "2026-12-24",
- "web_note": "Last web scan: Hacker News: 7 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 4",
- "last_rumor": "2026-12-24",
- "q_idx": 4,
+ "last_release_watch": "2026-12-25",
+ "web_note": "Last web scan: Hacker News: 7 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 4 | release watch failed: no search-capable Gemini model is available right  | rumor watch failed: no search-capable Gemini model is available right ",
+ "last_rumor": "2026-12-25",
+ "q_idx": 6,
  "last_web": "2026-12-24T21:17:48.813408+00:00",
  "web": {
   "subreddits": [
@@ -2062,126 +2074,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-24T04:57:47.352378+00:00",
-   "title": "OpenAI and Cisco introduce Shirudo",
-   "url": "https://openai.com/index/introducing-shirudo",
-   "category": "Industry",
-   "facts": [
-    "OpenAI and Cisco launched Shirudo, an open-source runtime for Linux security.",
-    "Shirudo uses eBPF technology to protect systems without requiring restarts.",
-    "The tool allows security teams to deploy temporary shields while waiting for permanent patches.",
-    "Shields are cryptographically signed and verified before being loaded."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:39.985452+00:00",
-   "title": "Richpanel helps companies automate 50% of support in 30 days",
-   "url": "https://openai.com/business/customer-stories/richpanel-ai-customer-support",
-   "category": "Agents",
-   "facts": [
-    "Richpanel automates 50% of customer support within 30 days",
-    "Uses GPT-6 Astra and GPT-6.1 Sol for AI agent setup and procedures",
-    "Uses GPT-6 Luna for handling customer conversations",
-    "Developed 'Boss AI' to act as an AI manager for agent deployment"
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:43.429429+00:00",
-   "title": "Finding faster quantum algorithms with agents and formal verification",
-   "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-   "category": "Agents",
-   "facts": [
-    "Google DeepMind used Gemini 4 agent teams to optimize quantum algorithms.",
-    "The agents used Lean, a formal theorem prover, to mathematically verify quantum circuits.",
-    "The team open-sourced a Lean library for quantum algorithms on GitHub.",
-    "Agent teams achieved an 11.8x reduction in computational cost for fusion energy simulations."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:45.263492+00:00",
-   "title": "RoboTrack: Point tracking for real-world robotic manipulation",
-   "url": "https://huggingface.co/blog/allenai/robotrack",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Ai2 released RoboTrack, a benchmark and training suite for point tracking in robotic manipulation.",
-    "RoboTrack-Bench includes 307 human-annotated videos from DROID, Ego-Exo4D, MolmoAct 2, and EgoVerse.",
-    "RoboTrack-15M is a new synthetic training dataset containing 15 million point tracks generated via MolmoSpaces.",
-    "The suite includes two new models: RoboTracker and RoboTracker-Warp."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:48.412990+00:00",
-   "title": "How to build and maintain an agentic evaluation",
-   "url": "https://huggingface.co/blog/agentic-evals",
-   "category": "Agents",
-   "facts": [
-    "Hugging Face published a guide on building and maintaining agentic evaluations.",
-    "The Hugging Face hub hosts approximately 3,500 evaluation leaderboards.",
-    "Evaluation datasets on the Hugging Face hub grew 16X in the past year to 17,000.",
-    "The guide defines three eras of evaluation: question-answer, agentic, and teams/swarms."
-   ]
-  },
-  {
-   "t": "2026-11-24T04:58:55.251686+00:00",
-   "title": "DeepSeek-V4 Preview Release 2026/04/24",
-   "url": "https://api-docs.deepseek.com/news/news260424/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V4 released with Pro and Flash versions",
-    "DeepSeek-V4-Pro features 1.6T total parameters and 49B active parameters",
-    "DeepSeek-V4-Flash features 284B total parameters and 13B active parameters",
-    "Both models support 1M context length"
-   ]
-  },
-  {
-   "t": "2026-11-24T04:59:20.652503+00:00",
-   "title": "DeepSeek-V3.2 Release 2025/12/01",
-   "url": "https://api-docs.deepseek.com/news/news251201/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.2 and DeepSeek-V3.2-Speciale released on 2025/12/01",
-    "V3.2 is the official successor to V3.2-Exp",
-    "V3.2-Speciale is an API-only model focused on reasoning",
-    "V3.2-Speciale achieved gold-level results in IMO, CMO, ICPC, and IOI 2025"
-   ]
-  },
-  {
-   "t": "2026-11-24T04:59:37.919370+00:00",
-   "title": "DeepSeek-V3.2-Exp Release 2025/09/29",
-   "url": "https://api-docs.deepseek.com/news/news250929/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.2-Exp released on 2025/09/29",
-    "Introduces DeepSeek Sparse Attention (DSA) for long-context efficiency",
-    "API prices reduced by 50% or more",
-    "V3.1-Terminus remains available for comparison until October 15, 2025"
-   ]
-  },
-  {
-   "t": "2026-11-24T05:00:00.213374+00:00",
-   "title": "DeepSeek V3.1 Update 2025/09/22",
-   "url": "https://api-docs.deepseek.com/news/news250922/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.1-Terminus released on 2025/09/22",
-    "Improved language consistency between Chinese and English",
-    "Upgraded performance for Code Agent and Search Agent",
-    "Full suite of APIs available including web search, file input, and URL reading"
-   ]
-  },
-  {
-   "t": "2026-11-24T05:00:12.285315+00:00",
-   "title": "DeepSeek V3.1 Release 2025/08/21",
-   "url": "https://api-docs.deepseek.com/news/news250821/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3.1 released with hybrid inference (Think & Non-Think modes).",
-    "Introduces deepseek-chat for non-thinking and deepseek-reasoner for thinking mode.",
-    "Both modes support 128K context window.",
-    "Added support for Anthropic API format."
-   ]
-  },
   {
    "t": "2026-11-25T00:02:11.898064+00:00",
    "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
@@ -4762,7 +4654,7 @@
   "security watch": "2026-12-22"
  },
  "avail": {
-  "t": "2026-12-24T01:57:45.193658+00:00",
+  "t": "2026-12-25T08:01:59.044427+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -5182,11 +5074,12 @@
   "https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/",
   "https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/",
   "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-  "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+  "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+  "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+  "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
  ],
  "sec_init": true,
  "sec_sent": [
-  "linuxlinux 'dirty wrap' exploit allows r",
   "us justice departmentus justice departme",
   "barracudabarracuda email security gatewa",
   "drupaldrupal warns of actively exploited",
@@ -5225,7 +5118,8 @@
   "papercutpapercut servers targeted in ai-",
   "scylladbscylladb cloud breach",
   "singapore healthcaresingapore healthcare",
-  "papercutpapercut warns of active exploit"
+  "papercutpapercut warns of active exploit",
+  "ubuntu / debiangoogle uncovers linux bac"
  ],
  "repo_pool": [
   {
@@ -5846,7 +5740,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "01:28 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "08:02 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6473,9 +6367,13 @@
   "hillclimb": {
    "handle": "",
    "t": "2026-12-24T21:17:45.451223+00:00"
+  },
+  "charlie schaezlein": {
+   "handle": "",
+   "t": "2026-12-25T08:04:27.328460+00:00"
   }
  },
- "diag_digest": "21:17 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "08:04 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
@@ -6494,11 +6392,10 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-25T01:28:38.059859+00:00",
- "last_dur": 8,
- "last_sent": "2026-12-24T21:18:13.674980+00:00",
+ "last_run": "2026-12-25T08:06:37.846936+00:00",
+ "last_dur": 278,
+ "last_sent": "2026-12-25T08:06:37.846942+00:00",
  "paused": false,
- "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 0 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
- "last_ft": "2026-12-24",
- "gap_pending": "\u26a0\ufe0f I was not running for about 4h 10m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "scan_note": "Last scan: 'AI agents new tool': 8 found, 8 fresh | 'AI video model new': 8 found, 4 fresh | watchlist: 8 found, 8 fresh",
+ "last_ft": "2026-12-24"
 }

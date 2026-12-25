@@ -523,78 +523,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-16T23:01:50.428793+00:00",
-   "title": "How Brex is testing Daybreak to speed up security reviews",
-   "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-   "category": "Industry",
-   "facts": [
-    "Brex is testing OpenAI's Daybreak cybersecurity tool suite for application security reviews.",
-    "Brex Head of Trust Eileen Filmus noted that Daybreak helps engineers handle fewer false alarms.",
-    "Daybreak met Brex's enterprise data controls regarding data retention and no training on their data.",
-    "The AI proposes findings and a human decides whether a code fix is needed."
-   ]
-  },
-  {
-   "t": "2026-12-16T23:01:57.497311+00:00",
-   "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google announced Gemini Live 1 and Gemini Live Duplex 1.",
-    "Gemini Live Duplex 1 is a full-duplex model that can see, listen, and talk at the same time.",
-    "Gemini Live 1 is upgraded for global scale, supporting 70+ languages and 2000+ voices.",
-    "Both models are available to try in Google AI Studio and via the Live Interactions API.",
-    "Gemini Live 1 is available in the Gemini mobile app.",
-    "Implicit context caching is supported on both models with a 95% discount on cached input tokens.",
-    "Google introduced LiveAV-Bench to evaluate real-time audio-visual conversation capabilities."
-   ]
-  },
-  {
-   "t": "2026-12-16T23:02:04.697596+00:00",
-   "title": "Hugging Face Memo Series",
-   "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-   "category": "Industry",
-   "facts": [
-    "Hugging Face launched a new memo series focusing on AI policy topics.",
-    "The first memo covers open versus closed security in the wake of cyberattacks following the Hugging Face-OpenAI incident.",
-    "The memo discusses the benefits and risks of open and closed models for cybersecurity.",
-    "It highlights that open models have proven critical for defensive response during agentic cyber incidents in 2026.",
-    "Openness enables independent testing and broader, faster discovery of vulnerabilities.",
-    "Hugging Face recommends policies to enable access to tailored defensive cyber assets and support transparent safety-oriented research."
-   ]
-  },
-  {
-   "t": "2026-12-16T23:02:09.540180+00:00",
-   "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-   "url": "https://huggingface.co/blog/tokenizers-v1-release",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Hugging Face released version 1.0.0 of the tokenizers library.",
-    "The new version is up to 50x faster than version 0.23 with the same token IDs in 99.99% of encodes.",
-    "Includes SIMD pre-tokenizer following Parabix and Interleaved Bitstream Execution.",
-    "Vocabulary lookups use PtrHash perfect hashing.",
-    "Adds WebAssembly bindings for browsers and edge runtimes under 2 MB unpacked.",
-    "Native library in the Python wheel is 2.1x smaller on Linux and macOS.",
-    "Llama 3's tokenizer keeps 9.8 MiB of memory, down from 27.1 MiB in version 0.23."
-   ]
-  },
-  {
-   "t": "2026-12-16T23:02:11.318285+00:00",
-   "title": "Advancing the Model Hardware Standard with Arm",
-   "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
-   "category": "Agents",
-   "facts": [
-    "Anthropic and Arm are collaborating to bring the Model Hardware Standard (MHS) to a wider range of equipment.",
-    "MHS is a specification that allows AI agents to safely operate physical devices.",
-    "Arm helped build MHS networking features and scale it to large fleets of devices.",
-    "Infineon and NXP Semiconductors are working on MHS chip compatibility.",
-    "Universal Robots is using MHS to let AI agents program collaborative robot arms.",
-    "AWS is adding MHS support to its Strands Agents open-source toolkit.",
-    "Oracle is exploring MHS for agents coordinating robots in data centers and automated labs.",
-    "MHS is currently in research preview and will be made open source in the future."
-   ]
-  },
-  {
    "t": "2026-12-17T10:03:50.016554+00:00",
    "title": "PerfectTed is making AI everyone\u2019s advantage",
    "url": "https://openai.com/business/customer-stories/perfectted",
@@ -1305,7 +1233,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 95,
+  "Z.ai": 96,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1484,17 +1412,7 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-25T08:05:00+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-24T21:19:59.646599+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-24T21:19:44.734171+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-24T21:19:44.805654+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-24T21:19:44.892325+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-24T21:19:44.985990+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-24T21:19:45.055360+00:00",
-  "gemini-3.8-flash|0": "2026-12-24T21:20:42.921043+00:00",
-  "gemini-3.7-flash|0": "2026-12-24T21:19:58.002623+00:00",
-  "gemini-3.6-flash|0": "2026-12-24T21:22:18.077532+00:00",
-  "gemini-3.5-flash|0": "2026-12-24T21:22:57.306457+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-25T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1624,17 +1542,9 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-24",
-  "n": 10,
-  "min_done": false,
-  "sec_calls": 3,
-  "slots_done": [
-   7,
-   11,
-   14,
-   17,
-   20
-  ]
+  "day": "2026-12-25",
+  "n": 0,
+  "min_done": false
  },
  "last_release_watch": "2026-12-24",
  "web_note": "Last web scan: Hacker News: 7 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 4",
@@ -5936,7 +5846,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "21:14 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
+ "diag_check": "01:28 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6584,10 +6494,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-24T21:18:13.674974+00:00",
- "last_dur": 205,
+ "last_run": "2026-12-25T01:28:38.059859+00:00",
+ "last_dur": 8,
  "last_sent": "2026-12-24T21:18:13.674980+00:00",
  "paused": false,
  "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 0 fresh | 'I tested the new AI model': 8 found, 0 fresh | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
- "last_ft": "2026-12-24"
+ "last_ft": "2026-12-24",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 10m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

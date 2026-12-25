@@ -523,124 +523,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-17T16:30:11.267319+00:00",
-   "title": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
-   "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
-   "category": "Resource lists",
-   "facts": [
-    "Hugging Face published a mapping of the AI evaluation ecosystem.",
-    "The report introduces the Third-Party AI Evaluator Rolodex, a directory of 72 organizations.",
-    "Only 31 of the 72 organizations have documented pre-release or embedded access to models.",
-    "Embedded access is primarily concentrated among Anthropic and OpenAI partners.",
-    "Organizations focused on safeguards and monitoring receive more access than those focused on societal harms or fairness.",
-    "US and UK organizations account for 25 of the 31 organizations with pre-release or embedded access.",
-    "Open-weight models are enabling independent, cross-border evaluation without formal developer agreements.",
-    "The report covers evaluation developments from November 2024 to December 2026."
-   ]
-  },
-  {
-   "t": "2026-12-17T16:30:16.521310+00:00",
-   "title": "SmolSwarm: learning to collaborate through self-distillation",
-   "url": "https://huggingface.co/blog/smolswarm",
-   "category": "Agents",
-   "facts": [
-    "SmolSwarm is a training recipe for multi-agent collaboration using self-distillation.",
-    "The model is based on fine-tuning Qwen3.5-9B on successful collaborative trajectories.",
-    "A team of four post-trained agents matches the performance of sixteen base-model agents with fewer tokens.",
-    "The approach uses a shared message board for agents to communicate and coordinate.",
-    "SmolSwarm improves the accuracy-latency trade-off compared to solo agents.",
-    "The researchers released SmolSwarm-9B, training datasets, and evaluation code.",
-    "The Pi Swarm extension allows users to run agent swarms from the terminal.",
-    "The method was evaluated on AoPS and SmallMath competition mathematics benchmarks."
-   ]
-  },
-  {
-   "t": "2026-12-17T16:30:26.737691+00:00",
-   "title": "Salesforce's Koa Decisions (Preview) debuts at #1 on the Decision Index December 17, 2026",
-   "url": "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Salesforce released Koa Decisions (Preview) model",
-    "Koa Decisions debuted at #1 on the Artificial Analysis Decision Index v2.1",
-    "Model scores 81 on the Decision Index",
-    "Scores 87 on AA-Paperclip benchmark",
-    "Scores 94 on EvalSafe-O*NET-AA benchmark",
-    "Features a 128k token context window",
-    "Supports text, image, and audio input",
-    "Available via Salesforce Agentforce Labs API"
-   ]
-  },
-  {
-   "t": "2026-12-17T20:44:49.442645+00:00",
-   "title": "Global post-election report",
-   "url": "https://openai.com/index/global-post-election-report",
-   "category": "Industry",
-   "facts": [
-    "OpenAI published its Global post-election report detailing work supporting voters and combating misuse during 2026 global elections.",
-    "ChatGPT added roughly a billion weekly active users since elections two years prior.",
-    "Democracy Works partnership helped answer over 20 million voter registration and process questions.",
-    "Associated Press partnership provided live vote counts for nearly 15 million questions around election day.",
-    "Over 59 million political conversations in the U.S. the week before Election Day included bias-mitigation guardrails.",
-    "OpenAI integrated Google DeepMind's SynthID watermarking into images and audio alongside C2PA metadata.",
-    "A public verification tool was launched in May to check if uploaded media was created using OpenAI tools."
-   ]
-  },
-  {
-   "t": "2026-12-17T20:44:53.565145+00:00",
-   "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-   "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Molmo 3 is an update to the Molmo 2 vision-language model supporting 3D and grounding tasks.",
-    "Molmo 3 features attention-based pointing and segmentation heads to build points and masks.",
-    "The integration adds segmentation and text-free pointing to vLLM for Molmo 3.",
-    "Molmo 3 combines a language model, a vision transformer (ViT), and a connector.",
-    "Grounding tokens added to the vocabulary include patch, subpatch, location, and mask tokens."
-   ]
-  },
-  {
-   "t": "2026-12-17T20:44:55.295298+00:00",
-   "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
-   "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
-   "category": "Models & benchmarks",
-   "facts": [
-    "IBM released Granite Switch 4.1.2 focusing on improved Decision adapter performance and integration with closed frontier models.",
-    "The update retrained the Decision adapter for Granite 4.1 8B and 30B with a new training objective.",
-    "The 30B LoRA improved from 53.8 to 67.6 overall on the Jev Decision Index, and the 8B LoRA improved from 48.2 to 64.4.",
-    "AskIBM tested Granite Switch 4.1 8B as a router to replace Claude Sonnet 5, reducing median routing time from 8.5 seconds to 3.65 seconds.",
-    "Granite Switch 4.1.2 includes agent adapter functions such as query clarification, answerability check, hallucination detection, and citation generation exposed as an MCP server."
-   ]
-  },
-  {
-   "t": "2026-12-17T20:44:56.632554+00:00",
-   "title": "Mistral 5. Nano and Flash",
-   "url": "https://mistral.ai/news/mistral-5/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Mistral AI announced the preview of the Mistral 5 model family, comprising Mistral 5 Nano and Mistral 5 Flash.",
-    "Mistral 5 Nano is a 95B parameter model (7B active) designed to run on a single NVIDIA Hopper GPU.",
-    "Mistral 5 Flash is a 422B parameter model (24B active) targeting general intelligence and enterprise workloads.",
-    "Models were developed in partnership with NVIDIA and the Nemotron Coalition on the DSX AI Factory Platform.",
-    "Mistral 5 Nano and Flash feature high refusal rates for malicious tasks, particularly in cyber defense benchmarks.",
-    "Mistral 5 Flash is priced at $0.21 per million input tokens and $0.60 per million output tokens.",
-    "Mistral 5 Nano is priced at $0.105 per million input tokens and $0.30 per million output tokens.",
-    "Both models are available under the Mistral Ecosystem Open-Weight 5 license."
-   ]
-  },
-  {
-   "t": "2026-12-17T20:45:02.977444+00:00",
-   "title": "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index December 17, 2026",
-   "url": "https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Perplexity launched Perplexity CLI as part of Perplexity for Engineering.",
-    "Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at a score of 60.",
-    "It pairs Gemini 4 Carbon with a Claude Opus 5.5 critic that reviews its code.",
-    "Perplexity CLI costs $10.92 per task on the Coding Agent Index.",
-    "It scores 46% on FrontierCode-AA 2.0, 68% on Terminal-Bench 4.1, and 67% on SWE-Atlas-QnA-AA."
-   ]
-  },
-  {
    "t": "2026-12-17T23:57:36.990383+00:00",
    "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
    "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
@@ -1217,7 +1099,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 98,
+  "Z.ai": 99,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1229,14 +1111,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "062223591": {
-   "tweets": [
-    "quick evening look at the latest Artificial Analysis leaderboard stats for GPT-6.3 Astra Max\n\nit scores a 61 on the Intelligence Index, putting it right behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62)\n\ncost per task sits at $8.06 with a 1M context window",
-    "speed specs for Astra Max:\n\n- time per task: 16.7 mins\n- time to first answer token: 175.34s\n\nfaster per task than Opus 5.6 (26 min) and Fable 5.2 (51 min), though Sonnet 5.6 is right nearby at 59 intelligence for $7.89. specific provider access details aren't listed in the data"
-   ],
-   "source": "[] LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis Artificial Analysis K LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others. For more details including relating to our methodology, see our FAQs. Intelligence Updated Claude Opus 5.6 (max) and Claude Opus 5.6 (xhigh) are the highest intelligence models, followed by Claude Fable 5.2 (max) and GPT-6.3 Astra (max). Time per Task GPT-6 Luna (low) and Gemini Helium (minimal) have the lowest time per task, followed by Gemini Helium (low) and GPT-6.3 Astra (low). Time to First Answer Token Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by Nemotron 3 Nano (non-reasoning) and Qwen3 Next 80B A3B. Cost per Task Command A+ and North Mini Code have the lowest cost per task, followed by GPT-6 Luna (low) and GPT-6 Luna (medium). Context Window Llama 4 Scout and SubQ Savant 1.5 support the largest context windows, followed by GPT-6 Sol (Daybreak Blue, max) and Kimi K3.2 Flash (Max). Expand columns Weights : All Size : All Price : All Reasoning : All Status : Current Intelligence Price Speed Latency Features Model Artificial Analysis Intelligence Index Cost per Task USD Time per Task Minutes First Answer Token (s) Context Window Further Analysis Claude Opus 5.6 Max, Default Fallback 65 $11.56 26.0 137.56 1M Model Providers Claude Fable 5.2 Max, Default Fallback 62 $32.63 51.0 253.16 1M Model Providers GPT-6.3 Astra Max 61 $8.06 16.7 175.34 1M Model Providers Claude Sonnet 5.6 Max, Default Fallback 59 $7.89 21.7 134.51 1M Model Providers Gemini 4 Neon Xhigh 59 $7.52 19.9 57.86 1M Model Providers Gemini 4 Carbon High 55 $8.80 25.1 65.70 1M Model Providers Gemini Helium Xhigh 55 $3.80 11.8 27.42 1M Model Providers GPT-6.2 Sol Max 54 $1.14 11.6 102.12 1M Model Providers Gemini 4 Hydrogen Xhigh 50 $3.61 12.8 38.76 1M Model Providers GPT-6.1 Terra Max 47 $1.08 17.5 172.30 1M Model Providers Muse Wonder Full Max 46 -- -- -- 1M Model Providers Kimi K3.1 Pro Max 43 $4.59 41.0 168.56 1M Model Providers Kimi K3.2 Flash Max 43 $1.54 -- -- 1M Model Providers MiniMax-M4 Max 43 $1.91 32.1 119.10 1M Model Providers Muse Wonder Max 40 $7.83 16.4 22.72 1M Model Providers Qwen4 Max 39 $3.72 23.6 72.19 984k Model Providers DeepSeek V4.1 Flash 1214 Max 38 $0.97 18.1 33.43 1M Model Providers SubQ Savant 1.5 37 $0.92 29.1 77.02 4M Model Providers GLM-5.4 Max 37 $6.62 14.5 42.18 1M Model Providers Muse Ember 1.1 Max 37 $0.0882 6.4 14.04 1M Model Providers Mistral 5 Flash Max 37 $0.99 15.6 53.78 1M Model Providers Step 5 36 $1.93 6.3 25.02 1M Model Providers Amazon Ergo 35 $2.12 8.9 18.51 1M Model Providers Claude Haiku 5.5 Max 34 $2.28 18.3 172.87 1M Model Providers Grok 4.7 Xhigh 34 $14.89 29.9 75.04 500k Model Providers Mistral 5 Nano Max 33 $0.58 7.9 27.72 1M Model Providers Tencent Hy4 32 $1.19 14.8 65.70 1M Model Providers Muse Glimmer 1.5 Xhigh 31 $2.77 25.1 167.15 1M Model Providers Ling 3.2 Flash 29 $4.20 38.3 30.07 1M Model Providers ERNIE 5.5 Flash Preview 29 $1.29 11.5 11.91 1M Model Providers Inkling 2 Small 28 $1.37 23.4 33.57 1M Model Providers MiMo-V2.6-Pro 27 $0.32 49.3 38.84 1M Model Providers GLM-5.3-Flash Max 26 $0.81 35.1 92.56 1M Model Providers Mistral Large 4 High 24 $2.77 15.3 37.87 1M Model Providers GPT-6 Luna Max 24 $0.27 10.5 61.03 1M Model Providers Qwen4 35B A3B Xhigh 24 $0.71 46.3 47.30 984k Model Providers Solar Mini 4.5 23 $1.16 15.1 23.16 524k Model Providers Tencent Hy4 Flash 22 $0.0675 6.3 37.85 1M Model Providers Inkling 2 Mini 19 $0.71 40.1 54.57 1M Model Providers Beam 1.0 15 $0.50 1.6 4.94 1M Model Providers Nemotron 3.5 Super VL 13 $0.87 4.9 8.74 1M Model Providers Command A+ 6 $0.00 3.3 12.07 192k Model Providers North Mini Code 3 $0.00 2.2 3.97 256k Model Providers JT-35B-Flash -- -- -- -- 256k Model Providers Qwen3.5 Omni Plus -- -- -- 2.80 256k Model Providers Nova 2.0 Omni Medium -- -- -- -- 1M Model Providers Qwen3.5 122B A10B Non-reasoning -- -- -- 4.47 262k Model Providers Gemma 4 12B Non-reasoning -- -- -- -- 262k Model Providers Gemma 3 270M -- -- -- -- 32k Model Providers Apodex 1.1 -- -- -- 23.69 256k Model Providers Gemini 3.5 Flash-Lite -- -- -- 4.42 1M Model Providers Nemotron 3.5 Bolt E4B (Q4_K_M) 64K Context -- -- -- -- 131k Model Providers Qwen3.5 2B Non-reasoning -- -- -- -- 262k Model Providers Qwen3 Omni 30B A3B Instruct -- -- -- 1.33 66k Model Providers Granite 4.2 3B -- -- -- -- 131k Model Providers Nova 2.0 Pro Preview Medium -- -- -- 13.76 256k Model Providers Inkling Xhigh -- -- -- 15.45 1M Model Providers Qwen3.5 397B A17B Reasoning -- -- -- 50.78 262k Model Providers Granite 4.2 30B -- -- -- -- 131k Model Providers K2 Horizon 7B -- -- -- -- 524k Model Providers MiM",
-   "category": "Release roundup"
-  },
   "062257852": {
    "tweets": [
     "Mistral just launched Mistral Discovery, a new research team focused on scientific AI, alongside previews for Mistral 5 Flash and Nano.\n\nMistral 5 Flash is a 422B model (24B active), while Nano is 95B (7B active) designed to run on a single NVIDIA Hopper GPU.",
@@ -1385,27 +1259,30 @@
    ],
    "source": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF  AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF \u00b7 Hugging Face How to Run Muse Glimmer 1.5 30B Uncensored Locally An experimental GGUF edition of Meta\u2019s Muse Glimmer 1.5 30B with a refusal-direction edit baked in. A rank-1 LoRA adapter is also provided for the standard GGUFs. Atomic Chat is the best way to run it locally. You can also run it in llama.cpp. Standard GGUFs have a separate release page. Run Muse Glimmer 1.5 30B via Uncensored API . Uncensored edit. All main model files on this page include the same rank-1 edit at strength 1.1. Load a single model file and leave the standalone LoRA disabled. The adapter is for use with the standard model. See what we measured for the scope of the refusal and MMLU tests. Pick a file \ud83d\udd25 NEW \u2014 GSQ-RCO Optimized Quants For a download under 8 GB, start with GSQ-RCO 7.95 GB . On our text sample, it picked the same next token as the original BF16 model 80.66% of the time, up from 75.65% for Uncensored IQ2_XXS at nearly the same size in the same A100 test. Under 7.5 GB \u2014 RCO 7.46 GB scored 76.88% on text. The compact 2-bit files go down to 7.21 GB. Under 10 GB \u2014 RCO 9.80 GB matched BF16 on over 88% of next-token predictions on both samples. Closest to BF16 among these five \u2014 RCO 10.65 GB matched about 90% of predictions on both samples. Download GB on disk Text top-1 \u2191 Text KL \u2193 Code top-1 \u2191 Code KL \u2193 RCO \u00b7 IQ2_XXS_RXS 7.46 76.882% 0.463859 79.399% 0.433517 GSQ-RCO \u00b7 IQ2_XXS_S 7.95 80.663% 0.330077 81.953% 0.326984 RCO \u00b7 IQ2_XXS_RM 8.70 84.806% 0.197388 85.264% 0.220786 RCO \u00b7 IQ2_XXS_RL 9.80 88.526% 0.122957 88.404% 0.142820 RCO \u00b7 IQ3_S_RCO 10.65 89.950% 0.090141 89.974% 0.103758 How to read the scores. Top-1 measures how often the next token matches the original BF16 model. Lower KL means the predicted probabilities are closer. The code sample measures next-token prediction on source text. We did not test generated programs, refusal rates, MMLU, speed, vision or long contexts on these five files. Memory. Sizes are decimal GB on disk. Allow extra memory for context, runtime buffers and the operating system. We haven\u2019t verified that these files run on an 8 GB device. Larger GGUFs Start with Q4_K_M for a balance of size and accuracy. Download one model file. For images on CUDA, add the BF16 vision projector (3.85 GB). GGUF GB on disk Top-1 agreement Mean KL divergence Prompt tok/s Generation tok/s Q8_0 29.61 96.896% 0.00821 2648.7 53.1 Q6_K 22.87 96.848% 0.00944 1961.1 57.8 Q5_K_M 19.81 96.084% 0.01283 2167.7 60.6 Q4_K_M 16.94 94.752% 0.02527 2256.0 69.3 IQ4_XS 15.22 94.911% 0.02357 2693.9 81.7 Q3_K_M 13.68 91.147% 0.06522 2025.1 76.5 IQ3_S 12.52 92.064% 0.05725 2182.3 63.6 LoRA 0.01 adapter for any standard GGUF, BF16 to low-bit mmproj BF16 / F16 3.85 unchanged vision projector Earlier 2-bit and 3-bit downloads for existing setups These files retain their original names and checksums. The speed measurements below apply only to these earlier files. GGUF GB on disk Top-1 agreement Mean KL divergence Prompt tok/s Generation tok/s IQ3_XXS 11.14 89.974% 0.08991 2224.4 71.1 Q2_K 10.69 86.516% 0.16359 1501.3 94.6 IQ2_M 9.85 86.064% 0.17517 1791.0 70.5 IQ2_S 9.13 82.979% 0.25937 1790.8 72.1 IQ2_XS 8.71 81.171% 0.31001 1848.4 74.6 IQ2_XXS 7.96 75.721% 0.49812 2394.3 81.1 Top-1 agreement and mean KL divergence are against the original BF16 model on AtomicChat\u2019s neutral evaluation set (16 chunks of 2,048 tokens). File sizes use decimal GB. Runtime memory also depends on the context length, cache and compute buffers. Compact 2-bit GGUFs For a download under 7.3 GB, choose AD-IQ2_XXXXS . It keeps the 52 attention value projections in Q4_K. AD-IQ2_V2 saves another 63 MB and uses only IQ2_XXS and IQ2_S for all 418 weight matrices. Both are experimental. On our neutral text sample, both matched the original BF16 model\u2019s next token less often than IQ2_XXS. Both files already include the rank-1 Uncensored edit at strength 1.1. Load either file on its own. Applying the separate LoRA again would apply the edit twice. We checked all 105 edited tensors and tested six short text prompts. We did not repeat the refusal or MMLU evaluations on these two files. GGUF GB on disk Top-1 agreement Mean KL divergence M4 Pro prompt tok/s M4 Pro generation tok/s AD-IQ2_XXXXS 7.27 74.377% 0.55670 109.9 13.89 AD-IQ2_V2 7.21 72.654% 0.61615 109.9 13.90 We compared both files with the original BF16 model on the same 16 neutral text chunks of 2,048 tokens using an RTX A6000. The speeds in this table are averages of three runs on an Apple M4 Pro with 24 GiB of unified memory using Metal in Atomic Chat (llama.cpp cda0f9256 , 128 prompt tokens and a separate 64-token generation test). Memory on 8 GB devices. With a 2,048-token context, AD-IQ2_V2 reached 7.29 GiB peak RSS for the Linux CPU server alone. This leaves little room for the operating system and other apps. We haven\u2019t tested these files on an 8 GB machine. For a low-memory text setup, use one slot and skip t",
    "category": "agents"
+  },
+  "232318445": {
+   "tweets": [
+    "Coinbase confirmed a deposit processing bug was exploited to take corporate cash earlier today. The company says the bug is patched, customer funds were not affected, and no systems were accessed. Developing story."
+   ],
+   "source": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds \ue804 Swati Khandelwal \ue802 Dec 25, 2026 Cryptocurrency / Cybercrime Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash,\" the exchange's chief security officer, Jeff Lunglhofer, said in a post on X. The exchange is pursuing the people responsible. \"Thanks to everyone helping out on this on Christmas day, of all days,\" Lunglhofer added. A deposit service determines when an incoming payment earns a credit to an account, so a flaw there can cost a platform its own money even when no account or system is compromised. The exchange has not explained how the bug was used or released any technical details of the failure. On-chain trackers began flagging unusual withdrawals hours before the company spoke. An analyst posting as MLM Onchain wrote in a public post that one entity withdrew about $80 million from Coinbase over a few hours, mostly in the stablecoin USDC, and swapped it for roughly 38,000 ether and 18.7 million DAI, another stablecoin. In an earlier report , blockchain-tracking service Lookonchain counted more than $86 million withdrawn across 40 wallets it said were possibly owned by the same person, a pattern it called \"a bit suspicious\" at the time. A follow-up report put the theft at about $85.6 million, all of it now swapped into 42,454 ether and 18.68 million DAI. Coinbase has not provided a figure and has not confirmed any connection between the bug and the withdrawals that the trackers flagged. The company statement was sent in response to an X post circulating the analyst's figures, and Lunglhofer's second statement followed about an hour later. The exchange referred a Cointelegraph inquiry about the withdrawals back to those statements. Corporate cash is kept separate from customer money on the exchange's books. Its most recent quarterly filing listed $8.6 billion in cash and cash equivalents as of September 30, held separately from $4.46 billion in customer custodial funds. The company says it is working to recover the money. It has not reported getting any of it back so far. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Application Security , cryptocurrency , Cybercrime , Financial Technology , Vulnerabilities \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could En",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 13,
-  "majors": 27,
+  "majors": 28,
   "quotes": 12,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-26T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-25T15:45:03.868328+00:00",
-  "gemini-3.7-flash|0": "2026-12-25T15:44:18.957138+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-25T15:43:38.849664+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-25T15:43:38.922590+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-25T15:43:39.003550+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-25T15:43:39.077055+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-25T15:43:39.144855+00:00",
-  "gemini-3.6-flash|0": "2026-12-25T15:46:48.822585+00:00",
-  "gemini-3.5-flash|0": "2026-12-25T15:47:06.631537+00:00"
+  "gemini-3.8-flash|0": "2026-12-25T20:59:04.355499+00:00",
+  "gemini-3.7-flash|0": "2026-12-25T21:01:07.445861+00:00",
+  "gemini-3.6-flash|0": "2026-12-25T21:00:22.476003+00:00",
+  "gemini-3.5-flash|0": "2026-12-25T21:01:37.531976+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-25T21:03:37.866804+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1458,7 +1335,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-25T15:41:40.532356+00:00",
+ "last_digest": "2026-12-25T20:58:39.466056+00:00",
  "last_scan": "2026-12-25T15:41:40.532462+00:00",
  "credits": {
   "month": "2026-12",
@@ -1544,7 +1421,7 @@
   "day": "2026-12-25",
   "n": 1,
   "min_done": false,
-  "sec_calls": 2,
+  "sec_calls": 3,
   "slots_done": [
    7,
    11,
@@ -1552,7 +1429,7 @@
   ]
  },
  "last_release_watch": "2026-12-25",
- "web_note": "Last web scan: Hacker News: 9 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 7 | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: no posts found for @e1genqq | comparison ideas failed: 'list' object has no attribute 'get'",
+ "web_note": "Last web scan: Hacker News: 9 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 7 | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: no posts found for @e1genqq | comparison ideas failed: 'list' object has no attribute 'get' | security watch failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-25",
  "q_idx": 1,
  "last_web": "2026-12-25T15:42:11.265943+00:00",
@@ -4651,7 +4528,7 @@
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-25",
   "free deals": "2026-12-25",
-  "security watch": "2026-12-22"
+  "security watch": "2026-12-25"
  },
  "avail": {
   "t": "2026-12-25T08:01:59.044427+00:00",
@@ -5078,11 +4955,12 @@
   "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
   "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
   "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
-  "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/"
+  "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/",
+  "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+  "https://japan.kfc.co.jp/news_release/8208"
  ],
  "sec_init": true,
  "sec_sent": [
-  "barracudabarracuda email security gatewa",
   "drupaldrupal warns of actively exploited",
   "fortinetfortiweb critical flaw exploited",
   "us justice departmentnemesiis vulnerabil",
@@ -5121,7 +4999,8 @@
   "singapore healthcaresingapore healthcare",
   "papercutpapercut warns of active exploit",
   "ubuntu / debiangoogle uncovers linux bac",
-  "google / debian / ubuntu / kali linuxgoo"
+  "google / debian / ubuntu / kali linuxgoo",
+  "coinbasecoinbase deposit processing bug "
  ],
  "repo_pool": [
   {
@@ -5596,7 +5475,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "15:39 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "20:54 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6233,7 +6112,7 @@
    "t": "2026-12-25T15:41:40.079235+00:00"
   }
  },
- "diag_digest": "15:41 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "20:58 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
@@ -6252,9 +6131,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-25T15:42:25.161291+00:00",
- "last_dur": 151,
- "last_sent": "2026-12-25T15:42:25.161295+00:00",
+ "last_run": "2026-12-25T20:58:39.466168+00:00",
+ "last_dur": 262,
+ "last_sent": "2026-12-25T20:58:39.466173+00:00",
  "paused": false,
  "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update': 3 found, 0 fresh | 'new AI model release': 8 found, 8 fresh | watchlist: 8 found, 8 fresh",
  "last_ft": "2026-12-24"

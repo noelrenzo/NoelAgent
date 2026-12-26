@@ -523,49 +523,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-17T23:57:36.990383+00:00",
-   "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
-   "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
-   "category": "Agents",
-   "facts": [
-    "NVIDIA fine-tuned Nemotron 3.5 Decision to predict when a coding agent can hand off execution to a different model.",
-    "Switchyard handoffs guided by Nemotron 3.5 Decision cut actor API spend by 44.2% on Terminal-Bench 2.1.",
-    "On DeepSWE 1.1, Switchyard cut actor API spend by 39.0% with a solve rate 2.95 percentage points lower than the capable model alone.",
-    "Fine-tuning improved agreement with the teacher by 10.9 percentage points on the validation set.",
-    "The bidirectional encoder processes the complete execution history and scores both options in a single forward pass with up to 128K tokens."
-   ]
-  },
-  {
-   "t": "2026-12-17T23:57:42.395475+00:00",
-   "title": "Introducing the Optima CLI: build and run evals from your terminal or coding agent December 17, 2026",
-   "url": "https://artificialanalysis.ai/articles/optima-cli",
-   "category": "Agents",
-   "facts": [
-    "Artificial Analysis released the Optima CLI on December 17, 2026.",
-    "The CLI allows developers to build and run evaluations from the terminal or coding agents.",
-    "It integrates with coding agents like Claude Code, Cursor, GitHub Copilot, and Windsurf via optima skill install.",
-    "Users can build evals from local files, spreadsheets, PDFs, or agent traces using local commands.",
-    "The tool supports exporting model answers and grader reasoning locally in JSON format.",
-    "Runs started from the CLI sync with the Optima web application for full reports and charts."
-   ]
-  },
-  {
-   "t": "2026-12-17T23:57:43.468016+00:00",
-   "title": "Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China December 17,",
-   "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Mistral has released previews of Mistral 5 Flash and Mistral 5 Nano open weights models.",
-    "Mistral 5 Flash has 422B total and 24B active parameters.",
-    "Mistral 5 Nano has 95B total and 7B active parameters.",
-    "Mistral 5 Flash scores 40 on the Artificial Analysis Intelligence Index.",
-    "Mistral 5 Nano scores 36 on the Artificial Analysis Intelligence Index.",
-    "Both models feature a 1M token context window and support text and image input.",
-    "Mistral 5 Flash scores 65 on the Artificial Analysis Cyber Index.",
-    "Mistral 5 Flash and Nano use the Mistral 5 Ecosystem Open-Weight License."
-   ]
-  },
-  {
    "t": "2026-12-18T05:02:05.737069+00:00",
    "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
    "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
@@ -1099,7 +1056,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 99,
+  "Z.ai": 100,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1277,12 +1234,7 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-26T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-25T20:59:04.355499+00:00",
-  "gemini-3.7-flash|0": "2026-12-25T21:01:07.445861+00:00",
-  "gemini-3.6-flash|0": "2026-12-25T21:00:22.476003+00:00",
-  "gemini-3.5-flash|0": "2026-12-25T21:01:37.531976+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-25T21:03:37.866804+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-26T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1418,15 +1370,9 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-25",
-  "n": 1,
-  "min_done": false,
-  "sec_calls": 3,
-  "slots_done": [
-   7,
-   11,
-   14
-  ]
+  "day": "2026-12-26",
+  "n": 0,
+  "min_done": false
  },
  "last_release_watch": "2026-12-25",
  "web_note": "Last web scan: Hacker News: 9 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 7 | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: no posts found for @e1genqq | comparison ideas failed: 'list' object has no attribute 'get' | security watch failed: Gemini failed: run time budget used up",
@@ -1951,138 +1897,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-25T00:02:11.898064+00:00",
-   "title": "GPT-6 models demonstrate intrinsic protein-design capabilities",
-   "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI announced GPT-6 models demonstrate intrinsic protein-design capabilities.",
-    "GPT-6 models can design protein shapes and sequences using reasoning and code.",
-    "The models do not require specialized biology models to generate designs.",
-    "GPT-6.2 designs showed evidence of binding across five targets in lab tests."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:33.794230+00:00",
-   "title": "Searching for distant planets with Astra",
-   "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
-   "category": "Industry",
-   "facts": [
-    "Amateur astronomers used OpenAI's Codex and Astra to analyze public telescope data.",
-    "The project identified potential exoplanet candidates from Kepler and TESS mission data.",
-    "Kevin Bond used Codex to scan 100,000 stars from the Kepler telescope.",
-    "Ethan Byrd used Astra to analyze telescope data from approximately 19 million stars."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:35.209139+00:00",
-   "title": "How Intentful uses dots to make more time for growth",
-   "url": "https://openai.com/business/customer-stories/intentful-dots",
-   "category": "Agents",
-   "facts": [
-    "Intentful uses OpenAI 'dots' to automate research and proposal creation.",
-    "Aria, a custom dot, reduced proposal preparation time from days to hours.",
-    "Dots integrate with Gmail, Slack, Google Drive, and Asana.",
-    "Aria can analyze website sitemaps and extract pricing data from past agreements."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:36.613450+00:00",
-   "title": "How iFood scales coding agents across 15,000 repositories",
-   "url": "https://openai.com/business/customer-stories/ifood",
-   "category": "Agents",
-   "facts": [
-    "iFood built a Remote Agents Platform to manage tasks across 15,000 code repositories.",
-    "The platform uses GPT-5.6 Luna for agentic coding tasks.",
-    "The system uses a REST API to trigger tasks in isolated Ubuntu sandboxes.",
-    "iFood has completed over 25,000 runs on the platform."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:37.871103+00:00",
-   "title": "Clay helps sales teams win with Codex and ChatGPT",
-   "url": "https://openai.com/business/customer-stories/clay-plugins-openai",
-   "category": "Industry",
-   "facts": [
-    "Clay uses GPT-6 Sol, Astra, and Luna models for sales workflows.",
-    "Clay integrates with Codex and ChatGPT to assist sales teams.",
-    "The Responses API allows Clay to balance intelligence and cost across models.",
-    "Clay uses agents for research, qualification, and signal detection."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:02:39.856179+00:00",
-   "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton",
-   "url": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
-   "category": "Creative AI (3D, animation, design)",
-   "facts": [
-    "NVIDIA released a Sim2Real workflow for Microduck obstacle avoidance using Isaac Lab and Newton.",
-    "The workflow trains a navigation policy that adjusts gamepad commands while keeping the walking policy fixed.",
-    "The environment utilizes SimReady assets like cardboard boxes and office bins for obstacle course generation.",
-    "The MicroDuckToFCamera models a VL53L5CX sensor with an 8x8 grid at 15Hz."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:03:26.319442+00:00",
-   "title": "DeepSeek-R1-0528 Release 2025/05/28",
-   "url": "https://api-docs.deepseek.com/news/news250528/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1-0528 released on 2025/05/28",
-    "Improved benchmark performance",
-    "Enhanced front-end capabilities",
-    "Reduced hallucinations"
-   ]
-  },
-  {
-   "t": "2026-11-25T00:03:43.525620+00:00",
-   "title": "DeepSeek-V3-0324 Release 2025/03/25",
-   "url": "https://api-docs.deepseek.com/news/news250325/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3-0324 released on 2025/03/25",
-    "Major boost in reasoning performance",
-    "Improved front-end development skills",
-    "Enhanced tool-use capabilities"
-   ]
-  },
-  {
-   "t": "2026-11-25T00:03:54.232682+00:00",
-   "title": "DeepSeek APP 2025/01/15",
-   "url": "https://api-docs.deepseek.com/news/news250115/",
-   "category": "Industry",
-   "facts": [
-    "DeepSeek App officially released on App Store and Google Play",
-    "Powered by DeepSeek-V3 model",
-    "Features web search and Deep-Think mode",
-    "Supports file upload and text extraction"
-   ]
-  },
-  {
-   "t": "2026-11-25T00:04:07.673531+00:00",
-   "title": "Introducing DeepSeek-V3 2024/12/26",
-   "url": "https://api-docs.deepseek.com/news/news1226/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V3 is a 671B parameter MoE model with 37B activated parameters.",
-    "The model was trained on 14.8 trillion high-quality tokens.",
-    "Inference speed is 60 tokens/second, 3x faster than V2.",
-    "DeepSeek-V3 is fully open-source with accompanying research papers."
-   ]
-  },
-  {
-   "t": "2026-11-25T00:04:17.887092+00:00",
-   "title": "DeepSeek-V2.5-1210 Release 2024/12/10",
-   "url": "https://api-docs.deepseek.com/news/news1210/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V2.5-1210 released on 2024/12/10",
-    "Features improved performance in math, coding, writing, and roleplay",
-    "Internet search functionality is now live on the DeepSeek web platform",
-    "Full suite of application APIs now includes web search, file input, and URL reading"
-   ]
-  },
   {
    "t": "2026-11-25T08:15:24.921457+00:00",
    "title": "DeepSeek-R1-Lite Release 2024/11/20",
@@ -5475,7 +5289,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "20:54 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "00:59 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6131,10 +5945,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-25T20:58:39.466168+00:00",
- "last_dur": 262,
+ "last_run": "2026-12-26T00:59:11.690685+00:00",
+ "last_dur": 9,
  "last_sent": "2026-12-25T20:58:39.466173+00:00",
  "paused": false,
  "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update': 3 found, 0 fresh | 'new AI model release': 8 found, 8 fresh | watchlist: 8 found, 8 fresh",
- "last_ft": "2026-12-24"
+ "last_ft": "2026-12-24",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 0m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

@@ -523,49 +523,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-18T20:54:38.072356+00:00",
-   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-   "url": "https://openai.com/index/human-oversight-of-ai-research",
-   "category": "Agents",
-   "facts": [
-    "OpenAI published a research report on measuring human oversight of agent-mediated AI research.",
-    "The number of research design decisions made by Codex increased 16x from April to November.",
-    "For decisions personally rated most important to get right, researchers correctly selected what their agent had done 51 percent of the time.",
-    "Codex disclosed just under half of the design decisions it made in its final answer.",
-    "Researchers later objected to about 6 percent of all decisions their agent made.",
-    "The median time from an agent making a decision to the researcher later objecting was 1.5 hours.",
-    "Researchers self-reported being unsure what their agent had done 43 percent of the time in comprehension questions."
-   ]
-  },
-  {
-   "t": "2026-12-18T20:54:43.860995+00:00",
-   "title": "Market beyond your means",
-   "url": "https://openai.com/index/market-beyond-your-means",
-   "category": "Agents",
-   "facts": [
-    "OpenAI introduced ChatGPT for Marketing to help teams manage campaigns.",
-    "The new Marketing plugin connects ChatGPT to existing marketing and research tools.",
-    "It integrates with platforms like Slack, Notion, Dropbox, Ahrefs, Asana, and Canva.",
-    "The feature allows users to plan campaigns, write briefs, design visuals, and measure results."
-   ]
-  },
-  {
-   "t": "2026-12-18T20:54:52.456893+00:00",
-   "title": "Google's new Gemini Helium matches Claude Opus 5.5 on the Intelligence Index at about a third of its Cost per Task Decem",
-   "url": "https://artificialanalysis.ai/articles/gemini-helium",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google DeepMind released Gemini Helium, successor to Gemini 4 Hydrogen.",
-    "Helium (xhigh) scores 55 on Artificial Analysis Intelligence Index v5.1, matching Claude Opus 5.5.",
-    "Cost per task is about 32% of Opus's ($3.80 vs $11.99).",
-    "Reaches 1753 Elo on AA-Briefcase, with a #1 Presentation score of 1884 Elo.",
-    "Gains on Terminal-Bench 4.1 (62%) and Terminal-Bench-Science (59%).",
-    "Hallucination rate is 18% at xhigh effort, compared to 8% for Hydrogen.",
-    "Features a 1M token context window and five effort levels.",
-    "Priced at $1.50/$7.50 per 1M input/output tokens with a 95% discount for cached inputs."
-   ]
-  },
-  {
    "t": "2026-12-19T00:11:40.826605+00:00",
    "title": "How we built Intelligent UI in ChatGPT",
    "url": "https://openai.com/index/how-we-built-intelligent-ui",
@@ -980,7 +937,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 103,
+  "Z.ai": 104,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1160,14 +1117,11 @@
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-27T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-26T19:03:00.609781+00:00",
-  "gemini-3.7-flash|0": "2026-12-26T19:03:05.642549+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-26T19:03:49.588771+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-26T19:00:50.441057+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-26T19:00:50.537953+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-26T19:00:50.631143+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-26T19:00:50.728016+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-26T19:00:50.815840+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-26T22:44:53.261043+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-26T22:44:53.354600+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-26T22:44:53.449736+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-26T22:44:53.546314+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-26T22:44:53.643005+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1220,8 +1174,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-26T18:59:42.155485+00:00",
- "last_scan": "2026-12-26T14:14:45.276638+00:00",
+ "last_digest": "2026-12-26T22:42:52.008489+00:00",
+ "last_scan": "2026-12-26T22:42:52.008589+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1306,7 +1260,7 @@
   "day": "2026-12-26",
   "n": 8,
   "min_done": false,
-  "sec_calls": 3,
+  "sec_calls": 4,
   "slots_done": [
    9,
    14,
@@ -1316,7 +1270,7 @@
  "last_release_watch": "2026-12-26",
  "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
  "last_rumor": "2026-12-26",
- "q_idx": 5,
+ "q_idx": 0,
  "last_web": "2026-12-26T18:59:42.155623+00:00",
  "web": {
   "subreddits": [
@@ -4645,7 +4599,8 @@
   "https://news.ycombinator.com/item?id=51053147",
   "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
   "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-  "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+  "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+  "https://news.ycombinator.com/item?id=51061126"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -5222,7 +5177,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "18:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "22:42 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5863,7 +5818,7 @@
    "t": "2026-12-26T18:58:51.230290+00:00"
   }
  },
- "diag_digest": "18:59 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "22:42 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
@@ -5882,11 +5837,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-26T19:00:58.307416+00:00",
- "last_dur": 206,
- "last_sent": "2026-12-26T19:00:58.307425+00:00",
+ "last_run": "2026-12-26T22:42:53.643870+00:00",
+ "last_dur": 12,
+ "last_sent": "2026-12-26T22:42:53.643874+00:00",
  "paused": false,
- "scan_note": "Last scan: 'I tested the new AI model' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
+ "scan_note": "Last scan: 'AI video model new' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-26"
 }

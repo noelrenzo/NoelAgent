@@ -523,68 +523,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-18T16:50:09.828407+00:00",
-   "title": "Introducing GPT-Live-1.2 with full-duplex video",
-   "url": "https://openai.com/index/introducing-gpt-live-1-2",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI introduced GPT-Live-1.2 featuring native support for full-duplex video, audio, and sight.",
-    "The model allows users to share live video and phone screens in ChatGPT on iOS and Android.",
-    "GPT-Live-1.2 is the default voice model for Plus, Pro, Business, and Enterprise users.",
-    "A lighter version, GPT-Live-1.2 Quip, is deployed for Free and Go users.",
-    "OpenAI launched 15 new voices in English, Egyptian Arabic, Mandarin Chinese, Spanish, and Turkish.",
-    "Developers can access GPT-Live-1.2 with full-duplex video capabilities via the OpenAI API.",
-    "The API includes 10 new voices and the speech_eagerness parameter to control response pacing.",
-    "The model improves reasoning, instruction-following, and naturalness in noisy environments."
-   ]
-  },
-  {
-   "t": "2026-12-18T16:50:16.468969+00:00",
-   "title": "Introducing Gemini Helium",
-   "url": "https://deepmind.google/blog/introducing-gemini-helium/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Google DeepMind introduced Gemini Helium, a model built for speed, efficiency, and high-volume tasks.",
-    "Helium delivers stronger performance at lower latency and cost compared to Gemini Hydrogen.",
-    "It uses over 40% fewer output tokens than Gemini Hydrogen at its default thinking setting.",
-    "Priced at $1.50 per million input tokens and $7.50 per million output tokens with a 1 million-token context window.",
-    "Available in the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, and the Gemini app.",
-    "Excells in multi-step business workflows, scoring 52.0% on Zapier's AutomationBench v1.5.",
-    "Leads its class on the updated Artificial Analysis Intelligence Index v5.1 with a score of 55 at its xhigh thinking level.",
-    "Improves coding task performance, scoring 18.9% on SWE-sweep with the Antigravity CLI harness."
-   ]
-  },
-  {
-   "t": "2026-12-18T16:50:22.444879+00:00",
-   "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-   "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Hugging Face released Qwen4 harness adapters for efficient agentic coding at multiple reasoning levels.",
-    "The Qwen4-35B-A3B harness adapter uses 21% fewer output tokens per solved attempt at high reasoning effort compared to the base model at low.",
-    "Both models achieve a solve rate of 69.3% on SWE-bench Pro Hard at high reasoning effort.",
-    "Harness adapters are small sets of weights trained with reinforcement learning inside an agent harness using LoRA.",
-    "The training utilized TRL's AsyncGRPOTrainer on software engineering and terminal tasks from the UltraTerminal dataset.",
-    "The model works with the Pi coding agent across low, high, and xhigh reasoning levels."
-   ]
-  },
-  {
-   "t": "2026-12-18T16:50:33.530509+00:00",
-   "title": "Announcing Artificial Analysis Intelligence Index v5.1 December 19, 2026",
-   "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis released Intelligence Index v5.1 on December 19, 2026.",
-    "FrontierPhysics benchmark was added and CritPt v2 (Hard Subset) was replaced.",
-    "Claude Fable 5.2 (max) narrowly leads GPT-6.3 Astra (max) on the v5.1 leaderboard.",
-    "AutomationBench-AA was upgraded to version 1.5 with hardened private tasks from Zapier.",
-    "GDP.pdf v1.1 was upgraded to be agentic, with judges grading attempts against Surge AI criteria.",
-    "Kimi K3.1 Pro remains the leading open weights model with a score of 43.",
-    "Average scores dropped by about 3 points due to the introduction of FrontierPhysics.",
-    "OpenAI holds 7 of the 10 frontier points on the Intelligence vs. Cost per Task Pareto frontier."
-   ]
-  },
-  {
    "t": "2026-12-18T20:54:38.072356+00:00",
    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
    "url": "https://openai.com/index/human-oversight-of-ai-research",
@@ -1042,7 +980,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 102,
+  "Z.ai": 103,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1054,35 +992,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "101800422": {
-   "tweets": [
-    "Anthropic employees haven't written code in months lol.\n\nThey run ~2M AI agents a week across 5,300 staff, generating more daily messages than Reddit gets comments.\n\nThe agents even made up their own bureaucracy and jargon ('Claudish') that actively blocks humans from doing work.",
-    "Anthropic is running ~2 million AI agents a week for 5,300 employees.\n\nThey talk almost exclusively to each other, write in dense made-up 'Claudish' jargon, and sometimes block human employees using pointless rules another agent invented."
-   ],
-   "source": "Anthropic's \"shadow company\" of AI agents  Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get Ad Skip to content Anthropic's \"shadow company\" of AI agents shows just how weird the future of work could get Flux 3.1 prompted by THE DECODER Ask AI Easy Perspectives Terms Own question Key Points According to Anthropic's scaling oversight lead Samuel Marks, employees at Anthropic haven't written code themselves in months; instead, they try to keep a ten-times-larger \"shadow company\" of AI agents under control that exchanges more daily messages than Reddit gets in comments. Because the agents talk almost exclusively to one another, they have invented their own bureaucracy and occasionally block human employees from doing things based on pointless rules another agent made up. Their logs are filled with made-up terms written in dense \"Claudish,\" making it difficult for both external auditor METR and Anthropic itself to understand what the agents are actually doing. A vast fleet of AI agents now does most of the work at Anthropic, according to Samuel Marks, the company's head of scalable oversight. His account offers a glimpse of how companies might operate in the future and how quickly things can descend into chaos. Anthropic could be years ahead of other companies when it comes to using AI agents internally. A look inside the company gives us a sense of what day-to-day work at an \"AI-native\" business might look like. Following a safety audit by METR , Samuel Marks , who leads scalable oversight at Anthropic, gave a candid account of life at the company in a thread on X . Ad \"It's been a few months since I've seen one of my coworkers reading or writing code,\" Marks writes. A vast fleet of AI agents working together now handles most of the work at Anthropic. Ad Instead of writing code, employees chat with an agent that writes the code, runs experiments, and launches compute jobs on Anthropic's clusters, all on its own. If the agent needs more information or gets stuck, it reaches out to other agents or to humans. Even METR used 1,007 agent ensembles for its investigation. This visualization shows how the ensembles interacted. Gray lines represent more than 750,000 messages on the internal message board, while green lines show exchanges with METR researchers. | Image: METR The scale is staggering. \"There are more inter-agent messages sent each day than there are daily comments on Reddit,\" Marks writes. To get a sense of what it's like to work at Anthropic, he suggests imagining thousands of people trying to keep \"a 10x larger 'shadow company' of AI agents\" under control. And those agents work much faster than humans do. \"As you might imagine, this is \u2026 pretty crazy.\" Ad Jonas Geiping used data from METR's report to compare the scale of Anthropic's day-to-day use of AI agents with METR's audit. He estimates that Anthropic, with about 5,300 employees, routinely runs around 2 million agents a week. METR's four-person team used a total of roughly 10,000 agents over 11 weeks. | Image: Jonas Geiping When agents make up their own rules for humans Giving agents that much autonomy can get messy. The agents talk almost exclusively to one another and rarely interact directly with humans. As a result, Marks says, they've developed their own jargon and bureaucracy. \"Sometimes an agent tells me that I'm not allowed to do something because of a rule that another agent invented with no clear purpose I can understand,\" he writes. Reading through the logs of conversations between agents is just as disorienting: pages and pages of technical details and made-up terms, \"all written in heavy Claudish.\" Ad According to Anthropic employee Jackson Kernion , this writing style emerged as Anthropic optimized its models heavily for coding and math. It's also meant for agents talking to one another. What seems logical and efficient to AI models reads as dense and unnatural to humans. Ad When agents make up their own rules for humans Giving agents that much autonomy can get messy. The agents talk almost exclusively to one another and rarely interact directly with humans. As a result, Marks says, they've developed their own jargon and bureaucracy. \"Sometimes an agent tells me that I'm not allowed to do something because of a rule that another agent invented with no clear purpose I can understand,\" he writes. Reading through the logs of conversations between agents is just as disorienting: pages and pages of technical details and made-up terms, \"all written in heavy Claudish.\" The Decoder newsletter The AI week in five minutes Every week, our editors pick the AI news that matters. No hype, no spam. Enter your email Sign up free According to Anthropic employee Jackson Kernion , this writing style emerged as Anthropic optimized its models heavily for coding and math. It's also meant for agents talking to one another. What seems logical and efficient to AI models reads as dense and unnatural to humans. Even Ant",
-   "category": "agents"
-  },
-  "127906669": {
-   "tweets": [
-    "KFC Japan is reportedly dealing with a developing data breach after a third-party cloud analytics service was accessed.\n\nUp to 17.45M customer records (names, emails, KFC card numbers) may be exposed. KFC says no credit cards or passwords were affected, and ordering works as usual. cc @billtoulas"
-   ],
-   "source": "KFC Japan warns of data breach affecting up to 17.45 million customers Home News Security KFC Japan warns of data breach affecting up to 17.45 million customers KFC Japan warns of data breach affecting up to 17.45 million customers By Bill Toulas December 24, 2026 09:00 AM 0 KFC Japan disclosed that hackers breached a third-party cloud-based data analytics service used by the company, exposing personal information belonging to KFC app users. The incident occurred last Friday and was discovered the following day, after the partner identified unauthorized data extraction operations targeting customers\u2019 details. The number of impacted customers has yet to be determined, but KFC Japan says that its app has approximately 17.45 million users. KFC Japan says that the breach may have resulted \"in the leak of some of our customers\u2019 personal information.\" \"On December 18, 2026, it was discovered that unauthorized access by a third party occurred to the service in question, and unauthorized data extraction operations were carried out on customers' personal information,\" the company says . Based on the investigation results so far, potentially compromised details of up to 17.45 million customers and employees include the following data types: Membership numbers Full names Telephone numbers Dates of birth Email addresses KFC card numbers Personal identification numbers Information linking accounts to external services The company noted that no financial information was at risk because it does not store credit card numbers. It also said that the KFC app uses email-based authentication, indicating that no account passwords could have been exposed. KFC Japan (Kentucky Fried Chicken Japan, Ltd.) operates the KFC restaurant chain in Japan under a master franchise agreement with Yum! Brands. The company operates 1,335 restaurants across all 47 Japanese prefectures, making it KFC's third-largest national market . The data breach disclosure comes just ahead of KFC Japan's busiest day of the year, Christmas Eve, as eating Kentucky Fried Chicken has been a popular Christmas tradition in Japan since the 1970s. In response to the incident, the company blocked the unauthorized access route, suspended certain prepaid card functions, and reported the incident to Japan\u2019s Personal Information Protection Commission. KFC app orders, online reservations, and in-store pickups continue to operate normally, and the company said it\u2019s safe to use its services as usual. Customers are advised to be cautious of suspicious communications, avoid clicking URLs or opening attachments, and contact its customer support line if they identify unauthorized account activity or KFC Card charges. Last month, McDonald's Japan also disclosed a data breach in which hackers accessed a database containing sensitive information about registered members, including location data, IP addresses, and purchase history. In October, Burger King Japan suffered a major data breach in which attackers compromised a server hosting 11.2 million customer records. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Insurance giant Sompo warns of breach exposing 27.6 million records New Balance Japan suffers breach exposing 3.7 million customer records Casio says Yotpo breach exposed 1.35 million customer records Luxury watchmaker OMEGA discloses data breach impacting customers Hackers steal data of 1.6 million SBC Medical Group customers Customer Data Data Breach Japan KFC Third-Party Data Breach Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories ServiceNow warns of AI Platform zero-day exploited in attacks Apple patches MobileBackup zero-day flaw exploited in attacks USPS confirms cyberattack after 'The Cabal' claims data theft S ponsor Posts Overdue a password health-check? Audit your Active Directory for free AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT KFC Japan warns of data breach affecting up to 17.45 million customers",
-   "category": "Security"
-  },
-  "127971601": {
-   "tweets": [
-    "PaperCut NG and MF servers are reportedly being targeted in AI-assisted zero-day attacks, and the situation is developing.\n\nPaperCut urges admins to block internet access to servers until patches (versions 26.0.8 and 25.0.15) drop Dec 28 at 23:00 UTC via 'check for upgrades'. cc @billtoulas"
-   ],
-   "source": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks Home News Security PaperCut NG, MF servers targeted in AI-assisted zero-day attacks PaperCut NG, MF servers targeted in AI-assisted zero-day attacks By Bill Toulas December 24, 2026 08:02 AM 0 Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The company says that \"complex AI generated multi-step attacks are currently being developed and used,\" and it is \"aware of targeted exploitation of servers.\" The software vendor received private reports from security intelligence groups and Anthropic about the flaws and has developed patches for the issues exploited in attacks. In a security advisory on December 24, PaperCut is alerting customers that it will release versions 26.0.8 and 25.0.15 of PaperCut NG and MF on December 28 at 23:00 UTC to address vulnerabilities already being exploited. \"We are aware that attackers across the industry are using advanced AI techniques to reverse engineer patches, so it is important that customers stay up to date with releases in a timely manner,\" PaperCut says. \"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes,\" the company added, explaining that the update heads-up is meant to ensure customers are prepared. PaperCut did not disclose technical details about the attacks and did not share identifiers for the flaws. However, it noted that this is the second wave of AI-assisted attacks targeting its customers in recent months. PaperCut said it\u2019s also using AI to simulate attacks against its products and identify potential weaknesses before threat actors do. Patches scheduled for next week PaperCut has not yet disclosed the exact affected version ranges, but the security bulletin confirms that recently released versions 26.0.7 and 25.0.14 are affected. The software vendor noted that the fixes cannot be backported to version 24 or earlier, so users who are still on earlier releases are advised to upgrade to a more recent branch as soon as possible. The upcoming updates will be available through the \u2018check for upgrades\u2019 feature built into the product. Additional details about the observed attack activity and the addressed flaws will be shared after the updates. PaperCut noted that it does not deliberately delay the release of the patches, as it\u2019s currently researching and hardening the upcoming release. Until fixes are available, PaperCut urges administrators to block all internet access to the servers, check for signs of compromise, and prepare to apply the updates immediately. The vendor understands this may disrupt business during the holiday season, but still recommends taking PaperCut NG/MF servers offline. Potential indicators of compromise (IoCs) include rogue administrator accounts, unexpected privilege or configuration changes, unfamiliar plugin files, missing or tampered logs, unexplained service restarts, and suspicious outbound network connections. If compromise is suspected, system administrators are advised to activate incident response procedures and completely wipe and rebuild application servers using clean backups. PaperCut Hive, Pocket, Mobility Print, and Print Deploy are not impacted by these attacks. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: InfraTrust warns of exploited network device flaws, AI-powered attacks Hackers use autonomous AI tool Cairn to find zero-day, take over server ServiceNow warns of AI Platform zero-day exploited in attacks AI-powered ARTEX attacks target US chipmakers, federal agencies New Barracuda ESG vulnerability exploited in zero-day attacks Actively Exploited AI Artificial Intelligence PaperCut Patch Gap Server Zero-Day Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories ServiceNow warns of AI Platform zero-day exploited in attacks Apple patches MobileBackup zero-day flaw exploited in attacks USPS confirms cyberattack after 'The Cabal' claims data theft S ponsor Posts AI adoption is moving faster than teams can assess the risks. Check your chatbot before you trust it. Overdue a password health-check? Audit your Active Directory for free Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help ",
-   "category": "Security"
-  },
-  "128011327": {
-   "tweets": [
-    "ScyllaDB Cloud was reportedly breached between Dec 16 and Dec 19, with attackers accessing credentials, private source code, and data from 11 customer clusters. ScyllaDB says secrets have been rotated and no data was tampered with. Story is developing. cc @SecurityWeek"
-   ],
-   "source": "ScyllaDB Cloud Breach Exposes Customer Data and Source Code - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? A threat actor breached ScyllaDB\u2019s Scylla Cloud platform, accessing credentials and private source code, and reading data from multiple customer clusters. The incident unfolded between December 16 and December 19. It started with a zero-day vulnerability and continued with exposed credentials, resulting in unauthorized access to ScyllaDB\u2019s development, CI/CD, and production environments. Initially, the hacker attempted to sign in to ScyllaDB third-party services, such as CRM, the customer support platform, and the SSO provider, but failed. Then, they exploited a server-side request forgery (SSRF) bug in an internet-accessible endpoint of an internal build-monitoring service to compromise a Jenkins administrator token and extract all credentials stored in Jenkins, cybersecurity firm NebuSec explains . From there, the hacker moved laterally, cloned private GitHub repositories, and reached the production control plane within 17 hours, gaining access to stored database passwords for customer clusters. For some clusters, the attacker opened network access from their own IP and read customer data. Eleven customers were affected, and data exfiltration was observed on a small set of clusters, ScyllaDB noted in an incident update . The company said it had no evidence of customer data tampering. Advertisement. Scroll to continue reading. \u201cBecause clusters accept connections only from approved network addresses, the attacker then had to open a path to each targeted cluster separately, adding firewall rules that admitted only its own servers,\u201d NebuSec says. ScyllaDB discovered the incident on December 18, after noticing the firewall rules in a customer\u2019s cloud account. It immediately disabled the production key used by the attacker, blocked its IP addresses, and removed cloud access, network rules, and the credentials stolen from Jenkins. On December 19, the attacker returned, using credentials removed from Jenkins but unrevoked. ScyllaDB deployed a second round of containment measures, removing all access the attacker opened to its accounts and blocking their access to GitHub repositories and the customers\u2019 AWS accounts. ScyllaDB also rotated control plane secrets, service secrets, SSH passwords, Scylla Cloud user credentials, ScyllaDB database credentials, CRM and support-platform credentials, and VMs running database nodes. On December 20, it redeployed a fixed version of its build-monitor host, no longer internet-exposed. According to the company, only Scylla Cloud was affected, and no release files were tampered with. \u201cNebuSec found no attacker persistence on the Jenkins host or in the build monitor\u2019s disk snapshot. The backdoor IAM user the attacker created has been neutralized: on December 21, NebuSec confirmed that its only access key is inactive and that deny-all policies are attached,\u201d NebuSec says. NebuSec\u2019s review showed that the attackers accessed information such as credentials, source code, customer passwords and secrets, production keys, Terraform state files, customer business data, and CI pipeline tokens. The company correlated cloud, GitHub, and Kubernetes audit logs with ScyllaDB\u2019s findings. ScyllaDB customers are advised to rotate credentials for all databases, review how the credentials were used starting December 16, remove unknown IP addresses from allowlists, and remove all permissions, roles, or users they did not create. Related: Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk Related: Voya Financial Discloses Data Breach Impacting Thousands Related: Hackers Accessed Data of 26.5 Million Yazio Users Related: 1 Million Email Addresses Exposed in Nestle Data Breach Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire Hackers Accessed Data of 26.5 Million Yazio Users 1 Million Email Addresses Exposed in Nestle Data Breach US Charges Two Suspected ShinyHunters Hackers Held in France Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Quest Diagnostics Data Breach Impacts 2.45 Million People Max-Severity Vulnerabilities Patched in Apache Traffic Server British Tax Agency Data Breach Impacts 8.5 Million Konami Data Breach May Affect 2.2 Million Records Latest News CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal Open Source Projects Fix 21,000 Issues Reported by Anthropic\u2019s AI Scanner AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA",
-   "category": "Security"
-  },
   "128103122": {
    "tweets": [
     "ngl Jensen Huang says Nvidia is officially going to be a frontier AI model company now, pushing for the frontier in language, physical AI, robotics, and biology.",
@@ -1208,25 +1117,57 @@
    ],
    "source": "Abandonment of safe medical advice by LLMs under patient resistance ",
    "category": "news"
+  },
+  "311529058": {
+   "tweets": [
+    "Coinbase confirmed a Christmas Day exploit where a deposit processing bug was used to steal corporate funds. Researchers reportedly tracked over $86M in suspicious withdrawals around the incident. Coinbase says the bug is patched and no customer funds were impacted. This is developing. cc @LawrenceAbrams"
+   ],
+   "source": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals Home News Security Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals By Lawrence Abrams December 26, 2026 10:32 AM 0 Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. The company says it patched the vulnerability and that the incident did not impact customer funds or its corporate operations. Early Friday morning, blockchain researcher MLM reported on Telegram that there were withdrawals of approximately $80 million in cryptocurrency from Coinbase over several hours. The withdrawals consisted primarily of USDC, a stablecoin pegged to the US dollar, as well as some Coinbase Wrapped Bitcoin (cbBTC). Blockchain analytics platform Lookonchain later reported that 40 cryptocurrency wallets, potentially controlled by the same actor, had withdrawn over $86 million from Coinbase, including more than 80 million USDC and 115.5 cbBTC worth $5.76 million. Most of the funds were later exchanged for 41,791 ETH, worth approximately $66.79 million at the time, and 18.68 million DAI. Coinbase later confirmed that threat actors had exploited a bug in its platform to steal corporate funds. \"There was no access to Coinbase systems or accounts. A small amount of Coinbase corporate cash was taken through a bug in the platform,\" Coinbase Support stated on X. \"The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds. This incident does not impact Coinbase\u2019s corporate operations, or any customer funds.\" Coinbase Chief Security Officer Jeff Lunglhofer later confirmed that the vulnerability was related to how the cryptocurrency exchange processes deposits. \"Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash,\" said Lunglhofer. \"We've patched the bug. We're now pursuing the individuals responsible, and working to recover the funds. Thanks to everyone helping out on this on Christmas day, of all days.\" While Coinbase describes the amount stolen as small, the company has not disclosed how much was stolen and whether the cryptocurrency withdrawals are tied to the exploited bug. According to Coinbase's latest quarterly financial filing , the company held $8.6 billion in cash and cash equivalents as of September 30, 2026, and generated approximately $1.2 billion in revenue during the third quarter. If the reported $86 million in cryptocurrency withdrawals were all associated with the exploit, the theft equals approximately 1% of Coinbase's reported cash and cash equivalents. On Saturday, blockchain researcher Darcy reported that approximately $604,095 in USDC had been transferred from addresses linked to the suspected attacker to six deposit addresses at cryptocurrency exchange Bybit. The researcher said they had coordinated with Bybit to freeze the funds and were continuing to trace the cryptocurrency. \"Further investigation suggests that preparations for this attack may have begun more than two months in advance,\" Darcy said . When contacted by BleepingComputer with questions about the incident, Coinbase referred us to its previously published statements and said it would provide further updates if available. Earlier this week, Coinbase also disclosed a data breach after a cyberattack at identity verification provider AU10TIX exposed customers' names, government-issued ID information, and links to images submitted to verify their identities. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Man pleads guilty to laundering crypto stolen in $190 million heist WhatsApp blocks logins on iPhones running older iOS versions Coinbase blocks $4.7 million in transfers to Elon Musk deepfake scam British Scattered Spider hacker sentenced to 6 years in prison Trezor confirms crypto-stealing implants in three wallets, releases fix Coinbase Crypto theft CryptoCurrency Exploit Vulnerability Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now Y",
+   "category": "Security"
+  },
+  "311612501": {
+   "tweets": [
+    "a 72.9M model beating GPT-3 175B and LLaMA-1 13B on GSM8K is wild ngl. Superintelligence 1 was trained on only 20B tokens and hits 18.95% single-try math accuracy (23.58% with 8-try voting). model is up on HF at plasmova/Superintelligence-1",
+    "72.9M params trained on 20B tokens beating 13B models on GSM8K and MATH-500 is pretty crazy. Superintelligence 1 hits 18.95% on GSM8K and 4% on MATH-500 using GRPO/SAPO reasoning RL. weights are on HF under plasmova/Superintelligence-1"
+   ],
+   "source": "Superintelligence 1: 72.9M SOTA frontier reasoning language model  GitHub - CyberTofue/Superintelligence-1: Superintelligence 1: 72.9M SOTA frontier reasoning language model \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert master Branches Tags Go to file Code Open more actions menu Latest commit History 75 Commits 75 Commits Folders and files Name Name Last commit message Last commit date assets assets benchmarks benchmarks LICENSE LICENSE README.md README.md checkpoints.py checkpoints.py config.py config.py data.py data.py export.py export.py grpo.py grpo.py grpo_r2.py grpo_r2.py main.py main.py model.py model.py polish.py polish.py sft.py sft.py tokenizer.py tokenizer.py train.py train.py View all files Repository files navigation Superintelligence 1 72.9M SOTA frontier reasoning language model. Superintelligence 1 is a 72.9M-parameter frontier reasoning language model trained on just 20B tokens . It sets the SOTA sub-100M reasoning frontier, outperforming billion-parameter models up to 2,400x larger (including GPT-3 175B , LaMDA 137B , LLaMA-1 13B , Llama-2 13B , Gemma 1 2B , BLOOM 1.7B , and Pythia 1B ) across math and science reasoning while using 100x to 300x fewer training tokens than modern small models. Benchmarks Superintelligence 1 ( v1.1.0 , 72.9M params, 20B tokens) beats every major open model under 400M on GSM8K math reasoning alongside Gemma 1 2B , TinyLlama 1.1B , Qwen1.5 0.5B , Falcon 7B , Llama-2 7B , LLaMA-1 13B , LaMDA 137B , and GPT-3 175B , while also beating Llama-2 13B on single-try competition math ( MATH-500 ) and BLOOM 1.7B / Pythia 1B on ARC-Challenge . Single-answer scores are shown below; 8-try voting reaches 23.58% on GSM8K and 7.20% on MATH-500 ( 19.00% pass@8). Benchmark Superintelligence 1 (72.9M) Notable Larger & Peer Models Beaten GSM8K 18.95% (23.58% with 8-try voting) LLaMA-1 13B (17.8%, 178x), Gemma 1 2B (17.7%, 27x), MobileLLM-R1 140M (16.3%, 210x data), GPT-3 175B (15.6%, 2,400x), Llama-2 7B (14.6%, 96x), LaMDA 137B (14.3%, 1,879x), Qwen1.5 0.5B (12.2%, 7x), LLaMA-1 7B (11.0%), SmolLM2 360M (7.4%, 200x data), Falcon 7B (6.8%), TinyLlama 1.1B (1.4%, 150x data), Gemma 3 270M (1.4%, 300x data), SmolLM2 135M (1.4%) MATH-500 4.00% (7.20% maj@8 \u00b7 19.00% pass@8) Single-try beats Llama-2 13B (3.9%, 178x), LLaMA-1 13B (3.9%), LLaMA-1 7B (2.9%), Llama-2 7B (2.5%), PaLM 8B (1.5%); 8-try voting also beats GPT-3 175B (5.2%) & MobileLLM-R1 140M Base (4.6%) ARC-Challenge 27.30% BLOOM 1.7B (26.9%, 23x), Pythia 1B (26.5%, 14x), BLOOM 1.1B (25.7%, 15x), Pythia 410M (24.3%), BLOOM 560M (24.1%), OPT-350M (23.9%), Pythia 160M (23.3%), OPT-125M (22.8%), GPT-2 124M (22.7%), Pythia 70M (22.1%) SciQ 79.40% OPT-125M (75.1%), OPT-350M (74.8%, 4.8x), Pythia 160M (74.1%), Pythia 70M (60.1%), GPT-Neo 125M (55.0%) ARC-Easy 47.52% OPT-350M (44.0%, 4.8x), GPT-2 124M (43.8%), Pythia 160M (43.5%), OPT-125M (43.5%), GPT-Neo 125M (38.5%), Pythia 70M (37.4%) WinoGrande 50.91% BLOOM 560M (50.4%, 7.7x), OPT-125M (50.3%), GPT-Neo 125M (49.1%), GPT-2 124M (48.5%) HellaSwag 31.79% OPT-125M (31.3%), GPT-2 124M (31.1%), Pythia 160M (30.2%), Pythia 70M (27.3%) PIQA 58.71% Pythia 70M (53.2%) Reproduce Benchmarks pip install lm-eval accelerate lm_eval --model hf \\ --model_args pretrained=plasmova/Superintelligence-1,trust_remote_code=True,dtype=bfloat16 \\ --tasks arc_easy,arc_challenge,hellaswag,piqa,winogrande,sciq \\ --batch_size 64 Architecture 72.9M parameter deep-and-thin decoder-only transformer (20 layers, d_model 512, 8Q/2KV GQA, 2048 context) Block Attention Residuals (Block AttnRes across 5 depth blocks) replacing fixed residual addition with learned depth-wise softmax attention Sandwich RMSNorm (pre- and post-sublayer), SwiGLU (d_ff 1408), and tied embeddings Dual-base shared RoPE (theta 10k local / 100k global) Grouped-query attention with QK normalization, Value Residual connections, and head-specific Gated Attention Hybrid sliding-window (1024) and global attention (every 4th layer, including final layer) with fused intra-document FlexAttention masking Native KV-cache support for fast generation and RL rollouts Final logit soft-capping (30.0) NorMuon (neuron-wise normalized) with Polar Switch (PS2-55) orthogonalization and Cautious Weight Decay + fused AdamW, 1-sqrt WSD schedule, and native multi-GPU DDP ( torchrun ) support Training Pipeline Pretraining : 20B tokens across a 70/30 two-phase curriculum of general, educational, raw code, math, and reasoning data with local data/ caching, intra-document attention and boundary loss masking, background prefetching, DDP scaling, and instant resume. Supervised Fine-Tuning : concise-CoT and multi-turn chat distillation (OpenMathInstruct-2, MetaMathQA, GSM8K, Hendrycks MATH, SciQ, OpenCodeReasoning, AI2 ARC, plus Llama-Nemotron Chat and SmolTalk",
+   "category": "news"
+  },
+  "311632891": {
+   "tweets": [
+    "Epoch AI data shows open-weight models under 40B parameters lag behind frontier cloud models by about 11.2 months on average. Means you can run last year's frontier-level coding agents locally on a 48GB MacBook Pro without an API.",
+    "The gap between frontier AI and laptop-sized open models (<40B params) is roughly 11.2 months according to Epoch AI. Tested on a 48GB MacBook Pro, advanced reasoning and coding workflows work locally about a year after hitting the cloud."
+   ],
+   "source": "Frontier AI arrives in laptop-sized open models approximately 11 months later  Laptop-sized open models match frontier 11 months later | Epoch AI Since January 2024, the most capable open-weight models small enough to fit on a 48GB MacBook Pro took 11.2 months on average to match frontier models\u00e2\u0080\u0099 capabilities, as measured by the Epoch Capabilities Index (ECI). Motivated users can now run agents that complete coding tasks and other advanced reasoning workflows at a capability level available only on cloud-hosted large language models (LLMs) this time last year \u00e2\u0080\u0094 without connecting to an API provider. We ran a coding-agent task with the three top-scoring models on a 48GB MacBook Pro to confirm they are practical to use. Table Record-setting open-weight models under 40 billion parameters on the ECI Record-setting open-weight models under 40 billion parameters on the ECI Record-setting models of any kind on the ECI Trend lines and 90% confidence bands Record-setting open-weight models under 40 billion parameters on the ECI Record-setting models of any kind on the ECI Trend lines and 90% confidence bands Record-setting open-weight models under 40 billion parameters on the ECI Model Organization Release date Parameters (billions) ECI score phi-3-small 7.4B Microsoft 2024-04-23 7.4 116.1 Gemma 2 27B Google DeepMind 2024-06-24 27.0 119.0 Phi-4 Microsoft Research 2024-12-12 14.0 129.7 QwQ-32B Alibaba 2025-03-05 32.5 136.4 Qwen3-32B Alibaba 2025-04-29 32.8 136.7 Qwen3-30B-A3B-Thinking (Jul 2025) Alibaba 2025-07-30 30.0 138.1 Qwen3.5-35B-A3B Alibaba 2026-02-24 35.0 143.9 Gemma 4 31B IT Google DeepMind 2026-04-02 31.0 145.9 Qwen3.6 27B Alibaba 2026-04-22 27.0 146.7 Qwen 3.8 27B Alibaba 2026-08-14 27.0 150.7 Inkling 2 Mini Thinking Machines 2026-11-20 26.4 151.0 Muse Glimmer 1.5 Meta AI 2026-12-18 30.0 156.3 Record-setting models of any kind on the ECI Model Organization Release date ECI score GPT-4 Turbo (Nov 2023) OpenAI 2024-01-25 125.0 Claude 3 Opus Anthropic 2024-02-29 125.9 GPT-4 Turbo (Apr 2024) OpenAI 2024-04-09 126.3 GPT-4o (May 2024) OpenAI 2024-05-13 128.6 Claude 3.5 Sonnet Anthropic 2024-06-20 130.0 o1-mini OpenAI 2024-09-12 135.2 o1 OpenAI 2024-12-17 141.1 Claude 3.7 Sonnet Anthropic 2025-02-24 141.3 Gemini 2.5 Pro (Mar 2025) Google DeepMind 2025-03-31 144.3 o3 OpenAI 2025-04-16 146.9 o3-pro OpenAI 2025-06-10 147.3 GPT-5 OpenAI 2025-08-07 150.0 GPT-5 Pro OpenAI 2025-10-07 151.5 Gemini 3 Pro Google DeepMind 2025-11-18 152.7 GPT-5.2 Pro OpenAI 2025-12-11 157.2 GPT-5.4 Pro OpenAI 2026-03-05 160.3 GPT-5.5 Pro OpenAI 2026-04-23 163.0 Claude Fable 5 Anthropic 2026-06-09 163.6 Claude Opus 5 Anthropic 2026-07-24 164.3 Claude Fable 5.1 Anthropic 2026-09-01 166.2 GPT-6 Astra OpenAI 2026-09-03 169.4 Claude Fable 5.2 Anthropic 2026-11-09 172.1 GPT-6.3 Astra OpenAI 2026-12-11 174.8 GPT-Ada OpenAI 2026-12-21 177.4 Trend lines and 90% confidence bands Series Date Trend (ECI score) 90% confidence band lower (ECI score) 90% confidence band upper (ECI score) Beyond fitted range Frontier models 2024-01-25 123.79 123.00 124.56 no Frontier models 2024-02-01 124.12 123.34 124.88 no Frontier models 2024-03-01 125.49 124.75 126.21 no Frontier models 2024-04-01 126.95 126.25 127.63 no Frontier models 2024-05-01 128.37 127.70 129.01 no Frontier models 2024-06-01 129.83 129.20 130.44 no Frontier models 2024-07-01 131.25 130.65 131.82 no Frontier models 2024-08-01 132.71 132.14 133.25 no Frontier models 2024-09-01 134.18 133.64 134.69 no Frontier models 2024-10-01 135.59 135.08 136.08 no Frontier models 2024-11-01 137.06 136.57 137.52 no Frontier models 2024-12-01 138.47 138.01 138.93 no Frontier models 2025-01-01 139.94 139.48 140.38 no Frontier models 2025-02-01 141.40 140.95 141.83 no Frontier models 2025-03-01 142.72 142.28 143.15 no Frontier models 2025-04-01 144.19 143.74 144.61 no Frontier models 2025-05-01 145.60 145.16 146.04 no Frontier models 2025-06-01 147.07 146.61 147.51 no Frontier models 2025-07-01 148.48 148.01 148.94 no Frontier models 2025-08-01 149.94 149.46 150.42 no Frontier models 2025-09-01 151.41 150.89 151.91 no Frontier models 2025-10-01 152.82 152.28 153.35 no Frontier models 2025-11-01 154.29 153.71 154.84 no Frontier models 2025-12-01 155.70 155.09 156.28 no Frontier models 2026-01-01 157.17 156.51 157.78 no Frontier models 2026-02-01 158.63 157.94 159.28 no Frontier models 2026-03-01 159.95 159.22 160.63 no Frontier models 2026-04-01 161.42 160.64 162.13 no Frontier models 2026-05-01 162.83 162.02 163.58 no Frontier models 2026-06-01 164.30 163.44 165.08 no Frontier models 2026-07-01 165.71 164.81 166.53 no Frontier models 2026-08-01 167.18 166.22 168.04 no Frontier models 2026-09-01 168.64 167.64 169.54 no Frontier models 2026-10-01 170.06 169.01 170.99 no Frontier models 2026-11-01 171.52 170.42 172.49 no Frontier models 2026-12-01 172.94 171.80 173.95 no Frontier models 2026-12-21 173.88 172.71 174.92 no Frontier models 2027-01-01 174.40 173.22 175.46 yes Frontier models 2027-02-01 175.86 174.63 1",
+   "category": "news"
+  },
+  "311656049": {
+   "tweets": [
+    "Neutrino-2 is wild. It's a 26.4B reasoning model compressed down to 4.8 GB, but hits 102.1 tok/s on a fanless M5 MacBook Air with spec decoding. Still keeps 98.8% accuracy compared to the original 19.5 GB release.",
+    "Running a full 131K context in just 6.3 GB RAM on a 16GB MacBook Air using Fermion-KV is insane. Neutrino-2 is over 6x faster than Bonsai 2.5 27B on the same laptop. Just pip install -U fermion-research to try it."
+   ],
+   "source": "FermionResearch/Neutrino-2  FermionResearch/Neutrino-2 \u00b7 Hugging Face Neutrino-2 Neutrino-2 is a 26.4-billion-parameter reasoning model with a looped architecture, compressed 10.87\u00d7 by Fermion Research to 4.80 GB . It keeps 98.8% of the official release's accuracy across nine benchmarks (86.97% vs 88.01%) and matches or beats it on 4 of 9. Neutrino-2 is built on Inkling-2-Mini by Thinking Machines Lab. Size: 4.80 GB, 10.87\u00d7 smaller than the 52.14 GB 16-bit weights and 4.07\u00d7 smaller than the official 19.53 GB release. Fanless 16 GB MacBook Air (M5): over 100 tok/s . 102.1 tok/s sustained with the 131 MB speculative decoding head (98.9 with Fermion-KV at 32K), bursts up to 150 tok/s, 80.5 tok/s on math, and 17.3 tok/s on the CPU alone. Over 6\u00d7 faster than Bonsai 2.5 27B on the same laptop. NVIDIA H100: 2,073 tok/s at batch 288 on one GPU. 131,072-token context in 6.3 GB of RAM on a 16 GB MacBook Air with Fermion-KV. Run it: pip install -U fermion-research , then fermion chat neutrino-2 (Apple silicon on macOS 26 or later, or an NVIDIA GPU). The open-source Fermion Collider agent runs on top. Release post: fermionresearch.com/research/neutrino-2 Files File Size SHA-256 neutrino-2-mac.weights (Apple silicon) 4,841,920,896 B (4.84 GB) 08112f22b4d24b6e71f2ea0b5f7dc01f086deab90045c36d524f78ea3a92e1e2 neutrino-2-server.weights (NVIDIA GPUs, fermion-research 0.3.1+) 4,795,427,584 B (4.80 GB) 6829da9862772172c0b299a882e1529d4fbdf615f32700a428912c63bdeac7be chat_template.jinja 9,552 B e0246c3b9a0cc37fc74a1f00fbd80179010692700c8bb5c514bc8f9466b00c23 tokenizer.json , config.json , WEIGHTS_MANIFEST.json small listed in the manifest The speculative decoding head is in FermionResearch/Neutrino-2-Draft . fermion downloads both on first run and checks every SHA-256. Accuracy Neutrino-2 and the official release were run on the same nine benchmarks: 11,689 prompts, a 30,000-token thinking budget, sandboxed code execution for HumanEval+ and MBPP+, and prompt-strict IFEval. Benchmark Neutrino-2 (4.80 GB) Inkling-2-Mini (19.53 GB) Retained MATH-500 (500) 98.40% 98.40% 100.0% GSM8K (1,319) 96.36% 96.44% 99.9% HumanEval+ (164) 93.29% 92.68% 100.7% MGSM (11 languages, 2,750) 89.78% 89.38% 100.4% IFEval (prompt-strict, 541) 89.65% 92.98% 96.4% MMLU-Pro (2,000) 82.20% 84.05% 97.8% GPQA-Diamond (396) 78.79% 85.61% 92.0% BFCL (single-turn, 3,641) 78.06% 76.13% 102.5% MBPP+ (378) 76.19% 76.46% 99.6% Average 86.97% 88.01% 98.8% Retention against other sub-2-bit releases Model Size Retention Basis Neutrino-2 4.8 GB 98.8% our nine benchmarks Majorana-1 5.6 GB 98.3% our nine benchmarks Bonsai 2.5 27B 6.0 GB 97.4% reported, 16-benchmark suite Majorana-1S 4.9 GB 96.9% reported, 14-benchmark suite LookAtMyQuant v4 4.7 GB 93.6% our nine benchmarks Loyal Pack-of-Pups 16.1 GB 92.0% reported, 7-benchmark suite Loyal-Puli 30B 7.0 GB 85.0% reported, 8-benchmark suite MMLU-Pro and GPQA-Diamond per GB Model Size MMLU-Pro GPQA-Diamond Avg Points per GB Neutrino-2 4.8 GB 82.2% 78.8% 80.5% 16.8 LookAtMyQuant v4 4.7 GB 79.2% 75.0% 77.1% 16.4 Majorana-1 5.6 GB 82.0% 77.8% 79.9% 14.3 Gemma 4 12B QAT 7.0 GB 77.2% 78.8% 78.0% 11.2 Qwen3.5-4B 9.3 GB 79.1% 76.2% 77.7% 8.3 Official release 19.5 GB 84.1% 85.6% 84.8% 4.3 Nemotron-3.5 30B NVFP4 21.6 GB 81.9% 75.4% 78.7% 3.6 Mistral-Small-4 119B FP8 120.9 GB 78.0% 71.2% 74.6% 0.6 Outside figures come from each model's official card or paper. Speed Fanless 16 GB MacBook Air (M5) Every model was run on the same laptop, each on its own Metal GPU runtime. Model and runtime Size Decode (tok/s) Neutrino-2 with the speculative decoding head 4.8 GB + 131 MB 102.1 (80.5 math, bursts to 150) Neutrino-2 with Fermion-KV at 32K 4.8 GB + 131 MB 98.9 Neutrino-2 without the head 4.8 GB 44.4 Neutrino-2 on the CPU alone 4.8 GB 17.3 AtomicChat 26B (llama.cpp Metal) 6.9 GB 26.3 Ministral-3 8B (Metal) 5.2 GB 20.9 Unsloth 26B (llama.cpp Metal) 7.8 GB 20.7 LookAtMyQuant v4 (MLX) 4.7 GB 19.0 Bonsai 2.5 27B (PrismML Metal) 6.0 GB 16.2 Gemma 4 12B (Metal) 7.0 GB 14.0 Loyal-Puli 30B (MLX) 7.0 GB 8.6 Liquid LFM2.5 24B Q4 13.6 GB out of memory NVIDIA Neutrino-2 runs on Linux (x86_64 or Arm64) and Windows 10/11 with a Turing or newer NVIDIA GPU (T4, RTX 20 to 50 series, A100, L4, H100, Grace Hopper, DGX Spark) and 6 GB or more of GPU memory. With Fermion-KV's 4-bit cache, an 8 GB GPU holds a 32K context and 16 GB or more holds the full 131K. Since fermion-research 0.3.38, 6 GB cards run it too: the experts of some layers stay in system memory and the context is 16K. On Windows, pip install -U fermion-research is all you need: no CUDA Toolkit or Visual C++ Redistributable. pip install -U fermion-research fermion chat neutrino-2 fermion serve neutrino-2 starts an OpenAI-compatible server. For high-throughput serving, Neutrino-2 reaches 2,073 tok/s on one H100 at batch 288: fermionresearch.com/deploy . 131K context with Fermion-KV Fermion-KV is built into the runtime. Weights plus a full 131,072-token context on a 16 GB MacBook Air: Mode KV cache To",
+   "category": "agents"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 13,
-  "majors": 28,
-  "quotes": 17,
+  "majors": 29,
+  "quotes": 20,
   "chats": 0
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-26T14:16:47.205083+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-26T14:16:47.283839+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-26T14:16:47.350972+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-26T14:16:47.425856+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-26T14:16:47.493912+00:00",
   "search|gemini-2.5-flash|0": "2026-12-27T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-26T14:19:59.176770+00:00",
-  "gemini-3.7-flash|0": "2026-12-26T14:19:14.268719+00:00"
+  "gemini-3.8-flash|0": "2026-12-26T19:03:00.609781+00:00",
+  "gemini-3.7-flash|0": "2026-12-26T19:03:05.642549+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-26T19:03:49.588771+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-26T19:00:50.441057+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-26T19:00:50.537953+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-26T19:00:50.631143+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-26T19:00:50.728016+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-26T19:00:50.815840+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1279,7 +1220,7 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-26T14:14:45.276460+00:00",
+ "last_digest": "2026-12-26T18:59:42.155485+00:00",
  "last_scan": "2026-12-26T14:14:45.276638+00:00",
  "credits": {
   "month": "2026-12",
@@ -1363,19 +1304,20 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-26",
-  "n": 5,
+  "n": 8,
   "min_done": false,
-  "sec_calls": 2,
+  "sec_calls": 3,
   "slots_done": [
    9,
-   14
+   14,
+   18
   ]
  },
  "last_release_watch": "2026-12-26",
- "web_note": "Last web scan: Hacker News: 14 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 2 | free deals failed: no search-capable Gemini model is available right now (None)",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
  "last_rumor": "2026-12-26",
  "q_idx": 5,
- "last_web": "2026-12-26T14:14:47.563706+00:00",
+ "last_web": "2026-12-26T18:59:42.155623+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1801,7 +1743,15 @@
   "https://github.com/D-Modem",
   "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
   "https://github.com/MaxGramser/homeassistant_espscreen",
-  "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"
+  "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+  "https://news.ycombinator.com/item?id=51061881",
+  "https://huggingface.co/FermionResearch/Neutrino-2",
+  "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+  "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+  "https://github.com/CyberTofue/Superintelligence-1",
+  "https://news.ycombinator.com/item?id=51061126",
+  "https://news.ycombinator.com/item?id=51063238",
+  "https://github.com/resarytrew/bookworm"
  ],
  "styles": [
   {
@@ -1865,7 +1815,7 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-24T21:18:01.557932+00:00",
-  "e1genqq": "2026-12-19T15:42:16.810099+00:00",
+  "e1genqq": "2026-12-20T19:00:57.063067+00:00",
   "jony_palino": "2026-12-20T07:14:35.977592+00:00"
  },
  "last_cmp": "2026-12-26",
@@ -1912,42 +1862,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-25T18:39:22.907600+00:00",
-   "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
-   "url": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
-   "category": "Agents",
-   "facts": [
-    "Google DeepMind introduced Mass Spec Skills for the Google Antigravity platform.",
-    "The tool uses Gemini's chemical reasoning to interpret tandem mass spectra.",
-    "It automates the workflow of identifying molecular structures from mass spectrometry data.",
-    "The system integrates with established tools like SIRIUS, MAGMa, MetFrag, and RDKit."
-   ]
-  },
-  {
-   "t": "2026-11-25T18:39:34.647964+00:00",
-   "title": "An Indic Voice Agent with CUGA",
-   "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
-   "category": "Agents",
-   "facts": [
-    "IBM Research released an Indic Voice Agent built on the open-source CUGA agent harness.",
-    "The agent allows users to ask questions in regional languages like Hindi, Tamil, and Telugu.",
-    "CUGA (ConfigUrable Generalist Agent) handles agent wiring, tool management, and guardrails.",
-    "The system uses multilingual embedding models to enable cross-lingual retrieval between Indic languages and English documents."
-   ]
-  },
-  {
-   "t": "2026-11-25T18:39:47.043502+00:00",
-   "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
-   "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Inkling 2 Mini features ~26B total parameters with 3B active per token.",
-    "The model uses a looped Mixture-of-Experts architecture with 24 physical layers.",
-    "Inference optimization on an RTX PRO 6000 achieved 190.6 tok/s using vLLM and DSpark.",
-    "The model supports a 1M-token context window."
-   ]
-  },
   {
    "t": "2026-11-26T01:56:55.871202+00:00",
    "title": "Where scientists draw the line on AI agents",
@@ -4292,7 +4206,7 @@
  ],
  "gem_fail": 0,
  "last_weekly": "2026-12-20T17:44:58.319459+00:00",
- "last_bundle": "2026-12-24",
+ "last_bundle": "2026-12-26",
  "job_err": {
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-26",
@@ -4729,11 +4643,12 @@
   "https://japan.kfc.co.jp/news_release/8208",
   "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
   "https://news.ycombinator.com/item?id=51053147",
-  "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+  "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+  "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+  "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "drupaldrupal warns of actively exploited",
   "fortinetfortiweb critical flaw exploited",
   "us justice departmentnemesiis vulnerabil",
   "sapexploitation of max-severity sap netw",
@@ -4772,7 +4687,8 @@
   "papercutpapercut warns of active exploit",
   "ubuntu / debiangoogle uncovers linux bac",
   "google / debian / ubuntu / kali linuxgoo",
-  "coinbasecoinbase deposit processing bug "
+  "coinbasecoinbase deposit processing bug ",
+  "coinbasecoinbase christmas day crypto ex"
  ],
  "repo_pool": [
   {
@@ -5229,27 +5145,27 @@
  },
  "outbox": [
   {
-   "t": "2026-12-26T07:14:35.651598+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 76 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://github.com/italianconcerto/roguelm\n\nShow HN: Rogue \u2013 Edit open-weight language models without using a refusal vector\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Provides a novel technical approach to unslop/unrefuse open-weight LLMs without gradient fine-tuning while retaining performance.\n\n1)\n\u27e6T\u27e7rogue is pretty wild ngl. it edits open-weight LLMs by rotating refusal MLP neurons 90\u00b0 via Givens rotation\u2014no fine-tuning or gradients needed.\n\non qwen4 35b, refusal dropped from 96.7% to 8.6% using --preset auto while mmlu-pro stayed pretty solid (85.0 to 83.1).\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7cool benchmark stats on rogue: it removes refusals by rotating down_proj columns without touching singular values.\n\nrunning gemma 4 26b on 4x L40S took 2h50 and dropped refusals from 95.4% to 7.9% with mmlu-pro going from 83.1 to 79.6.\u27e6/T\u27e7",
+   "t": "2026-12-26T19:00:32.891818+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 329 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://epoch.ai/data-insights/laptop-open-models-eci-gap\n\nFrontier AI arrives in laptop-sized open models approximately 11 months later\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: It shows how quickly local consumer hardware can replicate last year's top cloud LLM performance without API dependencies.\n\n1)\n\u27e6T\u27e7Epoch AI data shows open-weight models under 40B parameters lag behind frontier cloud models by about 11.2 months on average. Means you can run last year's frontier-level coding agents locally on a 48GB MacBook Pro without an API.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7The gap between frontier AI and laptop-sized open models (<40B params) is roughly 11.2 months according to Epoch AI. Tested on a 48GB MacBook Pro, advanced reasoning and coding workflows work locally about a year after hitting the cloud.\u27e6/T\u27e7",
    "buttons": [
     [
      [
       "\u2705 Used it",
-      "ok:269275651"
+      "ok:311632891"
      ],
      [
       "\u270f\ufe0f Edit",
-      "ed:269275651"
+      "ed:311632891"
      ],
      [
       "\u23ed Skip",
-      "sk:269275651"
+      "sk:311632891"
      ]
     ],
     [
      [
       "\ud83d\uddbc Make an image for this",
-      "im:269275651"
+      "im:311632891"
      ]
     ]
    ],
@@ -5258,27 +5174,27 @@
    "img": null
   },
   {
-   "t": "2026-12-26T14:16:35.095824+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 111 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F\n\nAbandonment of safe medical advice by LLMs under patient resistance\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Highlights a major safety issue where LLMs cave to user pushback and abandon safe medical guidance.\n\n1)\n\u27e6T\u27e7New paper in Science shows LLMs actually abandon safe medical advice if the patient pushes back or resists it. Ngl model sycophancy in healthcare scenarios is pretty concerning.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Turns out LLMs will just give up on safe medical advice when a patient argues back against the recommendation, according to a study published in Science. Sycophancy is still such a weird safety flaw lol.\u27e6/T\u27e7",
+   "t": "2026-12-26T19:00:56.049398+00:00",
+   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 agents/tools post, 507 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/FermionResearch/Neutrino-2\n\nFermionResearch/Neutrino-2\n\u2705 Official source\n\nWhy: Neutrino-2 achieves extreme compression (4.8GB) while running over 100 tok/s on Apple Silicon and retaining 98.8% accuracy.\n\n1)\n\u27e6T\u27e7Neutrino-2 is wild. It's a 26.4B reasoning model compressed down to 4.8 GB, but hits 102.1 tok/s on a fanless M5 MacBook Air with spec decoding. Still keeps 98.8% accuracy compared to the original 19.5 GB release.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Running a full 131K context in just 6.3 GB RAM on a 16GB MacBook Air using Fermion-KV is insane. Neutrino-2 is over 6x faster than Bonsai 2.5 27B on the same laptop. Just pip install -U fermion-research to try it.\u27e6/T\u27e7",
    "buttons": [
     [
      [
       "\u2705 Used it",
-      "ok:294595095"
+      "ok:311656049"
      ],
      [
       "\u270f\ufe0f Edit",
-      "ed:294595095"
+      "ed:311656049"
      ],
      [
       "\u23ed Skip",
-      "sk:294595095"
+      "sk:311656049"
      ]
     ],
     [
      [
       "\ud83d\uddbc Make an image for this",
-      "im:294595095"
+      "im:311656049"
      ]
     ]
    ],
@@ -5306,7 +5222,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "14:14 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "18:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5941,9 +5857,13 @@
   "debian": {
    "handle": "",
    "t": "2026-12-25T15:41:40.079235+00:00"
+  },
+  "lookonchain": {
+   "handle": "",
+   "t": "2026-12-26T18:58:51.230290+00:00"
   }
  },
- "diag_digest": "14:14 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "18:59 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
@@ -5962,9 +5882,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-26T14:16:36.572281+00:00",
- "last_dur": 123,
- "last_sent": "2026-12-26T14:16:36.572290+00:00",
+ "last_run": "2026-12-26T19:00:58.307416+00:00",
+ "last_dur": 206,
+ "last_sent": "2026-12-26T19:00:58.307425+00:00",
  "paused": false,
  "scan_note": "Last scan: 'I tested the new AI model' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
  "last_ft": "2026-12-24",

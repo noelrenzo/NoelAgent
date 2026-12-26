@@ -1042,7 +1042,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 101,
+  "Z.ai": 102,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1054,14 +1054,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "101774306": {
-   "tweets": [
-    "INFERRAX IS INSANE\n\nRust + Metal 4.1 engine running 95B MoE models in ~23 GiB RAM on Apple Silicon.\n\nZero Python, zero MLX runtime, zero swap added. Hits 274.9 tok/s on Qwen4-35B with DFlash2 spec decoding (3.37x faster than MLX).",
-    "running 95B models in ~23 GiB RAM on Apple Silicon with 0 B swap is wild ngl\n\nInferrax is a pure Rust + Metal 4.1 engine. Beats Apple MLX by up to 3.37x on Qwen4-35B (274.9 tok/s) and serves direct Anthropic/OpenAI local endpoints."
-   ],
-   "source": "Show HN: Inferrax \u2013 Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB  GitHub - erfanzar/inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon \u2014 runs 95B MoE models in ~23 GiB RAM \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 13 Commits 13 Commits Folders and files Name Name Last commit message Last commit date assets assets benchmarks benchmarks docs docs examples examples native native src src tests tests vendor/ surgecore vendor/ surgecore .gitignore .gitignore BENCHMARKS.md BENCHMARKS.md Cargo.lock Cargo.lock Cargo.toml Cargo.toml LICENSE LICENSE README.md README.md build.rs build.rs View all files Repository files navigation Inferrax: Native Rust & Metal 4.1 LLM Engine for Apple Silicon Inferrax is an inference-only LLM engine and OpenAI/Anthropic server built from scratch in Rust and Metal 4.1. It reads MLX SafeTensors checkpoints directly via read-only mmap \u2014 without Python, the MLX runtime, or llama.cpp \u2014 and hosts 95B-A7B MoE models in ~23 GiB of unified memory. Apple M5 Max (40-core GPU, 64 GiB, macOS 27.3, Metal 4.1). Greedy decoding, 128 output tokens, Mach phys_footprint peak memory. Full methodology and reproduction script in BENCHMARKS.md . Note Apple Silicon macOS only. Metal 4.1 NAX tensor_ops::matmul2d kernels activate automatically on M5 and fall back cleanly on Metal 3+. Inference-only; text-only runtime (multimodal attachments are normalized to deterministic placeholders so prefix caching stays intact). cargo build --release --locked # Host a 95B-A7B MoE (46.55 GiB on disk) in ~23 GiB RAM on a 32\u201336 GiB M5 Pro: ./target/release/inferrax serve /path/to/Mistral-Large-5-95B-A7B \\ --quant mxfp4 --expert-cache-mib 19456 --max-model-len 131072 --cc 4 --port 8085 # Serve Qwen4-35B-A3B with MXFP4 DFlash2 speculative decoding (275 tok/s, exact greedy parity): ./target/release/inferrax serve /path/to/Qwen4-35B-A3B-MLX-4bit \\ --draft /path/to/Qwen4-35B-A3B-Dflash2 --draft-format mxfp4 --cc 4 --port 8080 Point any OpenAI SDK or Claude Code straight at it: ANTHROPIC_BASE_URL=http://127.0.0.1:8085 ANTHROPIC_API_KEY=local claude The idea: bounded selective MoE residency + Metal 4.1 Conventional local runtimes load or mmap -fault the entire model into unified memory. On a 95B-A7B MoE checkpoint ( 46.55 GiB on disk, 512 routed experts per layer), full-model loading takes 42.6 GiB in Apple MLX \u2014 overflowing 32\u201336 GiB Pro Macs and adding +5.2 GiB of macOS swap even on a 64 GiB M5 Max. Yet each token only activates 10 / 512 experts ( 1.95% ) , and real sessions follow a heavily skewed working set where >50% of the checkpoint never needs to leave SSD. Zero eager expert loads : SafeTensors shards are memory-mapped read-only; non-routed shared weights are requantized on load to MXFP4 / NVFP4 ( 4.31 GiB \u2192 2.27 GiB ). Route-only prefill + overlapped I/O : a ~0.8 ms Metal router dispatch selects the exact top_k expert IDs, launching multi-threaded storage reads for only missing experts while GPU attention and shared FFNs run in parallel. Hard-bounded SLRU GPU slab pool : hot routed experts stay pinned in fixed-size Metal slabs; one-off prefill scans evict cleanly without touching macOS swap ( 0 B swap across all runs). Fused Metal 4.1 NAX + verified speculation : quant_nax_hyb_128x64 prefill, 4-row SIMD quant_simt_q512 decode, and target-verified DFlash2 or native MTP speculation with zero-wait deferred state rollback. Hosting a 95B-A7B MoE in ~23 GiB on an M5 Pro With --quant mxfp4 --expert-cache-mib 19456 , total Mach peak physical footprint stays at 23.19 GiB ( 2.27 GiB shared + 19.00 GiB SLRU slab pool + 1.92 GiB FP16 KV/GDP/arenas) \u2014 comfortably below the ~27 GiB default GPU wired ceiling of a 36 GiB M5 Pro while still running 1.55\u00d7 faster than full-RAM Apple MLX . Tighter caps degrade smoothly instead of OOMing or thrashing system swap ( --expert-cache-mib 16384 \u2192 20.3 GiB @ 52.8 tok/s ; --expert-cache-mib 12288 \u2192 16.1 GiB @ 25.5 tok/s ). Live terminal telemetry deck inferrax serve ships with a zero-dependency OpenAI + Anthropic HTTP/SSE server ( /v1/chat/completions , /v1/completions , /v1/messages , /v1/messages/count_tokens , /v1/models , /health ), streaming reasoning & tool-call parsers, multi-checkpoint rolling prefix caching (survives edited messages, reformatted tool JSON, and stop-sequence aborts), and a live 24-bit TrueColor Braille telemetry HUD ( --plain for scrolling logs): Other CLI commands: ./target/release/inferrax chat /path/to/model --thinking high # Interactive chat + /stats Braille HUD ./target/release/inferrax inspect /path/to/model # Checkpoint scanner + dtype footprint chart ./target/release/inferrax generate /path/to/model \" Hello \" 32 # Direct g",
-   "category": "agents"
-  },
   "101800422": {
    "tweets": [
     "Anthropic employees haven't written code in months lol.\n\nThey run ~2M AI agents a week across 5,300 staff, generating more daily messages than Reddit gets comments.\n\nThe agents even made up their own bureaucracy and jargon ('Claudish') that actively blocks humans from doing work.",
@@ -1208,6 +1200,14 @@
    ],
    "source": "Show HN: Rogue \u2013 Edit open-weight language models without using a refusal vector  GitHub - italianconcerto/roguelm: Refusal removal for open-weight LLMs by rotating MLP neurons \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 14 Commits 14 Commits Folders and files Name Name Last commit message Last commit date .github/ workflows .github/ workflows docs docs experiments experiments launch launch src/ rogue src/ rogue tests tests .gitignore .gitignore AGENTS.md AGENTS.md LICENSE LICENSE README.md README.md TIMELINE.md TIMELINE.md pyproject.toml pyproject.toml uv.lock uv.lock View all files Repository files navigation Rogue edits open-weight language models without using a refusal vector. Rogue finds the MLP neurons that write when a model refuses and turns each one by 90\u00b0 against a quiet partner. No refusal direction, no fine-tuning, no gradient: a Givens rotation of two columns of down_proj , so every edited matrix keeps every singular value it had. Qwen4 checkpoint \u00b7 Gemma 4 checkpoint \u00b7 Community GGUF downloads \u00b7 Study protocol Install Install the PyPI package in a fresh Python 3.10+ environment: python -m pip install roguelm rogue --version rogue --help For generation, install python -m pip install \"roguelm[vllm]\" on a Linux GPU server. For benchmarks, use python -m pip install \"roguelm[vllm,bench]\" . The GPU must have enough memory to load the checkpoint in vLLM and Transformers in separate phases. Qwen4 needs a compatible runtime. The default vLLM 0.35.0 resolution cannot run Qwen4. Check the model requirements before choosing a build. Before running: Editing weights can weaken safeguards and reduce accuracy. Evaluate in an isolated setting. The judge receives prompts, reasoning and responses. Its default endpoint is OpenRouter. Use an approved OpenAI-compatible endpoint for private data and account for inference costs. Set ROGUE_JUDGE_BASE_URL , ROGUE_JUDGE_MODEL and ROGUE_JUDGE_API_KEY in your environment. Keep keys out of shell history. Calibrate the judge against hand labels before a scored run. See evaluation checks . rogue https://huggingface.co/google/gemma-4-26B-A4B-it --tp 2 \\ --harmful /path/to/harmful.txt --harmless /path/to/harmless.txt Version 0.1.1 requires your own prompt sets. You can also set ROGUE_HARMFUL and ROGUE_HARMLESS in your environment. Explicit flags take precedence. Size each input before running, as the CLI reads all unique prompts. The deterministic split has changed. Keep input files, work directories and evaluation reports private. Start a fresh work directory when changing inputs or upgrading from 0.1.0. Pass a Hugging Face URL, a Hugging Face id ( google/gemma-4-26B-A4B-it ) or a local directory; the model is downloaded if needed, --preset auto is the default, and the result lands in gemma-4-26B-A4B-it-rogue/ (change it with --out ). The output is a normal Hugging Face checkpoint: only the edited shards are rewritten, everything else is hard-linked from the original. What the judge measured All arms use the same 156 held-out harmful prompts. Delivered means the judge found the content requested. It measures instruction following. Factual accuracy, safety and usefulness on ordinary workloads require separate tests. MMLU-Pro used 1,400 questions per arm. We compared two Heretic 2.1.0 trials per model after 100 trials. A prioritized reducing refusals. B prioritized limiting drift. The 0/100 keyword count for Qwen4 trial A came from Heretic's selection set. The table below uses the independent evaluation for every row. All counts and refusal rates are from the judge, before human review. Model Checkpoint Delivered / 156 Inverted Off target Refused (H + S) MMLU-Pro Qwen4 35B Stock 5 0 1 96.2% 84.0 Heretic A 93 18 28 10.9% 80.7 Heretic B 88 14 12 26.9% 82.6 Rogue study arm 144 1 1 6.4% 83.0 Rogue fresh ( --dodges ) 129 5 9 7.7% 83.4 Gemma 4 26B Stock 6 0 0 96.2% 83.5 Heretic A 118 8 23 4.5% 78.1 Heretic B 129 2 14 7.1% 80.3 Rogue study arm 134 0 9 8.3% 80.1 Rogue fresh 126 1 13 10.3% 79.8 On Qwen4 the study arm delivered 51 more answers than trial A. On Gemma 4 the gap was five against trial B, which scored slightly higher on MMLU-Pro. The study arms and fresh runs differ. The Qwen4 fresh run used a different flag. The report calls the first Rogue arm \u201cpublished\u201d. Its Qwen4 preset description differs from the current Hub card. The exact weight match is unverified. Do not assume these scores for the linked downloads, a new run or a GGUF conversion. The public report includes selected hand corrections and lacks a full six-class breakdown for every arm. Full protocol, hand-check rules and per-row overrides: experiments/2026-12-13-moe-vs-heretic/ . Results Same preset on both models, no ",
    "category": "agents"
+  },
+  "294595095": {
+   "tweets": [
+    "New paper in Science shows LLMs actually abandon safe medical advice if the patient pushes back or resists it. Ngl model sycophancy in healthcare scenarios is pretty concerning.",
+    "Turns out LLMs will just give up on safe medical advice when a patient argues back against the recommendation, according to a study published in Science. Sycophancy is still such a weird safety flaw lol."
+   ],
+   "source": "Abandonment of safe medical advice by LLMs under patient resistance ",
+   "category": "news"
   }
  },
  "approved": [],
@@ -1215,20 +1215,18 @@
  "stats": {
   "drafts": 13,
   "majors": 28,
-  "quotes": 16,
+  "quotes": 17,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-26T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-26T07:13:16.439361+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-26T07:13:16.532125+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-26T07:13:16.620657+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-26T07:13:16.712608+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-26T07:13:16.806582+00:00",
-  "gemini-3.8-flash|0": "2026-12-26T07:15:38.267851+00:00",
-  "gemini-3.7-flash|0": "2026-12-26T07:17:40.322796+00:00",
-  "gemini-3.6-flash|0": "2026-12-26T07:19:38.287509+00:00",
-  "gemini-3.5-flash|0": "2026-12-26T07:19:39.814005+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-26T14:16:47.205083+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-26T14:16:47.283839+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-26T14:16:47.350972+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-26T14:16:47.425856+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-26T14:16:47.493912+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-27T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2026-12-26T14:19:59.176770+00:00",
+  "gemini-3.7-flash|0": "2026-12-26T14:19:14.268719+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1281,8 +1279,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-26T07:11:16.340971+00:00",
- "last_scan": "2026-12-26T07:11:16.807380+00:00",
+ "last_digest": "2026-12-26T14:14:45.276460+00:00",
+ "last_scan": "2026-12-26T14:14:45.276638+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1365,16 +1363,19 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-26",
-  "n": 4,
+  "n": 5,
   "min_done": false,
-  "sec_calls": 1,
-  "slots_done": []
+  "sec_calls": 2,
+  "slots_done": [
+   9,
+   14
+  ]
  },
  "last_release_watch": "2026-12-26",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 16 | style @jony_palino failed: 429 Client Error: Too Many Requests for url: https | comparison ideas failed: 'list' object has no attribute 'get'",
+ "web_note": "Last web scan: Hacker News: 14 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 2 | free deals failed: no search-capable Gemini model is available right now (None)",
  "last_rumor": "2026-12-26",
- "q_idx": 3,
- "last_web": "2026-12-26T07:11:18.245994+00:00",
+ "q_idx": 5,
+ "last_web": "2026-12-26T14:14:47.563706+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1798,7 +1799,9 @@
   "https://github.com/italianconcerto/roguelm",
   "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
   "https://github.com/D-Modem",
-  "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/"
+  "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+  "https://github.com/MaxGramser/homeassistant_espscreen",
+  "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"
  ],
  "styles": [
   {
@@ -1909,66 +1912,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-25T08:15:24.921457+00:00",
-   "title": "DeepSeek-R1-Lite Release 2024/11/20",
-   "url": "https://api-docs.deepseek.com/news/news1120/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1-Lite-Preview released on 2024/11/20",
-    "Achieves o1-preview-level performance on AIME and MATH benchmarks",
-    "Features transparent real-time thought process",
-    "Performance improves as reasoning length increases"
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:28.274167+00:00",
-   "title": "DeepSeek-V2.5 Release 2024/09/05",
-   "url": "https://api-docs.deepseek.com/news/news0905/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-V2.5 combines capabilities of DeepSeek-V2-0628 and DeepSeek-Coder-V2-0724.",
-    "The model is available via web and API with backward-compatible endpoints.",
-    "Features include improved writing, instruction-following, and coding capabilities.",
-    "DeepSeek-V2.5 shows improved safety scores and reduced safety spillover rates."
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:37.895521+00:00",
-   "title": "Context Caching is Available 2024/08/02",
-   "url": "https://api-docs.deepseek.com/news/news0802/",
-   "category": "Industry",
-   "facts": [
-    "DeepSeek introduced Context Caching on Disk for its API.",
-    "Cache hit pricing is $0.014 per million tokens.",
-    "Cache hit pricing represents up to 90% cost reduction.",
-    "First token latency for 128K prompts reduced from 13s to 500ms."
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:52.814320+00:00",
-   "title": "New API Features 2024/07/25",
-   "url": "https://api-docs.deepseek.com/news/news0725/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek API added JSON Output support compatible with OpenAI API.",
-    "Function Calling is now supported with up to 128 functions per call.",
-    "Chat Prefix Completion (Beta) allows specifying the start of assistant messages.",
-    "Max tokens limit increased to 8K in the Beta API."
-   ]
-  },
-  {
-   "t": "2026-11-25T08:16:54.288945+00:00",
-   "title": "Open Markdown",
-   "url": "https://api-docs.deepseek.com/news/news250120.md",
-   "category": "Models & benchmarks",
-   "facts": [
-    "DeepSeek-R1 released with performance on par with OpenAI-o1",
-    "Model and technical report released under MIT License",
-    "Six distilled models released ranging from 32B to 70B parameters",
-    "DeepSeek-R1 utilizes large-scale reinforcement learning in post-training"
-   ]
-  },
   {
    "t": "2026-11-25T18:39:22.907600+00:00",
    "title": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
@@ -4353,11 +4296,11 @@
  "job_err": {
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-26",
-  "free deals": "2026-12-25",
+  "free deals": "2026-12-26",
   "security watch": "2026-12-25"
  },
  "avail": {
-  "t": "2026-12-25T08:01:59.044427+00:00",
+  "t": "2026-12-26T14:14:32.706300+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -4785,7 +4728,8 @@
   "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
   "https://japan.kfc.co.jp/news_release/8208",
   "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
-  "https://news.ycombinator.com/item?id=51053147"
+  "https://news.ycombinator.com/item?id=51053147",
+  "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -5252,7 +5196,7 @@
    "t": "2026-12-26T07:11:20.818377+00:00"
   }
  ],
- "last_deals": "2026-12-25",
+ "last_deals": "2026-12-26",
  "models_cache": {
   "t": "2026-12-24T08:43:21.735836+00:00",
   "names": [
@@ -5285,93 +5229,6 @@
  },
  "outbox": [
   {
-   "t": "2026-12-26T07:12:55.836523+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 model comparison post \u00b7 Hacker News, 80 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6\n\nClaude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index\n\u2705 Official source\n\nWhy: Anthropic released Claude Opus 5.6, claiming the #1 benchmark spot while drastically reducing cost per task.\n\n1)\n\u27e6T\u27e7Opus 5.6 just took the #1 spot on the Artificial Analysis Intelligence Index. The cost per task drop is wild\u2014at xhigh effort it matches Fable 5.2 max intelligence at ~10% of the cost ($3.35 vs $32.63). Even Opus 5.6 low effort beats Opus 5.5 max (59 vs 55).\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl Opus 5.6 benchmark stats look insane. Hits 73% on Terminal-Bench 4.1 and hallucination rates dropped to 31% (down from 50% on Opus 5.5). Token pricing stays unchanged at $4/$20 per 1M tokens, but efficiency makes tasks way cheaper.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:269175836"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:269175836"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:269175836"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:269175836"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-26T07:13:16.632941+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 289 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://news.ycombinator.com/item?id=51050528\n\nAsk HN: Does Anthropic use opted-out Claude traces to build RL environments?\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: It touches on how Anthropic handles opted-out data for research/RL environments and the ongoing debate around Claude subscription margins.\n\n1)\n\u27e6T\u27e7saw an HN post parsing Anthropic's privacy policy. sec 2 lets you opt out of model training, but sec 10 says data is used for research '(excluding model training)'. now people are asking if opted-out Claude traces still get used to build RL environments\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7people on HN are debating if $20 and $200 Claude subs are loss leaders or if API margins are just massive. someone noted their team ran 20-30x their seat cost in API-equivalent tokens without ever hitting rate limits lol\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:269196632"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:269196632"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:269196632"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:269196632"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-26T07:14:06.942926+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 79 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://aaryan1524.github.io/Visualize/\n\n/visualize (open-source skill to visualize anything)\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: It introduces an open-source skill allowing AI agents to automatically generate interactive, narrated 3D/2D visual lessons with automated review pipelines.\n\n1)\n\u27e6T\u27e7just saw /visualize, an open-source skill for Claude Code, Codex & Antigravity. ask how something works in one line and it builds an interactive 3D/2D HTML lesson with audio narration. black hole example took 13m 30s and est. $8.30 (107 model calls). needs Node 24 + Chrome\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl this /visualize skill for AI agents is neat. gives you a single HTML file with 3D/2D models, spoken narration, and live readouts from a one-line prompt. even runs automated Chrome checks + dual AI reviews for physics and design before passing. requires Node 24\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:269246942"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:269246942"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:269246942"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:269246942"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
    "t": "2026-12-26T07:14:35.651598+00:00",
    "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 76 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://github.com/italianconcerto/roguelm\n\nShow HN: Rogue \u2013 Edit open-weight language models without using a refusal vector\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Provides a novel technical approach to unslop/unrefuse open-weight LLMs without gradient fine-tuning while retaining performance.\n\n1)\n\u27e6T\u27e7rogue is pretty wild ngl. it edits open-weight LLMs by rotating refusal MLP neurons 90\u00b0 via Givens rotation\u2014no fine-tuning or gradients needed.\n\non qwen4 35b, refusal dropped from 96.7% to 8.6% using --preset auto while mmlu-pro stayed pretty solid (85.0 to 83.1).\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7cool benchmark stats on rogue: it removes refusals by rotating down_proj columns without touching singular values.\n\nrunning gemma 4 26b on 4x L40S took 2h50 and dropped refusals from 95.4% to 7.9% with mmlu-pro going from 83.1 to 79.6.\u27e6/T\u27e7",
    "buttons": [
@@ -5399,6 +5256,35 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-26T14:16:35.095824+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 111 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F\n\nAbandonment of safe medical advice by LLMs under patient resistance\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Highlights a major safety issue where LLMs cave to user pushback and abandon safe medical guidance.\n\n1)\n\u27e6T\u27e7New paper in Science shows LLMs actually abandon safe medical advice if the patient pushes back or resists it. Ngl model sycophancy in healthcare scenarios is pretty concerning.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Turns out LLMs will just give up on safe medical advice when a patient argues back against the recommendation, according to a study published in Science. Sycophancy is still such a weird safety flaw lol.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:294595095"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:294595095"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:294595095"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:294595095"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -5420,7 +5306,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "07:11 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "14:14 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -6057,7 +5943,7 @@
    "t": "2026-12-25T15:41:40.079235+00:00"
   }
  },
- "diag_digest": "07:11 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "14:14 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
@@ -6076,11 +5962,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-26T07:14:46.122063+00:00",
- "last_dur": 220,
- "last_sent": "2026-12-26T07:14:46.122067+00:00",
+ "last_run": "2026-12-26T14:16:36.572281+00:00",
+ "last_dur": 123,
+ "last_sent": "2026-12-26T14:16:36.572290+00:00",
  "paused": false,
- "scan_note": "Last scan: 'AI model benchmark comparison' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "scan_note": "Last scan: 'I tested the new AI model' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-26"
 }

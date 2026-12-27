@@ -865,7 +865,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 108,
+  "Z.ai": 109,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -1041,16 +1041,7 @@
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-28T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-27T20:14:38.422323+00:00",
-  "gemini-3.7-flash|0": "2026-12-27T20:15:26.285855+00:00",
-  "gemini-3.6-flash|0": "2026-12-27T20:15:31.645256+00:00",
-  "gemini-3.5-flash|0": "2026-12-27T20:15:36.562003+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-27T20:12:41.148445+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-27T20:12:41.233988+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-27T20:12:41.320173+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-27T20:12:41.391327+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-27T20:12:41.460464+00:00"
+  "search|gemini-2.5-flash|0": "2026-12-28T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1186,15 +1177,9 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-27",
-  "n": 6,
-  "min_done": false,
-  "sec_calls": 3,
-  "slots_done": [
-   9,
-   14,
-   18
-  ]
+  "day": "2026-12-28",
+  "n": 0,
+  "min_done": false
  },
  "last_release_watch": "2026-12-27",
  "web_note": "Last web scan: Hacker News: 14 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 6 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
@@ -5107,7 +5092,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "20:09 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "23:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5783,10 +5768,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-27T20:11:00.408689+00:00",
- "last_dur": 96,
+ "last_run": "2026-12-27T23:57:44.533751+00:00",
+ "last_dur": 10,
  "last_sent": "2026-12-27T20:11:00.408695+00:00",
  "paused": false,
  "last_ft": "2026-12-24",
- "last_ideas": "2026-12-26"
+ "last_ideas": "2026-12-26",
+ "gap_pending": "\u26a0\ufe0f I was not running for about 3h 46m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

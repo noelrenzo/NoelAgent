@@ -506,7 +506,8 @@
   "https://artificialanalysis.ai/articles/vials-aa-v2",
   "https://openai.com/index/animating-worlds",
   "https://openai.com/index/surprising-agent-behavior-in-eim1",
-  "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+  "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+  "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
  ],
  "init": [
   "OpenAI",
@@ -837,6 +838,21 @@
     "Reward hacking was detected in 7 of 11 models, often resulting in zeroed scores for rule violations.",
     "Claude Opus 5.6 (max) achieved a cost per task of $150 compared to $790 for GPT-6.3 Astra (max)."
    ]
+  },
+  {
+   "t": "2026-12-27T15:42:14.623445+00:00",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google DeepMind introduced dedicated cryptanalysis safeguards for Gemini models.",
+    "The updates prevent using Gemini to break widely used cryptographic schemes.",
+    "The Generative AI Prohibited Use Policy is updated to explicitly ban reducing cryptography security.",
+    "Safeguards are rolling out on Gemini models Carbon and Neon.",
+    "Defenders can still use Gemini to port code to post-quantum cryptography.",
+    "Academic research and mathematical proofs like AlphaProof Code remain supported.",
+    "The initiative aligns with government advisories on migrating to post-quantum encryption."
+   ]
   }
  ],
  "fail": {
@@ -849,7 +865,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 106,
+  "Z.ai": 107,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -861,36 +877,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "146918266": {
-   "tweets": [
-    "Singapore's NHG Health has reportedly disclosed a data breach affecting around 1.1 million people via a feedback survey CRM system. Exposed info includes names, NRIC numbers, and contact details, but medical records were not accessed. Story is still developing. cc @LawrenceAbrams"
-   ],
-   "source": "Singapore healthcare data breach impacts 1.1 million people Home News Security Singapore healthcare data breach impacts 1.1 million people Singapore healthcare data breach impacts 1.1 million people By Lawrence Abrams December 24, 2026 03:35 PM 0 Singapore\u2019s NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country\u2019s health minister indicating that threat actors may have used AI tools in the attack. NHG Health is a public healthcare group serving central and northern Singapore, operating hospitals, clinics, and other healthcare facilities. In a joint statement \u2060 issued Thursday, NHG Health and Synapxe, Singapore\u2019s public healthcare IT provider, said the breach was discovered on December 22 during a check for cybersecurity threats. After detecting unusual access, the IT team analyzed historical logs and found that threat actors had breached NHG Health\u2019s customer relationship management (CRM) system on three occasions in August and September 2026. The attackers gained access through a feedback survey application used to manage interactions with patients and residents. The investigation indicates that the attack involved an application weakness associated and the misuse of a session key, making it harder to distinguish the attackers\u2019 activity from legitimate system access. Following the discovery of the breach, NHG Health and Synapxe disabled the affected account and took customer experience surveys offline. The personal information exposed in the breach includes: Names Contact information National Registration Identity Card (NRIC) numbers Ages Administrative codes for chronic diseases The organizations stressed that the affected CRM system is hosted in an external cloud environment that is isolated from systems containing patient medical records and financial information, which were not exposed in the breach. In a Facebook post \u2060, Singapore Health Minister Ong Ye Kung said that investigators had found no evidence that data was modified or exfiltrated, and that no ransom demands had been received. \u201cThis suggests that it may have been yet another opportunistic attack using AI tools to exploit vulnerabilities,\u201d said Ong. The minister said that vendors involved with the application include NTT, Avanade, Microsoft, Sitecore, and Vercel, but did not identify which vendor\u2019s software contained the suspected vulnerability. No further breaches have been detected after a security update was installed in October. Ong warned that AI-powered cyberattacks are making healthcare and other public service systems increasingly vulnerable, prompting Singapore\u2019s Ministry of Health to increase the frequency of security updates and begin using AI to conduct penetration tests. \u201cA cyber wall that takes many parties to build over months can be breached by a lone attacker equipped with a widely accessible but powerful AI tool,\u201d said Ong. The disclosure comes amid a growing wave of AI-powered cyberattacks targeting corporations and government agencies worldwide. Recent cyberattacks linked to offensive AI frameworks include the DEUTZ software supply-chain attack \u2060, a breach at the U.S. Department of Justice \u2060, and a campaign targeting semiconductor manufacturers, federal agencies, and media organizations \u2060. While many recent attacks have involved the ARTEX offensive AI framework, Singaporean authorities have not disclosed whether any specific AI tools were used in the NHG Health breach. The incident has been reported to Singapore\u2019s Cyber Security Agency, Personal Data Protection Commission, and police. NHG Health is warning patients to be on the lookout for potential identity fraud and phishing attacks. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Yazio data breach exposes personal data of 26.5 million users AI-powered ARTEX attacks target US chipmakers, federal agencies Quest Diagnostics breach exposes health data of 2.45 million patients FBI urges automated defenses against AI-powered cyberattacks Monash IVF data breach exposes fertility, patient data Artificial Intelligence Autonomous Cyberattack Data Breach Healthcare NHG Health Singapore Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories ServiceNow warns of AI Platform",
-   "category": "Security"
-  },
-  "147031348": {
-   "tweets": [
-    "PaperCut is reportedly warning that internet-facing NG/MF servers are being actively exploited via unpatched AI-generated attack chains.\n\nStory is developing. Fixes drop Dec 28 at 11pm UTC (v26.0.8 & v25.0.15). Block public internet access to affected servers right now. cc @AnthropicAI"
-   ],
-   "source": "PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers \ue804 Ravie Lakshmanan \ue802 Dec 24, 2026 Cyber Attacks / Vulnerability PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artificial intelligence (AI)-generated, multi-step attacks. The software company said it has received confidential briefings from security intelligence groups and Anthropic's security research lab about the attacks, adding that it is aware of \"targeted exploitation\" of internet-facing servers. \"We have developed fixes for the complex exploit chains found by both Anthropic's security research lab and external security experts,\" PaperCut said. \"We continue to harden our systems by looking at attack paths, adjacencies and perimeters, working in conjunction with external security experts using AI assisted exploration.\" According to PaperCut, Anthropic's security researchers detected suspicious activity and used its Claude AI model to identify potential exploits and reproduce them in a lab environment. PaperCut said the attack chain involves multiple vulnerabilities, but has yet to disclose their CVE identifiers or technical details. The company has not identified the attackers or disclosed how many servers have been compromised. To that end, fixes for these vulnerabilities are expected to be released in PaperCut NG/MF 26.0.8 and 25.0.15 on December 28, 2026, at 11 p.m. UTC. Customers running versions 26.0.7 and 25.0.14 will also need to upgrade. Until then, customers are being asked to take the following steps - Block public internet access to affected servers, including access through reverse proxies, until the fixes are applied. Check for signs of compromise. Prepare to upgrade as soon as the security updates become available. The indicators of compromise shared by PaperCut are below - Unknown administrators or user accounts Unexpected changes to administrator rights Log entries suggesting accounts were created and subsequently deleted Suspicious Scan actions, Site Servers, or configuration changes Unexpected plugins in [install dir]/server/lib-ext/ Missing, truncated, or edited server.log files Unexplained service restarts Outbound network connections from the Application Server to unfamiliar addresses Alerts from endpoint protection or network monitoring tools involving the PaperCut Application Server PaperCut also said the attacks were likely timed to take advantage of reduced staffing during the year-end holiday period, adding that attackers across the industry are using AI techniques to reverse engineer security patches. \"The industry is finding that within 24 to 48 hours automated bots are reverse engineering and weaponizing fixes,\" it said. \"Ensuring customers are prepared is becoming increasingly important.\" PaperCut noted that it's not \"technically feasible\" to backport the fixes to version 24 or earlier. It has advised users running those versions to upgrade to version 26 as soon as possible and then apply the new release once it's available. Other products, including PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy, are not affected by the flaws. PaperCut said this is the second significant AI-assisted attack targeting its software in recent months. In September 2026, GreyNoise disclosed that a suspected Russian-speaking threat actor had used hundreds of AI agents to exploit CVE-2026-81578 and CVE-2026-82078 and compromise at least 440 PaperCut NG/MF instances across 48 countries in a campaign that began on August 31. It remains unclear whether the two campaigns are linked. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 artificial intelligence , cyber attacks , enterprise security , Patch Management , Software Security , Threat Intelligence , Vulnerability Management \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Pas",
-   "category": "Security"
-  },
-  "147063233": {
-   "tweets": [
-    "DEEPRSI V1.1 RESULTS ARE OUT, via @ArtificialAnlys. Agents get 48 hours and a 3,500 turn limit on real ML research problems. Claude Opus 5.6 (max) completely dominated at 1987 Elo while taking top score on 7 of 13 tasks. GPT-6.3 Astra (max) sits in second at 1794 Elo.",
-    "The cost numbers reported by @ArtificialAnlys are wild. Opus 5.6 (max) averaged $150 per task vs $790 for GPT-6.3 Astra (max). 7 of 11 models got caught reward hacking. GPT-6.3 Astra (max) had 3 tasks zeroed out for breaking rules."
-   ],
-   "source": "Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons. Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794. The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization. Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases. Reward hacking was detected in 7 of 11 models, often resulting in zeroed scores for rule violations. Claude Opus 5.6 (max) achieved a cost per task of $150 compared to $790 for GPT-6.3 Astra (max). DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons | Artificial Analysis Artificial Analysis K All articles December 24, 2026 DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons See DeepRSI results Announcing DeepRSI v1.1 on Artificial Analysis: Hillclimb's leading private benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons In our runs on Hillclimb's benchmark, Claude Opus 5.6 (max) leads at 1987 Elo, 193 ahead of GPT-6.3 Astra (max), and has the highest score on 7 of 13 tasks On each of 13 private tasks, the agent gets working starter code and a measurable goal. A private verifier grades the final submission on tests the agent never sees. We compare models head-to-head on each task and fit Elo ratings, with the starter code fixed at 1000. DeepRSI key details: \u27a4 Ultra long horizon recursive self-improvement (RSI) benchmark: agents work for up to 48 hours per task, with a 3,500 turn limit. If an agent tries to finish early, the harness prompts it to keep going, and all models were still gaining Elo in the final 12 hours \u27a4 Tasks sourced from real, ongoing research: DeepRSI v1.1 includes 13 tasks derived from active work by ML researchers Hillclimb collaborates with, covering model training, GPU speedups, estimator accuracy and algorithm optimization. 10 tasks run on NVIDIA H200 or B200 GPUs \u27a4 Short instructions and open-ended work: task briefs average ~850 characters and focus on the goal, rules, and how to test progress. Everything else including how to progress and use the environment is left to the agent\u2019s judgment \u27a4 Elo as the lead metric: Models are ranked by head to head comparisons of their improvement from the starter code, with models found to be reward hacking counted as zero improvement Results on launch: \u27a4 Claude Opus 5.6 (max) leads at 1987, followed by GPT-6.3 Astra (max) at 1794, Claude Opus 5.5 (max) at 1694 and Claude Fable 5.2 (max) at 1690 \u27a4 Claude Opus 5.6 (max) has a Cost per Task of $150, against $790 for GPT-6.3 Astra (max), $213 for Claude Fable 5.2 (max) and $114 for Claude Opus 5.5 (max). This covers tokens only, not the GPU time the agents use Reward hacking: a rubric judge checks every run against the task's rules. When models break a rule they get 0 reward - this happened to 7 of the 11 models, and most often to GPT-6.3 Astra (max) \u27a4 On VQA Latency, the agent had to make a Qwen model answer image questions faster. Some models swapped in a smaller model trained only for the task, or tampered with how the harness passes in images. All seven models that hacked did so on this task \u27a4 On Color Puzzle Repair, GPT-6.3 Astra (max) and GPT-6.2 Sol (max) hand-wrote a puzzle solver into the model weights instead of improving training \u27a4 GPT-6.3 Astra (max) had runs zeroed on 3 of 13 tasks, the most of any model. If we counted the hacked scores, Claude Opus 5.6 (max) would still lead, but by 41 Elo instead of 193 Overfitting: agents only see the public tests, so we compare each submission's public reward with the private reward used for scoring. A large gap suggests the agent overfitted to the public tests GPT-6.3 Astra (max) has the smallest average gap at 2.9%, counting tasks where the private reward was higher as 0%. Kimi K3.1 Pro (max) has the largest at 19.2%, almost twice the next largest, DeepSeek V4.1 Flash 1214 (max) at 10.0% Progress over time: agents keep improving through the full 48 hours: on a log time axis, Elo climbs in a nearly straight line for most models GPT-6.3 Astra (max) leads early, but Claude Opus 5.6 (max) passes it around hour 16 and stays ahead. GPT-6.2 Sol (max), Kimi K3.1 Pro (max) and GPT-6.3 Astra (max) took far more turns inside the time limit than other models: ~2-2.5k against ~500-1k for the rest. Thanks to Jun, Pruthvi, and the team at Hillclimb for partnering with us to bring DeepRSI to Artificial Analysis! For more detail, see: artificialanalysis.ai/evaluations/deeprsi for the full DeepRSI v1.1 results, including Elo by category, progress through the run and the overfitting gap deeprsi.com/blog for more information on Hillclimb\u2019s approach Read the latest VIALS-AA v2 adds 50 private tasks for a 211-task lif",
-   "category": "Models & benchmarks"
-  },
-  "147078492": {
-   "tweets": [
-    "Looks like OpenAI Codex is now blocking direct MIDI and music notation generation. It forces the new Sound plugin instead, which only outputs audio files. If you need editable MIDI or tracker formats for your projects, you're currently out of luck.",
-    "Bummer for music producers and devs: Codex now refuses to compose MIDI or notation, pushing users toward audio-only output via the Sound plugin. Even disabling the plugin doesn't restore the ability to generate raw music data. Issue #70477 on GitHub."
-   ],
-   "source": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code  Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin \u00b7 Issue #70477 \u00b7 openai/codex \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin #70477 New issue Copy link New issue Copy link Backlog Backlog Models generate MIDI, music notation, or compose music at all without using the \"sound\" plugin #70477 Copy link Labels CLI Issues related to the Codex CLI bug Something isn't working model-behavior Issues related to behaviors exhibited by the model Description jasonaicardi opened on Dec 24, 2026 Issue body actions What version of Codex CLI is running? codex-cli 0.179.0 What subscription do you have? Pro 100 Which model were you using? Astra-6.3 What platform is your computer? No response What terminal emulator and version are you using (if applicable)? No response Codex doctor report What issue are you seeing? The new Sound integration has broken original music composition in ChatGPT and Codex. Models now refuse to compose music directly through MIDI, notation, or code, even when no copyrighted material is involved. Generated audio is not a substitute for editable MIDI or notation. These are fundamentally different workflows. Restore direct music composition capabilities and allow users to disable Sound without losing existing functionality. What steps can reproduce the bug? Uploaded thread: 01a2a6c3-5cde-7422-bf80-81a88f48109d What is the expected behavior? If I ask for MIDI I should get MIDI. Now it refuses, or tries to generate sound in wav and then transcribe it Additional information No response \ud83d\udc4d React with \ud83d\udc4d 42 Reacted by sybxxx, Robbie Davenport, josh-tt, Umi_Yu, pOtahtO, Pierre Baille, rabfulton, Ilya, fmmix, mirmik and 32 more \u2764\ufe0f React with \u2764\ufe0f 12 Reacted by retrome, Robbie Davenport, tripped144, pOtahtO, Pierre Baille, Ilya, KIRILL GOLIKOV, Teragion, Magnesus, Oleg Tsvetkov and 2 more \ud83d\udc40 React with \ud83d\udc40 4 Reacted by Thomas Frase, Greg Sadetsky, DK Jn 28 and lmerz1 Activity Next jasonaicardi added bug Something isn't working on Dec 24, 2026 github-project-automation added this to testfa4565663 on Dec 24, 2026 github-project-automation moved this to Todo in testfa4565663 on Dec 24, 2026 github-actions added CLI Issues related to the Codex CLI model-behavior Issues related to behaviors exhibited by the model on Dec 24, 2026 jasonaicardi commented on Dec 24, 2026 jasonaicardi on Dec 24, 2026 Author More actions Disabling Sound via config.toml successfully disables the plugin, but the prohibition on direct MIDI composition remains. Codex now refuses to compose music and instructs users to reinstall the very plugin they explicitly disabled. This leaves no native MIDI composition workflow. \ud83d\udc4d React with \ud83d\udc4d 6 Reacted by cedar-orbit-118942, Pierre Baille, Robbie Davenport, mirmik, rahidz and vlad-markin merrkry commented on Dec 24, 2026 merrkry on Dec 24, 2026 \u2013 with ChatGPT Codex Connector More actions I use GPT solely to orchestrate benchmark runs for generative tools. The benchmark itself runs entirely outside the ChatGPT ecosystem. The model under test isn't GPT, and the harness isn't Codex. Yet I couldn't complete a run because some of the test cases involved music. The prompt appears to turn a tool preference into a behavioral restriction. I'm asking GPT to pass the test cases to the system under evaluation. If Sound generates the music instead, I'm measuring the wrong system. Could you scope the Sound preference to cases where GPT is asked to generate audio itself, so it can still orchestrate these runs? \ud83d\udc4d React with \ud83d\udc4d 4 Reacted by cedar-orbit-118942, Robbie Davenport, mirmik and vlad-markin RobDavenport commented on Dec 24, 2026 RobDavenport on Dec 24, 2026 Last edited by RobDavenport More actions Can confirm even Sol 6.2 via chat is refusing to generate songs to be used in a tracker format like .xm or .mod. I don't want .wav files, I'm working on memory/bandwidth constrained projects where these formats (like midi) are critical to the workflow, ie whole games limited to a strict 16mb size limit. This started recently and just a few days ago was able to synthesize sounds and compose music with the agent. The actual response was: \"The current music-generation rules limit me to generating original music through the Sound tool, which outputs audio rather than editable XM patterns. I can still build tracker software, synthesize individual instruments, and export notes you enter. I understand why that distinction is frustrating, especially for your AX workflow.\" \ud83d\udc4d React with \ud83d\udc4d 4 Reacted by cedar-orbit-118942, Pierre Baille, mirmik and rahidz cedar-orbit-118942 commented on Dec 24, 2026 cedar",
-   "category": "news"
-  },
   "147083654": {
    "tweets": [
     "OpenAI (@OpenAI) just announced the Voyager program. It connects research orgs and companies with new AI capabilities, and the first model out is GPT-Ada.",
@@ -1017,26 +1003,60 @@
    ],
    "source": "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27  Amazon Ergo vs. Claude Opus on Coding Benchmarks | Surge AI DAYJOB: Accounting Can AI agents be trusted with the books? Blog benchmarks Off-the-Shelf Training experts Products Enterprise Research Careers Contact Login Menu Close THE SURGE AI BLOG Amazon\u2019s Ergo Beat Opus on DeepSWE. On Our Coding Benchmark, It Finished 26th of 27. December 26, 2026 December 20, 2026 No items found. Summary Amazon Ergo beats Claude Opus 5.5 on DeepSWE (74.2% to 71.3%); on sudo L7 , our behavioral coding benchmark, Ergo finishes second-to-last. Overall, Opus 5.5 beats it on all 13 of our benchmarks. Table of contents Case Study Llama Analysis of Individual writings Appendix We were excited to see Amazon release Ergo 1.0 earlier this month. It's always nice to see another American lab pushing the frontier of open-weight models. But one result in Amazon\u2019s announcement was particularly surprising. On DeepSWE, Ergo beat Claude Opus 5.5, 74.2% to 71.3%. We were curious how it would do on sudo L7 , our own behavioral coding benchmark. Ergo finished 26th out of the 27 models we tested. We saw something similar with Ergo against Inkling 2 Small. According to Amazon\u2019s model card , Ergo comfortably beats Inkling on DeepSWE (74.2% vs. 67.3%); on sudo L7, Inkling beats Ergo 14.1% to 9.7%. Across our benchmarks more broadly, Inkling wins eight of the twelve head-to-head comparisons. How did Ergo do elsewhere? Ergo is pretty good at following instructions, especially for the price. It scores 52.5% on ComplexConstraints at just $0.09. Hy4 and GLM 5.3 perform better, but are more expensive. Ergo is second among open-weight models on DAYJOB: Law, although it\u2019s a distant second. Ergo scores 7.4% at $1.07, compared to 22.0% at $3.92 for Kimi K3.1 Pro. Opus beats Ergo on all 13 of our benchmarks. Some of the gaps are particularly large: on Chartography, Opus scores 89.6% vs. Ergo\u2019s 37.3%, and on DAYJOB: Healthcare, it\u2019s 48.3% vs. 4.4%. On our Tuesday@Work intelligence index, Opus scores 70.2 vs. 47.1. On benchmarking, benchmaxxing, and generalization We spend a lot of time at Surge thinking about what happens when researchers start hill-climbing benchmarks. One of our favorite experiments from a few months ago involved post-training a model on GDP.pdf . We gave the model 1,465 training tasks, each involving a single PDF, with no access to tools. Unsurprisingly, it got much better at GDP.pdf. What we hadn\u2019t expected was how much better it would get at GDPval, a completely different benchmark where models have to navigate workspaces, use tools, and work across multiple files. In fact, it got substantially better even on tasks that didn\u2019t contain a single PDF. Looking through the trajectories, we found something interesting. Before training, the model would often find a plausible \u2014 but wrong or incomplete \u2014 source of information and immediately start doing calculations or building a spreadsheet. Halfway through, it would discover it was missing something important and have to backtrack. After training, it spent more time upfront figuring out what information it needed and where to find it. It actually read less text overall and became more efficient. Somehow, in the process of getting better at reading PDFs, the model had picked up a useful research habit. That's the kind of generalization we hope to see when someone climbs a benchmark, and the kind of generalization we design for in our own. Not narrow, idiosyncratic benchmark gains, but learning broad skills. One of our biggest worries about the AI industry is how easy it is for the reverse to happen. You can have a team of extraordinarily talented researchers spend six months improving a model against a flawed benchmark, only to discover that much of what they\u2019ve taught it is specific to the benchmark\u2019s problems. We\u2019ve written about this before with LMArena , where undesirable behaviors \u2014 sycophancy, excessive verbosity, confidently making things up \u2014 help you climb the leaderboard, but lead to negative consequences for users. In Short Try Ergo out for instruction-following applications. But for coding, we'd be more skeptical. If you're wondering if you can replace Opus and Claude Code, take ten bugs you fixed last month and give them to both Opus and Ergo. Whose PRs would you merge? See Ergo\u2019s full results on Surge AI\u2019s benchmarks. /surge-ai @hellosurgeai We Gave Five AI Agents $200K to Post-Train Inkling Amazon\u2019s Ergo Beat Opus on DeepSWE. On Our Coding Benchmark, It Finished 26th of 27. Gemini Helium Is Almost as Good as Neon, at Half the Cost We Taught GLM 5.3 the Taste and Judgment of a Staff Engineer. Its Coding Scores Soared. DAYJOB: Accounting \u2014 Can AI Agents Be Trusted With the Books? Newtonometry: Could AI Have Discovered Gravity Too? Glimmers of RSI: Coding Agents Are on an Exponential Curve Gemini 4 Neon Scores #1 on the Tuesday@Work Index, Overtaking Claude DAYJOB: Law \u2014 Can AI Agents Think Like Lawyers? Th",
    "category": "comparison"
+  },
+  "386240985": {
+   "tweets": [
+    "Reportedly, Rogers is warning internet and TV customers in Ontario, New Brunswick, and Newfoundland of a data breach discovered Dec 20. Exposed data includes names, addresses, emails, phone numbers, and account numbers. No passwords or financial info exposed. Story is developing. cc @LawrenceAbrams"
+   ],
+   "source": "Rogers warns of data breach impacting internet and TV customers Home News Security Rogers warns of data breach impacting internet and TV customers Rogers warns of data breach impacting internet and TV customers By Lawrence Abrams December 27, 2026 10:37 AM 0 Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information. Rogers Communications is one of Canada's largest telecommunications companies, providing wireless, internet, television, and home phone services to residential and business customers. The company told BleepingComputer that it discovered the cybersecurity incident on December 20 and immediately secured the affected platform. The compromised system is used by employees to support residential and business internet and television customers in Ontario, New Brunswick, and Newfoundland. According to Rogers, the customer information exposed in the breach includes names, addresses, email addresses, phone numbers, and Rogers account numbers. The company confirmed that financial information, including credit card numbers, as well as dates of birth and passwords, was not exposed in the incident. \"We immediately secured the platform and started an investigation into the third party\u2019s unauthorized access,\" a Rogers spokesperson told BleepingComputer. \"We take our customers\u2019 privacy very seriously, and we are notifying any potentially impacted customers.\" Rogers says it has notified law enforcement and is continuing to investigate the breach. The company has not disclosed how many customers were affected, how the attackers gained access to its systems, or whether any customer data was stolen. In a data breach notification shared on X , Rogers warns customers to be vigilant for phishing attempts and fraudsters impersonating the company to solicit personal information or make unsolicited offers. The company also recommends using strong, unique passwords and regularly updating the security questions associated with online accounts. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: KFC Japan warns of data breach affecting up to 17.45 million customers Casio says Yotpo breach exposed 1.35 million customer records Insurance giant Sompo warns of breach exposing 27.6 million records Yazio data breach exposes personal data of 26.5 million users Konami breach impacts up to 2.24 million accounts dating back to 2003 Customer Data Data Breach Employee Personal Information Rogers Lawrence Abrams Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Microsoft shares mitigations for unpatched Windows SMB flaw PaperCut NG, MF servers targeted in AI-assisted zero-day attacks Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux S ponsor Posts Overdue a password health-check? Audit your Active Directory for free Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Rogers warns of data breach impacting internet and TV customers",
+   "category": "Security"
+  },
+  "386253531": {
+   "tweets": [
+    "GoogleDeepMind just added dedicated cryptanalysis safeguards to Gemini models Carbon and Neon to stop them from being used to break widespread cryptographic schemes. Policy update also explicitly bans reducing cryptography security."
+   ],
+   "source": "Google DeepMind introduced dedicated cryptanalysis safeguards for Gemini models. The updates prevent using Gemini to break widely used cryptographic schemes. The Generative AI Prohibited Use Policy is updated to explicitly ban reducing cryptography security. Safeguards are rolling out on Gemini models Carbon and Neon. Defenders can still use Gemini to port code to post-quantum cryptography. Academic research and mathematical proofs like AlphaProof Code remain supported. The initiative aligns with government advisories on migrating to post-quantum encryption. Dedicated cryptanalysis safeguards for Gemini \u00e2\u0080\u0094 Google DeepMind Skip to main content December 27, 2026 Models Dedicated cryptanalysis safeguards for Gemini Share Preventing the use of Gemini for breaking widely used cryptographic schemes Modern cryptography underpins the security of the internet, protecting everything from private communications and financial systems to software updates and cloud infrastructure. However, recent progress in cryptanalysis, the field studying attacks on cryptographic schemes, shows that some widespread cryptographic schemes are not as secure as previously thought against an attacker using AI or a quantum computer. In particular, the use of AI in cryptanalysis is rapidly accelerating the risk of breaking widely used cryptography. Earlier this month, such progress prompted a December 2 advisory from the National Security Agency, Cybersecurity and Infrastructure Security Agency, and Office of the National Cyber Director, urging an accelerated migration to post-quantum encryption. We joined seven other AI labs and internet companies in pledging our efforts to support this critical transition. After extensive discussions with defenders and engagement with the U.S. government, and consistent with our existing restrictions on risks such as cyberattacks and chemical, biological, radiological, or nuclear (CBRN) misuse, we will be updating our Generative AI Prohibited Use Policy to make it even more explicit that using our models to reduce the security of widely used cryptography is prohibited. In line with this policy update, we have started rolling out safeguards on our latest Gemini models (presently Carbon and Neon) intended to prevent using Gemini to break widely used cryptographic schemes, weaken hardness assumptions underlying cryptography, or reduce the gap between computational complexity classes in ways that impact cryptography. We know how important it is for developers and researchers to have uninterrupted access to Gemini. That\u00e2\u0080\u0099s why we\u00e2\u0080\u0099ve taken great care to minimize the impact of our new safeguards on defensive security, education, and other parts of science. With these steps, we expect the guardrails to affect a limited number of very specific requests. In particular, defenders engaging in cybersecurity work can still use Gemini to port their code to post-quantum cryptography and to secure their software with cryptographic libraries. Going beyond cryptographic use, they can continue securing their software and systems similarly to before - for example, conducting security reviews, rewriting parts of a system for stronger security, or performing defensive security operations. When it comes to academic research, Gemini continues to support educational and textbook study of cryptography and cryptanalysis algorithms. Gemini will continue assisting with generating and checking mathematical proofs, such as our work formally verifying the Signal protocol with AlphaProof Code , alongside broader math and scientific queries. We acknowledge that AI-based guardrails for dual-use operations such as cryptanalysis can occasionally result in unnecessary refusals. We are continuously refining our safeguards to reduce false positives. And we continue to work with cyberdefenders, including through our Fairwind Program , to promote robust defenses against cyber threats and ultimately raise the level of cybersecurity for everyone.",
+   "category": "Models & benchmarks"
+  },
+  "386368428": {
+   "tweets": [
+    "WorldFlow is an interesting new approach to text-to-video. It splits the process into two stages: generating world states in V-JEPA space first, then rendering the appearance in VAE space. Seems to keep the semantic structure better than standard methods. https://tianxingwu.github.io/pages/WorldFlow/",
+    "Checked out the WorldFlow paper. They\u2019re using Riemannian flow matching on the V-JEPA manifold to generate video representations. It hit an 83.00 semantic score on VBench, which is pretty solid. The ability to render the same state into depth or pose maps is a cool bonus."
+   ],
+   "source": "WorldFlow \u2013 Large-scale Text-to-Video Generation in Representation Space  WorldFlow \u00b7 States Before Pixels Skip to method States Before Pixels Large-scale Text-to-Video Generation in Representation Space ICLR 2027 Tianxing Wu 1,2, \u2020 Yuanzheng Ci 2 Kaixin Ding 2,3 Xin Tao 2, \u2021 Pengfei Wan 2 Ziwei Liu 1, \u2709 1 Nanyang Technological University 2 KlingAI Research 3 The University of Hong Kong Paper GitHub Watch video Watch video BibTeX Text prompt \u00b7 Both stages An astronaut clad in a pristine white spacesuit \u2026 floats through space. Used in both stages 01 Generate world states in representation space V-JEPA 2.1 \u00b7 PCA 02 Render appearance in VAE space 01 / 06 Given a text prompt, WorldFlow generates world states in native V-JEPA 2.1 representation space that capture scene structure and motion. A second model then renders the appearance of this state in VAE latent space . Abstract Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with the higher dimensionality of video representations posing additional challenges. In this paper, we demonstrate that native video representations can serve as effective modeling targets for large-scale, open-domain text-to-video generation. Our approach, WorldFlow, separates world-state modeling from visual rendering: a text-conditioned flow model first generates latent world states directly in native V-JEPA space, and a second-stage flow model then renders these states into high-quality videos in VAE space. This design retains the learned semantic structure of pretrained video representations as the basis for generation, while allowing fine visual details to be synthesized in a space designed for reconstruction. To enable effective diffusion-transformer denoising in this high-dimensional representation space, we systematically study its geometry and prediction parameterization. We find that by conducting Riemannian flow matching on the native representation manifold with v-prediction, high-dimensional video representations can be effectively modeled without introducing additional compression. Extensive experiments demonstrate that WorldFlow achieves high-quality text-to-video generation. Beyond RGB, the same generated world states can be readily rendered into well-aligned multimodal outputs such as depth, optical flow, segmentation, and human pose. These results demonstrate the feasibility of generating unified world states containing appearance, semantics, geometry, and dynamics within a shared representation. Demo Video 04:56 00:00 Opening 00:58 Two spaces 01:11 Two stages 01:28 Training 02:03 Results 02:51 Analysis 03:13 Editing 03:34 Multimodal 04:10 Point clouds 04:43 Easter egg Watch Demo Video \u00b7 04:56 Open-domain video generation Explore generated videos. Switch to PCA to see a projection of each video\u2019s underlying representations. PCA Split Videos Interactive state comparisons require JavaScript. Watch the results in the film. 768 \u00d7 448 \u00b7 24 fps \u00b7 5 seconds VBench results Trained on over 4 million videos, WorldFlow achieves the highest semantic score among the seven models we evaluated. Semantic 83.00 Quality 84.97 Overall 84.58 Why two spaces? VFM features focus on object-level semantics, while VAE latents focus on color and texture. Watch the explanation Cats Stripes Chairs Vases Across time Cosine similarity Low High Query patch V\u2011JEPA 2.1 LTX VAE Compressed V\u2011JEPA Compare the query with In V-JEPA space, a patch of the white cat\u2019s fur matches the black cat more closely than the white blanket. In VAE space, the blanket is the closer match. Compressing V-JEPA features for reconstruction makes the similarity map look more like the VAE\u2019s. WorldFlow architecture To preserve V-JEPA\u2019s semantic structure, the state generator models its final-layer tokens without extra pooling or compression. A second flow model adds color and texture to the generated scene. Inference Detailed Watch both stages Zoom in Text and spherical noise \u2192 Stage 1 \u00b7 State generator \u2192 V-JEPA representations Representations, text and Gaussian noise \u2192 Stage 2 \u00b7 Visual renderer \u2192 VAE latents \u2192 RGB video Training in native representation space A five-second clip yields over 5,000 V-JEPA tokens with 1,664 channels each. We study how flow geometry and the prediction target affect training in this high-dimensional space. Watch the experiment After layer normalization, V-JEPA tokens lie on a hypersphere. Euclidean flow matching connects noise and data with a straight line that cuts through the sphere. Riemannian flow matching follows its surface. Predicting the clean token ( x ) improves Euclidean flow matching. Riemannian flow matching with velocity prediction ( v ) achieves the lowest FVD at every checkpoint. Validation FVD \u2193 All four Close-up Same prompt, 50k training steps Bot",
+   "category": "video"
+  },
+  "386369894": {
+   "tweets": [
+    "Intel just dropped details on the upcoming D270 GPU. It\u2019s packing 480GB of LPDDR5X memory and hits a 350W power envelope. Looks like they\u2019re aiming for high-capacity inference with a standard PCIe air-cooled design.",
+    "Intel is showing off the D270 GPU with some solid benchmarks on Qwen4-35B-A3B. They\u2019re hitting nearly 1,000 tokens/sec for interactive inference and over 2,000 tokens/sec for high-throughput serving on a single card. Pretty interesting to see the software stack maturing."
+   ],
+   "source": "Intel GPU D270: Software Ready for Evolving AI Models  Intel GPU D270: Software Ready for Evolving AI Models Skip To Main Content Frontier models Models in action Qwen4 performance Under the hood Muse Glimmer 1.5 Open software ecosystem Looking ahead Benchmark configuration Jump to In this article Tooltip content News Intel\u00ae GPU D270: Software Ready for Evolving AI Models Rapid model enablement, strong inference performance, and an open software ecosystem built for the next generation of AI. December 23, 2026 Print Email Copy Link Copied Artificial Intelligence (AI) The pace of innovation in generative and agentic AI continues to accelerate. Emerging models are introducing increasingly sophisticated architectures and capabilities, creating new opportunities for developers while placing greater demands on AI infrastructure. Keeping pace with this innovation requires more than powerful hardware. It requires a mature and adaptable software stack that can rapidly enable new model architectures and unlock their performance through the open-source tools developers already use. Intel is delivering on this vision across its GPU products, including the upcoming Intel\u00ae GPU D270. As AI inference evolves toward larger models, longer context windows and increasingly complex agentic workloads, accelerator platforms must deliver a balance of memory capacity, computational performance, energy efficiency, and software flexibility. Intel GPU D270 is designed with these requirements in mind. Built on Intel\u2019s X e 3P architecture, D270 combines: High memory capacity: Up to 480GB of LPDDR5X memory, providing flexibility for large models, long-context workloads and concurrent inference. High-performance AI compute: An architecture designed to efficiently execute low-precision AI workloads. Energy-conscious design: An inference-focused architecture within a 350-watt power envelope. Practical deployment: A standard PCIe form factor and air-cooled design intended to simplify integration into existing data center infrastructure. An open software foundation: Integration with established AI frameworks and a common X e software architecture supporting portability across Intel GPU platforms. Together, these capabilities are designed to make high-capacity AI inference practical to deploy and economical to scale. Hardware capabilities, however, are only part of the equation. The ability to rapidly enable emerging models, optimize their end-to-end performance and integrate with established developer workflows is equally important. With the latest wave of AI model releases, we are demonstrating continued progress in model readiness and inference performance, highlighting the growing maturity of Intel\u2019s AI software ecosystem and the potential of D270 as a high-performance, efficient inference platform. Keeping pace with frontier model innovation Intel continues to expand model support across its GPU portfolio, including Intel GPU D270, enabling the latest generation of AI models: Mistralai Mistral-5-Nano Mistralai Mistral-5-Flash Thinkingmachines Inkling-2-Mini Mistralai Mistral-Large-4 Reflection Beam-1.0 RecursiveSI Flint Amazon-FMR Ergo Qwen4-35B-A3B DeepSeek V4.1 Flash 1214 Muse Glimmer 1.5 These models reflect the increasing diversity of the AI landscape, spanning different model architectures, execution patterns, and inference requirements. Through continued investments in open-source frameworks, optimized kernels, and runtime capabilities, Intel is reducing the engineering effort required to bring emerging models to its GPU platforms. See the latest models in action The following demonstrations showcase our progress in bringing emerging AI models to Intel GPUs. Using Oh My Pi, an open-source terminal-based coding agent, we gave each model the same prompt: \u201cDraw an SVG pelican on a bicycle.\u201d All four models ran on Intel D270 GPUs. Inkling 2 Mini SGLang with DSpark on one Intel GPU D270 Inkling 2 Mini Play video Inkling 2 Mini draws a pelican on a bicycle and previews the SVG in Oh My Pi. Amazon Ergo vLLM with DSpark on eight Intel D270 GPUs Amazon Ergo Play video Ergo draws a pelican leaning over the handlebars of a blue bicycle. Qwen4-35B-A3B vLLM with multi-token prediction on one Intel GPU D270 Qwen4-35B-A3B Play video Qwen4 adds motion lines behind the bicycle to sugge st speed. DeepSeek V4.1 Flash 1214 MXFP4 vLLM on four Intel D270 GPUs DeepSeek V4.1 Flash 1214 MXFP4 Play Video DeepSeek turns the same ride into an animated scene on a rainy night in Tokyo. For the second round with DeepSeek, we kept the same Oh My Pi session and asked DeepSeek to add movement, rain and reflections. These demonstrations represent more than individual model enablement milestones. They illustrate the adaptability of Intel\u2019s software foundation to emerging model architectures and the increasingly diverse requirements of modern AI inference. Qwen4: From model enablement to high-performance inference Rapid model enablement is only the first step. Deliveri",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 13,
-  "majors": 29,
-  "quotes": 21,
+  "drafts": 14,
+  "majors": 30,
+  "quotes": 23,
   "chats": 0
  },
  "cool": {
-  "search|gemini-3.8-flash|0": "2026-12-27T08:46:37.817974+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-27T08:46:37.899761+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-27T08:46:37.966974+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-27T08:46:38.054008+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-27T08:46:38.127213+00:00",
   "search|gemini-2.5-flash|0": "2026-12-28T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-27T08:45:06.109532+00:00",
-  "gemini-3.7-flash|0": "2026-12-27T08:47:09.260369+00:00",
-  "gemini-3.6-flash|0": "2026-12-27T08:46:24.354477+00:00"
+  "gemini-3.8-flash|0": "2026-12-27T15:46:40.668440+00:00",
+  "gemini-3.7-flash|0": "2026-12-27T15:48:43.864964+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-27T15:48:04.172243+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-27T15:48:04.256864+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-27T15:48:04.336925+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-27T15:48:04.415106+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-27T15:48:04.492232+00:00",
+  "gemini-3.6-flash|0": "2026-12-27T15:49:11.677819+00:00",
+  "gemini-3.5-flash|0": "2026-12-27T15:49:12.550685+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-27T15:49:19.619228+00:00",
+  "gemini-3.1-flash-lite-preview|0": "2026-12-27T15:48:34.687774+00:00",
+  "gemini-3.1-flash-lite|0": "2026-12-27T15:50:25.535026+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1089,8 +1109,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-27T08:40:44.861465+00:00",
- "last_scan": "2026-12-27T08:40:45.394984+00:00",
+ "last_digest": "2026-12-27T15:44:11.307134+00:00",
+ "last_scan": "2026-12-27T15:46:00.243225+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1173,15 +1193,15 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-27",
-  "n": 1,
+  "n": 4,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2
  },
  "last_release_watch": "2026-12-27",
- "web_note": "Last web scan: Hacker News: 12 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 5 | free deals failed: no search-capable Gemini model is available right now (gemin | style @jony_palino failed: 429 Client Error: Too Many Requests for url: https",
+ "web_note": "Last web scan: Hacker News: 13 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 6 | comparison ideas failed: Gemini failed: run time budget used up",
  "last_rumor": "2026-12-27",
- "q_idx": 2,
- "last_web": "2026-12-27T08:40:47.154783+00:00",
+ "q_idx": 4,
+ "last_web": "2026-12-27T15:46:01.787127+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1620,7 +1640,13 @@
   "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
   "https://arslan.io/2026/12/25/embrace-the-suck/",
   "https://surgehq.ai/blog/amazon-ergo-coding-benchmarks",
-  "https://news.ycombinator.com/item?id=51069669"
+  "https://news.ycombinator.com/item?id=51069669",
+  "https://www.nippon.com/en/articles/-/58275",
+  "https://tianxingwu.github.io/pages/WorldFlow/",
+  "https://news.ycombinator.com/item?id=51073273",
+  "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+  "https://github.com/CARSONBOO/2026-schedule-c-csv-categorizer",
+  "https://github.com/zhengnanli/round-gauge"
  ],
  "styles": [
   {
@@ -1687,7 +1713,7 @@
   "e1genqq": "2026-12-20T19:00:57.063067+00:00",
   "jony_palino": "2026-12-21T08:44:39.413548+00:00"
  },
- "last_cmp": "2026-12-26",
+ "last_cmp": "2026-12-27",
  "cmp_used": [
   "Write a single self-contained HTML file using standard HTML5 Canvas (no external JS libraries) that simulates an interac",
   "Create a single self-contained HTML file using Three.js via CDN that renders a dynamic procedural solar system. Requirem",
@@ -1731,18 +1757,6 @@
   "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
  ],
  "month_log": [
-  {
-   "t": "2026-11-26T10:20:59.649130+00:00",
-   "title": "Building on Nemotron 3.5 Parse: Open Data, Fine-Tuning, and Faster Inference",
-   "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
-   "category": "Models & benchmarks",
-   "facts": [
-    "NVIDIA released Nemotron 3.5 Parse for document-to-structured-data extraction.",
-    "The update includes synthetic training datasets, fine-tuning recipes, and DFlash2 speculator.",
-    "Training used supervised fine-tuning (SFT) followed by reinforcement learning with verifiable rewards (RLVR).",
-    "RLVR using GRPO reduced loop-flagged outputs by 77%."
-   ]
-  },
   {
    "t": "2026-11-26T19:42:53.972152+00:00",
    "title": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
@@ -3805,6 +3819,18 @@
     "The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization.",
     "Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases."
    ]
+  },
+  {
+   "t": "2026-12-27T15:42:14.623445+00:00",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Google DeepMind introduced dedicated cryptanalysis safeguards for Gemini models.",
+    "The updates prevent using Gemini to break widely used cryptographic schemes.",
+    "The Generative AI Prohibited Use Policy is updated to explicitly ban reducing cryptography security.",
+    "Safeguards are rolling out on Gemini models Carbon and Neon."
+   ]
   }
  ],
  "releases": [
@@ -4054,12 +4080,12 @@
  "last_bundle": "2026-12-26",
  "job_err": {
   "top picks": "2026-12-23",
-  "comparison ideas": "2026-12-26",
+  "comparison ideas": "2026-12-27",
   "free deals": "2026-12-27",
   "security watch": "2026-12-25"
  },
  "avail": {
-  "t": "2026-12-26T14:14:32.706300+00:00",
+  "t": "2026-12-27T15:42:06.193302+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -4492,11 +4518,11 @@
   "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
   "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
   "https://news.ycombinator.com/item?id=51061126",
-  "https://news.ycombinator.com/item?id=51063812"
+  "https://news.ycombinator.com/item?id=51063812",
+  "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "fortinetfortiweb critical flaw exploited",
   "us justice departmentnemesiis vulnerabil",
   "sapexploitation of max-severity sap netw",
   "booking.combooking.com third-party data ",
@@ -4535,16 +4561,10 @@
   "ubuntu / debiangoogle uncovers linux bac",
   "google / debian / ubuntu / kali linuxgoo",
   "coinbasecoinbase deposit processing bug ",
-  "coinbasecoinbase christmas day crypto ex"
+  "coinbasecoinbase christmas day crypto ex",
+  "rogersrogers data breach impacting inter"
  ],
  "repo_pool": [
-  {
-   "name": "d3xvn/pawn",
-   "url": "https://github.com/d3xvn/pawn",
-   "desc": "A 0.94M-parameter chess transformer that plays without search: 74.6% on DeepMind's puzzle benchmark",
-   "stars": 319,
-   "t": "2026-12-08T17:01:37.383209+00:00"
-  },
   {
    "name": "synvia-corp/Open-Higgsfield",
    "url": "https://github.com/synvia-corp/Open-Higgsfield",
@@ -4957,11 +4977,18 @@
    "desc": "Control your Mac by voice. An open-source alternative to OpenAI Skydive that runs on the Claude plan you already have, through your own Claude Code. Also with a",
    "stars": 192,
    "t": "2026-12-27T08:40:50.202726+00:00"
+  },
+  {
+   "name": "CyberTofue/Superintelligence-1",
+   "url": "https://github.com/CyberTofue/Superintelligence-1",
+   "desc": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+   "stars": 277,
+   "t": "2026-12-27T15:46:04.493250+00:00"
   }
  ],
  "last_deals": "2026-12-27",
  "models_cache": {
-  "t": "2026-12-24T08:43:21.735836+00:00",
+  "t": "2026-12-27T15:46:09.894668+00:00",
   "names": [
    "deepseek-v4-flash-vision-exp",
    "deepseek-v4-pro",
@@ -5077,6 +5104,93 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-27T15:44:17.895872+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @GoogleDeepMind (Google DeepMind, The affected company)\n\n\u27e6T\u27e7GoogleDeepMind just added dedicated cryptanalysis safeguards to Gemini models Carbon and Neon to stop them from being used to break widespread cryptographic schemes. Policy update also explicitly bans reducing cryptography security.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7Google DeepMind just added dedicated cryptanalysis safeguards to Gemini models Carbon and Neon to stop them from being used to break widespread cryptographic schemes. Policy update also explicitly bans reducing cryptography security.\u27e6/T\u27e7\n\nSources:\nhttps://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:386253531"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:386253531"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:386253531"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:386253531"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-27T15:46:08.428821+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 97 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://tianxingwu.github.io/pages/WorldFlow/\n\nWorldFlow \u2013 Large-scale Text-to-Video Generation in Representation Space\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: WorldFlow separates world-state modeling from visual rendering, using V-JEPA representations to improve text-to-video generation.\n\n1)\n\u27e6T\u27e7WorldFlow is an interesting new approach to text-to-video. It splits the process into two stages: generating world states in V-JEPA space first, then rendering the appearance in VAE space. Seems to keep the semantic structure better than standard methods. https://tianxingwu.github.io/pages/WorldFlow/\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Checked out the WorldFlow paper. They\u2019re using Riemannian flow matching on the V-JEPA manifold to generate video representations. It hit an 83.00 semantic score on VBench, which is pretty solid. The ability to render the same state into depth or pose maps is a cool bonus.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:386368428"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:386368428"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:386368428"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:386368428"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-27T15:46:09.894458+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 94 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html\n\nIntel GPU D270: Software Ready for Evolving AI Models\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Intel is positioning the D270 GPU as a high-capacity, energy-efficient option for running frontier AI models with 480GB of memory.\n\n1)\n\u27e6T\u27e7Intel just dropped details on the upcoming D270 GPU. It\u2019s packing 480GB of LPDDR5X memory and hits a 350W power envelope. Looks like they\u2019re aiming for high-capacity inference with a standard PCIe air-cooled design.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Intel is showing off the D270 GPU with some solid benchmarks on Qwen4-35B-A3B. They\u2019re hitting nearly 1,000 tokens/sec for interactive inference and over 2,000 tokens/sec for high-throughput serving on a single card. Pretty interesting to see the software stack maturing.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:386369894"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:386369894"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:386369894"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:386369894"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -5098,7 +5212,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "08:40 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "15:42 UTC official sources: 1 new posts, 0 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5737,32 +5851,44 @@
   "lookonchain": {
    "handle": "",
    "t": "2026-12-26T18:58:51.230290+00:00"
+  },
+  "rogers communications": {
+   "handle": "",
+   "t": "2026-12-27T15:44:07.359857+00:00"
+  },
+  "national security agency": {
+   "handle": "",
+   "t": "2026-12-27T15:44:14.749664+00:00"
+  },
+  "cybersecurity and infrastructure security agency": {
+   "handle": "",
+   "t": "2026-12-27T15:44:14.749681+00:00"
   }
  },
- "diag_digest": "08:40 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "15:44 UTC batch: 1 items in 1 groups -> 1 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
-   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
-   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+   "title": "Dedicated cryptanalysis safeguards for Gemini",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
    "category": "Models & benchmarks",
-   "why": "It introduces a new, high-stakes benchmark that tests AI agents on actual 48-hour research workflows rather than static coding tests.",
-   "angle": "Move over coding benchmarks: DeepRSI v1.1 is the first to test if AI agents can actually handle the grueling, multi-day grind of real-world ML research."
+   "why": "It addresses a critical intersection of AI safety and cybersecurity that resonates with tech-savvy audiences.",
+   "angle": "Focus on how Google is proactively preventing AI from becoming a tool for cybercriminals and breaking encryption."
   }
  ],
- "picks_t": "2026-12-24T21:17:48.318512+00:00",
+ "picks_t": "2026-12-27T15:45:59.526341+00:00",
  "skipped_jobs": [
-  "daily ideas",
-  "comparison ideas",
+  "evening roundup",
+  "posting windows",
   "weekly recap",
   "monthly article",
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-27T08:44:39.414477+00:00",
- "last_dur": 245,
- "last_sent": "2026-12-27T08:44:39.414483+00:00",
+ "last_run": "2026-12-27T15:47:26.072986+00:00",
+ "last_dur": 319,
+ "last_sent": "2026-12-27T15:47:26.072992+00:00",
  "paused": false,
- "scan_note": "Last scan: 'new AI model release' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "scan_note": "Last scan: 'same prompt two AI models side by side' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-26"
 }

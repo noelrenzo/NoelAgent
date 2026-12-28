@@ -865,7 +865,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 110,
+  "Z.ai": 111,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -877,37 +877,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "232318445": {
-   "tweets": [
-    "Coinbase confirmed a deposit processing bug was exploited to take corporate cash earlier today. The company says the bug is patched, customer funds were not affected, and no systems were accessed. Developing story."
-   ],
-   "source": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds \ue804 Swati Khandelwal \ue802 Dec 25, 2026 Cryptocurrency / Cybercrime Attackers exploited a bug in Coinbase's deposit processing today to steal the cryptocurrency exchange's own money, the company said. It called the loss \"a small amount\" of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected. \"Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash,\" the exchange's chief security officer, Jeff Lunglhofer, said in a post on X. The exchange is pursuing the people responsible. \"Thanks to everyone helping out on this on Christmas day, of all days,\" Lunglhofer added. A deposit service determines when an incoming payment earns a credit to an account, so a flaw there can cost a platform its own money even when no account or system is compromised. The exchange has not explained how the bug was used or released any technical details of the failure. On-chain trackers began flagging unusual withdrawals hours before the company spoke. An analyst posting as MLM Onchain wrote in a public post that one entity withdrew about $80 million from Coinbase over a few hours, mostly in the stablecoin USDC, and swapped it for roughly 38,000 ether and 18.7 million DAI, another stablecoin. In an earlier report , blockchain-tracking service Lookonchain counted more than $86 million withdrawn across 40 wallets it said were possibly owned by the same person, a pattern it called \"a bit suspicious\" at the time. A follow-up report put the theft at about $85.6 million, all of it now swapped into 42,454 ether and 18.68 million DAI. Coinbase has not provided a figure and has not confirmed any connection between the bug and the withdrawals that the trackers flagged. The company statement was sent in response to an X post circulating the analyst's figures, and Lunglhofer's second statement followed about an hour later. The exchange referred a Cointelegraph inquiry about the withdrawals back to those statements. Corporate cash is kept separate from customer money on the exchange's books. Its most recent quarterly filing listed $8.6 billion in cash and cash equivalents as of September 30, held separately from $4.46 billion in customer custodial funds. The company says it is working to recover the money. It has not reported getting any of it back so far. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Application Security , cryptocurrency , Cybercrime , Financial Technology , Vulnerabilities \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could En",
-   "category": "Security"
-  },
-  "269175836": {
-   "tweets": [
-    "Opus 5.6 just took the #1 spot on the Artificial Analysis Intelligence Index. The cost per task drop is wild\u2014at xhigh effort it matches Fable 5.2 max intelligence at ~10% of the cost ($3.35 vs $32.63). Even Opus 5.6 low effort beats Opus 5.5 max (59 vs 55).",
-    "ngl Opus 5.6 benchmark stats look insane. Hits 73% on Terminal-Bench 4.1 and hallucination rates dropped to 31% (down from 50% on Opus 5.5). Token pricing stays unchanged at $4/$20 per 1M tokens, but efficiency makes tasks way cheaper."
-   ],
-   "source": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index  Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 | Artificial Analysis Artificial Analysis K All articles December 21, 2026 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2 See model page Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the previous top-scorer Fable 5.2 and up 10 points from Opus 5.5. It is strong at every effort level: Opus 5.6 (low) scores higher than Opus 5.5 (max) (59 vs. 55). Key takeaways: \u27a4 Claude Opus 5.6 leads 3 of 9 evaluations in the Intelligence Index, setting new highs in coding: At max effort, Opus 5.6 sets the highest scores on Terminal-Bench 4.1 (73%, beating Kimi K3.1 Pro at 68%), FrontierCode-AA 2.0 (51%, beating Claude Fable 5.2 at 49%), and AutomationBench-AA (92%, beating Gemini 4 Neon at 89%). It also gains 19 points over Opus 5.5 on Terminal-Bench-Science and gains 10 points over Opus 5.5 on FrontierPhysics, though GPT-6.3 Astra still leads both \u27a4 Opus 5.6 delivers Fable 5.2 intelligence at ~10% of the Cost per Task: Opus 5.6 (xhigh) scores level with Fable 5.2 (max) at ~10% of its Cost per Task ($3.35 vs $32.63). Additionally, Opus 5.6 (low) scores 4 points ahead of Opus 5.5 (max) at ~12% of its Cost per Task ($1.42 vs $12.22). Sonnet 5.6 (xhigh) scores 2 points ahead of Opus 5.5 (max) at ~23% of its Cost per Task ($2.80 vs $12.22). List prices are unchanged; the savings come from using fewer tokens per task \u27a4 Less progress in agentic knowledge work: Both models score below their predecessors on AA-Briefcase, and with mixed results on GDP.pdf. Opus 5.6 reaches 1758 Elo on AA-Briefcase, behind Opus 5.5 (1789) and outside its confidence interval. Sonnet 5.6 reaches 1732 Elo, behind Sonnet 5.5 (1804). On GDP.pdf, Opus 5.6 reaches 42% all-pass against 39% for Opus 5.5, and Sonnet 5.6 sees 39% vs 44% for Sonnet 5.5 Key model details: \u27a4 Context window: 1 million token context with image and text input support, unchanged from Opus 5.5/Sonnet 5.5 \u27a4 Pricing: Unchanged from the 5.5 models, with Opus 5.6 at $4/$20 per 1M input/output tokens and cache read/write at $0.20/$5 for the 5 minute TTL. Sonnet 5.6 sits at $2/$10, with cache read/write at $0.10/$2.50 \u27a4 Effort levels: Five levels (low, medium, high, xhigh, and max). Intelligence Index evaluations were run at all five with Anthropic's default fallback enabled Artificial Analysis Intelligence Index, and Intelligence Index vs. Cost per Task by model release All five effort levels of Claude Opus 5.6 sit on the Intelligence vs Cost per Task frontier. Opus 5.6 (xhigh) is level on intelligence with Claude Fable 5.2 (max), at a tenth of the Cost per Task. Opus 5.6 (xhigh) is also 1 point ahead on intelligence versus GPT-6.3 Astra (max), at less than half the Cost per Task. Sonnet 5.6 (high) sits on the frontier, at 54 for $1.40, but at lower effort levels is overshadowed by GPT-6.2 Sol, and at higher levels is overshadowed by Opus 5.6 Intelligence Index vs. Cost per Task Claude Opus 5.6's largest gains over Opus 5.5 in Intelligence Index v5.1 are in science, coding and agentic automation On FrontierPhysics, a new physics research benchmark from BenchFlow, it scores 34%, up 10 points from Opus 5.5 (max, 24%) On Terminal-Bench-Science it scores 78%, up 19 points from Opus 5.5 (max, 59%), but behind GPT-6.3 Astra (83%) On Terminal-Bench 4.1 it scores 73%, up 14 points from Opus 5.5 (max, 59%) On AutomationBench-AA, our run of Zapier's benchmark for SaaS workflows, it scores 92%, up 27 points from Opus 5.5 (max, 65%) FrontierPhysics, Terminal-Bench-Science 0.1, Terminal-Bench 4.1 and AutomationBench-AA scores In Claude Code, Opus 5.6 (max) scores 60 on the Artificial Analysis Coding Agent Index, ahead of Gemini 4 Neon (xhigh) in Antigravity CLI at 59 and 2 points above Opus 5.5 (max). Claude Sonnet 5.6 (max) scores 57, 1 point above Sonnet 5.5 (max) Artificial Analysis Coding Agent Index Claude Opus 5.6 and Sonnet 5.6 both recall more and hallucinate less compared to their predecessors. On AA-Omniscience, our proprietary evaluation for factual recall, Opus 5.6 (max) has a hallucination rate of 31%, down 19 points from Opus 5.5 (max, 50%). Sonnet 5.6 (max) scores 35%, down 8 points from Sonnet 5.5 (max, 43%). Accuracy also rises, to 76% for Opus 5.6 (up 10 points from Opus 5.5) and 72% for Sonnet 5.6 (up 21 points from Sonnet 5.5) AA-Omniscience Accuracy and Hallucination Rate Breakdown of the individual evaluations in the Artificial Analysis Intelligence Index v5.1 Intelligence Index v5.1 evaluations breakdown Compare Claude Opus 5.6 and Claude Sonnet 5.6 with other leading models",
-   "category": "comparison"
-  },
-  "269196632": {
-   "tweets": [
-    "saw an HN post parsing Anthropic's privacy policy. sec 2 lets you opt out of model training, but sec 10 says data is used for research '(excluding model training)'. now people are asking if opted-out Claude traces still get used to build RL environments",
-    "people on HN are debating if $20 and $200 Claude subs are loss leaders or if API margins are just massive. someone noted their team ran 20-30x their seat cost in API-equivalent tokens without ever hitting rate limits lol"
-   ],
-   "source": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?  Ask HN: Does Anthropic use opted-out Claude traces to build RL environments? | Hacker News Hacker News new | past | comments | ask | show | jobs | submit login Ask HN: Does Anthropic use opted-out Claude traces to build RL environments? 289 points by dmitriisn 15 hours ago | past | favorite | 199 comments Just read through Anthropic\u2019s privacy policy https://www.anthropic.com/legal/privacy Section 10 says about my inputs and outputs: To improve the Services and conduct research (excluding model training) Section 2 says: ...to train and improve Anthropic AI models, unless you opt out through your account settings. Q: If I opt out, can they still use my traces to build RL environments to solve problems that are \"alike\" to mine? That would explain these subsidized $20/$200 subscriptions. help k0dyn 14 hours ago | next [\u2013] Genuine question - Is there any evidence, other than pricing relative to API usage, to suggest that the subscription plans are subsidized/loss-leader? I see this being apparently taken as fact in a great many places, but I haven't seen any justification that doesn't boil down to speculation about inference costs vs API rates? To be clear, I could readily believe that they're running them as a loss-leader - I'm just not sure where the conviction that's the case is coming from. reply kqr 14 minutes ago | parent | next [\u2013] People in this thread forget to specify whether they discuss revenue margin over the cost of providing the service, or also over the cost of R&D. For an industrial lab like Anthropic, revenue should pay not only for the cost of inference (which is probably what the SEC filing says?) but also training, experiments, etc. The profitabiliy of being a leading lab is more murky than that of subscriptions, and the more interesting question in my mind. (The open weight models have proved beyond doubt that providing inference can be very profitable in this market.) reply redox99 13 hours ago | parent | prev | next [\u2013] No, there's not. Also do note that it's likely that if you max out your limits every week, it is a loss leader. But in average it breaks even, or outright makes a profit, because not all users max out their subs every week. A lot of services work like that (your internet service is an example). reply macNchz 13 hours ago | root | parent | next [\u2013] It doesn\u2019t really require maxing out your plan to get to huge multiples in value at API rates. The last time I did this analysis for my org\u2019s Claude Team account we had people running 20-30x their seat cost in API-equivalent token usage, without having ever been hitting rate limits. It may net out in aggregate across all paying users, but I\u2019d argue that that represents some combination of un/under-utilized seats and/or super high margin at API rates, either of which becomes very hard to sustain in a competitive market, where businesses are becoming cost-conscious about AI spend. reply rcxdude 8 hours ago | root | parent | next [\u2013] Super high margin on API rates seems pretty likely, especially considering the enterprise sticker price/discount system. From most reports the compute for inference (for paying customers) is pretty far down the list of Anthropic's expenses, so there's relatively little reason for them to tighten down on usage. reply throwaway85825 7 hours ago | root | parent | next [\u2013] Yeah the highly inflated API margins exists for the sales team to push bulk contracts at heavily discounted prices onto customers using every high pressure sales tactic. reply redox99 12 hours ago | root | parent | prev | next [\u2013] API rates are extremely inflated just ignore them. I'm talking about the marginal compute cost of serving you. reply kordlessagain 3 hours ago | root | parent | next [\u2013] You mean the 800 BILLION they owe in commitments? Those costs? reply FloorEgg 12 hours ago | root | parent | prev | next [\u2013] It's hard to know what's actually happening vs the impressions we get from the media/social media. In my little corner of the world, from what I see, it feels like we are in the msn messenger / AOL era of whatever this is. There is so much more value to create and capture. Whatever is happening right now (one company, margins, pricing, etc) will be a blip in hindsight. reply BoorishBears 8 hours ago | root | parent | prev | next [\u2013] > super high margin at API rates, either of which becomes very hard to sustain in a competitive market It's super high margin at API rates, and there's no signs of a competitive market. Every company except OpenAI and Anthropic has raised billions to reach toy status compared to them. Google has spent hundreds of billions to occasionally catch up to them. All signs point to there being 2-3 companies that can ask for about as much as they want for their tokens, and many others that fight for the scraps of less economically valuable tasks. reply macNchz 7 hours ago | root | parent | next [\u2013] I just disagree here, based ",
-   "category": "news"
-  },
-  "269246942": {
-   "tweets": [
-    "just saw /visualize, an open-source skill for Claude Code, Codex & Antigravity. ask how something works in one line and it builds an interactive 3D/2D HTML lesson with audio narration. black hole example took 13m 30s and est. $8.30 (107 model calls). needs Node 24 + Chrome",
-    "ngl this /visualize skill for AI agents is neat. gives you a single HTML file with 3D/2D models, spoken narration, and live readouts from a one-line prompt. even runs automated Chrome checks + dual AI reviews for physics and design before passing. requires Node 24"
-   ],
-   "source": "/visualize (open-source skill to visualize anything)  Visualize \u00b7 lessons, not walls of text Visualize Lessons, not walls of text . Visualize is a skill for Claude Code, Codex and Antigravity. Ask how something works in one line, and your agent builds a model you can turn, a narrator who walks you through it, and numbers that move when you do \u2014 one HTML file you keep. 1 Ask in one line /visualize how black holes bend light 2 Your agent builds it a tested model, a 3D or 2D scene, five to seven narrated steps 3 Two fresh reviewers check it one for the facts, one for the design, before you see it Browse the library Publish yours Install \u2193 The edge of a black hole Viewing angle 14\u00b0 Pause 13m 30s to build \u00b7 $8.30 estimated \u2198 Light from the far side of the disk bends around the black hole, forming the bright arch. This preview assumes zero spin and charge. Color and motion are illustrative. Ask in one line Name the thing and ask how it works. The agent picks the medium: a 3D cutaway for anything you could hold, a 2D instrument for ideas you can't. /visualize explain how a black hole bends light copy Astrophysics \u00b7 See the preview \u2191 /visualize explain how a Raptor rocket engine works copy Aerospace \u00b7 3D cutaway /visualize explain how an EUV lithography machine prints a chip copy Hardware \u00b7 3D cutaway /visualize explain how an LRU cache achieves O(1) lookup and eviction copy Software \u00b7 2D rails /visualize explain how multi-agent orchestration works copy Systems \u00b7 2D rails Inside a lesson 1 2 3 4 5 1 A model you can turn Drag to orbit, scroll to zoom. Parts are named with at most two labels a step, so the drawing never turns into a parts list. 2 A step rail Five to seven steps, one idea each. Jump to any of them; the camera and the highlighted part move with you. 3 Spoken and written narration Every step is read aloud by a voice that runs offline. Captions start off; press CC or C to read along under the model. 4 Live readouts Quiet mono numbers in the corner, computed by the same model that moves the parts. 5 Controls and a challenge Switch variants (here Airliner and Fighter), open Tune to drag the inputs, then take a challenge the model checks. 3D cutaways & 2D rails How a jet engine works Trace the airflow through a turbofan and change the bypass ratio to see how the model divides thrust between the fan and the core. Propulsion \u00b7 7 steps \u00b7 3D \u00b7 No review Physical things go to Engine A: Three.js, orthographic, matte clay with the casing cut away where it teaches. Air and flame are volumetric shaders, not tubes. How multi-agent orchestration works One request split across several agents: give each a clear job, run independent work together, check and combine the results, and know when not to split. AI & agents \u00b7 7 steps \u00b7 2D \u00b7 Review outdated Ideas go to Engine C: tactile instruments on drafting paper \u2014 switchboard strips, milled rails, packet pipes and one active thread at a time. See all 9 lessons in the library \u2192 Numbers that answer back Throttle 100 % Chamber \u2014 Thrust \u2014 Isp \u2014 Open the full 7-step lesson \u2192 The pipeline starts a lesson with one pure function, simModel(params, variant, t) , and its unit tests, before any scene exists. The animation, the readouts in the corner and the end-of-lesson challenge all call it. There is no second copy of the physics to fall out of step. So when you drag the Raptor's throttle above, the chamber pressure, thrust and Isp you read are the values the plume is drawn from. The headless check fails a lesson outright if any readout shows NaN or a ? placeholder. // examples/raptor-engine/build.mjs controls: [ { id: \"throttlePct\", label: \"Throttle\", min: 40, max: 100, unit: \"%\" }, ], telemetry: [ { id: \"chamberBar\", label: \"Chamber\", formatSrc: \"(s) => `${s.chamberBar} bar`\" }, { id: \"thrustKn\", label: \"Thrust\", formatSrc: \"(s) => `${s.thrustKn} kN`\" }, ], Two fresh reviewers First a headless Chrome run ( check-studio.mjs ) opens the page and fails it on any runtime error, unknown part or camera name, broken readout, callout off the canvas, step that doesn't land, or a challenge that's already solved on arrival. It saves four screenshots. Then two reviewers with no memory of the build read it in parallel. The Concept & Physics Auditor reads the model and the script, lists the real-world facts first, then tries to break the math and the layout. The Visual Design Director sees only the four screenshots, never the code. Any blocker means fix, rebuild, re-shoot and review again, up to two rounds. studio-review.mjs verify seals both verdicts with SHA-256 hashes of the page, the model and the screenshots, and refuses without the Chrome pass stamp. 0 of the 9 lessons have a signed review for the current file. Older records remain archived. The badge requires two distinct registered signers for the lesson domain. Benchmark approval is separate. Build time & cost One measured run \u00b7 Five narrated steps The edge of a black hole Build & review 13m 30s Est. model cost $8.30 Total tokens 14,291,",
-   "category": "agents"
-  },
   "269275651": {
    "tweets": [
     "rogue is pretty wild ngl. it edits open-weight LLMs by rotating refusal MLP neurons 90\u00b0 via Givens rotation\u2014no fine-tuning or gradients needed.\n\non qwen4 35b, refusal dropped from 96.7% to 8.6% using --preset auto while mmlu-pro stayed pretty solid (85.0 to 83.1).",
@@ -1029,27 +998,56 @@
    ],
    "source": "Rogers Discloses Second Data Breach of 2026 SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Canadian telecom giant Rogers Communications notified some customers on December 26 that their personal information may have been compromised in a cyberattack. This is the second data breach the company has publicly disclosed in 2026. Rogers detected an intrusion on December 20. The attackers gained access to an internal system supporting residential and business internet and television customer operations in Ontario, New Brunswick, and Newfoundland and Labrador. Customer names, email addresses, postal addresses, phone numbers, and Rogers account numbers may have been compromised. The company said financial data, passwords, and dates of birth were not exposed. Rogers immediately secured the affected platform, launched an investigation, and contacted law enforcement. The company has not said how many customers are affected, or whether the intruders actually stole any data. No known cybercrime group appears to have claimed responsibility for the attack. Advertisement. Scroll to continue reading. Rogers\u2019 latest financial report shows that the company has approximately 4.5 million retail internet subscribers and 2.4 million television subscribers across Canada. An intrusion disclosed in March compromised personal information belonging to customers of both Rogers and its subsidiary Fido. The exposed data included contact and account details, names, and customer language preferences. Rogers said it has not determined whether the latest intrusion is connected to the March incident. Related : ScyllaDB Cloud Breach Exposes Customer Data and Source Code Related : Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk Related : Voya Financial Discloses Data Breach Impacting Thousands Related : Hackers Accessed Data of 26.5 Million Yazio Users Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Voya Financial Discloses Data Breach Impacting Thousands Critical Trellix Vulnerabilities Linked to Zero-Day Attacks OpenAI\u2019s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities Guitar Center Data Breach Hits Nearly 4.4 Million People Latest News In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks ScyllaDB Cloud Breach Exposes Customer Data and Source Code Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal Open Source Projects Fix 21,000 Issues Reported by Anthropic\u2019s AI Scanner AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk Trending In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Three Movable Type Vulnerabilities Exploited in Attacks Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal ScyllaDB Cloud Breach Exposes Customer Data and Source Code AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe MSP ScreenConnect Servers Targeted in Month-Long Campaign Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies Register People on the Move Nicole Canulla has been promoted to CMO at Flare. Sarat Muddu has joined Morrison & Foerster as CISO. Tom S",
    "category": "Security"
+  },
+  "474897882": {
+   "tweets": [
+    "MistralAI (@MistralAI) just disclosed a security breach affecting Vibe sandboxes active on Nov 3 and 4. If you used Vibe Code or Vibe Work during those days, check your inbox\u2014they're urging affected users to rotate any credentials or secrets stored in those temporary environments."
+   ],
+   "source": "Mistral AI discloses breach, asks users to rotate credentials Home News Security Mistral AI discloses breach, asks users to rotate credentials Mistral AI discloses breach, asks users to rotate credentials By Sergiu Gatlan December 28, 2026 10:45 AM 0 Paris-based artificial intelligence (AI) company Mistral AI notified customers of a security breach after attackers accessed their Vibe sandboxes in early November. Mistral began emailing affected customers on December 24, urging them to revoke or rotate any secrets or credentials that may have been stored in their temporary Vibe environments. \"Our investigation has just confirmed unauthorized access by an unidentified third party to a limited number of Vibe sandboxes created on 3 and 4 November 2026. Only sandboxes that were active during the attack could be reached; those created before or after were not,\" Mistral said . \"We cannot confirm precisely which data was present in each sandbox or what was actually copied. Depending on your usage, tasks and configurations, this may include your source code (GitHub repositories), files uploaded to Vibe, the content and history of your Vibe sessions, including the information they contain.\" The AI company advised affected customers to review their accounts for suspicious activity and noted that information shared with Vibe after November 4 is not affected. While Mistral has yet to share how many customers were affected by the incident and has not attributed the attack, a Mistral spokesperson told BleepingComputer the attack was contained within hours, and the compromised sandboxes were decommissioned. \"Mistral responded to a security incident affecting Vibe sandboxes used by Vibe Code and Vibe Work - a very minor part of our infrastructure. The unauthorized third-party access was contained within hours: stolen credentials were revoked and all affected sandbox environments decommissioned,\" the spokesperson said. \"Affected customers are being notified directly. An independent investigation was conducted with the relevant authorities, and we have taken the necessary measures to secure and strengthen our platform.\" This is Mistral's second breach disclosed since the start of the year. In May, the AI firm also confirmed that threat actors compromised a codebase management system after the Mini Shai-Hulud software supply-chain campaign claimed by the TeamPCP extortion gang. Mistral AI told BleepingComputer at the time that TeamPCP contaminated some of its software development kit (SDK) packages, but said that the attackers didn't compromise hosted services, managed user data, or its research and testing environments. Founded in April 2023 by former researchers at Google DeepMind and Meta, Mistral is now Europe's leading artificial intelligence company, reaching a $24 billion valuation in late 2026. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Fireworks AI discloses new breach after cloud provider hack AI-powered ARTEX attacks target US chipmakers, federal agencies Deloitte data breach exposed info of nearly 390,000 employees Deloitte discloses data breach affecting employee payroll info UK probes suspected AI-powered cyberattack on pensions department AI Artificial Intelligence Breach Cyberattack Mistral AI Security Breach Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Mistral AI discloses breach, asks users to rotate credentials Mistral AI Discloses Security Breach Affecting Vibe Users",
+   "category": "Security"
+  },
+  "474925416": {
+   "tweets": [
+    "PaperCut is reportedly facing AI-assisted zero-day attacks on internet-exposed NG/MF servers in a developing incident, with AnthropicAI researchers using Claude to help find and reproduce the exploit chain.",
+    "Fixes drop Dec 28 at 23:00 UTC for v26.0.8 and v25.0.15, as reported by SecurityWeek (v24 and older won't get backported patches). PaperCut advises disconnecting servers from the internet or blocking inbound traffic until patched. No early patch access."
+   ],
+   "source": "PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? PaperCut warns of AI-assisted attacks exploiting zero-day vulnerabilities in PaperCut NG/MF as part of complex multi-step exploits identified by Anthropic. The printing software company has not shared technical details on the exploited flaws, but gave customers advance notice that fixes will be rolled out on December 28 at 23:00 UTC. \u201cWe are aware of targeted exploitation of servers that can be reached from the internet,\u201d PaperCut warns . Administrators are advised to disconnect their servers from the internet until patches become available for PaperCut NG/MF versions 26.0.8 and 25.0.15 through the in-product check for upgrades feature. \u201cWe have developed fixes for the complex exploit chains found by both Anthropic\u2019s security research lab and external security experts. We continue to harden our systems by looking at attack paths, adjacencies and perimeters, working in conjunction with external security experts using AI-assisted exploration,\u201d PaperCut says. According to the company, Anthropic\u2019s security researchers investigated the malicious activity, used Claude to identify and reproduce potential exploits, and reported the findings to PaperCut. Advertisement. Scroll to continue reading. The sophisticated attack chain involves multiple CVEs, PaperCut says, noting that it has no information on the identity of the attackers. \u201cWe will also be disclosing additional CVEs that have been identified during the internal security uplift and perimeter and adjacency review,\u201d the company says. Pointing to the increased use of AI to reverse engineer and weaponize fixes, PaperCut urges customers to be prepared to update their instances as soon as the fixes are released. The company will not provide early access to the patches. PaperCut recommends that administrators temporarily block all inbound connections to web-accessible servers and ensure their security products are up-to-date and actively monitored. The company has released indicators of compromise (IoCs), urging administrators to look for potential intrusions. \u201cIf you suspect your server has been compromised, we recommend securing current server backups, completely wiping and rebuilding the Application Server, and restoring a clean backup taken before any suspicious behavior was detected. Additionally, you should activate your organization\u2019s security response procedures and follow standard incident protocols,\u201d PaperCut says. The company also notes that the patches will not be backported to PaperCut NG/MF version 24 or earlier. Customers on those versions should upgrade to version 26 to receive the fixes. This is the second AI-assisted attack targeting PaperCut over the past four months. \u201cThe briefings we have had focus more on the types of organizations using PaperCut and the large install base. Products that border internal and external networks, such as border gateways, network security products and self-hosted products like PaperCut NG/MF, are actively being targeted,\u201d PaperCut notes. Related: CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Related: Three Movable Type Vulnerabilities Exploited in Attacks Related: Open Source Projects Fix 21,000 Issues Reported by Anthropic\u2019s AI Scanner Related: CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire ScyllaDB Cloud Breach Exposes Customer Data and Source Code AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Hackers Accessed Data of 26.5 Million Yazio Users 1 Million Email Addresses Exposed in Nestle Data Breach US Charges Two Suspected ShinyHunters Hackers Held in France Ivanti Halts ITSM Cloud in Response to AI-Assisted Cyberattack Latest News Mistral AI Discloses Security Breach Affecting Vibe Users UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack Blackboard Breach Triggers Global Learning Platform Outage Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks Trending In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks UK Telecommunications Comp",
+   "category": "Security"
+  },
+  "474970519": {
+   "tweets": [
+    "Telegram released TinyASR and the stats are wild. ~30\u201338 MiB INT4 models covering 75 languages on-device. Hits ~120x realtime on M5 Pro and ~39x on a Galaxy Z Fold7 lol. Works in the browser via WebAssembly too.",
+    "ngl telegram dropping TinyASR is sick. full on-device speech recognition in 30\u201338 MiB for 75 languages. zero dependencies in rust/wasm, runs ~60x realtime in chrome on m5 pro, and includes a 4MB language id model. live web demo is up too"
+   ],
+   "source": "TelegramMessenger/TinyASR  TelegramMessenger/TinyASR \u00b7 Hugging Face tinyasr tinyasr is a lightweight speech recognition library and collection of quantized INT4 models (with corresponding float32 checkpoints) bringing competitive, multilingual ASR accuracy at a tiny download size (~30\u201338 MiB per model) for 75 languages to every device \u2014 mobile, desktop, and browser (WebAssembly). GitHub Repository (Rust / C API / WebAssembly) : https://github.com/dkaraush/tinyasr Live Web Demo : https://dkaraush.github.io/tinyasr/web/ Full Benchmark : https://dkaraush.github.io/tinyasr/benchmark.html Features Tiny download & memory footprint : ~30\u201338 MiB gzipped models (~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants. Fast on-device inference : ~39\u00d7 realtime on Samsung Galaxy Z Fold7, ~120\u00d7 realtime on Apple Silicon (M5 Pro, 4 threads), ~60\u00d7 realtime on Chrome (M5 Pro, 4 threads) in full-context second-pass mode ( beam=4 ). Streaming + second pass : live streaming with real-time updates for the open sentence, plus a higher-accuracy full-context pass over finished recordings. Ready-to-use output : punctuation, capitalization, word timestamps, automatic paragraph splitting for long text (>300 chars via 700 KB tinypar ), built-in Silero VAD, and end-of-turn detection. Spoken language identification : tinylid (78 languages, 4-bit Whisper-tiny encoder, models/tinylid.bin.gz , ~4 MiB) is included alongside the ASR models, with its own C API ( include/tinylid.h ), and hears only the speech Silero VAD finds. Portable & zero dependencies : multi-threaded Rust library with SIMD kernels for ARM ( i8mm , dotprod , NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX), and WebAssembly (SIMD128). Repository Contents models/ : Shipped quantized INT4 runtime models ( *.tzf.gz , 38 ASR language packs), tinylid.bin.gz (78-language spoken LID), tinypar.tpar.gz (paragraph segmentation), and silero_vad.onnx.gz (Silero VAD). checkpoints/float32/ : Float32 checkpoints in .safetensors format for all 40 models (30 original training/master checkpoints as model.safetensors , plus 10 dequantized runtime checkpoints as model.dequantized.safetensors ), along with config.json , tokens.json , recovered SentencePiece tokenizers, and checkpoints/manifest.json . train/ : Example scripts and recipes for data preparation, tokenizer training, training from scratch, fine-tuning float32 checkpoints, checkpoint averaging, quantization-aware training (QAT), and exporting back to .tzf.gz . Quick Start Inference Build the native library from github.com/dkaraush/tinyasr (the git repository already includes the quantized models in models/ ): git clone https://github.com/dkaraush/tinyasr.git cd tinyasr cargo build --release --features c-api # library will be built at target/release/libtinyasr.a # include headers are at include/tinyasr.h and include/tinylid.h You can also download individual quantized packs or float32 checkpoints directly from Hugging Face without cloning the full repository: # Download a single quantized runtime model hf download TelegramMessenger/TinyASR models/en-ru-uk.tzf.gz --local-dir . # Download a float32 checkpoint folder for fine-tuning hf download TelegramMessenger/TinyASR --include \"checkpoints/float32/en-ru-uk/*\" --local-dir . For a real-world integration reference \u2014 including spoken language identification ( tinylid ), video/audio captioning, and live dictation \u2014 see Telegram-Android . Training & Fine-Tuning See train/README.md for full instructions on preparing audio cuts, training tokenizers, fine-tuning float32 checkpoints, checkpoint averaging, QAT, and exporting .tzf.gz runtime models. # Fine-tune an original float32 Zapformer checkpoint (dry-run first to inspect the command) EXP_DIR= \" $PWD /exp/finetune\" INIT_CKPT= \" $PWD /checkpoints/float32/bn/model.safetensors\" \\ TOK_DIR= \" $PWD /checkpoints/float32/bn/tokenizer\" MIX_JSON= \" $PWD /data/mix.json\" \\ DEV_CUTS= \" $PWD /data/valid.jsonl.gz\" MODEL_LANGS=bn GPUS=0 \\ bash train/finetune.sh --dry-run Models & Benchmarks Full Benchmark : https://dkaraush.github.io/tinyasr/benchmark.html Size Language FLEURS (WER / CER) Common Voice 17 (WER / CER) tinyasr MLKit Apple Speech Apple Dict tinyasr MLKit Apple Speech Apple Dict 31.9 MiB English 7.8 / 3.4 11.6 / 5.6 7.4 / 3.2 12.1 / 5.6 13.5 / 6.6 22.3 / 12.9 11.7 / 5.8 20.4 / 11.7 Russian 5.1 / 1.4 11.6 / 3.4 \u2014 10.8 / 3.0 7.6 / 2.1 15.3 / 5.4 \u2014 14.2 / 4.5 Ukrainian 6.5 / 1.8 \u2014 \u2014 12.9 / 6.0 8.6 / 2.0 \u2014 \u2014 15.2 / 7.1 35.5 MiB Chinese (Simplified) 10.0 20.2 9.2 11.7 13.1 26.0 12.2 17.1 Chinese (Traditional) 9.0 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 30.4 MiB Hindi 10.4 / 3.9 26.5 / 10.3 26.1 / 10.0 30.9 / 16.9 10.8 / 4.1 28.2 / 11.7 29.6 / 10.3 32.7 / 16.3 Urdu 13.1 / 4.6 \u2014 92.1 / 37.7 \u2014 13.3 / 4.9 \u2014 92.3 / 38.0 \u2014 Marathi 18.2 / 5.5 \u2014 38.1 / 11.3 \u2014 18.1 / 4.0 \u2014 34.0 / 7.8 \u2014 30.7 MiB Spanish 5.7 / 2.0 7.4 / 2.9 4.9 / 1.9 7.6 / 2.7 8.9 / 3.3 11.2 / 5.4 6.4 / 2.1 11.7 / 5.1 Portuguese 6.5 / 2.2 9.4 / 3.7 4.8 / 1.9 8.0 / 3.2 9.1 ",
+   "category": "agents"
+  },
+  "474991138": {
+   "tweets": [
+    "Tuned DeepSeek-V4.1-Flash-1214 (a 510 GB model) to run on a single 128 GB GB10 using SSD offloading and 2-bit experts.\n\nWent from 12.4 tok/s to 37.3 tok/s average (~50 tok/s on code). Hits 92.9% on GPQA Diamond with thinking on.",
+    "Got DeepSeek's 510 GB V4.1-Flash model running on just one 128 GB GB10.\n\nBy forking spark-engine and tuning speculative decoding + quantization, speed jumped from 12.4 to 37.3 tok/s on a 12-prompt mix (and 50 tok/s on code prompts)."
+   ],
+   "source": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10  Optimizing DeepSeek-V4.1-Flash-1214 inference on a single GB10 Writing / AI / DeepSeek-V4.1-Flash on one GB10 \u00b7 part 1 Focus mode Optimizing DeepSeek-V4.1-Flash-1214 inference on a single GB10 flag 038 Dec 19, 2026 ai #ai #infrastructure #engineering #deepseek #homelab 11 min read Contents 9 Contents Inference engineering as a hill climb 1. Memory and SSD bandwidth 2. Expert routing on a single GPU 3. Speculative decoding with DSpark 4. Quantizing the routed experts 5. Batching reads and prefetching experts 6. Overlapping expert computation with SSD reads 7. Checking the engine and the quantized weights What changed as I tuned the engine On the trail 038 \u00b7 Optimizing DeepSeek-V4.1-Flash-1214 inference on a single GB10 039 \u00b7 DeepSeek-V4.1-Flash-1214 on one GB10: benchmarks and recipe 037 \u00b7 The agentic software factory is a transitional architecture 036 \u00b7 Beyond tokens per second: Qwen4-35B-A3B on a GB10 See it on the mountain \u2192 An engineering walkthrough of expert quantization, speculative decoding, memory management and SSD offloading to run a 510 GB model on 128 GB of unified memory. DeepSeek released V4.1-Flash-1214 in mid-December under the MIT license. It\u2019s the same size as the October version and a lot better at agent work: on DeepSeek\u2019s own numbers, Terminal-Bench 4.1 went from 39.2 to 61.1. Within days there were recipes for running it on DGX Sparks. One of them, fly9i\u2019s spark-engine , ran the 510 GB model on two or three Sparks. It kept the most used parts in memory and loaded the rest from the SSD. I have one GB10 with 128 GB of memory and wanted to do the same on it. So I forked spark-engine . For a single request it now runs at: 37.3 tok/s on a mix of 12 prompts, up from 12.4 with DeepSeek\u2019s original 4-bit weights. About 50 tok/s on the code prompts in that mix and 27 on prose. With thinking on, it scores 92.9% on GPQA Diamond . Inference engineering as a hill climb Inference engineering is the work of making a trained model faster or cheaper to run without losing quality. Most people start from an engine like vLLM or SGLang and tune it for their model and hardware. The common techniques are quantization, speculative decoding and caching. When a model doesn\u2019t fit in memory, offloading to the SSD is another. I used all four on top of spark-engine and tuned them as a hill climb . The first step was to get DeepSeek\u2019s original weights running, so I had correct output to compare with. After that I repeated this loop: Measure where the time goes in one pass through the model. Change the part that costs the most. Run the same 12 prompts again and compare speed and text. Keep the change if it\u2019s faster and the text is the same. That version becomes the next baseline. The exception is the switch to 2-bit weights in section 4, which changes the text and got its own quality tests. 1. Memory and SSD bandwidth The CPU and GPU share the 128 GB of memory, which the GPU reads at about 225 GB/s in practice. The SSD delivers 12 GB/s at best, so reading from it takes almost 20 times as long. The pipes are drawn to scale. Of the 510 GB, 203 GB are lookup tables that are read a few rows at a time, so they can stay on the SSD. Most of the rest is 15,360 small networks called experts. For each token (a short word or part of one), the model uses 240 of them. DeepSeek ships the experts at 4 bits per weight. All 15,360 take 269 GiB, so most of them have to stay on the SSD. 2. Expert routing on a single GPU DeepSeek-V4.1-Flash is a mixture-of-experts model with 40 layers. In each layer, attention looks back at the text so far and a router picks 6 of that layer\u2019s 384 experts for the current token. The other 378 aren\u2019t read, which is why most of the model can sit on an SSD. While reading a prompt, the upper 20 layers only process the last part of it, which saves close to half of the work. The lookup tables are used in just two layers. Getting spark-engine to run on one machine took three steps: Fit all 64 attention heads on one GPU. spark-engine split them across machines and accepted 32 at most, in nine places. Six of those switched to a slower path without an error. Run DeepSeek\u2019s original weights. That gave 8.4 tok/s on code and 9.5 on prose. Make the answers repeatable. The same question at temperature 0 gave four different answers in four runs. I turned off the option that caused it and came back to it in section 6. Details: encoder, decoder and Engram Encoder and decoder: DeepSeek\u2019s technical report calls the first 20 layers an encoder and the last 20 a decoder. The decoder reuses the encoder\u2019s output, so it only processes the last 128 tokens of a prompt. Attention: a small indexer picks the 512 most relevant earlier entries. Engram: DeepSeek\u2019s name for the lookup tables, used for sequences of two to four tokens. 3. Speculative decoding with DSpark Every pass reads 8.55 GB of weights that all tokens share, which takes 38 ms. With 20 ms for the experts, that",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 2,
-  "quotes": 0,
+  "majors": 4,
+  "quotes": 2,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-28T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-28T06:04:51.187574+00:00",
-  "gemini-3.7-flash|0": "2026-12-28T06:04:06.243474+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-28T06:03:21.659578+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-28T06:03:21.750519+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-28T06:03:21.832154+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-28T06:03:21.923487+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-28T06:03:22.003281+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-28T06:06:24.403339+00:00",
-  "gemini-3.1-flash-lite-preview|0": "2026-12-28T06:05:39.494127+00:00"
+  "gemini-3.8-flash|0": "2026-12-28T16:25:28.023424+00:00",
+  "gemini-3.7-flash|0": "2026-12-28T16:26:15.427024+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-28T16:23:45.667455+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-28T16:23:45.749149+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-28T16:23:45.831424+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-28T16:23:45.917854+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-28T16:23:46.003830+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-29T08:05:00+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1102,8 +1100,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-27T20:10:47.179446+00:00",
- "last_scan": "2026-12-27T15:46:00.243225+00:00",
+ "last_digest": "2026-12-28T16:22:28.383386+00:00",
+ "last_scan": "2026-12-28T16:22:28.383538+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1186,15 +1184,20 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-28",
-  "n": 0,
+  "n": 2,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2,
+  "slots_done": [
+   7,
+   11,
+   14
+  ]
  },
- "last_release_watch": "2026-12-27",
- "web_note": "Last web scan: Hacker News: 14 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 6 | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
- "last_rumor": "2026-12-27",
- "q_idx": 4,
- "last_web": "2026-12-27T20:10:47.179579+00:00",
+ "last_release_watch": "2026-12-28",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 16 | free deals failed: no search-capable Gemini model is available right now (None) | style @jony_palino failed: 429 Client Error: Too Many Requests for url: https",
+ "last_rumor": "2026-12-28",
+ "q_idx": 6,
+ "last_web": "2026-12-28T16:22:29.161050+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1645,7 +1648,23 @@
   "http://chunkofcoal.com/posts/gpu-json/",
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
   "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
-  "https://news.ycombinator.com/item?id=51067585"
+  "https://news.ycombinator.com/item?id=51067585",
+  "https://twitter.com/addyosmani/status/2137276318526148657",
+  "https://news.ycombinator.com/item?id=51083345",
+  "https://huggingface.co/TelegramMessenger/TinyASR",
+  "https://axxzywastaken.github.io/aurora-feed/",
+  "https://twitter.com/nicodalporto/status/2137242152950452287",
+  "https://news.ycombinator.com/item?id=51080871",
+  "https://somebodygpt.com/",
+  "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+  "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+  "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+  "https://www.zerohedge.com/ai/elite-do-not-need-be-human-anthropic-engineer-says-claude-should-be-allowed-kill-then-deletes",
+  "https://epbarger.github.io/electronics/2026/08/25/game-boy-fm-radio-cartridge.html",
+  "https://alexandershov.github.io/playing-chess-with-astra-and-fable/",
+  "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
+  "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
+  "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
  ],
  "styles": [
   {
@@ -1710,14 +1729,10 @@
  "style_refresh": {
   "Octoberry": "2026-12-24T21:18:01.557932+00:00",
   "e1genqq": "2026-12-21T20:10:56.826749+00:00",
-  "jony_palino": "2026-12-21T08:44:39.413548+00:00"
+  "jony_palino": "2026-12-22T16:23:12.410112+00:00"
  },
- "last_cmp": "2026-12-27",
+ "last_cmp": "2026-12-28",
  "cmp_used": [
-  "Write a single self-contained HTML file using standard HTML5 Canvas (no external JS libraries) that simulates an interac",
-  "Create a single self-contained HTML file using Three.js via CDN that renders a dynamic procedural solar system. Requirem",
-  "Write a single self-contained HTML file featuring an interactive audio-reactive visualizer and synthesizer. Requirements",
-  "Create a single self-contained HTML file containing a playable 2D physics mini-golf game. Requirements: drag-to-aim stro",
   "Create a single self-contained HTML file using HTML5 Canvas (no external JS libraries) that generates a procedural biolu",
   "Create a single self-contained HTML file using Three.js via CDN that renders an interactive isometric 3D sci-fi city gri",
   "Write a single self-contained HTML file containing a playable arcade defense game called 'Chrono Core' (pure HTML5 Canva",
@@ -1753,7 +1768,11 @@
   "Create a single self-contained HTML file using Three.js (via CDN) that renders a dynamic 3D Sun emitting solar coronal m",
   "Write a single self-contained HTML file (pure HTML5 Canvas, zero external JavaScript libraries) featuring a fully playab",
   "Write a single self-contained HTML file using Tailwind CSS (via CDN) and HTML5 Canvas that renders a futuristic real-tim",
-  "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers"
+  "Design an ultra-sleek, immersive dark-mode UI/UX landing page for 'Abyssal Explorer'\u2014a luxury deep-ocean robotic submers",
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders a cinematic 3D Arctic Night scene featuri",
+  "Create a single self-contained HTML file (pure HTML5 Canvas, zero external JavaScript libraries) that simulates interact",
+  "Write a single self-contained HTML file containing a fully playable 2D physics puzzle game called 'Orbital Rescue' (pure",
+  "Write a single self-contained HTML file using HTML5 Canvas and Tailwind CSS (via CDN) that builds an interactive, futuri"
  ],
  "month_log": [
   {
@@ -4056,11 +4075,11 @@
  "job_err": {
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-27",
-  "free deals": "2026-12-27",
+  "free deals": "2026-12-28",
   "security watch": "2026-12-25"
  },
  "avail": {
-  "t": "2026-12-27T15:42:06.193302+00:00",
+  "t": "2026-12-28T16:19:46.965797+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -4498,12 +4517,16 @@
   "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
   "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
   "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-  "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/"
+  "https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/",
+  "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+  "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+  "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+  "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+  "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+  "https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "deloittedeloitte data breach exposed emp",
-  "1password1password security breach initi",
   "barracudanew barracuda esg vulnerability",
   "deloittedeloitte breach affects 390k",
   "1passwordside-channel attack could leak ",
@@ -4541,30 +4564,11 @@
   "rogersrogers data breach impacting inter",
   "vodafonevodafone uk data breach",
   "mistral aiintruder breached mistral ai's",
-  "rogerscanadian telecom giant rogers disc"
+  "rogerscanadian telecom giant rogers disc",
+  "mistral aimistral ai security breach",
+  "papercutpapercut ng/mf zero-days exploit"
  ],
  "repo_pool": [
-  {
-   "name": "441777523/gemini-local-master-hub",
-   "url": "https://github.com/441777523/gemini-local-master-hub",
-   "desc": "Cross-platform (Win/macOS/Linux) MCP hub (48 tools): Tailscale Funnel & Cloudflare Tunnel, SecretPath (1-click rotate) / OAuth 2.1 + PIN, Secret Shield, loopbac",
-   "stars": 77,
-   "t": "2026-12-08T17:01:37.383259+00:00"
-  },
-  {
-   "name": "51bodila/all-uncensored-ai",
-   "url": "https://github.com/51bodila/all-uncensored-ai",
-   "desc": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, p",
-   "stars": 3130,
-   "t": "2026-12-11T11:41:43.470776+00:00"
-  },
-  {
-   "name": "erkamyaman/sleepytoken",
-   "url": "https://github.com/erkamyaman/sleepytoken",
-   "desc": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects.",
-   "stars": 778,
-   "t": "2026-12-11T11:41:43.470798+00:00"
-  },
   {
    "name": "ThinkOffApp/tensorfold-iphone",
    "url": "https://github.com/ThinkOffApp/tensorfold-iphone",
@@ -4963,9 +4967,30 @@
    "desc": "Ultra Fast Windows Computer Use Agent Built in RUST. Speak while it works. Change your mind mid task",
    "stars": 264,
    "t": "2026-12-27T20:10:52.441445+00:00"
+  },
+  {
+   "name": "oy-ai/konyok",
+   "url": "https://github.com/oy-ai/konyok",
+   "desc": "Local LLM inference engine in Rust for Macs with Apple silicon. More than 2x llama.cpp at 64 parallel requests. OpenAI-compatible server, GGUF, continuous batch",
+   "stars": 618,
+   "t": "2026-12-28T16:22:33.826147+00:00"
+  },
+  {
+   "name": "sherwinvishesh/bungee",
+   "url": "https://github.com/sherwinvishesh/bungee",
+   "desc": "The open-source desktop agent you can rewind. Say the job, watch it done in your apps, snap it back.",
+   "stars": 606,
+   "t": "2026-12-28T16:22:33.826162+00:00"
+  },
+  {
+   "name": "paipiange2/ai-minigame-publisher",
+   "url": "https://github.com/paipiange2/ai-minigame-publisher",
+   "desc": "One-click multi-platform AI mini-game publisher Agent Skill covering 13 platforms (Douyin, Bilibili Toy, TapTap, Xiaohongshu, YouTube Playables, Roblox, etc.)",
+   "stars": 339,
+   "t": "2026-12-28T16:22:33.826229+00:00"
   }
  ],
- "last_deals": "2026-12-27",
+ "last_deals": "2026-12-28",
  "models_cache": {
   "t": "2026-12-27T15:46:09.894668+00:00",
   "names": [
@@ -4996,95 +5021,7 @@
    "nemotron 3.5 parse"
   ]
  },
- "outbox": [
-  {
-   "t": "2026-12-27T15:46:09.894458+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 94 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html\n\nIntel GPU D270: Software Ready for Evolving AI Models\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Intel is positioning the D270 GPU as a high-capacity, energy-efficient option for running frontier AI models with 480GB of memory.\n\n1)\n\u27e6T\u27e7Intel just dropped details on the upcoming D270 GPU. It\u2019s packing 480GB of LPDDR5X memory and hits a 350W power envelope. Looks like they\u2019re aiming for high-capacity inference with a standard PCIe air-cooled design.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Intel is showing off the D270 GPU with some solid benchmarks on Qwen4-35B-A3B. They\u2019re hitting nearly 1,000 tokens/sec for interactive inference and over 2,000 tokens/sec for high-throughput serving on a single card. Pretty interesting to see the software stack maturing.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:386369894"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:386369894"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:386369894"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:386369894"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-27T20:10:55.229373+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 140 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\n\nDedicated Cryptanalysis Safeguards for Gemini\n\u2705 Official source\n\nWhy: Google DeepMind is updating its Gemini policy and rolling out safeguards on Carbon and Neon models to block breaking widely used cryptography.\n\n1)\n\u27e6T\u27e7Google DeepMind is updating its policy and rolling out safeguards on its latest Gemini models, Carbon and Neon, to prevent using AI to break widely used cryptography.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Gemini models Carbon and Neon now have new safeguards to stop attacks on widely used crypto schemes, but defenders can still use them to port code to post-quantum crypto.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:402255229"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:402255229"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:402255229"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:402255229"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-27T20:10:56.233439+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 268 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://epoch.ai/data-insights/nvidia-euv-capacity-share\n\nNvidia's AI chips use 6\u20139% of world EUV capacity, up from 1% in 2023\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Nvidia's surging demand for EUV lithography capacity highlights the immense physical constraints scaling AI hardware.\n\n1)\n\u27e6T\u27e7wild stat from epoch ai: nvidia's ai chips used about 1% of global euv capacity in 2023, and they're estimating it'll hit 6-9% by 2026\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7about 60% of that growth in euv usage is coming from high bandwidth memory as newer chips carry more of it and use euv more\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:402256233"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:402256233"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:402256233"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:402256233"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  }
- ],
+ "outbox": [],
  "ft_i": 1,
  "chart_sigs": [
   "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None",
@@ -5104,7 +5041,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "05:58 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "16:19 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5761,7 +5698,7 @@
    "t": "2026-12-27T20:10:44.651154+00:00"
   }
  },
- "diag_digest": "20:10 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "16:22 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -5780,11 +5717,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-28T06:03:04.490767+00:00",
- "last_dur": 262,
- "last_sent": "2026-12-28T06:03:04.490773+00:00",
+ "last_run": "2026-12-28T16:23:44.861567+00:00",
+ "last_dur": 238,
+ "last_sent": "2026-12-28T16:23:44.861572+00:00",
  "paused": false,
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-26",
- "gap_pending": "\u26a0\ufe0f I was not running for about 6h 0m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)"
 }

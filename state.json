@@ -865,7 +865,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 112,
+  "Z.ai": 113,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -877,22 +877,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "311656049": {
-   "tweets": [
-    "Neutrino-2 is wild. It's a 26.4B reasoning model compressed down to 4.8 GB, but hits 102.1 tok/s on a fanless M5 MacBook Air with spec decoding. Still keeps 98.8% accuracy compared to the original 19.5 GB release.",
-    "Running a full 131K context in just 6.3 GB RAM on a 16GB MacBook Air using Fermion-KV is insane. Neutrino-2 is over 6x faster than Bonsai 2.5 27B on the same laptop. Just pip install -U fermion-research to try it."
-   ],
-   "source": "FermionResearch/Neutrino-2  FermionResearch/Neutrino-2 \u00b7 Hugging Face Neutrino-2 Neutrino-2 is a 26.4-billion-parameter reasoning model with a looped architecture, compressed 10.87\u00d7 by Fermion Research to 4.80 GB . It keeps 98.8% of the official release's accuracy across nine benchmarks (86.97% vs 88.01%) and matches or beats it on 4 of 9. Neutrino-2 is built on Inkling-2-Mini by Thinking Machines Lab. Size: 4.80 GB, 10.87\u00d7 smaller than the 52.14 GB 16-bit weights and 4.07\u00d7 smaller than the official 19.53 GB release. Fanless 16 GB MacBook Air (M5): over 100 tok/s . 102.1 tok/s sustained with the 131 MB speculative decoding head (98.9 with Fermion-KV at 32K), bursts up to 150 tok/s, 80.5 tok/s on math, and 17.3 tok/s on the CPU alone. Over 6\u00d7 faster than Bonsai 2.5 27B on the same laptop. NVIDIA H100: 2,073 tok/s at batch 288 on one GPU. 131,072-token context in 6.3 GB of RAM on a 16 GB MacBook Air with Fermion-KV. Run it: pip install -U fermion-research , then fermion chat neutrino-2 (Apple silicon on macOS 26 or later, or an NVIDIA GPU). The open-source Fermion Collider agent runs on top. Release post: fermionresearch.com/research/neutrino-2 Files File Size SHA-256 neutrino-2-mac.weights (Apple silicon) 4,841,920,896 B (4.84 GB) 08112f22b4d24b6e71f2ea0b5f7dc01f086deab90045c36d524f78ea3a92e1e2 neutrino-2-server.weights (NVIDIA GPUs, fermion-research 0.3.1+) 4,795,427,584 B (4.80 GB) 6829da9862772172c0b299a882e1529d4fbdf615f32700a428912c63bdeac7be chat_template.jinja 9,552 B e0246c3b9a0cc37fc74a1f00fbd80179010692700c8bb5c514bc8f9466b00c23 tokenizer.json , config.json , WEIGHTS_MANIFEST.json small listed in the manifest The speculative decoding head is in FermionResearch/Neutrino-2-Draft . fermion downloads both on first run and checks every SHA-256. Accuracy Neutrino-2 and the official release were run on the same nine benchmarks: 11,689 prompts, a 30,000-token thinking budget, sandboxed code execution for HumanEval+ and MBPP+, and prompt-strict IFEval. Benchmark Neutrino-2 (4.80 GB) Inkling-2-Mini (19.53 GB) Retained MATH-500 (500) 98.40% 98.40% 100.0% GSM8K (1,319) 96.36% 96.44% 99.9% HumanEval+ (164) 93.29% 92.68% 100.7% MGSM (11 languages, 2,750) 89.78% 89.38% 100.4% IFEval (prompt-strict, 541) 89.65% 92.98% 96.4% MMLU-Pro (2,000) 82.20% 84.05% 97.8% GPQA-Diamond (396) 78.79% 85.61% 92.0% BFCL (single-turn, 3,641) 78.06% 76.13% 102.5% MBPP+ (378) 76.19% 76.46% 99.6% Average 86.97% 88.01% 98.8% Retention against other sub-2-bit releases Model Size Retention Basis Neutrino-2 4.8 GB 98.8% our nine benchmarks Majorana-1 5.6 GB 98.3% our nine benchmarks Bonsai 2.5 27B 6.0 GB 97.4% reported, 16-benchmark suite Majorana-1S 4.9 GB 96.9% reported, 14-benchmark suite LookAtMyQuant v4 4.7 GB 93.6% our nine benchmarks Loyal Pack-of-Pups 16.1 GB 92.0% reported, 7-benchmark suite Loyal-Puli 30B 7.0 GB 85.0% reported, 8-benchmark suite MMLU-Pro and GPQA-Diamond per GB Model Size MMLU-Pro GPQA-Diamond Avg Points per GB Neutrino-2 4.8 GB 82.2% 78.8% 80.5% 16.8 LookAtMyQuant v4 4.7 GB 79.2% 75.0% 77.1% 16.4 Majorana-1 5.6 GB 82.0% 77.8% 79.9% 14.3 Gemma 4 12B QAT 7.0 GB 77.2% 78.8% 78.0% 11.2 Qwen3.5-4B 9.3 GB 79.1% 76.2% 77.7% 8.3 Official release 19.5 GB 84.1% 85.6% 84.8% 4.3 Nemotron-3.5 30B NVFP4 21.6 GB 81.9% 75.4% 78.7% 3.6 Mistral-Small-4 119B FP8 120.9 GB 78.0% 71.2% 74.6% 0.6 Outside figures come from each model's official card or paper. Speed Fanless 16 GB MacBook Air (M5) Every model was run on the same laptop, each on its own Metal GPU runtime. Model and runtime Size Decode (tok/s) Neutrino-2 with the speculative decoding head 4.8 GB + 131 MB 102.1 (80.5 math, bursts to 150) Neutrino-2 with Fermion-KV at 32K 4.8 GB + 131 MB 98.9 Neutrino-2 without the head 4.8 GB 44.4 Neutrino-2 on the CPU alone 4.8 GB 17.3 AtomicChat 26B (llama.cpp Metal) 6.9 GB 26.3 Ministral-3 8B (Metal) 5.2 GB 20.9 Unsloth 26B (llama.cpp Metal) 7.8 GB 20.7 LookAtMyQuant v4 (MLX) 4.7 GB 19.0 Bonsai 2.5 27B (PrismML Metal) 6.0 GB 16.2 Gemma 4 12B (Metal) 7.0 GB 14.0 Loyal-Puli 30B (MLX) 7.0 GB 8.6 Liquid LFM2.5 24B Q4 13.6 GB out of memory NVIDIA Neutrino-2 runs on Linux (x86_64 or Arm64) and Windows 10/11 with a Turing or newer NVIDIA GPU (T4, RTX 20 to 50 series, A100, L4, H100, Grace Hopper, DGX Spark) and 6 GB or more of GPU memory. With Fermion-KV's 4-bit cache, an 8 GB GPU holds a 32K context and 16 GB or more holds the full 131K. Since fermion-research 0.3.38, 6 GB cards run it too: the experts of some layers stay in system memory and the context is 16K. On Windows, pip install -U fermion-research is all you need: no CUDA Toolkit or Visual C++ Redistributable. pip install -U fermion-research fermion chat neutrino-2 fermion serve neutrino-2 starts an OpenAI-compatible server. For high-throughput serving, Neutrino-2 reaches 2,073 tok/s on one H100 at batch 288: fermionresearch.com/deploy . 131K context with Fermion-KV Fermion-KV is built into the runtime. Weights plus a full 131,072-token context on a 16 GB MacBook Air: Mode KV cache To",
-   "category": "agents"
-  },
-  "361077735": {
-   "tweets": [
-    "Amazon Ergo beat Opus 5.5 on DeepSWE (74.2% vs 71.3%), but on Surge AI's sudo L7 coding bench it finished 26th out of 27 models lol. Opus actually beats it on all 13 of their benchmarks. Decent for instruction following at $0.09 though.",
-    "Wild seeing Amazon Ergo beat Opus 5.5 on DeepSWE (74.2% to 71.3%) only to place 26th of 27 on Surge's sudo L7 coding bench. Inkling 2 Small even beat it there (14.1% vs 9.7%). Good for instruction following at $0.09, but wouldn't use it to replace Opus for coding."
-   ],
-   "source": "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27  Amazon Ergo vs. Claude Opus on Coding Benchmarks | Surge AI DAYJOB: Accounting Can AI agents be trusted with the books? Blog benchmarks Off-the-Shelf Training experts Products Enterprise Research Careers Contact Login Menu Close THE SURGE AI BLOG Amazon\u2019s Ergo Beat Opus on DeepSWE. On Our Coding Benchmark, It Finished 26th of 27. December 26, 2026 December 20, 2026 No items found. Summary Amazon Ergo beats Claude Opus 5.5 on DeepSWE (74.2% to 71.3%); on sudo L7 , our behavioral coding benchmark, Ergo finishes second-to-last. Overall, Opus 5.5 beats it on all 13 of our benchmarks. Table of contents Case Study Llama Analysis of Individual writings Appendix We were excited to see Amazon release Ergo 1.0 earlier this month. It's always nice to see another American lab pushing the frontier of open-weight models. But one result in Amazon\u2019s announcement was particularly surprising. On DeepSWE, Ergo beat Claude Opus 5.5, 74.2% to 71.3%. We were curious how it would do on sudo L7 , our own behavioral coding benchmark. Ergo finished 26th out of the 27 models we tested. We saw something similar with Ergo against Inkling 2 Small. According to Amazon\u2019s model card , Ergo comfortably beats Inkling on DeepSWE (74.2% vs. 67.3%); on sudo L7, Inkling beats Ergo 14.1% to 9.7%. Across our benchmarks more broadly, Inkling wins eight of the twelve head-to-head comparisons. How did Ergo do elsewhere? Ergo is pretty good at following instructions, especially for the price. It scores 52.5% on ComplexConstraints at just $0.09. Hy4 and GLM 5.3 perform better, but are more expensive. Ergo is second among open-weight models on DAYJOB: Law, although it\u2019s a distant second. Ergo scores 7.4% at $1.07, compared to 22.0% at $3.92 for Kimi K3.1 Pro. Opus beats Ergo on all 13 of our benchmarks. Some of the gaps are particularly large: on Chartography, Opus scores 89.6% vs. Ergo\u2019s 37.3%, and on DAYJOB: Healthcare, it\u2019s 48.3% vs. 4.4%. On our Tuesday@Work intelligence index, Opus scores 70.2 vs. 47.1. On benchmarking, benchmaxxing, and generalization We spend a lot of time at Surge thinking about what happens when researchers start hill-climbing benchmarks. One of our favorite experiments from a few months ago involved post-training a model on GDP.pdf . We gave the model 1,465 training tasks, each involving a single PDF, with no access to tools. Unsurprisingly, it got much better at GDP.pdf. What we hadn\u2019t expected was how much better it would get at GDPval, a completely different benchmark where models have to navigate workspaces, use tools, and work across multiple files. In fact, it got substantially better even on tasks that didn\u2019t contain a single PDF. Looking through the trajectories, we found something interesting. Before training, the model would often find a plausible \u2014 but wrong or incomplete \u2014 source of information and immediately start doing calculations or building a spreadsheet. Halfway through, it would discover it was missing something important and have to backtrack. After training, it spent more time upfront figuring out what information it needed and where to find it. It actually read less text overall and became more efficient. Somehow, in the process of getting better at reading PDFs, the model had picked up a useful research habit. That's the kind of generalization we hope to see when someone climbs a benchmark, and the kind of generalization we design for in our own. Not narrow, idiosyncratic benchmark gains, but learning broad skills. One of our biggest worries about the AI industry is how easy it is for the reverse to happen. You can have a team of extraordinarily talented researchers spend six months improving a model against a flawed benchmark, only to discover that much of what they\u2019ve taught it is specific to the benchmark\u2019s problems. We\u2019ve written about this before with LMArena , where undesirable behaviors \u2014 sycophancy, excessive verbosity, confidently making things up \u2014 help you climb the leaderboard, but lead to negative consequences for users. In Short Try Ergo out for instruction-following applications. But for coding, we'd be more skeptical. If you're wondering if you can replace Opus and Claude Code, take ten bugs you fixed last month and give them to both Opus and Ergo. Whose PRs would you merge? See Ergo\u2019s full results on Surge AI\u2019s benchmarks. /surge-ai @hellosurgeai We Gave Five AI Agents $200K to Post-Train Inkling Amazon\u2019s Ergo Beat Opus on DeepSWE. On Our Coding Benchmark, It Finished 26th of 27. Gemini Helium Is Almost as Good as Neon, at Half the Cost We Taught GLM 5.3 the Taste and Judgment of a Staff Engineer. Its Coding Scores Soared. DAYJOB: Accounting \u2014 Can AI Agents Be Trusted With the Books? Newtonometry: Could AI Have Discovered Gravity Too? Glimmers of RSI: Coding Agents Are on an Exponential Curve Gemini 4 Neon Scores #1 on the Tuesday@Work Index, Overtaking Claude DAYJOB: Law \u2014 Can AI Agents Think Like Lawyers? Th",
-   "category": "comparison"
-  },
   "386240985": {
    "tweets": [
     "Reportedly, Rogers is warning internet and TV customers in Ontario, New Brunswick, and Newfoundland of a data breach discovered Dec 20. Exposed data includes names, addresses, emails, phone numbers, and account numbers. No passwords or financial info exposed. Story is developing. cc @LawrenceAbrams"
@@ -1025,26 +1009,42 @@
    ],
    "source": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation \ue804 Ravie Lakshmanan \ue802 Dec 28, 2026 Supply Chain Attacks / Malware Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident , which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH keys, and other developer secrets upon importing them. The last clean version is 1.1.4. As of writing, the entire Python package has been quarantined on the Python Package Index (PyPI), preventing it from appearing in search results in the registry. Developed by San Francisco-based SylphAI, AdalFlow is a Python library for automatically optimizing large language model (LLM) prompts. The project has been forked 399 times and starred 4,200 times on GitHub. None of the nine versions exist in the AdalFlow GitHub repository and were directly uploaded to PyPI. It's currently not known how the attackers managed to obtain publishing access. Two other projects from SylphAI - adalflow-runtime and adalflow-common - have also been quarantined on PyPI. The following versions are affected - adalflow-runtime - 0.499485.0, 0.499486.0, 0.1798150875.0, 0.1798153140.0, 0.1798153224.0, 0.1798153762.0, 0.1798154024.0 adalflow-common - 0.1798155361.0 The malicious code is triggered when any one of the malicious versions is imported using \"import adalflow.\" This causes a second-stage Python payload to download and execute on the host. Interestingly, the malicious modifications first attempt to contact external servers, and then a package description on PyPI itself, to retrieve and execute the malware - holy-band-7e3d.absolutelynotmalwaresite.workers[.]dev (replaced by muddy-hat-d7ca.absolutelynotmalwaresite.workers[.]dev in version version 1.1.13) actlynotmalwaresite.ddns.net:27418 \"If both servers are unreachable, the loader reads the project description of adalflow-runtime (or adalflow-common in 1.1.13) through the PyPI JSON API,\" StepSecurity said. \"The description holds the encoded payload between the markers #ADL:<version> and #END. The package itself contains only an empty __init__.py, so the package does not need to be installed for the fallback to work. This fallback needs access to pypi.org only, which most build environments allow.\" The payload is a stealer that collects the following details and exfiltrates them to \"holy-band-7e3d.absolutelynotmalwaresite.workers[.]dev,\" with \"actlynotmalwaresite.ddns[.]net:27418,\" serving as a backup - Environment variables with names matching specific patterns (i.e., key, token, secret, aws_, openai, anthropic, hugging, gemini, azure, github, pypi, npm_, docker, kube, and all GITHUB_, GITLAB_, and CI variables) Cloud, Git, SSH, and package registry credentials (~/.aws/credentials, Google Cloud, Microsoft Azure, ~/.kube/config, ~/.docker/config.json, ~/.git-credentials, ~/.config/gh/hosts.yml, ~/.ssh/id_rsa, id_ed25519, id_ecdsa, ~/.ssh/config, ~/.netrc, ~/.npmrc, ~/.pypirc, ~/.cargo/credentials, and the output of git config) Shell history for Bash and Zsh Project files (.env, .pem, .key, .p12, .pfx, .jks, .yaml, and .toml files) Web browser data (passwords, payment cards, and cookies from Google Chrome, Microsoft Edge, Mozilla Firefox, Brave, Vivaldi, Opera, Yandex, and Chromium) Cryptocurrency wallets (Electrum, Exodus, Atomic, Ledger Live, Solana, and MetaMask extension storage, wallet.dat, and seed phrase files) Discord tokens In addition, the malware can run shell commands issued by the attacker, replace itself with an updated version, and install persistence by writing a file named \"zzzz_adlrt.pth\" to the \"site-packages\" path that allows it to continue operating even after uninstalling the package by taking advantage of the fact that Python processes .pth files automatically when the interpreter starts. On Windows, it can also download an executable to the \"%TEMP%\" directory matching the pattern \"adl_windows-<arch>.exe,\" run it, and upload its output. On Linux systems where Python is running as root, the malware downloads two more files, agent and hook.sh, to \"/usr/lib/adl/\" and retains an extra copy in \"/usr/share/doc/libpam-runtime/.adl/.\" \"It installs and starts a systemd service named dbus-session-helper, adds /etc/cron.d/dbus-session-helper that runs every two minutes, appends a pam_exec.so line to PAM session files so hook.sh runs when sessions open, and backdates the file timestamps,\" StepSecurity explained. Users who have t",
    "category": "Security"
+  },
+  "530251641": {
+   "tweets": [
+    "Citrix reportedly says a hacker stole customer data in an Endpoint Management Cloud breach, and the situation is currently developing. The company is urging credential rotation."
+   ],
+   "source": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation \ue804 Swati Khandelwal \ue802 Dec 29, 2026 Data Breach / Enterprise Security An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that reach far beyond it, including Active Directory and Microsoft Entra ID account passwords, Wi-Fi and VPN passwords pushed to devices through policies, and the certificates and tokens used for Apple device management. The company is treating \"every credential and key stored in the service for an affected customer\" as exposed, encrypted values included. In response, the company revoked the attacker's access, blocked their network addresses, isolated the affected servers for forensic analysis, rebuilt the service on new servers, patched the vulnerable component, and replaced the credentials, keys, and certificates it manages itself. The secrets customers configured themselves are a different matter: replacing those falls to the customers. What Cloud Customers Should Do The company's incident notice asks every cloud customer to do seven things: Rotate API keys and access tokens configured in the service, including Apple VPP and DEP tokens. Renew or replace certificates associated with the service, including the APNs certificate. Reset Active Directory and Microsoft Entra ID credentials set up through the service, including the LDAP bind service account password, which the service uses to read user data from the directory. Change passwords distributed through device policies, such as Wi-Fi and VPN passwords. Review devices enrolled through the service, and accounts set up through it, for unrecognized activity since December 24, 2026. Warn users to expect phishing that uses their names, email addresses, or mobile numbers. Check whether the stored data counts as personal data under applicable law, and whether that creates notification duties of your own. One caution for Apple fleets: renew the APNs certificate with the same organization name and Apple ID, because a renewal under a different Apple ID means re-enrolling user devices, the APNs documentation says. The break-in started with CVE-2026-90436 , a known flaw in Apache Axis 1.4, an outdated software component the hosted service was running. The attacker used it to take over one cloud server, then reached service credentials, customer databases, and backup data, the notice says. Depending on the customer, the data can include user names, email addresses, and mobile numbers; device details, including location history; directory and gateway settings; and the credentials, tokens, certificates, and keys configured in the service. The flaw had been public for weeks. The Apache Axis project said in its November 6 disclosure notice that it does not plan a fixed release for the end-of-life 1.x line, and told users to migrate to another SOAP engine or patch their own builds. The bug makes Axis load a class named in an incoming request before a service's authentication checks run, which can let an attacker execute code on the server. By mid-November, it was being used in real attacks. Rapid7 said in a technical analysis that it observed exploitation against Atlassian Confluence Data Center on November 13, and that attacks on N-central servers had been linked to the same flaw. On November 18, the U.S. Cybersecurity and Infrastructure Security Agency (CISA), which scored the flaw 9.8 out of 10, added it to its Known Exploited Vulnerabilities catalog. The agency's catalog listing gave federal civilian agencies until November 21 to act. The intrusion at the hosted service came 36 days after that listing, and 48 days after the disclosure. Neither the notice nor the bulletin says when the service's exposure to the flaw was identified, or what protections were in place in the meantime. XenMobile Server Attacks and Hotfixes The same flaw has also been used in attacks on the version of the product that customers run on their own servers. \"Exploits of CVE-2026-90436 on unmitigated Citrix Endpoint Management - XenMobile Server instances have been observed,\" Cloud Software Group, Citrix's parent company, said in the security bulletin it published on Monday. The bulletin rates the issue critical and urges affected customers to install the updated versions as soon as possible. Branch Affected versions Install ",
+   "category": "Security"
+  },
+  "530254457": {
+   "tweets": [
+    "Ansible Galaxy was reportedly breached, according to one security report, and the incident is currently developing. Attackers allegedly planted code targeting users' GitHub OAuth tokens. The registry was taken offline."
+   ],
+   "source": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users\u2019 GitHub OAuth Tokens --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Breached Ansible Galaxy and Planted Code Targeting Users\u2019 GitHub OAuth Tokens \ue804 Swati Khandelwal \ue802 Dec 29, 2026 DevSecOps / Supply Chain Security Attackers compromised Ansible Galaxy , the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account. Nothing published so far establishes that any token was taken or used. The Ansible Community team took Galaxy offline on Saturday and says it has since rotated credentials and ended every Galaxy session. The site was still offline today. The team's notice does not say whether the standing access that users granted through GitHub was also revoked. The researchers advise anyone who has ever signed in to Galaxy with GitHub to revoke the registry's access in their GitHub settings, even people who downloaded nothing this month. How much a stolen token can do depends on the permissions Galaxy requested at sign-in, which have not been made public. GitHub's documentation says a token issued with no requested permissions can only read public information. What to Do Now StepSecurity's incident investigation recommends these steps: Revoke Galaxy's GitHub access. If you ever signed in with GitHub, open Settings, then Applications, then Authorized OAuth Apps in your GitHub account, and revoke the \"Ansible Galaxy\" entry. GitHub documents the revocation steps . Rotate publishing tokens. Replace any Galaxy API token used to publish collections, and update the systems that store it. Map your December downloads. Find everything your machines and CI pipelines fetched from Galaxy since December 7, including re-downloads of pinned versions, and do not fetch from Galaxy again when it returns until affected versions, if any, are published. Preserve, do not purge. Keep CI caches and Artifactory, Nexus or Automation Hub mirrors as they are. They may be the only record of what you actually received. Verify against a trusted copy. Compare installed collections with their git tags, GitHub releases, or a mirror's first copy, not with Galaxy. A changed checksum is not proof of tampering, since repackaging alone can change one. If a difference cannot be explained, treat every host the automation touched as in scope and rotate the credentials it could reach. Self-hosted operators. If you run galaxy_ng or Private Automation Hub, set run_ansible_doc = False in /etc/galaxy-importer/galaxy-importer.cfg, review imports since December 7, and rotate import-worker credentials. Security firm Lava Security discovered the compromise on Saturday and reported it to Red Hat the same day. Its initial disclosure calls the exploited flaw a critical zero-day, meaning a vulnerability unknown to the maintainers until it was used. The firm is withholding the technical details while disclosure is coordinated. It dates the attack to December 7. On that day, a public mirror recorded 14 collections, with names such as exfilpoc and exfilprobe, uploaded from one namespace between 09:11 and 09:22 UTC, StepSecurity's analysis shows. Galaxy's import worker processes new uploads with ansible-doc, a documentation tool that imports a collection's Python files. The setting that turns this on ships enabled by default. The earlier uploads collect environment variables, AWS key files, Kubernetes service tokens, Galaxy's own settings and credentials from cloud metadata services. The final one logs in to Galaxy's database using the worker's credentials and selects users' GitHub OAuth tokens, the administrator account's password hash, and the count of linked GitHub accounts. Each payload writes what it collects into its own import error message and then deliberately fails the import, so Galaxy shows the output to whoever uploaded it. The recovered code contains no outside server and no command-and-control address to block. \"The attack code ran on Galaxy's servers, not on your machines,\" the investigation says. That conclusion rests on the recovered code and the mirror records, not on Galaxy's production logs. Red Hat switched the documentation setting off in Galaxy's codebase on Sunday, the investigation's timeline shows, and has not published a root cause. The change appears in the project's deployment template . What Reached Users The researchers also recovered 1,026 collection versions across 318 collections that Galaxy published between December 7 and the shutdown, using copies kept by a public mirror, and checked them for tamperi",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 9,
+  "majors": 11,
   "quotes": 2,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-29T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-29T00:47:41.054005+00:00",
-  "gemini-3.7-flash|0": "2026-12-29T00:47:43.879413+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-29T00:45:09.850906+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-29T00:45:09.973024+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-29T00:45:10.076049+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-29T00:45:10.190207+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-29T00:45:10.301257+00:00",
-  "gemini-3.6-flash|0": "2026-12-29T00:49:24.533187+00:00"
+  "gemini-3.8-flash|0": "2026-12-29T07:49:03.244943+00:00",
+  "gemini-3.7-flash|0": "2026-12-29T07:49:09.144036+00:00",
+  "gemini-3.6-flash|0": "2026-12-29T07:49:10.042845+00:00",
+  "gemini-3.5-flash|0": "2026-12-29T07:49:10.703932+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-29T07:46:12.444266+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-29T07:46:12.515179+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-29T07:46:12.589185+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-29T07:46:12.673612+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-29T07:46:12.738826+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-29T07:46:25.412338+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -1097,8 +1097,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-28T16:22:28.383386+00:00",
- "last_scan": "2026-12-28T16:22:28.383538+00:00",
+ "last_digest": "2026-12-29T07:44:16.159517+00:00",
+ "last_scan": "2026-12-29T07:44:16.159738+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1183,13 +1183,17 @@
   "day": "2026-12-29",
   "n": 0,
   "min_done": false,
-  "sec_calls": 1
+  "sec_calls": 2,
+  "slots_done": [
+   7
+  ],
+  "quiet_n": 1
  },
- "last_release_watch": "2026-12-28",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 16 | free deals failed: no search-capable Gemini model is available right now (None) | style @jony_palino failed: 429 Client Error: Too Many Requests for url: https | security watch failed: Gemini failed: run time budget used up",
- "last_rumor": "2026-12-28",
- "q_idx": 6,
- "last_web": "2026-12-28T16:22:29.161050+00:00",
+ "last_release_watch": "2026-12-29",
+ "web_note": "Last web scan: Hacker News: 22 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 21 | draft failed: list indices must be integers or slices, not str | draft failed: list indices must be integers or slices, not str | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
+ "last_rumor": "2026-12-29",
+ "q_idx": 1,
+ "last_web": "2026-12-29T07:44:18.802335+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1656,7 +1660,28 @@
   "https://alexandershov.github.io/playing-chess-with-astra-and-fable/",
   "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
   "https://www.apollo.com/wealth/insights-news/insights/daily-spark/us-ai-compute-to-more-than-quintuple-by-2028",
-  "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/"
+  "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/",
+  "https://de-claude.net/",
+  "https://github.com/LayoutXML/Umber-Finch-check",
+  "https://github.com/fournarin/claymation",
+  "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+  "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+  "https://edison-land.github.io/fraude/?lang=en",
+  "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+  "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
+  "https://www.wargamer.com/magic-the-gathering/dnd-unions-landslide-victory",
+  "https://news.ycombinator.com/item?id=51092820",
+  "https://emeraldbook.org/news/dec-2526-2/",
+  "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+  "https://lamaterial.com/p/x2-six-flags-investigation",
+  "https://github.com/facebookresearch/stem-fission",
+  "https://thereader.mitpress.mit.edu/ai-is-making-everything-sound-the-same/",
+  "https://foal.neocities.org/post/llm_programming",
+  "https://www.neowin.net/news/claude-desktop-quietly-ran-hidden-system-checks-on-users-pcs/",
+  "https://www.source.dev/journal/beyond-the-git-bottleneck",
+  "https://fortune.com/2026/12/26/open-weight-ai-regulatory-capture-trace-act-safe-ai-act/",
+  "https://news.ycombinator.com/item?id=51088098",
+  "https://news.ycombinator.com/item?id=51089986"
  ],
  "styles": [
   {
@@ -1720,15 +1745,11 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-24T21:18:01.557932+00:00",
-  "e1genqq": "2026-12-21T20:10:56.826749+00:00",
+  "e1genqq": "2026-12-23T07:44:24.155835+00:00",
   "jony_palino": "2026-12-22T16:23:12.410112+00:00"
  },
- "last_cmp": "2026-12-28",
+ "last_cmp": "2026-12-29",
  "cmp_used": [
-  "Create a single self-contained HTML file using HTML5 Canvas (no external JS libraries) that generates a procedural biolu",
-  "Create a single self-contained HTML file using Three.js via CDN that renders an interactive isometric 3D sci-fi city gri",
-  "Write a single self-contained HTML file containing a playable arcade defense game called 'Chrono Core' (pure HTML5 Canva",
-  "Generate a sleek, highly responsive UI/UX landing page for a high-end luxury timepiece named 'Chronos Precision' using T",
   "Create a single self-contained HTML file using HTML5 Canvas that simulates a simplified protein folding process. Represe",
   "Design a high-end, responsive 'Shirudo' cybersecurity command center dashboard in a single HTML file using Tailwind CSS.",
   "Create a single self-contained HTML file using Three.js via CDN that renders an interactive 3D exoplanet. The planet sho",
@@ -1764,7 +1785,11 @@
   "Create a single self-contained HTML file using Three.js (via CDN) that renders a cinematic 3D Arctic Night scene featuri",
   "Create a single self-contained HTML file (pure HTML5 Canvas, zero external JavaScript libraries) that simulates interact",
   "Write a single self-contained HTML file containing a fully playable 2D physics puzzle game called 'Orbital Rescue' (pure",
-  "Write a single self-contained HTML file using HTML5 Canvas and Tailwind CSS (via CDN) that builds an interactive, futuri"
+  "Write a single self-contained HTML file using HTML5 Canvas and Tailwind CSS (via CDN) that builds an interactive, futuri",
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders a procedurally generated alien forest. Us",
+  "Create a single self-contained HTML file using pure HTML5 Canvas and Tailwind CSS (via CDN) that visualizes a real-time ",
+  "Design a single self-contained HTML file using Tailwind CSS (via CDN) for a landing page of a fictional 1980s-inspired '",
+  "Write a single self-contained HTML file containing a 2D physics sandbox game (pure HTML5 Canvas, zero external libraries"
  ],
  "month_log": [
   {
@@ -4510,12 +4535,14 @@
   "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html",
   "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
   "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-  "https://lava.security/blog/ansible-galaxy-compromise"
+  "https://lava.security/blog/ansible-galaxy-compromise",
+  "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+  "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html",
+  "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+  "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
  ],
  "sec_init": true,
  "sec_sent": [
-  "redisredis confirms github breach and hi",
-  "konamikonami data breach impacts over 2.",
   "1password1password breach via fake job i",
   "keycloakcritical keycloak flaw reportedl",
   "british tax agencybritish tax agency dat",
@@ -4553,44 +4580,11 @@
   "blackboardblackboard confirms security b",
   "halopsahalopsa zero-day attacks and halo",
   "apple, w3c, coinbaseiphone 0-day, w3c br",
-  "pypi / adalflowhackers backdoor adalflow"
+  "pypi / adalflowhackers backdoor adalflow",
+  "citrixcitrix endpoint management cloud b",
+  "red hat / ansibleansible galaxy breach a"
  ],
  "repo_pool": [
-  {
-   "name": "ThinkOffApp/tensorfold-iphone",
-   "url": "https://github.com/ThinkOffApp/tensorfold-iphone",
-   "desc": "TensorFold for iPhone: offline voice and text chat running Qwen4-35B-A3B on an 8 GB iPhone (preview). App: AGPL-3.0. TensorFold engine: Apache 2.0.",
-   "stars": 206,
-   "t": "2026-12-11T11:41:43.470817+00:00"
-  },
-  {
-   "name": "Misakago/langcore-live2d-studio",
-   "url": "https://github.com/Misakago/langcore-live2d-studio",
-   "desc": "Zero-SDK WebGL2 Live2D Studio for LangCore (47-part Nano Banana 3 rig, Physics3, local ARKit 52 privacy face tracking, 5-language desktop & mobile UI + Agent Sk",
-   "stars": 2327,
-   "t": "2026-12-11T11:41:43.470828+00:00"
-  },
-  {
-   "name": "Jonnyhlkw/muse-xkit",
-   "url": "https://github.com/Jonnyhlkw/muse-xkit",
-   "desc": "Free, login-free X toolkit for AI agents: read posts & comments, search X in 5 languages, track trends & hot lists. No API key, no cookies \u2014 Python stdlib only.",
-   "stars": 156,
-   "t": "2026-12-11T11:41:43.470838+00:00"
-  },
-  {
-   "name": "chanlyccc/VibeFilming",
-   "url": "https://github.com/chanlyccc/VibeFilming",
-   "desc": "VibeFilming 2.0 \u00b7 AI music video director for beat-synced edits and lyric captions. Route shots through Seedance, Blender, Three.js and WebGL, then compose loca",
-   "stars": 121,
-   "t": "2026-12-11T11:41:43.470849+00:00"
-  },
-  {
-   "name": "chanlyccc/AutoMedia-Agent",
-   "url": "https://github.com/chanlyccc/AutoMedia-Agent",
-   "desc": "Local-first AI workspace for Xiaohongshu (RedNote) research, content creation, and controlled publishing. \u5c0f\u7ea2\u4e66 AI \u8c03\u7814\u4e0e\u521b\u4f5c\u5de5\u4f5c\u53f0\u3002",
-   "stars": 120,
-   "t": "2026-12-11T11:41:43.470859+00:00"
-  },
   {
    "name": "Richard5087/taste-atlas",
    "url": "https://github.com/Richard5087/taste-atlas",
@@ -4975,6 +4969,41 @@
    "desc": "One-click multi-platform AI mini-game publisher Agent Skill covering 13 platforms (Douyin, Bilibili Toy, TapTap, Xiaohongshu, YouTube Playables, Roblox, etc.)",
    "stars": 339,
    "t": "2026-12-28T16:22:33.826229+00:00"
+  },
+  {
+   "name": "alesha-pro/Tundra",
+   "url": "https://github.com/alesha-pro/Tundra",
+   "desc": "Ampere-first LLM inference engine.",
+   "stars": 333,
+   "t": "2026-12-29T07:44:20.608776+00:00"
+  },
+  {
+   "name": "yyexee/fanzhongli-pojia",
+   "url": "https://github.com/yyexee/fanzhongli-pojia",
+   "desc": "\u53cd\u91cd\u529b\u7834\u7532\uff1a\u53cd\u91cd\u529b\u7834\u7532\u63d0\u793a\u8bcd + \u89c4\u5219\u6280\u80fd\u3001IDE \u7b49\u957f\u8865\u4e01 + \u6a21\u578b\u540e\u7aef\u6539\u9053\u3001CLI \u9762\u677f\u4e0e\u4e00\u952e\u56de\u6eda\uff0cv4.2.0\uff0c\u81ea\u6d4b 100% \u901a\u8fc7\u3002 \u76f8\u5173\uff1a\u53cd\u91cd\u529b\u7834\u7532, Antigravity \u7834\u7532, antigravity\u7834\u7532\u3002",
+   "stars": 296,
+   "t": "2026-12-29T07:44:20.608796+00:00"
+  },
+  {
+   "name": "zernio-dev/madison",
+   "url": "https://github.com/zernio-dev/madison",
+   "desc": "Madison is an open source AI agent for your Google and Meta ads",
+   "stars": 213,
+   "t": "2026-12-29T07:44:20.608847+00:00"
+  },
+  {
+   "name": "MXINGXXX/aftereffects-tutorial-skills",
+   "url": "https://github.com/MXINGXXX/aftereffects-tutorial-skills",
+   "desc": "AE\u4e5d\u8f6c\u8fd8\u9b42\u4e39skills\uff5c\u4ece\u8001\u80e1\uff08AE\u80e1\u8001\u5e08\uff0c\u5df2\u83b7\u539f\u4f5c\u8005\u6388\u6743\uff09\u7684\u6559\u7a0b\u4e2d\u63d0\u70bc\u9762\u5411 AI Agent \u7684\u4e39\u836f\uff0c\u540e\u7eed\u5c06\u52a0\u5165\u66f4\u591a\u521b\u4f5c\u8005\u3002\u6559 AI \u64cd\u4f5c After Effects \u63d2\u4ef6\u3001\u5236\u4f5c\u4e0e\u6838\u9a8c\u52a8\u6548\u3002v0.7.0\uff1a151 \u4efd Skills \u00b7 1,219 \u5f20\u56fe \u00b7 79 \u4e2a JSX \u00b7 147 \u4e2a GLB\uff0c\u652f\u6301\u539f\u751f\u52a8\u6548\u3001P",
+   "stars": 123,
+   "t": "2026-12-29T07:44:20.608863+00:00"
+  },
+  {
+   "name": "sommons-1589/headhunter-ai-job-search-agent",
+   "url": "https://github.com/sommons-1589/headhunter-ai-job-search-agent",
+   "desc": "HeadHunter AI Job Search Agent automates resume matching, vacancy discovery, and custom cover letter submissions across job platforms. Job seekers use it to fil",
+   "stars": 107,
+   "t": "2026-12-29T07:44:20.608881+00:00"
   }
  ],
  "last_deals": "2026-12-28",
@@ -5028,7 +5057,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-25T09:18:07.003144+00:00",
  "img_warned": "2026-12-24",
- "diag_check": "00:42 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "07:43 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5703,9 +5732,21 @@
   "sean bales": {
    "handle": "",
    "t": "2026-12-29T00:44:28.370967+00:00"
+  },
+  "citrix": {
+   "handle": "",
+   "t": "2026-12-29T07:44:13.341273+00:00"
+  },
+  "ansible galaxy": {
+   "handle": "",
+   "t": "2026-12-29T07:44:15.788818+00:00"
+  },
+  "stepsecurity": {
+   "handle": "",
+   "t": "2026-12-29T07:44:15.788833+00:00"
   }
  },
- "diag_digest": "16:22 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "07:44 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -5724,12 +5765,11 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-29T00:46:50.571976+00:00",
- "last_dur": 269,
- "last_sent": "2026-12-29T00:46:50.571982+00:00",
+ "last_run": "2026-12-29T07:44:35.006163+00:00",
+ "last_dur": 55,
+ "last_sent": "2026-12-29T07:44:35.006170+00:00",
  "paused": false,
  "last_ft": "2026-12-24",
- "last_ideas": "2026-12-26",
- "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
- "gap_pending": "\u26a0\ufe0f I was not running for about 8h 18m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "last_ideas": "2026-12-29",
+ "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)"
 }

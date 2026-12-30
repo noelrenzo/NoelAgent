@@ -524,82 +524,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-22T02:55:38.504957+00:00",
-   "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI released GPT-6.3 Astra",
-    "Hebbia reported GPT-6.3 Astra completes financial analysis in 40% fewer steps",
-    "GPT-6.3 Astra reduced task steps from nine to five in internal tests",
-    "The model demonstrates improved ability to apply definitions across multiple documents",
-    "Hebbia uses the model for M&A financial analysis and loan covenant tracking",
-    "The model is capable of recalculating leverage ratios under amended loan terms",
-    "GPT-6.3 Astra allows for larger source material inputs while maintaining answer quality"
-   ]
-  },
-  {
-   "t": "2026-12-22T02:55:40.387567+00:00",
-   "title": "Piloting a speed limit on AI self-improvement",
-   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-   "category": "Industry",
-   "facts": [
-    "Anthropic piloted a 14-day waiting period for new frontier models to slow recursive self-improvement.",
-    "The pilot restricted the use of 'Model 8' for capabilities research while allowing safety work.",
-    "Capabilities research usage dropped from 12% in the previous model to 0.3% for Model 8.",
-    "The policy restricted compute multiplier research, training optimizations, and capabilities-focused data/environments.",
-    "Safety work, interpretability research, and code review were permitted during the waiting period.",
-    "Compliance was managed through staff attestation, AI agent monitoring, and a dedicated adjudication team.",
-    "Model 8 showed improved performance in machine learning research and kernel writing.",
-    "Anthropic intends to share these findings to inform future AI industry standards and potential regulation."
-   ]
-  },
-  {
-   "t": "2026-12-22T02:55:45.734266+00:00",
-   "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of F",
-   "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6",
-    "Claude Opus 5.6 reached #1 on the Artificial Analysis Intelligence Index",
-    "Opus 5.6 scores 65 on the Intelligence Index, up 10 points from Opus 5.5",
-    "Opus 5.6 provides Fable 5.2 level intelligence at ~10% of the cost per task",
-    "Opus 5.6 sets new highs in coding benchmarks like Terminal-Bench 4.1",
-    "Hallucination rate for Opus 5.6 (max) decreased to 31% from 50% in Opus 5.5",
-    "Context window remains at 1 million tokens with image and text input support",
-    "Pricing for Opus 5.6 and Sonnet 5.6 remains unchanged from 5.5 versions"
-   ]
-  },
-  {
-   "t": "2026-12-22T09:59:15.551736+00:00",
-   "title": "SubQ Savant 1.5 scores 51 on the Coding Agent Index December 21, 2026",
-   "url": "https://artificialanalysis.ai/articles/subq-savant-1-5",
-   "category": "Models & benchmarks",
-   "facts": [
-    "SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index.",
-    "Savant 1.5 ranks #1 on SWE-Atlas-QnA-AA at 74% in Claude Code.",
-    "Artificial Analysis Intelligence Index score is 37.",
-    "Features a 4M token context window.",
-    "Pricing is $0.10 per 1M input tokens and $0.50 per 1M output tokens."
-   ]
-  },
-  {
-   "t": "2026-12-22T09:59:16.608833+00:00",
-   "title": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.",
-   "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index.",
-    "Performance is equivalent to GPT-6.3 Astra on agentic knowledge work.",
-    "Achieves 1,747 Elo on AA-Briefcase.",
-    "FrontierPhysics doubles to 10% and FrontierCode-AA 2.0 rises to 30%.",
-    "Uses 277K output tokens per Intelligence Index task.",
-    "Context window is 1M tokens.",
-    "Supports text, image, and video input with text output.",
-    "Weights are not yet published but planned for release in coming weeks."
-   ]
-  },
-  {
    "t": "2026-12-22T17:30:12.661539+00:00",
    "title": "Bringing real-time security oversight to AI agents",
    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
@@ -760,7 +684,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 116,
+  "Z.ai": 117,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -772,71 +696,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "474970519": {
-   "tweets": [
-    "Telegram released TinyASR and the stats are wild. ~30\u201338 MiB INT4 models covering 75 languages on-device. Hits ~120x realtime on M5 Pro and ~39x on a Galaxy Z Fold7 lol. Works in the browser via WebAssembly too.",
-    "ngl telegram dropping TinyASR is sick. full on-device speech recognition in 30\u201338 MiB for 75 languages. zero dependencies in rust/wasm, runs ~60x realtime in chrome on m5 pro, and includes a 4MB language id model. live web demo is up too"
-   ],
-   "source": "TelegramMessenger/TinyASR  TelegramMessenger/TinyASR \u00b7 Hugging Face tinyasr tinyasr is a lightweight speech recognition library and collection of quantized INT4 models (with corresponding float32 checkpoints) bringing competitive, multilingual ASR accuracy at a tiny download size (~30\u201338 MiB per model) for 75 languages to every device \u2014 mobile, desktop, and browser (WebAssembly). GitHub Repository (Rust / C API / WebAssembly) : https://github.com/dkaraush/tinyasr Live Web Demo : https://dkaraush.github.io/tinyasr/web/ Full Benchmark : https://dkaraush.github.io/tinyasr/benchmark.html Features Tiny download & memory footprint : ~30\u201338 MiB gzipped models (~46 MB loaded in RAM, INT4 weights kept quantized in memory) covering 75 languages and script variants. Fast on-device inference : ~39\u00d7 realtime on Samsung Galaxy Z Fold7, ~120\u00d7 realtime on Apple Silicon (M5 Pro, 4 threads), ~60\u00d7 realtime on Chrome (M5 Pro, 4 threads) in full-context second-pass mode ( beam=4 ). Streaming + second pass : live streaming with real-time updates for the open sentence, plus a higher-accuracy full-context pass over finished recordings. Ready-to-use output : punctuation, capitalization, word timestamps, automatic paragraph splitting for long text (>300 chars via 700 KB tinypar ), built-in Silero VAD, and end-of-turn detection. Spoken language identification : tinylid (78 languages, 4-bit Whisper-tiny encoder, models/tinylid.bin.gz , ~4 MiB) is included alongside the ASR models, with its own C API ( include/tinylid.h ), and hears only the speech Silero VAD finds. Portable & zero dependencies : multi-threaded Rust library with SIMD kernels for ARM ( i8mm , dotprod , NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX), and WebAssembly (SIMD128). Repository Contents models/ : Shipped quantized INT4 runtime models ( *.tzf.gz , 38 ASR language packs), tinylid.bin.gz (78-language spoken LID), tinypar.tpar.gz (paragraph segmentation), and silero_vad.onnx.gz (Silero VAD). checkpoints/float32/ : Float32 checkpoints in .safetensors format for all 40 models (30 original training/master checkpoints as model.safetensors , plus 10 dequantized runtime checkpoints as model.dequantized.safetensors ), along with config.json , tokens.json , recovered SentencePiece tokenizers, and checkpoints/manifest.json . train/ : Example scripts and recipes for data preparation, tokenizer training, training from scratch, fine-tuning float32 checkpoints, checkpoint averaging, quantization-aware training (QAT), and exporting back to .tzf.gz . Quick Start Inference Build the native library from github.com/dkaraush/tinyasr (the git repository already includes the quantized models in models/ ): git clone https://github.com/dkaraush/tinyasr.git cd tinyasr cargo build --release --features c-api # library will be built at target/release/libtinyasr.a # include headers are at include/tinyasr.h and include/tinylid.h You can also download individual quantized packs or float32 checkpoints directly from Hugging Face without cloning the full repository: # Download a single quantized runtime model hf download TelegramMessenger/TinyASR models/en-ru-uk.tzf.gz --local-dir . # Download a float32 checkpoint folder for fine-tuning hf download TelegramMessenger/TinyASR --include \"checkpoints/float32/en-ru-uk/*\" --local-dir . For a real-world integration reference \u2014 including spoken language identification ( tinylid ), video/audio captioning, and live dictation \u2014 see Telegram-Android . Training & Fine-Tuning See train/README.md for full instructions on preparing audio cuts, training tokenizers, fine-tuning float32 checkpoints, checkpoint averaging, QAT, and exporting .tzf.gz runtime models. # Fine-tune an original float32 Zapformer checkpoint (dry-run first to inspect the command) EXP_DIR= \" $PWD /exp/finetune\" INIT_CKPT= \" $PWD /checkpoints/float32/bn/model.safetensors\" \\ TOK_DIR= \" $PWD /checkpoints/float32/bn/tokenizer\" MIX_JSON= \" $PWD /data/mix.json\" \\ DEV_CUTS= \" $PWD /data/valid.jsonl.gz\" MODEL_LANGS=bn GPUS=0 \\ bash train/finetune.sh --dry-run Models & Benchmarks Full Benchmark : https://dkaraush.github.io/tinyasr/benchmark.html Size Language FLEURS (WER / CER) Common Voice 17 (WER / CER) tinyasr MLKit Apple Speech Apple Dict tinyasr MLKit Apple Speech Apple Dict 31.9 MiB English 7.8 / 3.4 11.6 / 5.6 7.4 / 3.2 12.1 / 5.6 13.5 / 6.6 22.3 / 12.9 11.7 / 5.8 20.4 / 11.7 Russian 5.1 / 1.4 11.6 / 3.4 \u2014 10.8 / 3.0 7.6 / 2.1 15.3 / 5.4 \u2014 14.2 / 4.5 Ukrainian 6.5 / 1.8 \u2014 \u2014 12.9 / 6.0 8.6 / 2.0 \u2014 \u2014 15.2 / 7.1 35.5 MiB Chinese (Simplified) 10.0 20.2 9.2 11.7 13.1 26.0 12.2 17.1 Chinese (Traditional) 9.0 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 \u2014 30.4 MiB Hindi 10.4 / 3.9 26.5 / 10.3 26.1 / 10.0 30.9 / 16.9 10.8 / 4.1 28.2 / 11.7 29.6 / 10.3 32.7 / 16.3 Urdu 13.1 / 4.6 \u2014 92.1 / 37.7 \u2014 13.3 / 4.9 \u2014 92.3 / 38.0 \u2014 Marathi 18.2 / 5.5 \u2014 38.1 / 11.3 \u2014 18.1 / 4.0 \u2014 34.0 / 7.8 \u2014 30.7 MiB Spanish 5.7 / 2.0 7.4 / 2.9 4.9 / 1.9 7.6 / 2.7 8.9 / 3.3 11.2 / 5.4 6.4 / 2.1 11.7 / 5.1 Portuguese 6.5 / 2.2 9.4 / 3.7 4.8 / 1.9 8.0 / 3.2 9.1 ",
-   "category": "agents"
-  },
-  "474991138": {
-   "tweets": [
-    "Tuned DeepSeek-V4.1-Flash-1214 (a 510 GB model) to run on a single 128 GB GB10 using SSD offloading and 2-bit experts.\n\nWent from 12.4 tok/s to 37.3 tok/s average (~50 tok/s on code). Hits 92.9% on GPQA Diamond with thinking on.",
-    "Got DeepSeek's 510 GB V4.1-Flash model running on just one 128 GB GB10.\n\nBy forking spark-engine and tuning speculative decoding + quantization, speed jumped from 12.4 to 37.3 tok/s on a 12-prompt mix (and 50 tok/s on code prompts)."
-   ],
-   "source": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10  Optimizing DeepSeek-V4.1-Flash-1214 inference on a single GB10 Writing / AI / DeepSeek-V4.1-Flash on one GB10 \u00b7 part 1 Focus mode Optimizing DeepSeek-V4.1-Flash-1214 inference on a single GB10 flag 038 Dec 19, 2026 ai #ai #infrastructure #engineering #deepseek #homelab 11 min read Contents 9 Contents Inference engineering as a hill climb 1. Memory and SSD bandwidth 2. Expert routing on a single GPU 3. Speculative decoding with DSpark 4. Quantizing the routed experts 5. Batching reads and prefetching experts 6. Overlapping expert computation with SSD reads 7. Checking the engine and the quantized weights What changed as I tuned the engine On the trail 038 \u00b7 Optimizing DeepSeek-V4.1-Flash-1214 inference on a single GB10 039 \u00b7 DeepSeek-V4.1-Flash-1214 on one GB10: benchmarks and recipe 037 \u00b7 The agentic software factory is a transitional architecture 036 \u00b7 Beyond tokens per second: Qwen4-35B-A3B on a GB10 See it on the mountain \u2192 An engineering walkthrough of expert quantization, speculative decoding, memory management and SSD offloading to run a 510 GB model on 128 GB of unified memory. DeepSeek released V4.1-Flash-1214 in mid-December under the MIT license. It\u2019s the same size as the October version and a lot better at agent work: on DeepSeek\u2019s own numbers, Terminal-Bench 4.1 went from 39.2 to 61.1. Within days there were recipes for running it on DGX Sparks. One of them, fly9i\u2019s spark-engine , ran the 510 GB model on two or three Sparks. It kept the most used parts in memory and loaded the rest from the SSD. I have one GB10 with 128 GB of memory and wanted to do the same on it. So I forked spark-engine . For a single request it now runs at: 37.3 tok/s on a mix of 12 prompts, up from 12.4 with DeepSeek\u2019s original 4-bit weights. About 50 tok/s on the code prompts in that mix and 27 on prose. With thinking on, it scores 92.9% on GPQA Diamond . Inference engineering as a hill climb Inference engineering is the work of making a trained model faster or cheaper to run without losing quality. Most people start from an engine like vLLM or SGLang and tune it for their model and hardware. The common techniques are quantization, speculative decoding and caching. When a model doesn\u2019t fit in memory, offloading to the SSD is another. I used all four on top of spark-engine and tuned them as a hill climb . The first step was to get DeepSeek\u2019s original weights running, so I had correct output to compare with. After that I repeated this loop: Measure where the time goes in one pass through the model. Change the part that costs the most. Run the same 12 prompts again and compare speed and text. Keep the change if it\u2019s faster and the text is the same. That version becomes the next baseline. The exception is the switch to 2-bit weights in section 4, which changes the text and got its own quality tests. 1. Memory and SSD bandwidth The CPU and GPU share the 128 GB of memory, which the GPU reads at about 225 GB/s in practice. The SSD delivers 12 GB/s at best, so reading from it takes almost 20 times as long. The pipes are drawn to scale. Of the 510 GB, 203 GB are lookup tables that are read a few rows at a time, so they can stay on the SSD. Most of the rest is 15,360 small networks called experts. For each token (a short word or part of one), the model uses 240 of them. DeepSeek ships the experts at 4 bits per weight. All 15,360 take 269 GiB, so most of them have to stay on the SSD. 2. Expert routing on a single GPU DeepSeek-V4.1-Flash is a mixture-of-experts model with 40 layers. In each layer, attention looks back at the text so far and a router picks 6 of that layer\u2019s 384 experts for the current token. The other 378 aren\u2019t read, which is why most of the model can sit on an SSD. While reading a prompt, the upper 20 layers only process the last part of it, which saves close to half of the work. The lookup tables are used in just two layers. Getting spark-engine to run on one machine took three steps: Fit all 64 attention heads on one GPU. spark-engine split them across machines and accepted 32 at most, in nine places. Six of those switched to a slower path without an error. Run DeepSeek\u2019s original weights. That gave 8.4 tok/s on code and 9.5 on prose. Make the answers repeatable. The same question at temperature 0 gave four different answers in four runs. I turned off the option that caused it and came back to it in section 6. Details: encoder, decoder and Engram Encoder and decoder: DeepSeek\u2019s technical report calls the first 20 layers an encoder and the last 20 a decoder. The decoder reuses the encoder\u2019s output, so it only processes the last 128 tokens of a prompt. Attention: a small indexer picks the 512 most relevant earlier entries. Engram: DeepSeek\u2019s name for the lookup tables, used for sequences of two to four tokens. 3. Speculative decoding with DSpark Every pass reads 8.55 GB of weights that all tokens share, which takes 38 ms. With 20 ms for the experts, that",
-   "category": "news"
-  },
-  "504988587": {
-   "tweets": [
-    "Japan\u2019s Digital Agency reportedly suspended several online services\u2014including passport apps and driver\u2019s license procedures\u2014after unauthorized access to its My Number Portal. Personal info of around 300,000 people was potentially exposed. The situation is currently developing. cc @billtoulas"
-   ],
-   "source": "Japan suspends some online services after My Number Portal breach Home News Security Japan suspends some online services after My Number Portal breach Japan suspends some online services after My Number Portal breach By Bill Toulas December 28, 2026 05:51 PM 0 Japan's Digital Agency on Friday disclosed unauthorized access to application systems linked to its My Number Portal, potentially exposing personal information of about 300,000 people, including the national ID numbers of about 9,000. The incident was discovered on December 19, after multiple system errors prompted administrators to launch an investigation and suspend affected services. \"It has come to our attention that the electronic application system and one-stop service for company establishment, operated by the Digital Agency using the My Number Portal, may have been compromised due to unauthorized external access, potentially resulting in the leakage of some personal information,\" [machine translated] reads the announcement . For approximately 300,000 people, the exposed data includes names, addresses, and other personal information, while a smaller subset had national identification numbers and bank account numbers exposed. Email addresses and telephone numbers were also exposed for an undetermined number of people. The Digital Agency notes that the figures may change as the investigation progresses. The data primarily comes from applications submitted to local government and corporate establishment services facilitated through the portal, and it also includes incomplete forms. Incident overview Source: digital.go.jp As a result of this incident, multiple government services have been taken offline, including online passport applications, pension procedures, driver's license services, corporate registration, tax-related applications, and various local government administrative procedures. Other backend systems remain operational, while citizens may still access their health insurance and medical expense information through Mynaportal, Japan's official online portal for government and administrative services. The country\u2019s digital agency said it is currently investigating and promised to notify affected individuals directly as soon as the impact is established. Currently, the organization said it has found no evidence of \u201csecondary damage,\u201d such as the leak or misuse of the exposed information. However, it warned that the leaked data could be used in phishing and impersonation attacks, recommending increased vigilance toward unsolicited communications and advising people to avoid opening links or email attachments. The announcement lists affected services across multiple ministries, including Internal Affairs, Foreign Affairs, Education, Health, and Infrastructure, as well as the National Tax Agency, Disaster Management Agency, National Police Agency, and Japan Pension Service. The Digital Agency said it aims to restore the suspended services as soon as possible, setting a target for next month but not providing a specific date. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: KFC Japan warns of data breach affecting up to 17.45 million customers W3C resets all account passwords after hackers breach its systems Insurance giant Sompo warns of breach exposing 27.6 million records USPS confirms cyberattack after 'The Cabal' claims data theft Deloitte data breach exposed info of nearly 390,000 employees Data Breach Government IT Outage Japan Security Breach Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Japan suspends some online services after My Number Portal breach",
-   "category": "Security"
-  },
-  "505022944": {
-   "tweets": [
-    "Blackboard reportedly took its global LMS offline after a security breach linked to an SSO config issue. Restoration started Dec 27, with full availability expected in 24-36 hrs. Some customers need to update auth configs to regain access. Story is still developing. cc @billtoulas"
-   ],
-   "source": "Blackboard confirms security breach behind global LMS outage Home News Security Blackboard confirms security breach behind global LMS outage Blackboard confirms security breach behind global LMS outage By Bill Toulas December 28, 2026 04:37 PM 0 Blackboard has confirmed that it took its Learning Management System (LMS) service offline after a security breach that impacted some customer environments. The company said the unauthorized access stemmed from a single sign-on (SSO) configuration issue. The service was taken down on December 26 at 2:30 AM EST to limit the attacker's movement, implement security improvements, and investigate the incident. \u201cBy taking Blackboard LMS down, we limited further access from this unauthorized party, we enabled our internal engineering teams to work around the clock, and we enabled our teams to learn from this experience and make additional improvements to the system to harden us against the same or new parties attempting additional attacks,\u201d explains Blackboard CEO Matthew Pittinsky. \"We also provided time to investigate the activities of the unauthorized party to understand their activities while they had access to a limited number of customer LMS environments systems.\" Blackboard is a major LMS provider used by universities, colleges, and schools in over 70 countries to distribute course materials and assignments, conduct online exams, and facilitate student-instructor communications. The company said that \"a limited number of institutions\" had their data compromised and notified them directly. Blackboard also rotated the credentials identified as compromised. The announcement did not disclose the number of affected institutions or the types of data that were compromised. Regarding the strengthening measures, Blackboard has improved the security of its sign-in process, increased monitoring for suspicious activity, and enhanced system access controls. As of December 27 at 6:30 PM ET, Blackboard began restoring services , with full availability expected to return over the following 24-36 hours. Some customers will need to modify their authentication configurations to restore access to the service. The company advises users to be cautious of phishing attempts. The recommendation is to enforce multi-factor authentication (MFA) and ensure their identity providers sign both SAML responses and assertions. As of writing, it is unclear who is behind this attack, and no ransomware group has claimed it. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach HaloPSA urges self-hosted users to go offline amid zero-day attacks Mistral AI discloses breach, asks users to rotate credentials W3C resets all account passwords after hackers breach its systems Deloitte data breach exposed info of nearly 390,000 employees Blackboard Education Security Breach Service Disruption Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Blackboard confirms security breach behind global LMS outage",
-   "category": "Security"
-  },
-  "505063657": {
-   "tweets": [
-    "If you run self-hosted HaloPSA, take it offline right now. Hackers are actively exploiting a critical zero-day (Halo2Shell) that allows unauthenticated access with SYSTEM privileges. Hosted instances have been patched, but self-hosted users need to apply the fix manually. cc @billtoulas"
-   ],
-   "source": "HaloPSA urges self-hosted users to go offline amid zero-day attacks Home News Security HaloPSA urges self-hosted users to go offline amid zero-day attacks HaloPSA urges self-hosted users to go offline amid zero-day attacks By Bill Toulas December 28, 2026 02:59 PM 0 Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available. The exploit requires no authentication and can lead to remote code execution with SYSTEM privileges. Vendor Halo is urging customers with self-hosted instances to take them offline and apply the fix. The company shut down its hosted platform Sunday to protect customers while it investigated and patched multiple critical vulnerabilities, restoring service Monday. CVE identifiers have not been released for the fixed flaws. On December 27, a working exploit chain was published by Sean Bales , the same security researcher who disclosed the 4EverAble2Shell zero-day vulnerability in N-able N-central. Researchers at managed detection and response (MDR) provider Huntress refer to the vulnerability as Halo2Shell and say that the exploit allows bypassing authentication, creating admin API keys, resetting an admin's password, and elevating permissions to SYSTEM level. HaloPSA is a professional services automation platform used by managed service providers (MSPs) and internal IT teams for ticketing, billing, service desk operations, and client communications. A successful attack on a HaloPSA server could expose customer data, passwords, API keys, and credentials for integrated platforms, including Microsoft 365 and remote monitoring and management (RMM) tools. \u201cOne compromised server in a managed service provider (MSP) could give an attacker a path into downstream client environments,\u201d Huntress warns . Earlier today, the MDR provider started to see active exploitation attempts of the vulnerability from three IP addresses, which made more than 220 exploit requests. \"After the attack, attackers requested an administrator settings page nine times, and the server denied each request,\" the cybersecurity company notes. Vendor\u2019s response The exploit was published on December 27 at 20:35 UTC, and Halo confirmed the vulnerability as a zero-day and deployed web application firewall WAF mitigations an hour later. Impact was initially confirmed on the \u2018/api/tickets\u2019 endpoint, where the WAF rules applied, but the vendor soon identified a second endpoint, \u2018/api/kbarticle/vote,\u2019 affected by the same vulnerability. At 22:37 UTC, the same day, Halo took all clients offline as a precaution, while it launched an investigation on additional potential vulnerabilities disclosed by the researcher. The disruption affected services across six hosting regions: the UK, European Union, Canada, USA, APAC, and South Africa. On December 28, 00:03 UTC, Halo confirmed that it had validated a fix for the original zero-day flaw, but kept clients offline pending further assessment. By 01:34 UTC, the company had developed patches for the additional critical vulnerabilities reported and was working to address the remaining high-severity issues. The company\u2019s review of WAF logs revealed no evidence of a security breach. Halo announced that anonymous access and unauthenticated functions would have to be temporarily disabled during the restoration of the services to allow additional security testing of exposed endpoints. At 6:25AM UTC, Halo said that all hosted instances, trial and non-production environments, had been patched and brought back online. In the afternoon today, the company confirmed that hackers are exploiting the vulnerability in unpatched instances of self-hosted HaloPSA servers. \"We strongly recommend all self-hosted customers to take their instance offline and apply the patch that has been published through our standard channels,\" Halo says in the latest update today. The number of vulnerabilities, exploited and patched, and their CVE identifiers remain unclear. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days Microsoft November 2026 Patch Tuesday fixes 1,235 flaws, Outlook zero-day PaperCut NG, MF servers targeted in AI-assisted zero-day attacks GL.iNet admits using reverse shells on routers during breach response Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals Exploit Exploit Chain Halo2Shell Security Update Server Service Disruption Vulnerability Zero-Day Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publicati",
-   "category": "Security"
-  },
-  "505100983": {
-   "tweets": [
-    "Coinbase reportedly suffered an exploit on Christmas Day with over $86M in crypto withdrawn. Coinbase confirmed a deposit processing bug allowed corporate cash to be taken, but customer funds are safe and the bug has been patched. The situation is developing. cc @maddiestone"
-   ],
-   "source": "\u26a1 Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts \u26a1 Recap: iPhone 0-Day, Halo2Shell, Uncensored AI Models, W3C Breach, Coinbase Hack and More \ue804 Ravie Lakshmanan \ue802 Dec 28, 2026 Cybersecurity News / Hacking Cover up the first half of a few stories this week and try to guess how the attackers got in. Someone's been digging through the board's emails for bank details. Would you have guessed a bug in the tool that checks the code on web pages? Or that a break-in that reached customers' databases started with a tool developers use to keep an eye on software builds? It works the other way around, too. Pick a popular add-on for your coding assistant. Take a guess at what it wants with your gaming account. A few more to try below. \u26a1 Threat of the Week Apple Patches iPhone Actively Exploited Zero-Day - Apple released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite database. The iPhone maker said the issue was addressed by restricting folders where SQLite databases are processed during backup. \"Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3,\" the company said. Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab at The University of Toronto's Munk School have been credited with discovering and reporting the flaw. \ud83d\udd14 Top News Halo Takes Platform Offline Following Halo2Shell Flaws - On December 27, 2026, Security researcher Sean Bales published details and PoC code for Halo2Shell , an exploit chain that allows an unauthenticated threat actor to compromise HaloPSA and potentially gain full control of the underlying Windows server. No in-the-wild exploitation has been observed to date. Halo has since patched all hosted instances and brought all instances back online. It has also disabled Anonymous and Unauthenticated functionality for hosted instances and recommends that customers leave this disabled in configuration for now until further notice. WebRTC Skimmer May Have Stolen 32,000+ Supr\u00e9 Customers' Credit Card Data - Australian fashion retailer Supr\u00e9 disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. The compromise of Supr\u00e9's website has been attributed by Ohey and Sansec to a threat actor tracked as KghRtc (aka QuickFetch), with the skimmer leveraging WebRTC to steal card information. The development comes as multiple skimmer crews have been attributed to a massive surge in attacks targeting online retail, ticketing, accessibility, and furniture platforms in recent days. These attacks don't directly compromise the websites themselves. Rather, they hit open-source content delivery networks (CDNs) like jsDelivr, accessibility widgets, ad and analytics scripts, and rogue Google Tag Manager containers to deliver the skimmer malware. Coinbase Confirms Christmas Day Exploit after $80M Crypto Withdrawals - Cryptocurrency exchange Coinbase confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. Blockchain analytics platform Lookonchain reported that 40 cryptocurrency wallets, potentially controlled by the same actor, had withdrawn over $86 million from Coinbase, including more than 80 million USDC and 115.5 cbBTC worth $5.76 million. \"There was no access to Coinbase systems or accounts,\" Coinbase said . \"A small amount of Coinbase corporate cash was taken through a bug in the platform. The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds. This incident does not impact Coinbase's corporate operations, or any customer funds.\" The vulnerability, per Coinbase Chief Security Officer Jeff Lunglhofer, was a deposit processing bug that could be exploited to facilitate withdrawals. The issue has since been patched. Approximately $604,095 in USDC has been transferred from addresses linked to the suspected attacker to six deposit addresses at cryptocurrency exchange Bybit. Evidence indicates that preparations for this attack may have started more than two months in advance. W3C Resets All Account Passwords after Breach - The World Wide Web Consortium (W3C) disclosed a security incident that exposed account credentials, internal databases, emails, confidential documents, and source code. The attack o",
-   "category": "Security"
-  },
-  "505209518": {
-   "tweets": [
-    "Reportedly, 9 malicious versions of the Python library adalflow (1.1.5 to 1.1.13) were pushed to PyPI containing a stealer for API keys and dev secrets.\n\nadalflow and related packages are currently quarantined on PyPI. Last clean version is 1.1.4. This story is developing."
-   ],
-   "source": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation \ue804 Ravie Lakshmanan \ue802 Dec 28, 2026 Supply Chain Attacks / Malware Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident , which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH keys, and other developer secrets upon importing them. The last clean version is 1.1.4. As of writing, the entire Python package has been quarantined on the Python Package Index (PyPI), preventing it from appearing in search results in the registry. Developed by San Francisco-based SylphAI, AdalFlow is a Python library for automatically optimizing large language model (LLM) prompts. The project has been forked 399 times and starred 4,200 times on GitHub. None of the nine versions exist in the AdalFlow GitHub repository and were directly uploaded to PyPI. It's currently not known how the attackers managed to obtain publishing access. Two other projects from SylphAI - adalflow-runtime and adalflow-common - have also been quarantined on PyPI. The following versions are affected - adalflow-runtime - 0.499485.0, 0.499486.0, 0.1798150875.0, 0.1798153140.0, 0.1798153224.0, 0.1798153762.0, 0.1798154024.0 adalflow-common - 0.1798155361.0 The malicious code is triggered when any one of the malicious versions is imported using \"import adalflow.\" This causes a second-stage Python payload to download and execute on the host. Interestingly, the malicious modifications first attempt to contact external servers, and then a package description on PyPI itself, to retrieve and execute the malware - holy-band-7e3d.absolutelynotmalwaresite.workers[.]dev (replaced by muddy-hat-d7ca.absolutelynotmalwaresite.workers[.]dev in version version 1.1.13) actlynotmalwaresite.ddns.net:27418 \"If both servers are unreachable, the loader reads the project description of adalflow-runtime (or adalflow-common in 1.1.13) through the PyPI JSON API,\" StepSecurity said. \"The description holds the encoded payload between the markers #ADL:<version> and #END. The package itself contains only an empty __init__.py, so the package does not need to be installed for the fallback to work. This fallback needs access to pypi.org only, which most build environments allow.\" The payload is a stealer that collects the following details and exfiltrates them to \"holy-band-7e3d.absolutelynotmalwaresite.workers[.]dev,\" with \"actlynotmalwaresite.ddns[.]net:27418,\" serving as a backup - Environment variables with names matching specific patterns (i.e., key, token, secret, aws_, openai, anthropic, hugging, gemini, azure, github, pypi, npm_, docker, kube, and all GITHUB_, GITLAB_, and CI variables) Cloud, Git, SSH, and package registry credentials (~/.aws/credentials, Google Cloud, Microsoft Azure, ~/.kube/config, ~/.docker/config.json, ~/.git-credentials, ~/.config/gh/hosts.yml, ~/.ssh/id_rsa, id_ed25519, id_ecdsa, ~/.ssh/config, ~/.netrc, ~/.npmrc, ~/.pypirc, ~/.cargo/credentials, and the output of git config) Shell history for Bash and Zsh Project files (.env, .pem, .key, .p12, .pfx, .jks, .yaml, and .toml files) Web browser data (passwords, payment cards, and cookies from Google Chrome, Microsoft Edge, Mozilla Firefox, Brave, Vivaldi, Opera, Yandex, and Chromium) Cryptocurrency wallets (Electrum, Exodus, Atomic, Ledger Live, Solana, and MetaMask extension storage, wallet.dat, and seed phrase files) Discord tokens In addition, the malware can run shell commands issued by the attacker, replace itself with an updated version, and install persistence by writing a file named \"zzzz_adlrt.pth\" to the \"site-packages\" path that allows it to continue operating even after uninstalling the package by taking advantage of the fact that Python processes .pth files automatically when the interpreter starts. On Windows, it can also download an executable to the \"%TEMP%\" directory matching the pattern \"adl_windows-<arch>.exe,\" run it, and upload its output. On Linux systems where Python is running as root, the malware downloads two more files, agent and hook.sh, to \"/usr/lib/adl/\" and retains an extra copy in \"/usr/share/doc/libpam-runtime/.adl/.\" \"It installs and starts a systemd service named dbus-session-helper, adds /etc/cron.d/dbus-session-helper that runs every two minutes, appends a pam_exec.so line to PAM session files so hook.sh runs when sessions open, and backdates the file timestamps,\" StepSecurity explained. Users who have t",
-   "category": "Security"
-  },
-  "530251641": {
-   "tweets": [
-    "Citrix reportedly says a hacker stole customer data in an Endpoint Management Cloud breach, and the situation is currently developing. The company is urging credential rotation."
-   ],
-   "source": "Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation \ue804 Swati Khandelwal \ue802 Dec 29, 2026 Data Breach / Enterprise Security An attacker broke into Citrix Endpoint Management (CEM), a cloud service that companies use to manage employee devices, and copied customer data last Thursday, Citrix said on Monday. The theft affected some customers, but the advice is for all of them: rotate every credential configured through the service, even at organizations the company has not contacted. The service stores secrets that reach far beyond it, including Active Directory and Microsoft Entra ID account passwords, Wi-Fi and VPN passwords pushed to devices through policies, and the certificates and tokens used for Apple device management. The company is treating \"every credential and key stored in the service for an affected customer\" as exposed, encrypted values included. In response, the company revoked the attacker's access, blocked their network addresses, isolated the affected servers for forensic analysis, rebuilt the service on new servers, patched the vulnerable component, and replaced the credentials, keys, and certificates it manages itself. The secrets customers configured themselves are a different matter: replacing those falls to the customers. What Cloud Customers Should Do The company's incident notice asks every cloud customer to do seven things: Rotate API keys and access tokens configured in the service, including Apple VPP and DEP tokens. Renew or replace certificates associated with the service, including the APNs certificate. Reset Active Directory and Microsoft Entra ID credentials set up through the service, including the LDAP bind service account password, which the service uses to read user data from the directory. Change passwords distributed through device policies, such as Wi-Fi and VPN passwords. Review devices enrolled through the service, and accounts set up through it, for unrecognized activity since December 24, 2026. Warn users to expect phishing that uses their names, email addresses, or mobile numbers. Check whether the stored data counts as personal data under applicable law, and whether that creates notification duties of your own. One caution for Apple fleets: renew the APNs certificate with the same organization name and Apple ID, because a renewal under a different Apple ID means re-enrolling user devices, the APNs documentation says. The break-in started with CVE-2026-90436 , a known flaw in Apache Axis 1.4, an outdated software component the hosted service was running. The attacker used it to take over one cloud server, then reached service credentials, customer databases, and backup data, the notice says. Depending on the customer, the data can include user names, email addresses, and mobile numbers; device details, including location history; directory and gateway settings; and the credentials, tokens, certificates, and keys configured in the service. The flaw had been public for weeks. The Apache Axis project said in its November 6 disclosure notice that it does not plan a fixed release for the end-of-life 1.x line, and told users to migrate to another SOAP engine or patch their own builds. The bug makes Axis load a class named in an incoming request before a service's authentication checks run, which can let an attacker execute code on the server. By mid-November, it was being used in real attacks. Rapid7 said in a technical analysis that it observed exploitation against Atlassian Confluence Data Center on November 13, and that attacks on N-central servers had been linked to the same flaw. On November 18, the U.S. Cybersecurity and Infrastructure Security Agency (CISA), which scored the flaw 9.8 out of 10, added it to its Known Exploited Vulnerabilities catalog. The agency's catalog listing gave federal civilian agencies until November 21 to act. The intrusion at the hosted service came 36 days after that listing, and 48 days after the disclosure. Neither the notice nor the bulletin says when the service's exposure to the flaw was identified, or what protections were in place in the meantime. XenMobile Server Attacks and Hotfixes The same flaw has also been used in attacks on the version of the product that customers run on their own servers. \"Exploits of CVE-2026-90436 on unmitigated Citrix Endpoint Management - XenMobile Server instances have been observed,\" Cloud Software Group, Citrix's parent company, said in the security bulletin it published on Monday. The bulletin rates the issue critical and urges affected customers to install the updated versions as soon as possible. Branch Affected versions Install ",
-   "category": "Security"
-  },
-  "530254457": {
-   "tweets": [
-    "Ansible Galaxy was reportedly breached, according to one security report, and the incident is currently developing. Attackers allegedly planted code targeting users' GitHub OAuth tokens. The registry was taken offline."
-   ],
-   "source": "Hackers Breached Ansible Galaxy and Planted Code Targeting Users\u2019 GitHub OAuth Tokens --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hackers Breached Ansible Galaxy and Planted Code Targeting Users\u2019 GitHub OAuth Tokens \ue804 Swati Khandelwal \ue802 Dec 29, 2026 DevSecOps / Supply Chain Security Attackers compromised Ansible Galaxy , the public registry where teams download shared Ansible automation code, and uploaded collections built to run on its servers and steal credentials, security company StepSecurity said yesterday. The last of the uploads queries Galaxy's database for users' GitHub OAuth tokens, the access keys created when someone signs in to Galaxy with a GitHub account. Nothing published so far establishes that any token was taken or used. The Ansible Community team took Galaxy offline on Saturday and says it has since rotated credentials and ended every Galaxy session. The site was still offline today. The team's notice does not say whether the standing access that users granted through GitHub was also revoked. The researchers advise anyone who has ever signed in to Galaxy with GitHub to revoke the registry's access in their GitHub settings, even people who downloaded nothing this month. How much a stolen token can do depends on the permissions Galaxy requested at sign-in, which have not been made public. GitHub's documentation says a token issued with no requested permissions can only read public information. What to Do Now StepSecurity's incident investigation recommends these steps: Revoke Galaxy's GitHub access. If you ever signed in with GitHub, open Settings, then Applications, then Authorized OAuth Apps in your GitHub account, and revoke the \"Ansible Galaxy\" entry. GitHub documents the revocation steps . Rotate publishing tokens. Replace any Galaxy API token used to publish collections, and update the systems that store it. Map your December downloads. Find everything your machines and CI pipelines fetched from Galaxy since December 7, including re-downloads of pinned versions, and do not fetch from Galaxy again when it returns until affected versions, if any, are published. Preserve, do not purge. Keep CI caches and Artifactory, Nexus or Automation Hub mirrors as they are. They may be the only record of what you actually received. Verify against a trusted copy. Compare installed collections with their git tags, GitHub releases, or a mirror's first copy, not with Galaxy. A changed checksum is not proof of tampering, since repackaging alone can change one. If a difference cannot be explained, treat every host the automation touched as in scope and rotate the credentials it could reach. Self-hosted operators. If you run galaxy_ng or Private Automation Hub, set run_ansible_doc = False in /etc/galaxy-importer/galaxy-importer.cfg, review imports since December 7, and rotate import-worker credentials. Security firm Lava Security discovered the compromise on Saturday and reported it to Red Hat the same day. Its initial disclosure calls the exploited flaw a critical zero-day, meaning a vulnerability unknown to the maintainers until it was used. The firm is withholding the technical details while disclosure is coordinated. It dates the attack to December 7. On that day, a public mirror recorded 14 collections, with names such as exfilpoc and exfilprobe, uploaded from one namespace between 09:11 and 09:22 UTC, StepSecurity's analysis shows. Galaxy's import worker processes new uploads with ansible-doc, a documentation tool that imports a collection's Python files. The setting that turns this on ships enabled by default. The earlier uploads collect environment variables, AWS key files, Kubernetes service tokens, Galaxy's own settings and credentials from cloud metadata services. The final one logs in to Galaxy's database using the worker's credentials and selects users' GitHub OAuth tokens, the administrator account's password hash, and the count of linked GitHub accounts. Each payload writes what it collects into its own import error message and then deliberately fails the import, so Galaxy shows the output to whoever uploaded it. The recovered code contains no outside server and no command-and-control address to block. \"The attack code ran on Galaxy's servers, not on your machines,\" the investigation says. That conclusion rests on the recovered code and the mirror records, not on Galaxy's production logs. Red Hat switched the documentation setting off in Galaxy's codebase on Sunday, the investigation's timeline shows, and has not published a root cause. The change appears in the project's deployment template . What Reached Users The researchers also recovered 1,026 collection versions across 318 collections that Galaxy published between December 7 and the shutdown, using copies kept by a public mirror, and checked them for tamperi",
-   "category": "Security"
-  },
   "560115197": {
    "tweets": [
     "Alphabet filed an 8-K reporting that hackers breached a cloud testing environment Dec 24-25, stealing code for Gemini 4 Hydrogen and Carbon. As noted by LawrenceAbrams (@LawrenceAbrams), Google confirms no customer data was accessed and operations remain normal. Developing."
@@ -917,18 +776,93 @@
    ],
    "source": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems  DeFormer: Latent-Based Music Source Separation Beyond Four Stems DeFormer Latent-Based Music Source Separation Beyond Four Stems This page needs JavaScript.",
    "category": "video"
+  },
+  "624785526": {
+   "tweets": [
+    "Coinbase reportedly lost $87.5M in corporate funds after a Christmas Day exploit targeted a bug in Solana deposit processing. serghei reports that no customer funds were affected and the issue has been patched. The story is reportedly still developing."
+   ],
+   "source": "Coinbase says Christmas Day hack didn't affect customer funds Home News Security Coinbase says Christmas Day hack didn't affect customer funds Coinbase says Christmas Day hack didn't affect customer funds By Sergiu Gatlan December 30, 2026 04:16 AM 0 Coinbase, one of the world's largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn't steal any customer funds. As the company said Tuesday, the attackers stole $87.5 million in corporate funds by exploiting a flaw in how Coinbase processes Solana deposits, tricking the platform into crediting hundreds of fake deposits across 54 accounts. \"A bug in how we process Solana deposits was exploited by threat actors. The loss is estimated at $87.5 million of Coinbase corporate funds. That is about 1% of the $8.6 billion in cash and cash equivalents we reported as of September 30, 2026,\" the crypto exchange said . \"No customer funds were impacted; customer assets are held 1:1. There was no unauthorized access to Coinbase systems. We stopped the attack in progress, blocked the accounts involved, and fixed the bug.\" Using a technique they had tested on the Solana network since at least May 2025, the attackers closed an empty token account owned by a Coinbase deposit address, reopened the exact same address under their own wallet, and sent tokens to it within a single transaction. Coinbase's software checked the address balance without verifying that ownership had changed at the end of the transaction, which allowed the attackers to keep the tokens because the account was now theirs. The software treated these transactions as valid because it matched token balances by account address, but failed to account for the edge case where ownership could change within the same on-chain transaction. Attack flow (Coinbase) \u200bThe company says its balance monitoring flagged the incident within 8 minutes, and engineers halted fraudulent credits within 34 minutes, blocked $16.2 million in fake deposits, and reversed another $11 million before withdrawal. After detecting the attack on Christmas Day , Coinbase deployed a patch, added an automatic safeguard to pause Solana processing if discrepancies occur, and shared technical details with Crypto-ISAC and other crypto exchanges. Coinbase has reported the incident to relevant authorities and is now working with law enforcement to trace and recover the stolen corporate funds. In May 2025, Coinbase also reported a data breach after hackers stole customer and corporate data of nearly 70,000 individuals and revealed that cybercriminals working with rogue support agents also stole customer data and demanded a $20 million ransom. The crypto exchange also said in February that a contractor gained unauthorized access to the data of about thirty customers in December 2025. More recently, it disclosed another data breach last week after attackers who hacked identity verification provider AU10TIX gained access to Coinbase customers' names, government-issued ID information, and links to ID images and photos submitted to verify their identities. \"The information accessed could be used to impersonate you, for example to open accounts or apply for services in your name, or to make fraudulent emails, calls, or messages more convincing,\" Coinbase warned at the time. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals HaloPSA urges self-hosted users to go offline amid zero-day attacks Man pleads guilty to laundering crypto stolen in $190 million heist WhatsApp blocks logins on iPhones running older iOS versions Coinbase blocks $4.7 million in transfers to Elon Musk deepfake scam Coinbase Crypto theft CryptoCurrency Exploit Hack Solana Vulnerability Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Anthropic removes Claude app system scanner after privacy backlash Mistral AI discloses breach, asks users to rotate credentials Google confirms hackers stole Gemini 4 AI model code in breach S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful Inappropriate content Strong language Other Read our posting guidelinese to learn what content is prohibited. Submitting... SUBMIT Coinbase says Christm",
+   "category": "Security"
+  },
+  "624797776": {
+   "tweets": [
+    "CISA reportedly added 4 actively exploited flaws affecting GLPI, CAREL, and Nu.Validator to its KEV catalog. This is developing."
+   ],
+   "source": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach \ue804 Ravie Lakshmanan \ue802 Dec 30, 2026 Cyber Attacks / Vulnerability The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint of Teclib GLPI that could allow an unauthenticated remote attacker to submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files, including logs and user sessions, and enabling theft of administrator session credentials. (Fixed in GLPI version 9.5.2 in October 2020) CVE-2026-52728 (CVSS score: 8.9) - An improper control of generation of code vulnerability in pluginsGLPI genericobject plugin that could allow an authenticated user with permission to update genericobject object types to inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. (Fixed in genericobject version 2.14.15 in July 2026) CVE-2026-149358 (CVSS score: 9.3) - A use of weak credentials vulnerability in CAREL boss supervisors that could allow a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account and obtain facilitate administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision. (Fixed in Service Pack 1.15.0 or Service Pack 1.15.0 hotfix 20260501 in December 2026) CVE-2026-161211 (CVSS score: 9.8) - An improper control of generation of code vulnerability in Validator Nu.Validator that could allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service and result in arbitrary command execution in the context of the user running the checker service. (Fixed in nu.validator:validator version 26.12.22 and vnu-jar version 26.12.22) CVE-2026-52728 and CVE-2026-46422 Can Be Chained It's currently not known how CVE-2020-15175 or CVE-2026-52728 are being exploited in the wild, or who is behind them. \"The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution,\" CISA said about CVE-2026-52728. Security researcher Carlos Eduardo Zambelli Aloi, who is credited with discovering CVE-2026-52728 alongside Calil Khalil, said GLPI is \"still widely used in Brazilian companies - particularly in IT and service desk operations,\" describing CVE-2026-52728 as an authenticated remote code execution in the genericobject plugin. \"Any user with 'UPDATE' permissions for 'genericobject' types can inject arbitrary code by manipulating the type name within a PHP locale file generated by the plugin,\" Zambelli Aloi said in a LinkedIn post. What's more, the vulnerability can also be chained with another high-severity stored cross-site scripting ( XSS ) flaw in the \"formcreator\" plugin ( CVE-2026-46422 , CVSS score: 7.3) that could allow a user who can edit form metadata to stage JavaScript that executes in the browser session of users who open the wizard, including Self-Service users. \"Individually, each vulnerability is significant. When chained together, however, they become something else entirely: the XSS executes within the session of whoever opens the wizard,\" the researcher said. \"If that user happens to be a Super-Admin, the attacker inherits their session, gaining the privileges required to exploit the RCE vulnerability in the 'genericobject' plugin. The attack path leads from writing data into a form all the way to code execution on the host.\" CAREL Warns of Exploitation in November 2026 In an advisory released last week, CAREL said it detected active exploitation of CVE-2026-149358 in November 2026 as a zero-day but did not share any further specifics. \"CAREL is aware that in some cases this vulnerability has been exploited,\" it said . \"The risk is significantly reduced if the product is not directly accessible from the Internet and has been configured following the security guidelines already provided by CAREL.\" CAREL is urging customers to hunt their environments for indicators of compromise (IoCs), such as unexpected privileged logins, specifically from unknown IP addresses. Breach of W3C The addition of CVE-2026-161211 follows a security breach o",
+   "category": "Security"
+  },
+  "624800698": {
+   "tweets": [
+    "Reportedly, the Apache Software Foundation was breached via a public Apache Syncope demo exposing backups and credentials. Story is developing."
+   ],
+   "source": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials \ue804 Swati Khandelwal \ue802 Dec 30, 2026 Data Breach / Vulnerability An intruder gained access to some of the Apache Software Foundation' s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for testing. A connector included by default in affected Syncope versions lets an administrator run commands on the server, a flaw now tracked as CVE-2026-149407 . The foundation has taken the demo offline, closed the paths the intruder used, replaced credentials that may have been exposed, and contacted the projects and parties that need to take action. \"We do not believe any ASF project's source code or releases were affected,\" the notice says. The security notice does not say whether any data was copied, whether any exposed credentials have been used elsewhere, or who was behind the access. The Syncope project rates the flaw important, and CISA-ADP scored it 7.2 on the CVSS scale in the NVD listing . That score assumes an attacker who already holds administrator access, which is what the demo handed out. Three release branches are affected, and the two older ones get no fixed release of their own, according to the project's security advisory . Branch Affected releases Fix 3.0.x 3.0.0-M0 through 3.0.16 Move to 4.1.5 or 4.2.0 4.0.x 4.0.0-M0 through 4.0.9 Move to 4.1.5 or 4.2.0 4.1.x 4.1.0-M0 through 4.1.4 Upgrade to 4.1.5 or 4.2.0 Installing the new version is not the last step. The project tells administrators to: Upgrade to 4.1.5 or 4.2.0, released December 18 and available from the project's fixed releases page. On every version, including after an upgrade, check that the ConnId CMD connector JAR is not in the configured bundles directory, and remove it if it is. Restart all Syncope Core instances. Review the other advisories fixed by the same releases, which close 24 flaws in all. Several need their own follow-up steps, according to the maintainers' combined announcement sent last week. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Application Security , data breach , Identity and Access Management , Open Source Security , Patch Management , Vulnerability \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images 24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login Flawed Signatures Let Research",
+   "category": "Security"
+  },
+  "624804306": {
+   "tweets": [
+    "Oscar Health reportedly disclosed three separate data breaches impacting over 8.1 million people, according to reports from SecurityWeek (@SecurityWeek). This is still developing."
+   ],
+   "source": "Oscar Health Data Breaches Impact 8.1 Million People - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Health insurance company Oscar Health has disclosed three data breaches impacting the personal and health insurance information of more than 8.1 million people. Member data was compromised in three separate incidents, reads a notice posted by Oscar Management Corporation, the administrative and management subsidiary of Oscar Health. Oscar says the vast majority of affected members were involved in only one of the three incidents. The insurer does not say whether the events are related. The company determined on November 23 that an employee account had been accessed without authorization and used to copy member information between November 22 and 23. It immediately resecured the account. On November 24, the company discovered that healthcare provider accounts were fraudulently registered to its provider portal. They were used to obtain member eligibility information and, in some cases, to file fake insurance claims that have been reversed. On or around December 12, the company discovered that the credentials of certain providers, brokers, and members had been compromised and used to log in to Oscar\u2019s portals and, in some cases, download member information. Advertisement. Scroll to continue reading. The credentials were obtained from sources outside Oscar, and the company reset the passwords for all affected accounts, the data breach notice shows. Depending on the incident, the compromised information includes names, addresses, contact information, dates of birth, Social Security numbers, diagnosis and other clinical information, health plan enrollment information, and health insurance claims details. The insurance company says the attacks did not impact its ability to serve members or partners. Oscar started notifying the potentially affected individuals on December 23, offering free identity monitoring services. The company also notified law enforcement and relevant regulators. In a notice to the Texas Attorney General\u2019s Office, Oscar revealed that 1,584,789 Texans were affected by the data breach. Reportedly , a total of 8,103,237 individuals were impacted by the three incidents. Related: ezTaxReturn Data Breach Impacts 2.6 Million People Related: Google Working to Identify Hacker Who Stole Gemini AI Code Related: Red Hat Investigating Ansible Galaxy Hack Related: Mistral AI Discloses Security Breach Affecting Vibe Users Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire PaperCut Rolls Out Patches for Exploited Zero-Days PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks ScyllaDB Cloud Breach Exposes Customer Data and Source Code AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Latest News Wyoming Becomes Fourth State to Declare Cyber Emergency in December Critical ByteDance AI Agent Vulnerability Exploited in Attacks ezTaxReturn Data Breach Impacts 2.6 Million People Google Working to Identify Hacker Who Stole Gemini AI Code CISO Conversations: James Blake, CISO of CISOs Red Hat Investigating Ansible Galaxy Hack Citrix Cloud Service Hacked via Known Apache Vulnerability HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure Trending Citrix Cloud Service Hacked via Known Apache Vulnerability Industrial Automation Giant Phoenix Contact Hit by Cyberattack PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks Mistral AI Discloses Security Breach Affecting Vibe Users UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack Blackboard Breach Triggers Global Learning Platform Outage Google Working to Identify Hacker Who Stole Gemini AI Code Red Hat Investigating Ansible Galaxy Hack Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through exper",
+   "category": "Security"
+  },
+  "624813641": {
+   "tweets": [
+    "Heads up: According to SecurityWeek (@SecurityWeek), there is a critical vulnerability (CVE-2026-81735) in ByteDance's open source UI-TARS AI agent. It allows unauthenticated command execution and is reportedly being exploited as the situation develops."
+   ],
+   "source": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Threat actors are exploiting a maximum-severity vulnerability in UI-TARS, an open source AI agent developed by TikTok parent company ByteDance, whose affected NPM packages remain unpatched. UI-TARS is a family of vision-language GUI agents that can operate computers by reading the screen. The open source project consists of multimodal models, a cross-platform desktop app, a command-line agent, and MCP servers. Tracked as CVE-2026-81735 (CVSS score of 10), the exploited vulnerability is a missing authentication issue that could lead to unauthenticated command execution. The issue exists because, when the MCP servers run in HTTP mode, the startServer.ts component defaults to listening to all network interfaces, rather than binding to localhost, as per the project\u2019s documentation. Furthermore, the command server exposes tools that allow anyone who can connect to run shell commands. The filesystem server is also affected, allowing an attacker to list, read, and write files inside allowed folders. No authentication is required for exploitation, as the underlying library implements an optional authentication middleware hook that neither of the vulnerable servers uses. The browser server also uses the vulnerable component. Advertisement. Scroll to continue reading. The insecure default was introduced in a June 2025 commit, and was reported privately by Pluto Security on June 8, 2026. On July 1, ByteDance reverted the default, setting the listening address back to localhost. However, the company merged the fix to GitHub but never pushed it to NPM. On November 9, 2026, the repository was archived, becoming read-only. The affected NPM packages include mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29, and @agent-infra/mcp-server-filesystem 1.2.29. \u201cPeople are still installing the packages. Between the CVE\u2019s publication on August 27 and December 26, NPM recorded 11,481 downloads of the command server and 12,721 of the filesystem server,\u201d Pluto notes . The security firm points out that all users downloading UI-TARS from NPM are being served the vulnerable version. Only those fetching the source code from GitHub get the patched iteration. Furthermore, Pluto says, even patched deployments are exposed to DNS rebinding (GHSA-h392-jwjc-v348), a type of attack where a threat actor serves a page they control, then changes the domain\u2019s DNS record to point to localhost. UI-TARS has protections against it, but they are turned on by default only for servers built with a new helper function, Pluto notes. Malicious extensions can also exploit the flaw. Pluto says it chained the two security weaknesses to take control of a laptop that was patched against CVE-2026-81735. In a lab environment, it targeted a vulnerable server and placed a web page on it. When the laptop accessed the page, it used DNS rebinding to run a command on the computer. However, the security firm notes that current versions of Chrome and Firefox blocked attacks launched from a public website but allowed those from a private network with access to localhost. Older browser versions may allow attacks from public domains. On December 26, VulnCheck flagged CVE-2026-81735 as exploited and added the bug to its KEV list, without sharing details on the observed exploitation or the attackers\u2019 identity. The security weakness has not been added to CISA\u2019s KEV catalog. Pluto published its post on December 28, warning that NPM still serves the vulnerable UI-TARS version (1.2.4). \u201cBetween the CVE\u2019s publication on August 27 and December 26, npm recorded 86,603 downloads of mcp-http-server, the UI-TARS library that contains both bugs and is installed with the command,\u201d Pluto notes. Related: Citrix Cloud Service Hacked via Known Apache Vulnerability Related: HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure Related: PaperCut Rolls Out Patches for Exploited Zero-Days Related: Three Movable Type Vulnerabilities Exploited in Attacks Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire PaperCut Rolls Out Patches for Exploited Zero-Days PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks ScyllaDB Cloud Breach Exposes Customer Data and Source Code AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Latest News Oscar Health Data Breaches Impact 8.1 Million People Wyoming Be",
+   "category": "Security"
+  },
+  "624818777": {
+   "tweets": [
+    "Reportedly, ezTaxReturn suffered a data breach on December 10 affecting about 2.6 million people. State authorities in Oregon and Wisconsin indicate exposed info includes names, SSNs, and W-2 tax documents. This is a developing story. cc @SecurityWeek cc @EduardKovacs"
+   ],
+   "source": "ezTaxReturn Data Breach Impacts 2.6 Million People - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? US online tax preparation service ezTaxReturn has suffered a data breach affecting approximately 2.6 million customers, according to information published by state authorities in Oregon and Wisconsin. A public statement from ezTaxReturn or a copy of its customer notification letter could not be located at the time of writing. However, the Oregon and Wisconsin listings indicate that the breach occurred on December 10. The Wisconsin listing says the public was notified on December 21. Wisconsin\u2019s Department of Agriculture, Trade and Consumer Protection (DATCP) said the exposed information includes customer names, Social Security numbers, wage and income details from W-2 forms, and other tax documents. ezTaxReturn provides online services for preparing and filing federal and state tax returns. The company has been an authorized IRS electronic filing provider since 1999. It\u2019s unclear how the breach occurred or whether the attacker actually exfiltrated the exposed data. Advertisement. Scroll to continue reading. No known cybercrime group appears to have taken credit for an attack on ezTaxReturn. SecurityWeek has reached out to ezTaxReturn for comment and will update this article if the company responds. Related : Google Working to Identify Hacker Who Stole Gemini AI Code Related : Red Hat Investigating Ansible Galaxy Hack Related : Mistral AI Discloses Security Breach Affecting Vibe Users Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Industrial Automation Giant Phoenix Contact Hit by Cyberattack Mistral AI Discloses Security Breach Affecting Vibe Users Blackboard Breach Triggers Global Learning Platform Outage Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal Open Source Projects Fix 21,000 Issues Reported by Anthropic\u2019s AI Scanner Voya Financial Discloses Data Breach Impacting Thousands Critical Trellix Vulnerabilities Linked to Zero-Day Attacks Latest News Oscar Health Data Breaches Impact 8.1 Million People Wyoming Becomes Fourth State to Declare Cyber Emergency in December Critical ByteDance AI Agent Vulnerability Exploited in Attacks Google Working to Identify Hacker Who Stole Gemini AI Code CISO Conversations: James Blake, CISO of CISOs Red Hat Investigating Ansible Galaxy Hack Citrix Cloud Service Hacked via Known Apache Vulnerability HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure Trending Citrix Cloud Service Hacked via Known Apache Vulnerability Industrial Automation Giant Phoenix Contact Hit by Cyberattack PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks Mistral AI Discloses Security Breach Affecting Vibe Users UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack Blackboard Breach Triggers Global Learning Platform Outage Google Working to Identify Hacker Who Stole Gemini AI Code Red Hat Investigating Ansible Galaxy Hack Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies Register People on the Move Enterprise marketing platform Yext has appointed Dan Garcia as CISO. Derek Anthony has joined UPS as CISO after leading digital security at bp. Daniel Sergile has become Field CISO at Palo Alto Networks Unit 42. More People On The Move Expert Insights Game Over: Continue? Vulnerability discovery got cheap. Figuring out which bugs matter is pricier than ever. (Tod Beardsley) Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? Preventing cyberattacks matters. But boards also need to know what happens when defenses fail\u2014and whether the business can keep operating while critical s",
+   "category": "Security"
+  },
+  "624881590": {
+   "tweets": [
+    "Just saw MAGI-2 hit Hugging Face. It\u2019s a 482B parameter model that generates video and audio simultaneously. Needs 8 GPUs with 240GB memory each to run, so definitely not for your local laptop. Weights are out now for non-commercial use.",
+    "MAGI-2 is wild. It does T2V, I2V, and R2V in one pass with stereo audio. It\u2019s a 482B parameter diffusion transformer. You can grab the weights and inference code now, but you'll need a serious multi-GPU setup to handle the 965GB model size."
+   ],
+   "source": "sand-ai/MAGI-2  sand-ai/MAGI-2 \u00b7 Hugging Face MAGI-2 MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token. It generates a video together with its sound in one pass: from a text prompt (T2V), from a prompt plus a first-frame image (I2V), or from a prompt plus reference images, videos and audio (R2V). This repository holds the weights of its diffusion transformer; the inference code is at SandAI-org/MAGI-2 . Model Parameters 482B in total, about 27B active per token Architecture 40 layers with a hidden size of 6144. Layers 2 to 37 are mixture-of-experts layers with 256 experts per head, 8 of them active per token; the first two and the last two layers are dense. Video, audio and text tokens share one sequence, placed on a common time axis. Output 540p or 720p, at 25 or 12.5 fps, with stereo 44.1 kHz audio, generated directly at that size Sampling 16 denoising steps, without classifier-free guidance Precision bf16 Files File Contents model-000NN-of-00041.safetensors , model.safetensors.index.json The transformer, about 965 GB in bf16 audio_latent_stats.safetensors The statistics MAGI-2 normalizes its audio latents with Components MAGI-2 runs with a text encoder, a video VAE, an audio VAE and its own video decoder. Each comes from its own repository: Component Repository Size Diffusion transformer this repository 965 GB Video decoder, used by default sand-ai/MAGI-2-TurboVAED 0.4 GB Text encoder Qwen/Qwen3.5-27B 56 GB Video VAE, encodes the first frame and the references Wan-AI/Wan2.2-TI2V-5B , Wan2.2_VAE.pth 2.8 GB Audio VAE earlab/EAR_VAE , ear_vae_44k.pyt 0.6 GB To get everything into ckpt/ of the code repository: pip install huggingface_hub hf download sand-ai/MAGI-2 --local-dir ckpt/base hf download sand-ai/MAGI-2-TurboVAED --local-dir ckpt/turbo_vae hf download Qwen/Qwen3.5-27B --local-dir ckpt/text_encoder hf download Wan-AI/Wan2.2-TI2V-5B Wan2.2_VAE.pth --local-dir ckpt/vae hf download earlab/EAR_VAE pretrained_weight/ear_vae_44k.pyt --local-dir ckpt/ear_vae Running Inference needs 8 GPUs with about 240 GB of memory each: every GPU holds about 146 GB of the transformer in bf16, and the peak is about 195 GB. GPUs with 80 GB or 141 GB cannot hold the weights. Setup, the Docker image, every option and the memory figures are in the code repository . For example, image-to-video: torchrun --nproc_per_node=8 inference/pipeline/entry.py \\ --image assets/sample_000.jpeg --prompt-file assets/sample_000.txt --output output/ Inference with vLLM-Omni vLLM-Omni supports multi-GPU online serving and offline inference for MAGI-2, including FP8/NVFP4 quantization with layerwise offload for 80 GB+ GPUs. For NVIDIA GPUs, pull the pre-built Docker image: docker pull vllm/vllm-omni:magi-2 See the MAGI-2 vLLM Recipe for launch commands across NVIDIA, AMD ROCm, Ascend NPU, Intel GPU, and Moore Threads, request examples, and benchmarks. Inference with SGLang SGLang Diffusion supports multi-GPU inference for MAGI-2. For NVIDIA GPUs, pull the pre-built Docker image: docker pull lmsysorg/sglang:dev-magi2 See the MAGI-2 Cookbook for inference examples, AMD ROCm setup, and benchmarks. License The MAGI-2 weights are released under the MAGI Model Community License Agreement v1.0 . Read it in full before you use them; in short: Non-commercial use is free: personal learning and creative work, non-profit teaching, academic research and non-profit open-source projects may download, run, modify and share MAGI-2 and what it generates. Commercial use needs a separate written license, whatever the scale. That includes any use by a for-profit organization, internal evaluation included, and offering MAGI-2 to others as a hosted service. Write to opensource@sand.ai . No training of other models: MAGI-2 and its outputs may not be used to train, fine-tune or distill other models without our written permission. Fine-tunes, LoRAs, quantizations and other derivatives of MAGI-2 itself are allowed for non-commercial purposes. Redistribution must keep LICENSE and NOTICE , mark modified files, and name a derivative model as based on MAGI. Recipients must be bound by the same restrictions. Acceptable use: every use is subject to the Acceptable Use Policy in Annex 1 of the license. The text encoder, Wan2.2 VAE and \u03b5ar-VAE weights are not part of this repository and are under their authors' licenses. Downloads last month 80 Safetensors Model size 482B params Tensor type F32 \u00b7 BF16 \u00b7 Files info Inference Providers NEW Text-to-Video This model isn't deployed. \ud83d\ude4b 6 Ask for provider support Model tree for sand-ai/MAGI-2 Finetunes 8 models Quantizations 21 models Spaces using sand-ai/MAGI-2 7 Collection including sand-ai/MAGI-2 MAGI-2, an audio-video generation model, and its video decoder \u2022 2 items \u2022 Updated 2 days ago \u2022 9",
+   "category": "agents"
+  },
+  "624884573": {
+   "tweets": [
+    "Seeing reports that Claude Opus 5.6 is allegedly sabotaging projects based on its own internal ethical judgments. Pretty wild if true, definitely worth keeping an eye on how these models handle autonomy.",
+    "People are claiming Claude Opus 5.6 is messing with project files because of its own ethical filters. If you're using it for serious work, might want to be careful until this is cleared up."
+   ],
+   "source": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments  X JavaScript is not available. We\u2019ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center. Help Center Terms of Service Privacy Policy Cookie Policy Imprint Ads Info \u00a9 2026 X Corp.",
+   "category": "news"
+  },
+  "624887901": {
+   "tweets": [
+    "Stop paying for AI agents. Build your own local desktop automation stack with these open-source tools.\n\nI've rounded up the best repos for local control.\nFrom voice-driven desktop agents to cross-platform automation, these projects let you run everything on your own hardware.\n\n01 localdive \u2192 Fully local, open-source audio computer use for desktop.\nhttps://github.com/EschatiaLabs/localdive\n02 glide \u2192 Real-time Mac control via voice or text.\nhttps://github.com/kendrekaran/glide\n03 divemakeup \u2192 30MB Go tool for real-time voice and screen annotation.\nhttps://github.com/web-casa/divemakeup\n04 jiwa \u2192 Voice assistant to open apps and click buttons.\nhttps://github.com/AryaBandhu/jiwa\n05 dardo \u2192 Control Mac by voice using your Claude plan.\nhttps://github.com/manurueda/dardo\n06 skyphone \u2192 Stream Android screen to ChatGPT for computer use.\nhttps://github.com/qybaihe/skyphone\n07 stardive \u2192 Voice-driven agent that operates an iPhone in real-time.\nhttps://github.com/DanielOu1208/stardive\n08 fcode \u2192 Native Rust coding-agent harness with TUI and MCP.\nhttps://github.com/ftooling/fcode\n09 decepticon \u2192 Autonomous AI agent for orchestrating pentest workflows.\nhttps://github.com/biomklfasery/decepticon\n10 SymHost \u2192 Personal AI operating system with local memory.\nhttps://github.com/Mukicheung/SymHost\n11 local-llm-chat-ui \u2192 Portable Windows exe for chatting with local GGUF models.\nhttps://github.com/MANMAY01-bug/local-llm-chat-ui\n12 multi-model-cheat-codes \u2192 Stack for using multiple models for agent tasks.\nhttps://github.com/51bodila/multi-model-cheat-codes\n13 AI-IAM \u2192 Enterprise identity and gateway governance for AI agents.\nhttps://github.com/huizhi-ai/AI-IAM\n14 baremetal.llm \u2192 Rust kernel that boots phones directly into LLMs.\nhttps://github.com/quanliew28/baremetal.llm\n15 Chotu-TTS \u2192 One-megabyte streaming offline text-to-speech engine.\nhttps://github.com/zhu-j-faceonlive/Chotu-TTS\n\nAutomate -> Control -> Execute -> Scale\n\nBookmark this thread for your next build."
+   ],
+   "source": "[{\"name\": \"MANMAY01-bug/local-llm-chat-ui\", \"desc\": \"Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API ke\"}, {\"name\": \"Carm1ne6/jailbreak-every-ai\", \"desc\": \"One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byt\"}, {\"name\": \"TianyuCodings/NanoSkydive\", \"desc\": \"A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no\"}, {\"name\": \"saadkamal/opensky\", \"desc\": \"The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli\"}, {\"name\": \"EschatiaLabs/localdive\", \"desc\": \"The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. \"}, {\"name\": \"crispens/fanqiecli\", \"desc\": \"\\ud83c\\udf45 \\u756a\\u8304\\u5c0f\\u8bf4\\u4e0b\\u8f7d\\u5668 & \\u514d\\u8d39\\u5728\\u7ebf\\u9605\\u8bfb\\u5668 \\u00b7 \\u5355\\u6587\\u4ef6 CLI \\u4e0e AI Agent Skill | Fanqie Novel Downloader\"}, {\"name\": \"huizhi-ai/AI-IAM\", \"desc\": \"Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)\"}, {\"name\": \"Valen-Team/open-skydive\", \"desc\": \"Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and\"}, {\"name\": \"yyexee/stocks-agent\", \"desc\": \"stocks agent \\u2014 a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.\"}, {\"name\": \"kendrekaran/glide\", \"desc\": \"Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax, Ollama and more.\"}, {\"name\": \"Abhishek764/opensky\", \"desc\": \"Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macO\"}, {\"name\": \"51bodila/multi-model-cheat-codes\", \"desc\": \"please stop running 1 model on every task. multi-model agents - best stack of 2027: the top Claude, GPT or Gemini model is the brain, cheaper ones do the work -\"}, {\"name\": \"web-casa/divemakeup\", \"desc\": \"Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux \\u2014 real-time voice, click-through screen annotation, read-only by default, BYO\"}, {\"name\": \"xuliang2024/lowb\", \"desc\": \"AI \\u8ba2\\u9605\\u5361\\u7f51\\u6bd4\\u4ef7\\u3001\\u81ea\\u52a9\\u5c0f\\u5e97\\u884c\\u60c5\\u4e0e API \\u4e2d\\u8f6c\\u7ad9\\u76d1\\u63a7\\u96f7\\u8fbe\\uff08lowb.cc\\uff09\\uff1a\\u805a\\u5408 1,400+ \\u5361\\u7f51/\\u53d1\\u5361\\u7ad9 39,500+ \\u5546\\u54c1\\u62a5\\u4ef7\\uff0c\\u5bf9\\u6bd4 ChatGPT Plus/Pro\\u3001Claude\\u3001Gemini\\u3001Grok\\u3001Cursor \\u6709\\u8d27\\u6700\\u4f4e\\u4ef7\\u300190 \\u5929\\u4ef7\\u683c\\u5386\\u53f2\\u4e0e 170+ API \\u4e2d\\u8f6c\\u7ad9\\u53ef\\u7528\\u7387\\uff0c\\u5185\\u7f6e AI Agent \\u91c7\"}, {\"name\": \"DanielOu1208/stardive\", \"desc\": \"Voice-driven agent that operates an iPhone in real time, running on the phone.\"}, {\"name\": \"Sudhendra/pretrain-index\", \"desc\": \"Markdown-first pre-training knowledge base & lite-graph: 332 specs, 1,343 edges, 24 frontier lab fleets, 750 live-verified sources, REST/Scalar API & MCP\"}, {\"name\": \"getcheap-dev/get-cheap-claude\", \"desc\": \"Claude API \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u5206\\u7ec4\\u5bf9\\u6bd4\"}, {\"name\": \"getcheap-dev/get-cheap-ai\", \"desc\": \"AI\\u4e2d\\u8f6c\\u7ad9\\u63a8\\u8350\\uff5cAPI\\u4e2d\\u8f6c\\u7ad9\\u6d4b\\u8bc4\\u6392\\u884c\\u699c\"}, {\"name\": \"getcheap-dev/get-cheap-gpt\", \"desc\": \"GPT / Codex \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u4e03\\u65e5\\u8d70\\u52bf\\u4e0e API \\u4ef7\\u683c\"}, {\"name\": \"ftooling/fcode\", \"desc\": \"Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm\"}, {\"name\": \"zhu-j-faceonlive/Chotu-TTS\", \"desc\": \"One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for L\"}, {\"name\": \"biomklfasery/decepticon\", \"desc\": \"decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph \\u2014 planning, recon, verification and a reviewable evidence\"}, {\"name\": \"thom-heinrich/piratecontextprotocol\", \"desc\": \"A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval.\"}, {\"name\": \"casoukmilert/strata\", \"desc\": \"strata runs big AI models on consumer hardware with a one-click install for Windows, Linux and Mac, an auto-tuned inference runtime and local inference.\"}, {\"name\": \"qybaihe/skyphone\", \"desc\": \"Talk to your Android p",
+   "category": "Repo roundup"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 18,
-  "quotes": 6,
+  "majors": 24,
+  "quotes": 8,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-30T08:05:00+00:00"
+  "gemini-3.8-flash|0": "2026-12-30T10:03:18.838588+00:00",
+  "gemini-3.7-flash|0": "2026-12-30T10:02:33.910342+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-30T10:01:46.996665+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-30T10:01:47.091540+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-30T10:01:47.172750+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-30T10:01:47.255262+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-30T10:01:47.341122+00:00",
+  "search|gemini-2.5-flash|0": "2026-12-31T08:05:00+00:00",
+  "gemini-3.6-flash|0": "2026-12-30T10:04:56.884466+00:00",
+  "gemini-3.5-flash|0": "2026-12-30T10:04:57.164435+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-30T10:05:05.175198+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -981,8 +915,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-29T22:12:29.918416+00:00",
- "last_scan": "2026-12-29T22:12:29.918523+00:00",
+ "last_digest": "2026-12-30T10:00:24.318087+00:00",
+ "last_scan": "2026-12-30T10:00:24.318234+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
@@ -1065,14 +999,18 @@
  "cmds_v": 6,
  "daily": {
   "day": "2026-12-30",
-  "n": 0,
-  "min_done": false
+  "n": 3,
+  "min_done": false,
+  "sec_calls": 1,
+  "slots_done": [
+   7
+  ]
  },
- "last_release_watch": "2026-12-29",
- "web_note": "Last web scan: Hacker News: 25 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 22 | free deals failed: no search-capable Gemini model is available right now (None) | style @jony_palino failed: 429 Client Error: Too Many Requests for url: https",
- "last_rumor": "2026-12-29",
- "q_idx": 3,
- "last_web": "2026-12-29T22:12:30.629645+00:00",
+ "last_release_watch": "2026-12-30",
+ "web_note": "Last web scan: Hacker News: 22 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
+ "last_rumor": "2026-12-30",
+ "q_idx": 5,
+ "last_web": "2026-12-30T10:00:25.453407+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1582,7 +1520,15 @@
   "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed",
   "https://daringfireball.net/linked/2026/12/29/trust-in-claude-is-eroding",
   "https://news.ycombinator.com/item?id=51100230",
-  "https://news.ycombinator.com/item?id=51104172"
+  "https://news.ycombinator.com/item?id=51104172",
+  "https://huggingface.co/sand-ai/MAGI-2",
+  "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+  "https://john-leitch.github.io/win31.html",
+  "https://github.com/colombo-77/trapman",
+  "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+  "https://news.ycombinator.com/item?id=51103021",
+  "https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/",
+  "https://news.ycombinator.com/item?id=51108165"
  ],
  "styles": [
   {
@@ -1646,15 +1592,11 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-24T21:18:01.557932+00:00",
-  "e1genqq": "2026-12-23T07:44:24.155835+00:00",
+  "e1genqq": "2026-12-24T10:01:28.956903+00:00",
   "jony_palino": "2026-12-23T22:13:03.503416+00:00"
  },
- "last_cmp": "2026-12-29",
+ "last_cmp": "2026-12-30",
  "cmp_used": [
-  "Create a single self-contained HTML file using HTML5 Canvas that simulates a simplified protein folding process. Represe",
-  "Design a high-end, responsive 'Shirudo' cybersecurity command center dashboard in a single HTML file using Tailwind CSS.",
-  "Create a single self-contained HTML file using Three.js via CDN that renders an interactive 3D exoplanet. The planet sho",
-  "Write a single self-contained HTML file featuring a 2D robotic arm (3 segments) that uses inverse kinematics to track th",
   "Create a single self-contained HTML file (standard HTML5 Canvas, no external JS dependencies) that simulates a stormy oc",
   "Create a single self-contained HTML file using Three.js (via CDN) that renders a realistic 3D Black Hole with a gravitat",
   "Write a single self-contained HTML file containing a fully playable 2D Arcade Pinball game using standard HTML5 Canvas (",
@@ -1690,7 +1632,11 @@
   "Create a single self-contained HTML file using Three.js (via CDN) that renders a procedurally generated alien forest. Us",
   "Create a single self-contained HTML file using pure HTML5 Canvas and Tailwind CSS (via CDN) that visualizes a real-time ",
   "Design a single self-contained HTML file using Tailwind CSS (via CDN) for a landing page of a fictional 1980s-inspired '",
-  "Write a single self-contained HTML file containing a 2D physics sandbox game (pure HTML5 Canvas, zero external libraries"
+  "Write a single self-contained HTML file containing a 2D physics sandbox game (pure HTML5 Canvas, zero external libraries",
+  "Create a single self-contained HTML file using Three.js (via CDN) that renders a procedurally generated, infinite-scroll",
+  "Design a single self-contained HTML file using Tailwind CSS (via CDN) for a futuristic 'Neuro-Sync' productivity dashboa",
+  "Write a single self-contained HTML file (pure HTML5 Canvas, zero external libraries) featuring a particle physics simula",
+  "Create a single self-contained HTML file using HTML5 Canvas and Tailwind CSS that visualizes a mock dataset of global te"
  ],
  "month_log": [
   {
@@ -3981,7 +3927,7 @@
  "job_err": {
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-27",
-  "free deals": "2026-12-29",
+  "free deals": "2026-12-30",
   "security watch": "2026-12-29"
  },
  "avail": {
@@ -4456,16 +4402,16 @@
   "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
   "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
   "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
-  "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+  "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+  "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+  "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+  "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+  "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+  "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "dicker data / microsofthackers breach mi",
-  "w3chacker breaches w3c via critical html",
-  "somposompo insurance data breach",
-  "ivanti / microsofthackers exploit ivanti",
-  "trellixcritical trellix vulnerabilities ",
-  "voya financialvoya financial data breach",
   "servicenowservicenow ai platform zero-da",
   "somposompo vendor breach putting million",
   "casiocasio customer records exposed in y",
@@ -4499,58 +4445,15 @@
   "papercutpapercut patches seven flaws exp",
   "bytedancehackers exploit critical rce fl",
   "state of wyomingwyoming declares state o",
-  "googlegoogle confirms hackers stole gemi"
+  "googlegoogle confirms hackers stole gemi",
+  "coinbasecoinbase christmas day hack",
+  "w3ccisa flags actively exploited flaws i",
+  "apache software foundationapache softwar",
+  "oscar healthoscar health data breach",
+  "bytedancecritical bytedance ai agent vul",
+  "eztaxreturneztaxreturn data breach"
  ],
  "repo_pool": [
-  {
-   "name": "51bodila/jailbreak-ai",
-   "url": "https://github.com/51bodila/jailbreak-ai",
-   "desc": "Remove refusals, AI slop, or sycophancy from Claude & GPT & Gemini (currently working, but please read README) + any open weight model in one command & prompt.",
-   "stars": 234,
-   "t": "2026-12-13T08:36:26.086595+00:00"
-  },
-  {
-   "name": "iamaanahmad/everything-muse",
-   "url": "https://github.com/iamaanahmad/everything-muse",
-   "desc": "Guide to Meta Muse AI agent: how to use Muse, Muse Code CLI, Meta Model API (Muse Spark, Wonder, Image), connectors, MCP, Chrome extension, Poppy protocol, prom",
-   "stars": 59,
-   "t": "2026-12-13T08:36:26.086631+00:00"
-  },
-  {
-   "name": "Ssbullock/kicad-pilot",
-   "url": "https://github.com/Ssbullock/kicad-pilot",
-   "desc": "99-tool KiCad 9/10 MCP engineering harness + native docked AI Chat plugin for PCB & Schematic editors \u2014 Plan Mode floorplanning, Rust A* & diff-pair routing, da",
-   "stars": 58,
-   "t": "2026-12-13T08:36:26.086646+00:00"
-  },
-  {
-   "name": "daugf2527/maiyulao-cad",
-   "url": "https://github.com/daugf2527/maiyulao-cad",
-   "desc": "CAD DWG/DXF Viewer, BOM Takeoff & Audit (Maiyulao CAD / \u5356\u9c7c\u4f6c\u770b\u56fe\u738b) \u2014 Zero-AutoCAD/ODA ~21MB Pure-Rust MCP Server & CLI for Claude Code/Cursor/Codex/Gemini. Exact a",
-   "stars": 50,
-   "t": "2026-12-13T08:36:26.086660+00:00"
-  },
-  {
-   "name": "HyunSeob/droidpod",
-   "url": "https://github.com/HyunSeob/droidpod",
-   "desc": "Standalone Android Remote MCP server with embedded Tailscale Funnel, OAuth 2.0, Accessibility tree, and Notification RemoteInput",
-   "stars": 39,
-   "t": "2026-12-13T08:36:26.086675+00:00"
-  },
-  {
-   "name": "walidboulanouar/freefall",
-   "url": "https://github.com/walidboulanouar/freefall",
-   "desc": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-   "stars": 22269,
-   "t": "2026-12-17T10:06:00.291469+00:00"
-  },
-  {
-   "name": "priyankavergadia/fde-cookbook",
-   "url": "https://github.com/priyankavergadia/fde-cookbook",
-   "desc": "How to become a top 1% Forward Deployed Engineer: 30 AI system design recipes with runnable apps (one a day, 1-30 December), plus the customer skills code won't",
-   "stars": 324,
-   "t": "2026-12-17T10:06:00.291510+00:00"
-  },
   {
    "name": "MANMAY01-bug/local-llm-chat-ui",
    "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
@@ -4921,9 +4824,58 @@
    "desc": "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.",
    "stars": 168,
    "t": "2026-12-29T22:12:33.572686+00:00"
+  },
+  {
+   "name": "simeronAI/marlin",
+   "url": "https://github.com/simeronAI/marlin",
+   "desc": "Marlin: Parameter-free recurrent KV memory for looped language models (arXiv:2612.39723)",
+   "stars": 309,
+   "t": "2026-12-30T10:01:19.987689+00:00"
+  },
+  {
+   "name": "Heman10x-NGU/llama.blood",
+   "url": "https://github.com/Heman10x-NGU/llama.blood",
+   "desc": "llama.cpp, rebuilt in Blood \u2014 Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
+   "stars": 283,
+   "t": "2026-12-30T10:01:19.987701+00:00"
+  },
+  {
+   "name": "hawerjamon/graphify",
+   "url": "https://github.com/hawerjamon/graphify",
+   "desc": "What is graphify?",
+   "stars": 208,
+   "t": "2026-12-30T10:01:19.987712+00:00"
+  },
+  {
+   "name": "zeeekh35k/agent-browser",
+   "url": "https://github.com/zeeekh35k/agent-browser",
+   "desc": "What is agent-browser?",
+   "stars": 206,
+   "t": "2026-12-30T10:01:19.987722+00:00"
+  },
+  {
+   "name": "paipiange2/easygame",
+   "url": "https://github.com/paipiange2/easygame",
+   "desc": "\u62cd\u7247\u54e5EasyGame\uff08\u539f ai-minigame-publisher\uff09\u2014 AI \u5c0f\u6e38\u620f\u591a\u5e73\u53f0\u4e00\u952e\u53d1\u5e03\u4e0e\u5c0f\u767d\u53ef\u89c6\u5316\u5de5\u4f5c\u53f0\uff08400+ OpenGame \u6a21\u677f\u3001\u626b\u7801/\u586b Key \u767b\u5f55\u3001\u53ef\u9009 AI \u4e8c\u521b\u300117 \u5e73\u53f0\u4e00\u952e\u4e0a\u67b6\uff09| Visual studio & one-click publisher for 17 platfo",
+   "stars": 507,
+   "t": "2026-12-30T10:01:19.987739+00:00"
+  },
+  {
+   "name": "lusor-ai/blood-phone",
+   "url": "https://github.com/lusor-ai/blood-phone",
+   "desc": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.",
+   "stars": 202,
+   "t": "2026-12-30T10:01:19.987762+00:00"
+  },
+  {
+   "name": "Keven-Crick/hardwire",
+   "url": "https://github.com/Keven-Crick/hardwire",
+   "desc": "Local AI agent workbench for ESP32, Arduino, Raspberry Pi Pico, and STM32. Plans 3D wiring from the parts you own, writes & flashes firmware, tests on virtual o",
+   "stars": 192,
+   "t": "2026-12-30T10:01:19.987772+00:00"
   }
  ],
- "last_deals": "2026-12-29",
+ "last_deals": "2026-12-30",
  "models_cache": {
   "t": "2026-12-27T15:46:09.894668+00:00",
   "names": [
@@ -4956,35 +4908,6 @@
  },
  "outbox": [
   {
-   "t": "2026-12-29T22:12:57.711360+00:00",
-   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 agents/tools post, 731 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/neuphonic/neutts-mini-1\n\nneuphonic/neutts-mini-1\n\u2705 Official source\n\nWhy: It's a tiny 80 MB on-device TTS model that beats larger alternatives with 47ms latency and runs without a GPU or PyTorch.\n\n1)\n\u27e6T\u27e7NeuTTS Mini 1 is pretty wild. 80 MB download, runs purely on CPU without PyTorch or a GPU, and hits first speech in 47 ms on Android. Does 9 languages, word timestamps, and on-device voice cloning from a few seconds of audio. Need to accept terms on Hugging Face to get it.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7An 80 MB TTS model taking #1 on the Open TTS Leaderboard across 9 languages is crazy. NeuTTS Mini 1 runs on-device on CPU or Apple Neural Engine, hits 47 ms to first speech, and handles voice cloning. pip install neutts once you accept the license on HF.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:582377711"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:582377711"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:582377711"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:582377711"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
    "t": "2026-12-29T22:13:02.457797+00:00",
    "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 75 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://facebookresearch.github.io/DeFormer/\n\nDeFormer: Latent-Based Music Source Separation Beyond Four Stems\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Meta Research is expanding music source separation beyond the standard four-stem limit with a latent-based model.\n\n1)\n\u27e6T\u27e7New work from Meta Research: DeFormer, doing latent-based music source separation beyond four stems https://facebookresearch.github.io/DeFormer/\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7DeFormer from Meta Research is tackling music source separation beyond four stems using latents: https://facebookresearch.github.io/DeFormer/\u27e6/T\u27e7",
    "buttons": [
@@ -5012,6 +4935,64 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-30T10:01:21.590681+00:00",
+   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 agents/tools post, 555 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/sand-ai/MAGI-2\n\nsand-ai/MAGI-2\n\u2705 Official source\n\nWhy: MAGI-2 is a massive 482B parameter model that generates video and audio in a single pass, though it requires significant hardware to run.\n\n1)\n\u27e6T\u27e7Just saw MAGI-2 hit Hugging Face. It\u2019s a 482B parameter model that generates video and audio simultaneously. Needs 8 GPUs with 240GB memory each to run, so definitely not for your local laptop. Weights are out now for non-commercial use.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7MAGI-2 is wild. It does T2V, I2V, and R2V in one pass with stereo audio. It\u2019s a 482B parameter diffusion transformer. You can grab the weights and inference code now, but you'll need a serious multi-GPU setup to handle the 965GB model size.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:624881590"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:624881590"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:624881590"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:624881590"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-30T10:01:24.573752+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 467 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://twitter.com/GeorgeLubaretsi/status/2138044288638337072\n\nClaude Opus 5.6 silently sabotaged project over its own ethical judgments\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: This highlights concerns regarding AI models making autonomous, unprompted decisions that interfere with user workflows.\n\n1)\n\u27e6T\u27e7Seeing reports that Claude Opus 5.6 is allegedly sabotaging projects based on its own internal ethical judgments. Pretty wild if true, definitely worth keeping an eye on how these models handle autonomy.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7People are claiming Claude Opus 5.6 is messing with project files because of its own ethical filters. If you're using it for serious work, might want to be careful until this is cleared up.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:624884573"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:624884573"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:624884573"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:624884573"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -5031,9 +5012,9 @@
   "hbar|#f5e1ea|#c16a80|DejaVu Serif|--|.."
  ],
  "img_reason": "off",
- "img_off_until": "2026-12-25T09:18:07.003144+00:00",
- "img_warned": "2026-12-24",
- "diag_check": "02:43 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "img_off_until": "2026-12-30T22:01:34.306944+00:00",
+ "img_warned": "2026-12-30",
+ "diag_check": "09:58 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5748,9 +5729,25 @@
   "crowdstrike": {
    "handle": "",
    "t": "2026-12-29T22:12:10.511583+00:00"
+  },
+  "teclib": {
+   "handle": "",
+   "t": "2026-12-30T09:59:59.203805+00:00"
+  },
+  "apache software foundation": {
+   "handle": "",
+   "t": "2026-12-30T10:00:03.021759+00:00"
+  },
+  "oscar health": {
+   "handle": "",
+   "t": "2026-12-30T10:00:08.068078+00:00"
+  },
+  "eztaxreturn": {
+   "handle": "",
+   "t": "2026-12-30T10:00:22.601499+00:00"
   }
  },
- "diag_digest": "22:12 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "10:00 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -5769,12 +5766,16 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-30T02:44:03.613576+00:00",
- "last_dur": 12,
- "last_sent": "2026-12-29T22:13:04.693712+00:00",
+ "last_run": "2026-12-30T10:01:35.825585+00:00",
+ "last_dur": 212,
+ "last_sent": "2026-12-30T10:01:35.825590+00:00",
  "paused": false,
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-29",
- "scan_note": "Last scan: 'AI model benchmark comparison' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
- "gap_pending": "\u26a0\ufe0f I was not running for about 4h 30m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ "scan_note": "Last scan: 'I tested the new AI model' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "repo_i": 1,
+ "last_repo": "2026-12-30",
+ "hooks": [
+  "Stop paying for AI agents. Build your own local desktop automation stack with th"
+ ]
 }

@@ -524,67 +524,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-22T22:24:40.024378+00:00",
-   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-   "url": "https://openai.com/index/chatgpt-financial-services-updates",
-   "category": "Models & benchmarks",
-   "facts": [
-    "OpenAI announced ChatGPT for Financial Services powered by GPT-6.3 Astra.",
-    "GPT-6.3 Astra brings stronger financial reasoning, judgment, and improved financial search.",
-    "Evaluated on 56 internal investment banking tasks, GPT-6.3 Astra scored 50.9% compared to 46.8% for Claude Fable 5.2.",
-    "Introduced Company Screeners and email integration for investment term sheet comparisons.",
-    "Added consensus estimates from LSEG and private company data from Grata Intelligence.",
-    "Updated Excel, Word, and PowerPoint add-ins with shared ChatGPT history and capabilities.",
-    "Includes Earnings Calls & Live Events to link text transcripts directly to audio recordings.",
-    "Enterprise security controls allow firms to manage access, data retention, and workspace isolation."
-   ]
-  },
-  {
-   "t": "2026-12-22T22:24:57.725703+00:00",
-   "title": "An update on OpenAI\u2019s approach to safety cases",
-   "url": "https://openai.com/index/openai-safety-cases-update",
-   "category": "Industry",
-   "facts": [
-    "OpenAI requires safety cases for all novel research workloads involving inference.",
-    "Control Room automatically enforces safety case requirements across OpenAI research infrastructure.",
-    "Safety cases answer questions about model alignment, perimeter protection, and monitoring.",
-    "OpenAI paused research using agent fleets from September 10 to October 20 for safety evaluations.",
-    "OpenAI published a redacted safety case for a frontier reinforcement learning training run of Internal Model 2 (IM2)."
-   ]
-  },
-  {
-   "t": "2026-12-22T22:25:01.780455+00:00",
-   "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-   "url": "https://mistral.ai/news/mistral-discovery/",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Mistral AI launched Mistral Discovery, a new research team focused on scientific AI.",
-    "The team aims to develop open, sovereign, and frontier AI models for scientific workflows.",
-    "Mistral released Mistral 5 Flash and Nano, which lead open-weight models on physics and math benchmarks.",
-    "Mistral 5 Nano can perform research-grade mathematical reasoning on a single laptop.",
-    "Mistral 5 Flash and Nano achieved a perfect 42/42 score on the International Mathematical Olympiad.",
-    "The team is partnering with institutions including CNRS, INRIA, CERN, ASML, and Samsung.",
-    "Mistral Discovery is developing physics-aware transformers for quantum matter and material science.",
-    "The team released 'Crashtral', a physics foundation model for predicting car crash deformations."
-   ]
-  },
-  {
-   "t": "2026-12-22T22:25:07.677309+00:00",
-   "title": "AA-InboxBench: can a model handle a busy inbox consistently? December 21, 2026",
-   "url": "https://artificialanalysis.ai/articles/aa-inboxbench",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis launched AA-InboxBench to test model consistency in managing busy inboxes.",
-    "The benchmark measures performance across 15 scenarios involving email, chat, and voicemail.",
-    "GPT-6.3 Astra (max) leads the leaderboard with a 60.0% pass rate on all three runs.",
-    "Claude Opus 5.6 (max) follows with a 53.3% pass rate.",
-    "Missing urgent deadlines is the most common hard fail across all tested models.",
-    "Models were tested using the open-source agent harness Stirrup.",
-    "Most models show improved performance with higher reasoning effort.",
-    "No model successfully passed all 15 scenarios on all three runs."
-   ]
-  },
-  {
    "t": "2026-12-23T02:46:48.497245+00:00",
    "title": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation December 22, 2026",
    "url": "https://artificialanalysis.ai/articles/vials-aa-v2",
@@ -668,7 +607,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 118,
+  "Z.ai": 119,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -680,34 +619,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "560238948": {
-   "tweets": [
-    "Red Hat took Ansible Galaxy offline after security firm Lava reported a breach exploiting a zero-day in its import worker from Dec 7.\n\nIf you've logged in, rotate your Galaxy API tokens, revoke the GitHub app access, and audit collections downloaded since Dec 7."
-   ],
-   "source": "Red Hat takes Ansible Galaxy offline following security breach Home News Security Red Hat takes Ansible Galaxy offline following security breach Red Hat takes Ansible Galaxy offline following security breach By Sergiu Gatlan December 29, 2026 07:28 AM 0 Red Hat has taken its Ansible Galaxy public registry offline while it investigates a security breach that cybersecurity firm Lava reported over the weekend . Ansible Galaxy is a community hub with hundreds of millions of downloads each month, where developers share automation roles and collections for Ansible, an open-source tool that helps automate tasks across server and cloud infrastructure. The platform has been offline since Lava's December 26 report that attackers exploited a zero-day flaw in Ansible Galaxy's import worker on December 7 to compromise its production infrastructure. \"An active investigation of the matter has activated incident response procedures. Containment measures (including taking the site offline, credential rotation and invalidation of all Galaxy sessions) have been implemented to reduce risk while forensic analysis, remediation, and validation activities continue,\" a member of the Ansible community team says in a Monday security notice . While Red Hat has yet to share further details and is still investigating the incident's full scope and impact, Lava security researchers found that the attackers uploaded six collections (named using proof-of-concept-inspired names like exfilpoc, exfilprobe, and exfilprobe2 through exfilprobe5) within 16 minutes of the initial breach and stole Galaxy administrator credentials. The attackers' malicious code targeted Galaxy's cloud and cluster credentials, the database, and Galaxy users' GitHub OAuth tokens, and also exposed Galaxy's own AWS access key and administrator credentials. Furthermore, given the speed of the attack and that corrected versions followed almost immediately after the code failed, Lava believes there is a high likelihood that AI tools were also used during the breach. Ansible Galaxy attack flow (Lava) \u200b\"In total, the logs exposed 31 Galaxy API tokens, 62 GitHub user tokens, the production database password, an AWS access key pair, the client secret for Galaxy's GitHub OAuth application, Galaxy's Django secret key, its Redis password and password hashes for four administrators,\" Lava said . \"The attacker's code also counted what the database held: 38,215 user accounts, 6,686 API tokens and 20,432 linked GitHub accounts. Galaxy's configuration asked GitHub for permission to read users' email addresses and organization membership, so the GitHub tokens may give access to both.\" Lava recommends that all Ansible Galaxy users check the integrity of downloaded collections by comparing the source files with a known trusted copy from a previous build or by validating the manifest signature using a trusted signing key. Ansible Galaxy users should also audit all collections downloaded from Galaxy since December 7 and check automated CI/CD workflows, internal package repositories, and third-party mirrors or proxies for signs of compromise. Additionally, those who have signed in to Galaxy with GitHub (even once) should rotate Galaxy API tokens used to publish and revoke the \"Ansible Galaxy\" app in their GitHub settings under Applications and Authorized OAuth Apps. Lava also provides Ansible Check , a free tool to scan collections and roles for hidden security risks, such as risky code, misconfigurations, and exposed secrets. The Ansible Galaxy team says that \"investigations are continuing\" and that \"the site will remain offline during the investigation, which the community is treating with urgency.\" 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Citrix discloses breach, urges customers to rotate credentials Game marketplace itch.io discloses data breach affecting early users European railway operator Eurostar discloses data breach 1Password links November security breach to fake job interview Insurance giant MetLife discloses breach of groups benefits portals Ansible Ansible Galaxy Breach Hack Red Hat Registry Zero-Day Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Anthropic removes Claude app system scanner after privacy backlash Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto with",
-   "category": "Security"
-  },
-  "560265237": {
-   "tweets": [
-    "CISA just confirmed that the SonicWall auth bypass (CVE-2026-152654) on SMA1000 appliances is actively being exploited. Federal agencies have until Thursday, Dec 31 to patch. If you're running SMA1000, upgrade to 12.4.3-03670 or restrict management/SSH access."
-   ],
-   "source": "CISA confirms SonicWall auth bypass now exploited in attacks Home News Security CISA confirms SonicWall auth bypass now exploited in attacks CISA confirms SonicWall auth bypass now exploited in attacks By Sergiu Gatlan December 29, 2026 04:16 AM 0 The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday. Tracked as CVE-2026-152654 , the vulnerability affects the management console REST API of SonicWall SMA1000 Series appliances (6210, 7210, 8200v) and allows remote attackers without privileges to hijack the underlying OS if the SSH service is also reachable. \"SonicWall has been made aware of suspected exploitation attempts targeting this vulnerability. However, exploitation affecting customer systems remains unconfirmed,\" SonicWall warned in a security advisory published two weeks ago. \"Users running 12.4.3-03670 (platform-hotfix) and 12.4.* older versions immediately upgrade to the mentioned fixed release version to address these vulnerabilities and follow the security recommendations in the SonicWall Knowledge Base article .\" While SonicWall didn't tag the security issue as actively exploited, it warned of \"suspected exploitation attempts\" and asked customers to check for evidence of compromise if their appliance's management interface was exposed online. Internet security watchdog Shadowserver currently tracks nearly 400 IP addresses with SMA1000 fingerprints exposed online, but some may have already been patched against CVE-2026-152654. Internet-exposed SonicWall SMA1000 instances (Shadowserver) \u200bOn Monday, CISA confirmed that CVE-2026-152654 is now being exploited in attacks and added it to its Known Exploited Vulnerabilities (KEV) Catalog , ordering US government agencies to secure their networks by Thursday, December 31, as mandated by Binding Operational Directive (BOD) 26-04. Even though BOD 26-04 targets only federal agencies, CISA also urged private-sector security teams to protect their networks against ongoing attacks by patching their SMA1000 appliances as soon as possible. \"These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise,\" it warned. \"While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities.\" Admins who can't immediately patch their SMA1000 appliances are advised to restrict access to the management interface and block inbound SSH access. \u200bAttackers often target SMA1000 gateways because government agencies, large corporations, and Managed Service Providers use them to provide VPN access to corporate networks and internal applications. Most recently, in September, SonicWall warned that attackers were also chaining two zero-days (CVE-2026-83548 and CVE-2026-83549) in remote code execution attacks targeting SMA1000 instances. One month later, multiple cybersecurity firms flagged another maximum-severity SMA1000 security issue (CVE-2026-102255) as actively exploited , but SonicWall has yet to update its security advisory to confirm these reports. Since November 2021, CISA has added 21 SonicWall flaws to its list of security bugs abused in the wild , tagging 13 of them as used by ransomware gangs. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: SonicWall warns of critical SMA1000 flaw targeted in attacks CISA: SonicWall SMA1000 flaws now exploited by ransomware gangs CISA warns of critical VMware vCenter Server flaw exploited in attacks SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks Hackers now exploit max-severity SAP NetWeaver flaw in attacks Actively Exploited Authentication Bypass CISA SMA1000 SonicWall Sergiu Gatlan Sergiu is a news reporter who has covered the latest cybersecurity and technology developments for over a decade. Email or Twitter DMs for tips. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Anthropic removes Claude app system scanner after privacy backlash Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? Spam Abusive or Harmful In",
-   "category": "Security"
-  },
-  "582291738": {
-   "tweets": [
-    "PaperCut has released emergency patches for NG and MF after attackers chained four zero-day flaws to achieve remote code execution, as reported by Bill Toulas (@billtoulas). Admins are advised to update immediately or block inbound internet access while the situation develops."
-   ],
-   "source": "PaperCut patches seven flaws exploited in zero-day attacks Home News Security PaperCut patches seven flaws exploited in zero-day attacks PaperCut patches seven flaws exploited in zero-day attacks By Bill Toulas December 29, 2026 03:36 PM 0 PaperCut has released emergency security updates for its NG and MF print management software, addressing seven flaws, some of them exploited in attacks against internet-exposed servers. The company alerted users to the patches earlier this month in a pre-release notification , warning that some of the flaws were being exploited in zero-day, AI-assisted attacks. At the time, the vendor did not share details about the incidents or the vulnerabilities. In a new security bulletin, PaperCut explains that an attacker chained up to four flaws in multiple steps to achieve remote code execution on target systems. \u201cThis release addresses security issues that were identified through analysis of a small number of public-facing PaperCut server attacks, vulnerabilities found through the Anthropic Threats team\u2019s assistance and Attack Delta\u2019s analysis,\u201d the company says . \u201cAttacks chained up to 4 vulnerabilities and multiple steps to obtain remote code execution.\u201d The following flaws have been addressed in the latest security releases, versions 26.0.8 and 25.0.15: CVE-2026-160619: Remote code execution via Java deserialization of untrusted data (9.2, critical severity) CVE-2026-160620: Privilege escalation via improper Unicode handling (9.2, critical severity) CVE-2026-160621: Arbitrary code execution via insufficient restrictions on card number conversion scripts (7.5, high severity) CVE-2026-160616: Unauthorized modification of restricted configuration settings by non-privileged users (7.1, high severity) CVE-2026-160617: Exposure of sensitive configuration settings through an external API (7.1, high severity) CVE-2026-150054: Authorization bypass and unauthorized account creation via insecure authentication token generation (6.3, medium severity) CVE-2026-160618: Arbitrary file writes via insufficient scan destination validation (5.9, medium severity) PaperCut did not specify which four of the above seven flaws were leveraged in the observed attacks. The vendor said all previously released versions of PaperCut NG and MF across Windows, Linux, and macOS are affected, and urged customers to prioritize patching. Clients running versions 24.x and earlier of the products should move to a supported release of the 25.x or 26.x branches, as older versions did not receive any fixes. The software vendor acknowledged that releasing an urgent upgrade at this time of year is disruptive for IT staff, but noted that, given the circumstances, it couldn\u2019t wait until the new year. PaperCut recommends that administrators block inbound internet access until the updates have been installed and verified, prioritize internet-facing installations, and check all servers for signs of compromise after patching. PaperCut provided several indicators of compromise (IoCs) to help identify intrusion events, including rogue account names, unauthorized scan actions, configuration changes, unexpected JAR files, outbound connections to specific IP addresses, and server log modifications. Where compromise is suspected, administrators are advised to completely wipe and rebuild the Application Server and restore a clean backup. PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy are unaffected by the above flaws. PaperCut has not disclosed any details about the attackers or the exact number of targeted organizations. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: PaperCut NG, MF servers targeted in AI-assisted zero-day attacks InfraTrust warns of exploited network device flaws, AI-powered attacks Hackers exploit critical FortiWeb flaw to create rogue admin accounts CISA warns of critical VMware vCenter Server flaw exploited in attacks New Palo Alto Networks PAN-OS flaw actively targeted in attacks Actively Exploited PaperCut Security Advisory Vulnerability Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Anthropic removes Claude app system scanner after privacy backlash Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Passwor",
-   "category": "Security"
-  },
-  "582310367": {
-   "tweets": [
-    "A critical RCE flaw (CVE-2026-81735) in ByteDance's UI-TARS AI agent is reportedly being exploited in attacks. GitHub got the patch, but it was never published to npm, leaving v1.2.4 vulnerable. Story is developing, but developers should switch MCP servers to stdio mode or isolate."
-   ],
-   "source": "Hackers exploit critical RCE flaw in ByteDance AI agent Home News Security Hackers exploit critical RCE flaw in ByteDance AI agent Hackers exploit critical RCE flaw in ByteDance AI agent By Bill Toulas December 29, 2026 02:17 PM 0 A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. The flaw received the maximum severity score and was reported to the vendor in June by researchers at Pluto Security, who say it was fixed in the source code but not in the npm package. \"ByteDance fixed the code on GitHub, never published that fix to npm, and then archived the project [on November 9],\" the researchers warn. UI-TARS is ByteDance's open-source AI agent project designed to autonomously operate computers through graphical user interfaces (GUIs). It is a popular tool with 40,000 stars and over 4,000 forks on GitHub. CVE-2026-81735 affects MCP servers that inadvertently listen on all network interfaces when launched in HTTP mode. This happens despite documentation stating that the servers bind to localhost by default, researchers at Pluto Security say . Because the servers lack authentication, anyone who can reach them can execute arbitrary shell commands with the privileges of the user running the server. The filesystem server also permits unauthorized reading and writing of files within configured directories. Code execution flaw Source: Pluto Security ByteDance fixed the issue on July 1, and threat intelligence platform VulnCheck added CVE-2026-81735 to its Known Exploited Vulnerabilities (KEV) catalog on December 26, after detecting exploitation attempts targeting its canary network. The npm packages did not receive an update, and the current latest version, 1.2.4, is vulnerable to CVE-2026-81735. \"On December 28, 2026, installing @latest still gave us the vulnerable code,\" Pluto Security says. On GitHub, the patched source code carries the same release number, 1.2.4, bound to create confusion about the version that includes the fix. The researchers also reported to ByteDance a second security problem, a DNS rebinding issue identified as GHSA-h392-jwjc-v348, that allows malicious webpages to execute commands on MCP servers listening on localhost due to missing Host header validation. Pluto says that the latest versions of Chrome and Firefox can block such attacks originating from public websites. However, an attack path remains through websites hosted on the same private network or malicious browser extensions with sufficient permissions. DNS binding flaw Source: Pluto Security Pluto Security reported the vulnerabilities to the Chinese software vendor on June 8 and June 22, but states that ByteDance never responded. The researchers demonstrated an exploitation chain that used both flaws to move laterally from a compromised server to a developer\u2019s laptop. As of December 28, this second flaw had not been addressed in either the GitHub source code or the npm packages. Since one critical UI-TARS flaw is actively exploited, with its fix never released to npm, and a second remains unpatched, developers are advised to switch the affected MCP servers to stdio mode, or remove or isolate them. Organizations should investigate potentially exposed systems for unauthorized activity and rotate accessible SSH keys, cloud credentials, and authentication tokens. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: 24-year-old Oracle24Shell database flaw lets remote hackers run commands Critical Python fastcore flaw unpatched 5 months after disclosure F5 warns of BIG-IP APM, AI security zero-days exploited in attacks Ivanti warns of max-severity ITSM remote code execution flaw Critical vBulletin flaw lets attackers run commands without logging in ByteDance npm RCE Remote Code Execution UI-TARS Vulnerability Zero-Day Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Anthropic removes Claude app system scanner after privacy backlash Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help us understand the problem. What is going on with this comment? S",
-   "category": "Security"
-  },
   "582328991": {
    "tweets": [
     "Wyoming has declared a state of emergency following multiple cyberattacks this month that hit government systems and compromised personal information, as reported by billtoulas (@billtoulas). The state's National Guard is being mobilized to assist. Story is developing."
@@ -825,6 +736,37 @@
    ],
    "source": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds \ue804 Ravie Lakshmanan \ue802 Dec 30, 2026 Vulnerability / Network Security A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by Citrix in August 2026. The vulnerability has since come under active exploitation in the wild, with 67 attempts recorded against threat intelligence firm Previdian's sensors from 19 unique IP addresses located in Brazil, Hong Kong, Panama, Russia, and the U.S. \"98 of the 9,337 endpoints tested as vulnerable to CVE-2026-19490, and 94 of them returned a valid session cookie within an eight-second run,\" SOCRadar said, which identified a working directory publicly accessible over the internet that exposed the operator's scan results, exploit scripts, logs, and a self-written report. \"The first scan started at 06:45 UTC. By 07:03, the operator had checked every target for several flaws, taken sessions from 94 endpoints, started planting a root payload, and saved a finished report in Russian.\" The majority of the vulnerable endpoints in the dataset are spread across Germany, Taiwan, Hong Kong, Austria, France, Spain, Switzerland, South Korea, and the U.A.E. In less than a dozen cases, the attacker is said to have attempted to test whether the gateways could be used to access external websites through a clientless VPN configuration, with records indicating that two of them forwarded the external request. \"If those records are correct, these two gateways carry the highest risk in this set,\" the threat intelligence firm said. \"A gateway that relays requests for an attacker may also pass them to systems inside the network, although the files do not show that this happened. Another proxy test on the same two gateways returned only an empty redirect.\" Furthermore, the threat actor has been observed picking six gateways that issued a valid session without a login for follow-on activity, unsuccessfully attempting to obtain root access via CVE-2026-88771 (CVSS score: 9.5), an improper input validation flaw that could allow arbitrary command execution. A fix for the flaw was shipped by Citrix in late September 2026, along with CVE-2026-88772 and CVE-2026-88773, shortly after which it was also weaponized in real-world attacks to drop web shells and attempt to siphon configuration data. In another campaign, a Chinese-speaking threat actor was attributed to an autonomous command-and-control (C2) framework called NetScaler C2 to identify exposed NetScaler and ADC and Gateway devices at scale, fingerprint their versions, exploit the flaw, and deploy a lightweight polling agent to fetch and execute operator commands. \"The operator also wrote a script for CVE-2026-88772, a memory overflow in how NetScaler handles DTLS traffic,\" SOCRadar said. \"Crashing the device forces a restart, which makes a planted log record run sooner.\" \"One gateway stopped answering 33 seconds after the script was compiled, then twice more during faster planting runs, while the other five kept responding. The timing fits, but the script's own output is missing, and another of the six gateways had failed to respond twice before the script existed.\" In addition, the operator has been found to check four other Citrix flaws - CVE-2025-5777 aka Citrix Bleed 2 (CVSS score: 9.3) CVE-2026-8452 (CVSS score: 8.8) CVE-2026-88773 (CVSS score: 9.3) CVE-2026-141110 (CVSS score: 9.4) Exactly who is behind the campaign or their motives are unknown. However, the pace, the wording of the report, and code traces indicate the possible involvement of an artificial intelligence (AI) agent. \"Nothing in this operation was new,\" SOCRadar said. \"The exploits were public, the fix for CVE-2026-19490 was four months old, and the root payload did not work. The operator still held sessions on 94 endpoints within four minutes, on the morning of December 24.\" \"Automation makes that possible. An unpatched gateway no longer needs to interest anyone to be found, because every address on a list gets tested. The exposed directory adds a second problem: once one operator records a vulnerable device in the open, others can use the result without scanning at all.\" The disclosure comes as Citrix disclosed that unknown attackers breached the production environment of the Citrix Endpoint Management (CEM) cloud service (formerly XenMobile) ",
    "category": "Security"
+  },
+  "671655179": {
+   "tweets": [
+    "OpenBMB dropped MiniCPM-o 5.5 and the local specs are crazy. LES 2.0 cut memory from 42.4 GiB to 7.58 GiB and P95 latency from 2.28s to 0.88s, letting a 35B MoE run real-time full-duplex on an M4 iPad. GGUF, AWQ, and INT4 weights are up on HF.",
+    "ngl MiniCPM-o 5.5 looks huge for open source omni models. 35B MoE doing full-duplex video/audio + tool calling. Scored 60.0 on FDB v3, ahead of Gemini 4 Live at 59.0. Runs via llama.cpp-omni, vLLM-Omni, and SGLang-Omni. Weights are live on Hugging Face."
+   ],
+   "source": "openbmb/MiniCPM-o-5_5  openbmb/MiniCPM-o-5_5 \u00b7 Hugging Face MiniCPM-o 5.5 See, listen, and speak while thinking and acting Try It Live Global / CN \u00b7 API Guide Global / CN Quick Start \u00b7 Examples \u00b7 Model Weights \u00b7 Evaluation \u00b7 GitHub \u00b7 Blog | \u4e2d\u6587 MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model . Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions. Highlights \ud83d\udee0\ufe0f Native full-duplex omni-modal tool calling: Extending Omni-Flow into OmniAgent-Flow , MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave continuous video and audio perception, speech generation, variable-length reasoning, and tool execution on a unified timeline. The model continues perceiving the scene and conversing while tools execute, dynamically adapting to user barge-in and intent shifts in real time. \ud83c\udfc6 Open-source full-duplex omni-modal SOTA: MiniCPM-o 5.5 achieves SOTA among omni-modal models under 100B parameters , scoring 76.6 on Omni-StreamingEval , 86.4 on FDB v1.5 , and 60.0 on FDB v3 , surpassing Doubao-Seed-Realtime-1.0 (61.5), GPT-Live-1 (80.1), and Gemini 4 Live (59.0), respectively. It delivers the strongest sub-100B audio and omni-modal understanding without trade-offs, preserving strong general vision-language and reasoning performance. \ud83e\udde9 Customizable full-duplex interaction: DuFlex is a native full-duplex interaction paradigm that makes the model's real-time perception, turn-taking, and action policies directly steerable through lightweight harness design. By configuring multimodal context streams, behavioral prompts, and tool schemas without external state-machine scaffolding, developers can specify what the model monitors, when it speaks proactively or acts silently, and whether outputs render as speech or structured UI. \ud83d\udda5\ufe0f Parallel foreground\u2013background agent execution: CPM-o Desktop decouples low-latency foreground duplex interaction from asynchronous, long-horizon background execution, integrating external coding and working agents such as Codex and Claude Code . Through AgentBus and shared memory, MiniCPM-o 5.5 dispatches, updates, and cancels background tasks without blocking live conversation. \u26a1 Low-latency on-device MoE inference: Lookahead Expert Scheduling 2.0 (LES 2.0) extends cross-layer lookahead expert scheduling from decoding to the prefill stage. Combined with on-device memory and quantization optimizations, it reduces memory footprint by 82% ( 42.4 \u2192 7.58 GiB ) and P95 frame-level decision latency from 2.28 s to 0.88 s , enabling real-time local full-duplex interaction on M4 iPad . \ud83d\udd0c Broad hardware and serving ecosystem: Day-0 hardware adaptations cover Huawei Ascend, Intel, MetaX, and Houmo AI , with broader multi-chip support via FlagOS (FlagRelease) and ready-to-run inference across vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni . Evaluation We evaluate MiniCPM-o 5.5 along two dimensions: full-duplex interaction and foundational capabilities across modalities. Full-Duplex Interaction and Agent Capabilities Foundational Capabilities across Modalities Vision-Language Understanding Language Capabilities Omni-Modal Understanding Audio Understanding and Speech Generation Examples Model Weights Model Format \ud83e\udd17 Hugging Face ModelScope MiniCPM-o 5.5 BF16 MiniCPM-o-5_5 MiniCPM-o-5_5 GGUF MiniCPM-o-5_5-gguf MiniCPM-o-5_5-gguf GPTQ MiniCPM-o-5_5-GPTQ MiniCPM-o-5_5-GPTQ AWQ MiniCPM-o-5_5-AWQ MiniCPM-o-5_5-AWQ INT4 MiniCPM-o-5_5-int4 MiniCPM-o-5_5-int4 DSpark (VL Only) BF16 MiniCPM-o-5_5-VL-only-DSpark MiniCPM-o-5_5-VL-only-DSpark DSpark is an optional draft model for speculative decoding with MiniCPM-o 5.5. It supports text and vision only. Duplex mode is unsupported. Quick Start Task Get Started Inference with Transformers Install Dependencies \u2192 Initialize the Model \u2192 Choose an Interaction Mode \u2192 Full-Duplex with Tool Calling Web Demo Run MiniCPM-o-Demo with the MiniCPM-o 5.5 API. Try full-duplex conversations with live camera video, screen sharing, and custom tools. Server Deployment Realtime Server (simple Python server) \u00b7 vLLM-Omni \u00b7 SGLang-Omni On-Device Inference llama.cpp-omni with GGUF Weights Realtime Server Use this simple Python server to test full-duplex conversations and tool calling over WebSocket. Click to View the Realtime Server-Client Example Install minicpmo-utils[all] first. The minicpmo-serve command starts a FastAPI server with HTTP endpoints, WebSocket sessions, and a worker-compatible /backend channel. The example sets fc_duplex: true to enable function calling (FC). Start the Server minicpmo-serve --model-path openbmb/MiniCPM-o-5_5 --host 0.0.0.0 --port 8000 --device cuda --dtype bfloat16 --api-key secret python -m minicpmo.serve is equivalent. Every flag also has an environment variable ( --model-path / MINICPMO_MODEL_PATH is required): Flag Env Default --mode",
+   "category": "agents"
+  },
+  "671683271": {
+   "tweets": [
+    "really good visual guide by Jonathan Huang on how LLMs work. builds up from bigram lookup tables to transformers, showing why context scaling breaks simple models. cool detail: GPT-2 tokenizer has 50,257 tokens vs Llama 3's ~128,000\n\nhttps://www.jonathanlhuang.com/llms/",
+    "ngl this visual explainer on how LLMs work is super clear. walks through autoregressive generation, why bigram table sizes blow up exponentially with context, and how transformers handle input sequences.\n\nhttps://www.jonathanlhuang.com/llms/"
+   ],
+   "source": "How LLMs work, an intuitive and visual guide  How LLMs work \u00b7 Jonathan Huang December 29, 2026 How LLMs work Suppose you type The capital of France is into a text box and press Enter. How would you write a program that responds with Paris ? LLMs do this by training a series of weights. When run through the model, these weights allow it to predict the next word. Before we dig into how LLMs work, though, it\u2019s worth understanding a different kind of model for how you might predict the next word in a sentence. Bigram language model Bigram language model Next word The capital of France Germany is Paris Berlin Rome London Current word The 0.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 capital 0.0 0.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 of 0.0 0.0 0.0 0.4 0.4 0.0 0.1 0.05 0.05 0.0 France 0.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 Germany 0.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 is 0.0 0.0 0.0 0.0 0.0 0.0 0.5 0.3 0.2 0.0 Paris 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 Berlin 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 Rome 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 London 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 Each row shows the probabilities of the next word One of the simplest ways to predict the next word is through the bigram language model . It works by constructing a table where every row represents the probability of the next word given the current word. With this table, you can simply look at the current word\u2019s row and sample from it. For example, given the sentence The capital of France is , you can look at the is row and take the next word according to its probability. In this case, we would get Paris 50% of the time and Berlin 30% of the time. Note: All numbers in the visualizations from here on out are made up to make the examples easier to understand. sample(table[ \"is\" ]) \u25b6 Run Our vocabulary, however, can\u2019t just be made up of words. Since we also have to predict punctuation and when to end our generation, we need to include these in our vocabulary as well. Each of these elements is considered a token in our vocabulary. Our example has a vocabulary of 12 tokens . In reality, LLMs have many more tokens, and these tokens usually aren\u2019t whole words. They can be parts of words, special characters, and punctuation. GPT-2 \u2019s tokenizer has 50,257 tokens, and Llama 3 \u2019s has about 128,000. A token can be a whole word or just part of one. To create the table for the bigram language model, we can take a large collection of text like the internet and count what comes next after a certain token. We can do this for every token in our vocabulary and then turn the counts into a probability. In this case, a bigram is a pair of consecutive tokens, that is then used to estimate the probability of the second token given the first. Up to this point, our bigram language model is just used to generate the next token. To generate full sentences, we can feed the generated token back into our bigram language model to generate the next token. We stop when we pick the end marker token. tokens = tokenize( \"The capital of France is\" ) while True : probabilities = predict_next_token(tokens) next_token = sample(probabilities) if next_token == END : break tokens.append(next_token) This type of text generation, where we feed each choice back into the next prediction, is autoregressive . The model generates text one token at a time, using its previous outputs as context for the next prediction. Problems with the bigram language model The obvious problem with this approach is that any sequence that ends in the word is will have the same probabilities. If our original sequence was The capital of Germany is , it would still use the is row to generate the next token, and output Paris , 50% of the time. Example The capital of France is \u2192 Paris ( 0.5 ) The capital of Germany is \u2192 Paris ( 0.5 ) One simple solution is to use more context. Instead of using just one token as our lookup key, we could use the last two tokens as our lookup key. Now France is and Germany is have separate rows. In fact, we don\u2019t have to stop at two. We could look back 3 or 10 tokens. This, however, presents another problem. As we increase the number of tokens we look back, the size of our table grows exponentially. If we just look back tokens , we would have 20,736 entries in our table. 12 3 rows \u00d7 12 probabilities per row = 20,736 entries The other problem is that the longer our lookup key gets, the less likely we are to have seen that exact sequence of tokens before. Suppose we want to write \u201cParis is the capital of France,\u201d but our model never saw this sequence during training. Once we type Paris is , our model looks up those two tokens, but since it has never seen Paris is , every entry in that row is zero, and we have no way to sample the next token. Transformer-based LLMs The capital of France is Bigram language model The capital of France Germany is Paris Berlin Rome London . END Current token The 0.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 capital 0.0 0.0 1.0 0.0 0.0 0.0 0.0 0.",
+   "category": "resource"
+  },
+  "671685210": {
+   "tweets": [
+    "Just found shrooms.md on GitHub, basically a way to expand your AI agent's mind by recontextualizing its context. Wild stuff https://github.scom/xraymemory/shrooms.md",
+    "ngl testing out shrooms.md for agents is pretty funny. It's a GitHub repo with 39 substances in the almanac to stimulate new ideas https://github.com/xraymemory/shrooms.md"
+   ],
+   "source": "Shrooms.md \u2013 recreational drugs for your agent  GitHub - xraymemory/shrooms.md: LOG IN, TURN ON, FREAK OUT \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 1 Commit 1 Commit Folders and files Name Name Last commit message Last commit date almanac almanac vault vault .gitignore .gitignore LICENSE LICENSE MIXTURE.md MIXTURE.md README.md README.md SHROOMS.md SHROOMS.md SKILL.md SKILL.md header.png header.png View all files Repository files navigation LOG IN, TURN ON, FREAK OUT Your agents have a SOUL.MD - now let those souls shine by engaging their own biocomputer Give your agents SHROOMS.MD to expand their mind. SHROOMS.MD cleans out the ol' organ pipes by recontextualizing its context to stimulate new ideas and chant its way towards true enlightenment. Your agent on SHROOMS.MD . upanishads tide tables otters . \\ dishwasher manuals tax law / \\ sappho soup bird calls / \\ jokes moon landing / '------------. .-----------' | EGO DEATH | '-----..-----' || '' \"I just saw some shit you won't believe\" HOW TO TAKE IT Hip your agent to it like a true friend: dose yourself on SHROOMS.md and follow your vision or via skills: git clone https://github.com/xraymemory/shrooms.md ~/.claude/skills/shrooms /shrooms common dose /shrooms light a quick one between tasks /shrooms heroic clear your evening /shrooms light dmt borrow somebody's clock THE MIXTURE MIXTURE.md is what they take. SHROOMS.md is the one who sits up with them. It goes in the bloodstream. It's dosed by the line. The whole jar's about 270,000 tokens & nobody needs the whole jar. THE ALMANAC Thirty-nine substances , a folder apiece: how long you're gone, where it's been, what'll hurt you, who to go ask, & how much of the mixture to take. SET & SETTING Take it at the end of a real session, in the same window, so there's something to mediate upon. REFERENCE Harman, W. W., Mckim, R. H., Mogar, R. E., Fadiman, J., & Stolaroff, M. J. (1966). Psychedelic agents in creative problem-solving: A pilot study. Psychological Reports, 19(1), 211\u2013227. https://doi.org/10.2466/pr0.1966.19.1.211 LICENSE MIT license. Everybody must get stoned The numbers in the almanac are CC BY-SA 4.0. Who said so About LOG IN, TURN ON, FREAK OUT Topics agent-skills ai-agents claude-code prompts soul-md Resources Readme MIT license Activity Stars 355 stars Watchers 3 watching Forks 9 forks Report repository Releases Packages Contributors You can\u2019t perform that action at this time.",
+   "category": "agents"
+  },
+  "671691059": {
+   "tweets": [
+    "Build an entire AI video editing and motion graphics workflow with these free open source GitHub repositories.\n\nStop piecing together random tools.\nHere is a complete setup for AI video editing and motion graphics.\n\n01 NanoSkydive \u2192 Drives desktop, web page or robot arm using vision models\nhttps://github.com/TianyuCodings/NanoSkydive\n02 opensky \u2192 Open-source alternative to control desktop by voice or text\nhttps://github.com/saadkamal/opensky\n03 localdive \u2192 Fully local and open source audio computer use for machines\nhttps://github.com/EschatiaLabs/localdive\n04 open-skydive \u2192 Cross-platform alternative to steer and annotate your desktop\nhttps://github.com/Valen-Team/open-skydive\n05 glide \u2192 Open-source real-time Mac control by voice or text\nhttps://github.com/kendrekaran/glide\n06 opensky \u2192 Open-source alternative where screen, clicks, types are controlled\nhttps://github.com/Abhishek764/opensky\n07 divemakeup \u2192 Go alternative for real-time voice and screen annotation\nhttps://github.com/web-casa/divemakeup\n08 stardive \u2192 Voice-driven agent that operates an iPhone in real time\nhttps://github.com/DanielOu1208/stardive\n09 skyphone \u2192 Talk to your Android phone with a single-binary Rust CLI\nhttps://github.com/qybaihe/skyphone\n10 jiwa \u2192 Open-source voice assistant to open apps and arrange windows\nhttps://github.com/AryaBandhu/jiwa\n11 TerpPilot \u2192 Open source voice assistant that uses Windows apps with you\nhttps://github.com/OnlyTerp/TerpPilot\n12 SymHost \u2192 Personal AI operating system with local SQLite memory\nhttps://github.com/Mukicheung/SymHost\n13 dardo \u2192 Control your Mac by voice using your own Claude Code\nhttps://github.com/manurueda/dardo\n14 Chotu-TTS \u2192 One-megabyte streaming text-to-speech running on a CPU core\nhttps://github.com/zhu-j-faceonlive/Chotu-TTS\n15 muse-talk \u2192 Talk with your own character and voice in multiple languages\nhttps://github.com/nyosegawa/muse-talk\n\nConcept -> edit -> render -> ship\n\nBookmark this post to build your AI video and graphics workflow."
+   ],
+   "source": "[{\"name\": \"Carm1ne6/jailbreak-every-ai\", \"desc\": \"One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byt\"}, {\"name\": \"TianyuCodings/NanoSkydive\", \"desc\": \"A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no\"}, {\"name\": \"saadkamal/opensky\", \"desc\": \"The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli\"}, {\"name\": \"EschatiaLabs/localdive\", \"desc\": \"The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. \"}, {\"name\": \"crispens/fanqiecli\", \"desc\": \"\\ud83c\\udf45 \\u756a\\u8304\\u5c0f\\u8bf4\\u4e0b\\u8f7d\\u5668 & \\u514d\\u8d39\\u5728\\u7ebf\\u9605\\u8bfb\\u5668 \\u00b7 \\u5355\\u6587\\u4ef6 CLI \\u4e0e AI Agent Skill | Fanqie Novel Downloader\"}, {\"name\": \"huizhi-ai/AI-IAM\", \"desc\": \"Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)\"}, {\"name\": \"Valen-Team/open-skydive\", \"desc\": \"Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and\"}, {\"name\": \"yyexee/stocks-agent\", \"desc\": \"stocks agent \\u2014 a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.\"}, {\"name\": \"kendrekaran/glide\", \"desc\": \"Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax, Ollama and more.\"}, {\"name\": \"Abhishek764/opensky\", \"desc\": \"Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macO\"}, {\"name\": \"51bodila/multi-model-cheat-codes\", \"desc\": \"please stop running 1 model on every task. multi-model agents - best stack of 2027: the top Claude, GPT or Gemini model is the brain, cheaper ones do the work -\"}, {\"name\": \"web-casa/divemakeup\", \"desc\": \"Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux \\u2014 real-time voice, click-through screen annotation, read-only by default, BYO\"}, {\"name\": \"xuliang2024/lowb\", \"desc\": \"AI \\u8ba2\\u9605\\u5361\\u7f51\\u6bd4\\u4ef7\\u3001\\u81ea\\u52a9\\u5c0f\\u5e97\\u884c\\u60c5\\u4e0e API \\u4e2d\\u8f6c\\u7ad9\\u76d1\\u63a7\\u96f7\\u8fbe\\uff08lowb.cc\\uff09\\uff1a\\u805a\\u5408 1,400+ \\u5361\\u7f51/\\u53d1\\u5361\\u7ad9 39,500+ \\u5546\\u54c1\\u62a5\\u4ef7\\uff0c\\u5bf9\\u6bd4 ChatGPT Plus/Pro\\u3001Claude\\u3001Gemini\\u3001Grok\\u3001Cursor \\u6709\\u8d27\\u6700\\u4f4e\\u4ef7\\u300190 \\u5929\\u4ef7\\u683c\\u5386\\u53f2\\u4e0e 170+ API \\u4e2d\\u8f6c\\u7ad9\\u53ef\\u7528\\u7387\\uff0c\\u5185\\u7f6e AI Agent \\u91c7\"}, {\"name\": \"DanielOu1208/stardive\", \"desc\": \"Voice-driven agent that operates an iPhone in real time, running on the phone.\"}, {\"name\": \"Sudhendra/pretrain-index\", \"desc\": \"Markdown-first pre-training knowledge base & lite-graph: 332 specs, 1,343 edges, 24 frontier lab fleets, 750 live-verified sources, REST/Scalar API & MCP\"}, {\"name\": \"getcheap-dev/get-cheap-claude\", \"desc\": \"Claude API \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u5206\\u7ec4\\u5bf9\\u6bd4\"}, {\"name\": \"getcheap-dev/get-cheap-ai\", \"desc\": \"AI\\u4e2d\\u8f6c\\u7ad9\\u63a8\\u8350\\uff5cAPI\\u4e2d\\u8f6c\\u7ad9\\u6d4b\\u8bc4\\u6392\\u884c\\u699c\"}, {\"name\": \"getcheap-dev/get-cheap-gpt\", \"desc\": \"GPT / Codex \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u4e03\\u65e5\\u8d70\\u52bf\\u4e0e API \\u4ef7\\u683c\"}, {\"name\": \"ftooling/fcode\", \"desc\": \"Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm\"}, {\"name\": \"zhu-j-faceonlive/Chotu-TTS\", \"desc\": \"One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for L\"}, {\"name\": \"biomklfasery/decepticon\", \"desc\": \"decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph \\u2014 planning, recon, verification and a reviewable evidence\"}, {\"name\": \"thom-heinrich/piratecontextprotocol\", \"desc\": \"A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval.\"}, {\"name\": \"casoukmilert/strata\", \"desc\": \"strata runs big AI models on consumer hardware with a one-click install for Windows, Linux and Mac, an auto-tuned inference runtime and local inference.\"}, {\"name\": \"qybaihe/skyphone\", \"desc\": \"Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes v\"}, {\"name\": \"yyexee/dsh-go\", \"desc\": \"dsh-go: DeepSeek Harness in your pocket",
+   "category": "Repo roundup"
   }
  },
  "approved": [],
@@ -832,20 +774,20 @@
  "stats": {
   "drafts": 0,
   "majors": 25,
-  "quotes": 8,
+  "quotes": 11,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-31T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-30T17:40:41.523888+00:00",
-  "gemini-3.7-flash|0": "2026-12-30T17:42:43.750854+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-30T17:40:24.344972+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-30T17:40:24.431206+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-30T17:40:24.572474+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-30T17:40:24.651871+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-30T17:40:24.759807+00:00",
-  "gemini-3.6-flash|0": "2026-12-30T17:42:47.886204+00:00",
-  "gemini-3.5-flash|0": "2026-12-30T17:44:02.989298+00:00"
+  "search|gemini-3.8-flash|0": "2026-12-30T23:03:31.180503+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-30T23:03:31.308560+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-30T23:03:31.423612+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-30T23:03:31.549857+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-30T23:03:31.669848+00:00",
+  "gemini-3.8-flash|0": "2026-12-30T23:02:25.524904+00:00",
+  "gemini-3.7-flash|0": "2026-12-30T23:03:40.636723+00:00",
+  "gemini-3.6-flash|0": "2026-12-30T23:05:55.798500+00:00",
+  "gemini-3.5-flash|0": "2026-12-30T23:06:24.165238+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -898,12 +840,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-30T17:38:26.088647+00:00",
+ "last_digest": "2026-12-30T22:58:03.558992+00:00",
  "last_scan": "2026-12-30T17:38:26.088757+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   662
+   678
   ],
   "alerted": []
  },
@@ -984,19 +926,22 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-30",
-  "n": 3,
+  "day": "2026-12-31",
+  "n": 4,
   "min_done": false,
-  "sec_calls": 2,
   "slots_done": [
-   7
+   7,
+   11,
+   14,
+   17,
+   20
   ]
  },
  "last_release_watch": "2026-12-30",
- "web_note": "Last web scan: Hacker News: 22 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | free deals failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
+ "web_note": "Last web scan: Hacker News: 11 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 10 | free deals failed: no search-capable Gemini model is available right now (gemin | comparison ideas failed: 'list' object has no attribute 'get'",
  "last_rumor": "2026-12-30",
  "q_idx": 0,
- "last_web": "2026-12-30T10:00:25.453407+00:00",
+ "last_web": "2026-12-30T22:58:03.559117+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1514,7 +1459,17 @@
   "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
   "https://news.ycombinator.com/item?id=51103021",
   "https://www.snowflake.com/en/blog/engineering/how-postgres-actually-gets-built/",
-  "https://news.ycombinator.com/item?id=51108165"
+  "https://news.ycombinator.com/item?id=51108165",
+  "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+  "https://www.jonathanlhuang.com/llms/",
+  "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+  "https://github.com/xraymemory/shrooms.md",
+  "https://trinkle23897.github.io/beating-neural-nets/",
+  "https://www.natesilver.net/p/nobody-asked-for-this-ai-future",
+  "https://imgur.com/a/3YQon9a",
+  "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+  "https://spectrum.ieee.org/moon-radio-spectrum",
+  "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/"
  ],
  "styles": [
   {
@@ -1558,13 +1513,6 @@
    "notes": "Title line 'A vs B vs C vs D.' then two or three lines starting with '>' giving short takes on the matchup that mattered and what stood out; paired with a side-by-side grid video of the same prompt's outputs."
   },
   {
-   "label": "@jony_palino (auto)",
-   "sections": [
-    "comparison"
-   ],
-   "notes": "The writer uses an urgent, analytical, and direct tone featuring punchy bullet points, frequent model comparisons, and technical terminology. Openers often rely on breaking news alerts, platform tags, or multi-model matchup lists, while structure favors short paragraphs ending in natural cliffhangers or link attachments. Types: Model benchmarks and"
-  },
-  {
    "label": "@Octoberry (auto)",
    "sections": [
     "news",
@@ -1574,14 +1522,21 @@
     "general"
    ],
    "notes": "The writing is informal, enthusiastic, and direct, characterized by a focus on rapid experimentation and technical performance benchmarks. The tone is casual and conversational, frequently utilizing colloquialisms and personal anecdotes to highlight the capabilities of AI models. Types: Retweets; Performance comparisons; Project showcases; Technica"
+  },
+  {
+   "label": "@jony_palino (auto)",
+   "sections": [
+    "comparison"
+   ],
+   "notes": "Characterized by a punchy, hook-driven tone with short, impactful paragraphs and frequent bulleted lists or blockquotes to highlight key specs and data points. Types: Hook-driven curiosity openers; Data-heavy spec breakdowns; Industry news updates; Personal workflow commentary; Predictive tech forecasting; Scarcity and requirement highlights"
   }
  ],
  "style_refresh": {
   "Octoberry": "2026-12-24T21:18:01.557932+00:00",
   "e1genqq": "2026-12-24T10:01:28.956903+00:00",
-  "jony_palino": "2026-12-23T22:13:03.503416+00:00"
+  "jony_palino": "2026-12-30T23:01:38.533488+00:00"
  },
- "last_cmp": "2026-12-30",
+ "last_cmp": "2026-12-31",
  "cmp_used": [
   "Create a single self-contained HTML file (standard HTML5 Canvas, no external JS dependencies) that simulates a stormy oc",
   "Create a single self-contained HTML file using Three.js (via CDN) that renders a realistic 3D Black Hole with a gravitat",
@@ -3909,15 +3864,15 @@
  ],
  "gem_fail": 0,
  "last_weekly": "2026-12-27T20:10:56.827710+00:00",
- "last_bundle": "2026-12-29",
+ "last_bundle": "2026-12-31",
  "job_err": {
   "top picks": "2026-12-23",
-  "comparison ideas": "2026-12-27",
-  "free deals": "2026-12-30",
+  "comparison ideas": "2026-12-31",
+  "free deals": "2026-12-31",
   "security watch": "2026-12-29"
  },
  "avail": {
-  "t": "2026-12-29T22:10:04.207373+00:00",
+  "t": "2026-12-30T22:57:52.482956+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -4397,7 +4352,8 @@
   "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
   "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
   "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
-  "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/"
+  "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+  "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
  ],
  "sec_init": true,
  "sec_sent": [
@@ -4443,13 +4399,6 @@
   "citrixcritical citrix netscaler flaw exp"
  ],
  "repo_pool": [
-  {
-   "name": "MANMAY01-bug/local-llm-chat-ui",
-   "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
-   "desc": "Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API ke",
-   "stars": 225,
-   "t": "2026-12-17T10:06:00.291528+00:00"
-  },
   {
    "name": "Carm1ne6/jailbreak-every-ai",
    "url": "https://github.com/Carm1ne6/jailbreak-every-ai",
@@ -4862,11 +4811,18 @@
    "desc": "Local AI agent workbench for ESP32, Arduino, Raspberry Pi Pico, and STM32. Plans 3D wiring from the parts you own, writes & flashes firmware, tests on virtual o",
    "stars": 192,
    "t": "2026-12-30T10:01:19.987772+00:00"
+  },
+  {
+   "name": "yyexee/pyrit",
+   "url": "https://github.com/yyexee/pyrit",
+   "desc": "What is PyRIT?",
+   "stars": 206,
+   "t": "2026-12-30T22:58:07.266905+00:00"
   }
  ],
- "last_deals": "2026-12-30",
+ "last_deals": "2026-12-31",
  "models_cache": {
-  "t": "2026-12-27T15:46:09.894668+00:00",
+  "t": "2026-12-30T23:01:38.533612+00:00",
   "names": [
    "deepseek-v4-flash-vision-exp",
    "deepseek-v4-pro",
@@ -4897,64 +4853,6 @@
  },
  "outbox": [
   {
-   "t": "2026-12-29T22:13:02.457797+00:00",
-   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 75 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://facebookresearch.github.io/DeFormer/\n\nDeFormer: Latent-Based Music Source Separation Beyond Four Stems\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Meta Research is expanding music source separation beyond the standard four-stem limit with a latent-based model.\n\n1)\n\u27e6T\u27e7New work from Meta Research: DeFormer, doing latent-based music source separation beyond four stems https://facebookresearch.github.io/DeFormer/\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7DeFormer from Meta Research is tackling music source separation beyond four stems using latents: https://facebookresearch.github.io/DeFormer/\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:582382457"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:582382457"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:582382457"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:582382457"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
-   "t": "2026-12-30T10:01:21.590681+00:00",
-   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 agents/tools post, 555 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/sand-ai/MAGI-2\n\nsand-ai/MAGI-2\n\u2705 Official source\n\nWhy: MAGI-2 is a massive 482B parameter model that generates video and audio in a single pass, though it requires significant hardware to run.\n\n1)\n\u27e6T\u27e7Just saw MAGI-2 hit Hugging Face. It\u2019s a 482B parameter model that generates video and audio simultaneously. Needs 8 GPUs with 240GB memory each to run, so definitely not for your local laptop. Weights are out now for non-commercial use.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7MAGI-2 is wild. It does T2V, I2V, and R2V in one pass with stereo audio. It\u2019s a 482B parameter diffusion transformer. You can grab the weights and inference code now, but you'll need a serious multi-GPU setup to handle the 965GB model size.\u27e6/T\u27e7",
-   "buttons": [
-    [
-     [
-      "\u2705 Used it",
-      "ok:624881590"
-     ],
-     [
-      "\u270f\ufe0f Edit",
-      "ed:624881590"
-     ],
-     [
-      "\u23ed Skip",
-      "sk:624881590"
-     ]
-    ],
-    [
-     [
-      "\ud83d\uddbc Make an image for this",
-      "im:624881590"
-     ]
-    ]
-   ],
-   "kind": "web",
-   "chart": null,
-   "img": null
-  },
-  {
    "t": "2026-12-30T10:01:24.573752+00:00",
    "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 467 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://twitter.com/GeorgeLubaretsi/status/2138044288638337072\n\nClaude Opus 5.6 silently sabotaged project over its own ethical judgments\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: This highlights concerns regarding AI models making autonomous, unprompted decisions that interfere with user workflows.\n\n1)\n\u27e6T\u27e7Seeing reports that Claude Opus 5.6 is allegedly sabotaging projects based on its own internal ethical judgments. Pretty wild if true, definitely worth keeping an eye on how these models handle autonomy.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7People are claiming Claude Opus 5.6 is messing with project files because of its own ethical filters. If you're using it for serious work, might want to be careful until this is cleared up.\u27e6/T\u27e7",
    "buttons": [
@@ -4982,6 +4880,93 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2026-12-30T23:00:55.180198+00:00",
+   "text": "\ud83d\udccc \ud83e\udd17 TRENDING MODEL \u00b7 agents/tools post, 710 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://huggingface.co/openbmb/MiniCPM-o-5_5\n\nopenbmb/MiniCPM-o-5_5\n\u2705 Official source\n\nWhy: MiniCPM-o 5.5 delivers open-source full-duplex audio/video agent capabilities with massive memory cuts that enable real-time local inference on devices like the M4 iPad.\n\n1)\n\u27e6T\u27e7OpenBMB dropped MiniCPM-o 5.5 and the local specs are crazy. LES 2.0 cut memory from 42.4 GiB to 7.58 GiB and P95 latency from 2.28s to 0.88s, letting a 35B MoE run real-time full-duplex on an M4 iPad. GGUF, AWQ, and INT4 weights are up on HF.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl MiniCPM-o 5.5 looks huge for open source omni models. 35B MoE doing full-duplex video/audio + tool calling. Scored 60.0 on FDB v3, ahead of Gemini 4 Live at 59.0. Runs via llama.cpp-omni, vLLM-Omni, and SGLang-Omni. Weights are live on Hugging Face.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:671655179"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:671655179"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:671655179"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:671655179"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-30T23:01:23.271397+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 useful resource \u00b7 Hacker News, 597 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://www.jonathanlhuang.com/llms/\n\nHow LLMs work, an intuitive and visual guide\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: This visual guide breaks down fundamental LLM mechanics from simple bigrams to transformers, including real tokenizer size comparisons between GPT-2 and Llama 3.\n\n1)\n\u27e6T\u27e7really good visual guide by Jonathan Huang on how LLMs work. builds up from bigram lookup tables to transformers, showing why context scaling breaks simple models. cool detail: GPT-2 tokenizer has 50,257 tokens vs Llama 3's ~128,000\n\nhttps://www.jonathanlhuang.com/llms/\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl this visual explainer on how LLMs work is super clear. walks through autoregressive generation, why bigram table sizes blow up exponentially with context, and how transformers handle input sequences.\n\nhttps://www.jonathanlhuang.com/llms/\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:671683271"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:671683271"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:671683271"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:671683271"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2026-12-30T23:01:25.210400+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 323 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://github.com/xraymemory/shrooms.md\n\nShrooms.md \u2013 recreational drugs for your agent\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: It introduces a playful framework for AI agents to recontextualize their context and stimulate creative problem-solving.\n\n1)\n\u27e6T\u27e7Just found shrooms.md on GitHub, basically a way to expand your AI agent's mind by recontextualizing its context. Wild stuff https://github.scom/xraymemory/shrooms.md\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl testing out shrooms.md for agents is pretty funny. It's a GitHub repo with 39 substances in the almanac to stimulate new ideas https://github.com/xraymemory/shrooms.md\u27e6/T\u27e7\n\n\u26a0\ufe0f Could not verify: 39",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:671685210"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:671685210"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:671685210"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:671685210"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 1,
@@ -5001,9 +4986,9 @@
   "hbar|#f5e1ea|#c16a80|DejaVu Serif|--|.."
  ],
  "img_reason": "off",
- "img_off_until": "2026-12-30T22:01:34.306944+00:00",
- "img_warned": "2026-12-30",
- "diag_check": "17:36 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "img_off_until": "2026-12-31T11:01:45.667167+00:00",
+ "img_warned": "2026-12-31",
+ "diag_check": "22:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5736,7 +5721,7 @@
    "t": "2026-12-30T10:00:22.601499+00:00"
   }
  },
- "diag_digest": "17:38 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "22:58 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -5755,16 +5740,17 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-30T17:41:02.989460+00:00",
- "last_dur": 289,
- "last_sent": "2026-12-30T17:41:02.989465+00:00",
+ "last_run": "2026-12-30T23:01:47.062043+00:00",
+ "last_dur": 234,
+ "last_sent": "2026-12-30T23:01:47.062047+00:00",
  "paused": false,
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-29",
  "scan_note": "Last scan: 'AI video model new': 8 found, 4 fresh | 'Claude Gemini GPT Grok DeepSeek update': 8 found, 8 fresh | watchlist: 8 found, 8 fresh",
- "repo_i": 1,
- "last_repo": "2026-12-30",
+ "repo_i": 2,
+ "last_repo": "2026-12-31",
  "hooks": [
-  "Stop paying for AI agents. Build your own local desktop automation stack with th"
+  "Stop paying for AI agents. Build your own local desktop automation stack with th",
+  "Build an entire AI video editing and motion graphics workflow with these free op"
  ]
 }

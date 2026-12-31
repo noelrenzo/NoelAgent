@@ -593,7 +593,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 120,
+  "Z.ai": 121,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -605,21 +605,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "582348212": {
-   "tweets": [
-    "Google reportedly confirmed hackers breached a cloud testing environment over Christmas and stole code for Gemini 4 Hydrogen and Carbon. Google says access has been blocked and no customer data or unreleased models were touched. Story is developing."
-   ],
-   "source": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack \ue804 Ravie Lakshmanan \ue802 Dec 29, 2026 AI Security / Data Breach Google on Tuesday disclosed that an unknown attacker exploited a flaw involving an employee credential to breach a testing environment and steal copies of Gemini 4 Hydrogen and Carbon code. The cyber intrusion, which took place on December 24 and 25, 2026, targeted a standalone cloud testing environment hosting Gemini models. \"The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models - Gemini 4 Hydrogen and Gemini 4 Carbon ,\" Heather Adkins, vice president of security engineering at Google, and Chris Betz, chief information security officer at Google Cloud, said. The company said it has since blocked the attacker's access to the testing environment, adding there are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data. It did not disclose the precise nature of the flaw. Google also stressed that it found no evidence that the threat actor accessed other models, including its unreleased, next-generation offerings. The company is working with law enforcement to investigate the breach further. The incident, it added, is part of a broader number of attempts to access, distill, or exfiltrate code of artificial intelligence (AI) models from Google and other AI companies. Google said it makes use of automated detection, anti-distillation sampling , and rapid account enforcement, along with the layered controls of Google's Secure AI Framework ( SAIF ), to tackle these threats. \"Countering fast-moving adversaries targeting leading AI companies requires collective defense,\" Adkins and Betz said. \"We'll keep doing our part by sharing threat intelligence, coordinating with partners, restricting misuse, strengthening our defenses, and helping to raise the bar across the industry.\" Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 AI Security , Cloud security , cyberattack , data breach , data security , Vulnerability \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images 24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers Rebuild the planet When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027 \u2b50 Featured Resources Try Agentic Pentesting on Your Web Application Free for 30 Days Eliminat",
-   "category": "Security"
-  },
-  "582361228": {
-   "tweets": [
-    "Marlin-4B is wild. It's only 2.6 GB, runs at 114.9 tok/s on an Apple M4 Max, and puts up a 66% 6-exam avg\u2014beating Devstral 2 24B and Ministral 3 14B. Open weights under Apache-2.0, runnable in Ollama: ollama run hf.co/SimeronAI/Marlin-4B --hidethinking",
-    "A 2.6 GB model beating Devstral 2 24B on a 6-exam benchmark is crazy ngl. Marlin-4B gets 114.9 tok/s on M4 Max, trained on Qwen3.5-4B with 256K context. Apache-2.0 license and open weights are out on Hugging Face."
-   ],
-   "source": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s  GitHub - simeronAI/marlin: Marlin: Parameter-free recurrent KV memory for looped language models (arXiv:2612.39723) \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 3 Commits 3 Commits Folders and files Name Name Last commit message Last commit date .github/ workflows .github/ workflows assets assets eval_results eval_results examples examples experiments experiments marlin marlin tests tests .gitignore .gitignore CONTRIBUTING.md CONTRIBUTING.md LICENSE LICENSE README.md README.md SECURITY.md SECURITY.md pyproject.toml pyproject.toml requirements.txt requirements.txt View all files Repository files navigation Live Demo | Colab | Models | Benchmarks | Quick Start | Architecture | Paper 1 | Citation License : Apache-2.0 | Paper : arXiv:2612.39723 | Models : Hugging Face Marlin ( marlin-kv ) is the official PyTorch library, evaluation suite, and open-weight model family for Marlin: Recurrent KV Memory for Looped Language Models by Konstantinos Sarantinos and Gregory Sarantinos (Simeron Technologies). Marlin-4B (2.6 GB, trained on Qwen3.5-4B, 256K context): 66.0% 6-exam average at 114.9 tok/s on Apple M4 Max, leading all <= 4 GB models and beating Devstral Small 2 24B, Ministral 3 (3B, 8B, 14B), Gemma 4 E2B (5B total), Phi-4 14B, Qwen3-8B, and base Qwen3.5-4B. Marlin-4B-Dory (trained on NVIDIA Dory 2.0-4B, zero external teacher): 100% pure self-distillation lifting fast K=2 MATH-500 from 21.4% to 70.0% (+48.6 pp) and 6-exam avg from 51.8% to 61.1%. Marlin-9B (5.3 GB, trained on Qwen3.5-9B): Drop-in k=1 weights reaching 62.1% GPQA Diamond (+12.6 pp vs. base 9B), 90.8% HumanEval, and 93.2% GSM8K at 2.6x faster decode. Zero extra parameters and raw logs included: Every table and chart traces directly to raw JSON files in eval_results/ . Models Model Trained On 4-Bit Size Highlights License Marlin-4B Qwen3.5-4B 2.6 GB ( Q4_K_M ) 66.0% 6-exam avg, 114.9 tok/s M4 Max, 3.6x faster than Qwen3.5-9B Apache-2.0 Marlin-9B Qwen3.5-9B 5.3 GB ( Q4_K_M ) Drop-in k=1 : 62.1% GPQA (+12.6 pp), 90.8% HumanEval, 93.2% GSM8K Apache-2.0 Marlin-4B-Dory NVIDIA Dory 2.0-4B 2.5 GB (est.) Pure zero-teacher K=2 : 61.1% avg (+9.3 pp vs. NT), 70.0% MATH-500 (+48.6 pp) OpenMDW-1.1 Benchmarks All models ran inside the same zero-shot greedy No-Think evaluation setup ( temperature=0.0 , max_tokens=2048 , enable_thinking=False for baselines, B=512 bounded slots for Marlin, and native mistral_common chat formatting for Mistral 3 and Devstral 2) across GPQA Diamond ( N=198 ), MATH-500 ( N=500 ), HumanEval ( N=164 ), MBPP ( N=257 ), IFEval ( N=541 ), and LiveCodeBench v6 ( N=175 ). Gemma 4 E2B (9.4% boxed) and Gemma 4 E4B (4.2% boxed) use official math_verify on MATH-500 so omitted \\boxed{} formatting is never penalized. Raw JSON outputs are committed under eval_results/ . All charts use linear axes. 1. Marlin-4B vs. Latest 2025-2026 Open Models (3B to 24B, Linear Scale) Benchmark Metric Marlin-4B Gemma 4 12B Gemma 4 E4B (8B) Qwen3.5-9B Devstral 2 24B Ministral 3 14B Gemma 4 E2B (5B) GPQA Diamond Pass@1 54.0 63.6 44.4 49.5 52.5 52.5 33.3 MATH-500 Pass@1 71.8 87.4 78.0 78.4 71.0 69.4 72.2 HumanEval Pass@1 86.6 98.2 91.5 88.4 84.8 82.3 80.5 MBPP Pass@1 77.8 89.5 83.3 82.1 79.0 76.6 77.8 IFEval Prompt Strict 78.4 85.8 83.0 81.9 73.9 68.2 77.5 LiveCodeBench v6 Pass@1 27.4 43.4 34.9 32.6 29.7 27.4 29.1 6-Exam Average Mean (%) 66.0 78.0 69.2 68.8 65.1 62.7 61.7 4-Bit Size / Est. Decode ( 100 GB/s ) GB / Seconds 2.6 GB / 11.2 s 7.5 GB / 45.8 s 5.3 GB / 43.1 s 5.3 GB / 40.8 s 14.3 GB / 85.4 s 8.7 GB / 58.2 s 3.1 GB / 27.1 s Marlin-4B (2.6 GB, 11.2 s) remains the top model under 4 GB and beats all four newest Mistral sub-25B models ( Ministral 3 3B 54.8%, Ministral 3 8B 58.8%, Ministral 3 14B 62.7%, Devstral Small 2 24B 65.1%) plus Gemma 4 E2B (61.7%, 5.1B total, 3.1 GB). Larger models scoring higher overall require 2x to 3x more memory and 3.6x to 4.1x slower decode: Qwen3.5-9B (68.8%, 5.3 GB, 40.8 s), Gemma 4 E4B (69.2%, 8.0B total, 5.3 GB, 43.1 s), and Gemma 4 12B (78.0%, 7.5 GB, 45.8 s). Under the matched 2,048-token math_verify grader, Marlin-4B scores 82.8% on MATH-500 (67.8% 6-exam average). Our larger Marlin-9B ( k=1 standard weights, 5.3 GB, 15.5 s) reaches 62.1% GPQA Diamond , 90.8% HumanEval , 82.5% MBPP , and 93.2% GSM8K . 2. Marlin-4B-Dory vs. Initial NVIDIA Dory 2.0-4B (Fast K=2 Mode, Zero External Teacher) Benchmark ( K=2 Fast Mode) Initial Dory 2.0-4B (NT) Initial Dory 2.0-4B ( B=256 ) Marlin-4B-Dory ( k=8 ) Marlin-4B-Dory ( k=1 ) GPQA Diamond 34.8 38.4 37.9 39.4 MATH-500 21.4 46.8 70.0 68.2 HumanEval 81.7 60.4 88.4 88.4 MBPP 72.8 66.1 73.5 73.9 IFEval 74.5 57.3 71.2 70.8 LiveCodeBen",
-   "category": "comparison"
-  },
   "582369542": {
    "tweets": [
     "a 254kb neural TTS model running locally on an esp32 is crazy lol. engine + voice + dictionary all in pure c99 under apache 2.0. on an esp32-c3 it needs about 6s of compute per second of audio (24 khz output), but 1.6mb peak ram on desktop is wild compared to onnx models.",
@@ -754,27 +739,41 @@
    ],
    "source": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts \ue804 Swati Khandelwal \ue802 Dec 31, 2026 Data Breach / Enterprise Security Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications were exposed, the company said. It has shut off the access and secured both employee accounts. The information that may have been exposed includes names, job titles, email addresses, phone numbers, and company names and addresses, as well as details of subscriptions, renewals, invoices, payments, and contracts. Records of customers' interactions with its sales and support teams may also be included. The company's security notice does not say how many customers are affected. Affected customers are being contacted directly, it says. Billing details make payment fraud easier to disguise. A request that cites a real invoice or a genuine renewal date looks more credible, and the copied information may include both. The company urged customers to ignore any message or call asking them to pay into a different bank account or use a different payment method, to verify payment requests before paying, and to share the warning with finance teams and account managers. The notice also spells out what the company says it will never do: Ask for passwords, one-time codes, or backup codes over a call or by email Ask customers to approve a sign-in they did not start Ask for payment to a personal account, by gift card, or in cryptocurrency The US toll-free number in the notice only accepts incoming calls, so any call that appears to originate from it is not from the company. Questions about the incident can go to breach-notification@zohocorp.com. Zoho says it is checking for other unusual activity and informing authorities where required, without naming which ones. Updates are promised as the investigation continues. It has not said when the attackers got in, which internal system holds the customer records, or what the second compromised account was used for. The FBI offers similar advice in its fraud guidance on business email compromise scams: verify any change to a bank account or payment procedure with the person requesting it, using a phone number you look up yourself rather than one provided in the message. If the money has already been sent, contact your financial institution immediately and ask it to contact the institution that received the transfer. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Account security , Cybercrime , data breach , enterprise security , Financial Fraud , Social Engineering \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN ",
    "category": "Security"
+  },
+  "717118728": {
+   "tweets": [
+    "Anthropic (@AnthropicAI) was targeted by a cyberattack similar to the one that hit Google, but detected and blocked it. According to reports and CEO Dario Amodei, they avoided being compromised, with no source code, customer data, or model weights accessed or stolen."
+   ],
+   "source": "Anthropic Also Faced Cyberattack Similar to One That Led to Google\u2019s Gemini 4 Code Theft --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Anthropic Also Faced Cyberattack Similar to One That Led to Google\u2019s Gemini 4 Code Theft \ue804 Ravie Lakshmanan \ue802 Dec 31, 2026 AI Security / Enterprise Security Artificial intelligence (AI) company Anthropic was unsuccessfully targeted by a cyber attack similar to a recent incident disclosed by Google this week. The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported , citing a person familiar with the matter. There is no evidence that the incident had any material impact, with no source code, customer or employee data, models, or model weights stolen or accessed in an unauthorized manner. In a post shared on X, Anthropic CEO Dario Amodei acknowledged the incident, adding the company is making \"security its top priority in the new year.\" \"We have avoided being compromised by this week's attacks, but who resists an attack and who falls prey to one can involve a lot of luck, and we know that our security needs to get much, much stronger in the near future,\" Amodei said. \"I continue to believe that democracies must stay ahead of autocracies in AI development, but I agree with critics who say that having a lead is pointless if IP and models can simply be stolen. I believe the right response is to greatly ramp up our investment in security, even if it slows down model development.\" On Tuesday, Google said an unknown attacker on December 24 and 25 stole software code from two of Google's recently released AI models, Gemini 4 Hydrogen and Gemini 4 Carbon, after breaching a testing environment using a flaw involving an employee credential. It's unclear if the same threat actor is behind the attacks on both Google and Anthropic. In a Form-8K filing with the U.S. Securities and Exchange Commission (SEC), the Alphabet-owned internet giant said it found \"no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.\" Google's disclosure also came two days after French AI company Mistral said it suffered a security incident that impacted a limited number of Vibe sandboxes in early November 2026, urging customers to revoke and replace any credentials or secrets that may have been stored in the affected sandboxes. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 AI Security , Application Security , cyber attacks , data breach , enterprise security , Identity and Access Management \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images 24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That He",
+   "category": "Security"
+  },
+  "717212888": {
+   "tweets": [
+    "CISA added eight flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities catalog citing active exploitation."
+   ],
+   "source": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut \ue804 Ravie Lakshmanan \ue802 Dec 31, 2026 Cyber Attacks / Enterprise Security The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation. The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass by spoofing vulnerability that could allow an unauthenticated remote attacker to inject a crafted Host header to bypass authentication and gain access to protected information. CVE-2026-107105 (CVSS score: 9.2) - An authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated remote attacker with network access to send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. CVE-2026-13403 (CVSS score: 10.0) - A server-side request forgery vulnerability in an unauthenticated PDF generation endpoint that could allow an unauthenticated remote attacker to supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. According to CISA, CVE-2026-107101 can be chained with CVE-2026-107105 and CVE-2026-13403 to sidestep authentication and achieve execution of arbitrary code. Earlier this month, Trellix said the vulnerabilities have been exploited as zero-days in attacks targeting a \"small number of HX customers.\" Also exploited in the wild is CVE-2026-149566 (CVSS score: 7.2), a case of authenticated command injection in the sendmail workflow of VMware vCenter that a malicious actor with network access and administrative privileges can exploit to run arbitrary commands on vCenter. Broadcom, which patched the flaws on December 17, 2026, credited Google Mandiant researchers Bryce Greathouse, Steve Rasch, Jayson Frost, and John Palmisano for discovering and reporting the flaw. There are currently no reports on how the vulnerability is being exploited, or who is behind the effort. Rounding off the list is a set of four vulnerabilities impacting PaperCut NG and MF - CVE-2026-94182 (CVSS score: 9.3) - A weak authentication vulnerability in the Release Station XML-RPC functionality that could allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application features. CVE-2026-160616 (CVSS score: 7.1) - An insufficient granularity of access control vulnerability in an external API that could allow an authenticated non-privileged attacker to modify restricted configuration and security settings. CVE-2026-160618 (CVSS score: 5.9) - An external control of file name or path vulnerability that could allow a privileged attacker to write attacker-controlled content to locations writable by the Application Server account. CVE-2026-160619 (CVSS score: 9.2) - A deserialization of untrusted data vulnerability that could allow an attacker able to place a crafted file in a sensitive location to execute arbitrary code with Application Server privileges. It's worth noting that CVE-2026-160618 and CVE-2026-160619 affect only PaperCut MF instances. Patches for CVE-2026-94182 were released by PaperCut on December 10, 2026, and for the rest, this week , following an advance notice that it's aware of artificial intelligence (AI)-assisted attacks targeting exposed PaperCut NG/MF servers. \"We're aware of a small number of attacks on servers accessible from the internet,\" PaperCut said, urging customers to apply the updates as soon as possible, or limit internet exposure where possible and reconnect only after the upgrade if public access is required. It's also recommended to limit access to the internal network to trusted users and devices. PaperCut has also shared the indicators of compromise listed below - Unfamiliar accounts, names that mimic an administrator's, accounts created and quickly deleted, or unexpected changes to administrator rights. Scan actions, Site Servers, or unfamiliar settings. Unexpected plug-ins in [install dir]/server/lib-ext/ (this directory usually contains no *.jar files for most installs), or a missing, shortened, or altered server.log file. Unexplained service restarts or security alerts involving the Application Server. Examine logs for the following messages: created a new scan action: \"Scan to Archive\" server \"pcsite\" (pcsite.local) New internal user account created via card self-registration Unrecognized devices with a random-looking",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 26,
+  "majors": 28,
   "quotes": 11,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2026-12-31T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-31T03:42:50.082959+00:00",
-  "gemini-3.7-flash|0": "2026-12-31T03:44:01.176995+00:00",
-  "gemini-3.6-flash|0": "2026-12-31T03:44:01.397075+00:00",
-  "gemini-3.5-flash-lite|0": "2026-12-31T03:44:13.633215+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-31T03:41:14.524029+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-31T03:41:14.608890+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-31T03:41:14.704916+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-31T03:41:14.785604+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-31T03:41:14.872093+00:00"
+  "gemini-3.8-flash|0": "2026-12-31T11:41:17.029672+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-31T11:40:41.646784+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-31T11:40:41.735850+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-31T11:40:41.833823+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-31T11:40:41.939190+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-31T11:40:42.029409+00:00",
+  "search|gemini-2.5-flash|0": "2027-01-01T08:05:00+00:00",
+  "gemini-3.7-flash|0": "2026-12-31T11:43:11.067997+00:00",
+  "gemini-3.6-flash|0": "2026-12-31T11:45:11.948477+00:00",
+  "gemini-3.5-flash|0": "2026-12-31T11:45:12.426536+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -827,12 +826,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-30T22:58:03.558992+00:00",
- "last_scan": "2026-12-30T17:38:26.088757+00:00",
+ "last_digest": "2026-12-31T11:40:14.632652+00:00",
+ "last_scan": "2026-12-31T11:40:14.632828+00:00",
  "credits": {
   "month": "2026-12",
   "used": [
-   678
+   685
   ],
   "alerted": []
  },
@@ -923,13 +922,13 @@
    17,
    20
   ],
-  "sec_calls": 1
+  "sec_calls": 2
  },
- "last_release_watch": "2026-12-30",
- "web_note": "Last web scan: Hacker News: 11 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 10 | free deals failed: no search-capable Gemini model is available right now (gemin | comparison ideas failed: 'list' object has no attribute 'get'",
- "last_rumor": "2026-12-30",
- "q_idx": 0,
- "last_web": "2026-12-30T22:58:03.559117+00:00",
+ "last_release_watch": "2026-12-31",
+ "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | free tools failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
+ "last_rumor": "2026-12-31",
+ "q_idx": 2,
+ "last_web": "2026-12-31T11:40:16.950940+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1457,7 +1456,15 @@
   "https://imgur.com/a/3YQon9a",
   "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
   "https://spectrum.ieee.org/moon-radio-spectrum",
-  "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/"
+  "https://www.reuters.com/technology/spain-arrests-man-suspected-ai-powered-cyberattack-traffic-authority-2026-12-30/",
+  "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+  "https://declauding.org/",
+  "https://www.hallattorneys.com/dockets/anthropic",
+  "https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html",
+  "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
+  "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+  "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+  "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote"
  ],
  "styles": [
   {
@@ -1521,7 +1528,7 @@
  ],
  "style_refresh": {
   "Octoberry": "2026-12-24T21:18:01.557932+00:00",
-  "e1genqq": "2026-12-24T10:01:28.956903+00:00",
+  "e1genqq": "2026-12-25T11:40:25.108886+00:00",
   "jony_palino": "2026-12-30T23:01:38.533488+00:00"
  },
  "last_cmp": "2026-12-31",
@@ -3857,7 +3864,8 @@
   "top picks": "2026-12-23",
   "comparison ideas": "2026-12-31",
   "free deals": "2026-12-31",
-  "security watch": "2026-12-29"
+  "security watch": "2026-12-29",
+  "free tools": "2026-12-31"
  },
  "avail": {
   "t": "2026-12-30T22:57:52.482956+00:00",
@@ -4342,12 +4350,14 @@
   "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
   "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
   "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
-  "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+  "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+  "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+  "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+  "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+  "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
  ],
  "sec_init": true,
  "sec_sent": [
-  "casiocasio customer records exposed in y",
-  "w3cw3c resets all account passwords foll",
   "digicert / barnes & nobledigicert and ba",
   "kfc japankfc japan data breach",
   "papercutpapercut servers targeted in ai-",
@@ -4385,16 +4395,11 @@
   "bytedancecritical bytedance ai agent vul",
   "eztaxreturneztaxreturn data breach",
   "citrixcritical citrix netscaler flaw exp",
-  "zohozoho confirms hackers stole customer"
+  "zohozoho confirms hackers stole customer",
+  "anthropicanthropic cyberattack incident",
+  "vmwarevmware vcenter and other exploited"
  ],
  "repo_pool": [
-  {
-   "name": "Carm1ne6/jailbreak-every-ai",
-   "url": "https://github.com/Carm1ne6/jailbreak-every-ai",
-   "desc": "One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byt",
-   "stars": 141,
-   "t": "2026-12-17T10:06:00.291564+00:00"
-  },
   {
    "name": "TianyuCodings/NanoSkydive",
    "url": "https://github.com/TianyuCodings/NanoSkydive",
@@ -4807,6 +4812,13 @@
    "desc": "What is PyRIT?",
    "stars": 206,
    "t": "2026-12-30T22:58:07.266905+00:00"
+  },
+  {
+   "name": "binkljinokef/anthropics-skills",
+   "url": "https://github.com/binkljinokef/anthropics-skills",
+   "desc": "What are Agent Skills?",
+   "stars": 206,
+   "t": "2026-12-31T11:40:21.143094+00:00"
   }
  ],
  "last_deals": "2026-12-31",
@@ -4958,7 +4970,7 @@
    "img": null
   }
  ],
- "ft_i": 1,
+ "ft_i": 2,
  "chart_sigs": [
   "hbar|#24260f|#b5c892|DejaVu Sans Mono|-|None",
   "dot|#def9da|#54ad47|DejaVu Sans|-|xx",
@@ -4977,7 +4989,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-31T11:01:45.667167+00:00",
  "img_warned": "2026-12-31",
- "diag_check": "03:37 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "11:36 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5712,9 +5724,17 @@
   "zoho": {
    "handle": "",
    "t": "2026-12-31T03:39:15.348997+00:00"
+  },
+  "dario amodei": {
+   "handle": "",
+   "t": "2026-12-31T11:38:44.547895+00:00"
+  },
+  "broadcom": {
+   "handle": "",
+   "t": "2026-12-31T11:40:14.187298+00:00"
   }
  },
- "diag_digest": "22:58 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "11:40 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Dedicated cryptanalysis safeguards for Gemini",
@@ -5733,18 +5753,17 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-31T03:39:15.903990+00:00",
- "last_dur": 123,
- "last_sent": "2026-12-31T03:39:15.903995+00:00",
+ "last_run": "2026-12-31T11:40:25.109738+00:00",
+ "last_dur": 214,
+ "last_sent": "2026-12-31T11:40:25.109743+00:00",
  "paused": false,
- "last_ft": "2026-12-24",
+ "last_ft": "2026-12-31",
  "last_ideas": "2026-12-29",
- "scan_note": "Last scan: 'AI video model new': 8 found, 4 fresh | 'Claude Gemini GPT Grok DeepSeek update': 8 found, 8 fresh | watchlist: 8 found, 8 fresh",
+ "scan_note": "Last scan: 'new AI model release' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
  "repo_i": 2,
  "last_repo": "2026-12-31",
  "hooks": [
   "Stop paying for AI agents. Build your own local desktop automation stack with th",
   "Build an entire AI video editing and motion graphics workflow with these free op"
- ],
- "gap_pending": "\u26a0\ufe0f I was not running for about 4h 35m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ ]
 }

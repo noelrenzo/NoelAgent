@@ -524,20 +524,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-23T02:46:48.497245+00:00",
-   "title": "VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation December 22, 2026",
-   "url": "https://artificialanalysis.ai/articles/vials-aa-v2",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis launched VIALS-AA v2 in collaboration with Handshake AI.",
-    "The benchmark adds 50 private tasks for a total 211-task life sciences evaluation.",
-    "Gemini 4 Neon (xhigh) leads the VIALS-AA v2 leaderboard scoring 71%.",
-    "GPT-6.3 Astra (max) scores 70%, while Claude Fable 5.2 and Claude Sonnet 5.6 tie at 69%.",
-    "The benchmark requires models to interpret scientific artifacts like gel blots, flow cytometry plots, and plasmid maps.",
-    "OpenAI models use significantly fewer output tokens, turns, and tool calls per task than competitors."
-   ]
-  },
-  {
    "t": "2026-12-23T21:39:28.796894+00:00",
    "title": "Animating worlds",
    "url": "https://openai.com/index/animating-worlds",
@@ -607,7 +593,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 119,
+  "Z.ai": 120,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -619,13 +605,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "582328991": {
-   "tweets": [
-    "Wyoming has declared a state of emergency following multiple cyberattacks this month that hit government systems and compromised personal information, as reported by billtoulas (@billtoulas). The state's National Guard is being mobilized to assist. Story is developing."
-   ],
-   "source": "Wyoming declares state of emergency after flood of cyberattacks Home News Security Wyoming declares state of emergency after flood of cyberattacks Wyoming declares state of emergency after flood of cyberattacks By Bill Toulas December 29, 2026 11:32 AM 0 The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month. In a press conference yesterday, state officials confirmed that personal information of state employees and citizens was stolen in an attack on Christmas Day exploiting web server and application flaws. A similar attack caused IT system outages on December 20. On December 8, software vendor CGI took systems offline after detecting suspicious activity at its data center, disrupting Wyoming\u2019s financial systems. The next day, cybersecurity company CrowdStrike informed Wyoming\u2019s Department of Enterprise Technology Systems (ETS) of a mass exploitation event affecting state servers. Wyoming Governor Mark Gordon's executive order authorizes the mobilization of the Wyoming National Guard and directs state agencies to coordinate with federal partners and pursue available recovery funding. It also mandates a comprehensive security assessment of the state's entire technology infrastructure to identify and remediate vulnerabilities. During the press conference , officials said that \"earlier this month, a coordinated series of cyber incident, cyber incidences, and vendor linked disruptions impacted public sector infrastructure across more than 25 states.\" Governor Mark Gordon confirmed that \"some personal information has been taken.\" ETS director Jeff Clines advised \"members of the public to remain vigilant against potential phishing attempts and to monitor their accounts for unusual activity.\" According to the state\u2019s ETS portal , the list of impacted services includes the Governor\u2019s Office website, business registration and filing portals, healthcare applications, workforce services, and shared state login and identity services. Clines said that some agency applications and public facing portals were taken offline out of an abundance of caution. \"Just because a website is offline does not indicate that it was compromised,\" the ETS director said. Despite the disruption and IT outages, statutory filing deadlines remain in effect, with alternative submission procedures made available. Impacted applications are being rebuilt on clean infrastructure, a process that takes time to complete, to ensure that attackers can no longer connect to the government systems. \"Additionally, before returning online, each service must undergo a comprehensive security evaluation, vulnerability remediation, and credential reset,\" Clines explained. More than 30 state agencies, departments, boards, and services are listed as undergoing security evaluations or remediation. ETS states that it is coordinating its response with the Cybersecurity and Infrastructure Security Agency (CISA) and the Wyoming National Guard. According to Clines, some of the attacks targeting the state\u2019s systems during the December 20 and 25 waves were assisted by AI tools, as shown by their sophistication and speed. Given that data theft was confirmed at yesterday\u2019s press conference, Wyoming residents are advised to monitor their financial accounts, watch for phishing attempts, change reused passwords, and enable multi-factor authentication (MFA) where possible. 3,000 AI builds later, ask us anything On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way. Bring your questions and get candid insights! Register and ask your question Related Articles: Czech government shuts down IT systems to contain cyberattack Japan suspends some online services after My Number Portal breach Financial services giant Voya discloses data breach affecting advisors Vodafone data breach exposes banking details of some UK customers USPS confirms cyberattack after 'The Cabal' claims data theft Cyberattack Data Breach Government IT Outage Service Disruption State of Emergency USA Wyoming Bill Toulas Bill Toulas is a tech writer and infosec news reporter with over a decade of experience working on various online publications, covering open-source, Linux, malware, data breach incidents, and hacks. Previous Article Next Article Post a Comment Community Rules You need to login in order to post a comment Not a member yet? Register Now You may also like: Upcoming Webinar Popular Stories Anthropic removes Claude app system scanner after privacy backlash Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals S ponsor Posts Login Username Password Remember Me Sign in anonymously Not a member yet? Register Now Reporter Help",
-   "category": "Security"
-  },
   "582348212": {
    "tweets": [
     "Google reportedly confirmed hackers breached a cloud testing environment over Christmas and stole code for Gemini 4 Hydrogen and Carbon. Google says access has been blocked and no customer data or unreleased models were touched. Story is developing."
@@ -767,27 +746,35 @@
    ],
    "source": "[{\"name\": \"Carm1ne6/jailbreak-every-ai\", \"desc\": \"One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byt\"}, {\"name\": \"TianyuCodings/NanoSkydive\", \"desc\": \"A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no\"}, {\"name\": \"saadkamal/opensky\", \"desc\": \"The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli\"}, {\"name\": \"EschatiaLabs/localdive\", \"desc\": \"The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. \"}, {\"name\": \"crispens/fanqiecli\", \"desc\": \"\\ud83c\\udf45 \\u756a\\u8304\\u5c0f\\u8bf4\\u4e0b\\u8f7d\\u5668 & \\u514d\\u8d39\\u5728\\u7ebf\\u9605\\u8bfb\\u5668 \\u00b7 \\u5355\\u6587\\u4ef6 CLI \\u4e0e AI Agent Skill | Fanqie Novel Downloader\"}, {\"name\": \"huizhi-ai/AI-IAM\", \"desc\": \"Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)\"}, {\"name\": \"Valen-Team/open-skydive\", \"desc\": \"Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and\"}, {\"name\": \"yyexee/stocks-agent\", \"desc\": \"stocks agent \\u2014 a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.\"}, {\"name\": \"kendrekaran/glide\", \"desc\": \"Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax, Ollama and more.\"}, {\"name\": \"Abhishek764/opensky\", \"desc\": \"Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macO\"}, {\"name\": \"51bodila/multi-model-cheat-codes\", \"desc\": \"please stop running 1 model on every task. multi-model agents - best stack of 2027: the top Claude, GPT or Gemini model is the brain, cheaper ones do the work -\"}, {\"name\": \"web-casa/divemakeup\", \"desc\": \"Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux \\u2014 real-time voice, click-through screen annotation, read-only by default, BYO\"}, {\"name\": \"xuliang2024/lowb\", \"desc\": \"AI \\u8ba2\\u9605\\u5361\\u7f51\\u6bd4\\u4ef7\\u3001\\u81ea\\u52a9\\u5c0f\\u5e97\\u884c\\u60c5\\u4e0e API \\u4e2d\\u8f6c\\u7ad9\\u76d1\\u63a7\\u96f7\\u8fbe\\uff08lowb.cc\\uff09\\uff1a\\u805a\\u5408 1,400+ \\u5361\\u7f51/\\u53d1\\u5361\\u7ad9 39,500+ \\u5546\\u54c1\\u62a5\\u4ef7\\uff0c\\u5bf9\\u6bd4 ChatGPT Plus/Pro\\u3001Claude\\u3001Gemini\\u3001Grok\\u3001Cursor \\u6709\\u8d27\\u6700\\u4f4e\\u4ef7\\u300190 \\u5929\\u4ef7\\u683c\\u5386\\u53f2\\u4e0e 170+ API \\u4e2d\\u8f6c\\u7ad9\\u53ef\\u7528\\u7387\\uff0c\\u5185\\u7f6e AI Agent \\u91c7\"}, {\"name\": \"DanielOu1208/stardive\", \"desc\": \"Voice-driven agent that operates an iPhone in real time, running on the phone.\"}, {\"name\": \"Sudhendra/pretrain-index\", \"desc\": \"Markdown-first pre-training knowledge base & lite-graph: 332 specs, 1,343 edges, 24 frontier lab fleets, 750 live-verified sources, REST/Scalar API & MCP\"}, {\"name\": \"getcheap-dev/get-cheap-claude\", \"desc\": \"Claude API \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u5206\\u7ec4\\u5bf9\\u6bd4\"}, {\"name\": \"getcheap-dev/get-cheap-ai\", \"desc\": \"AI\\u4e2d\\u8f6c\\u7ad9\\u63a8\\u8350\\uff5cAPI\\u4e2d\\u8f6c\\u7ad9\\u6d4b\\u8bc4\\u6392\\u884c\\u699c\"}, {\"name\": \"getcheap-dev/get-cheap-gpt\", \"desc\": \"GPT / Codex \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u4e03\\u65e5\\u8d70\\u52bf\\u4e0e API \\u4ef7\\u683c\"}, {\"name\": \"ftooling/fcode\", \"desc\": \"Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm\"}, {\"name\": \"zhu-j-faceonlive/Chotu-TTS\", \"desc\": \"One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for L\"}, {\"name\": \"biomklfasery/decepticon\", \"desc\": \"decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph \\u2014 planning, recon, verification and a reviewable evidence\"}, {\"name\": \"thom-heinrich/piratecontextprotocol\", \"desc\": \"A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval.\"}, {\"name\": \"casoukmilert/strata\", \"desc\": \"strata runs big AI models on consumer hardware with a one-click install for Windows, Linux and Mac, an auto-tuned inference runtime and local inference.\"}, {\"name\": \"qybaihe/skyphone\", \"desc\": \"Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes v\"}, {\"name\": \"yyexee/dsh-go\", \"desc\": \"dsh-go: DeepSeek Harness in your pocket",
    "category": "Repo roundup"
+  },
+  "688353379": {
+   "tweets": [
+    "Zoho reportedly confirmed a data breach after hackers compromised two employee accounts via social engineering. Story is still developing, but customer names, emails, phone numbers, addresses, and invoice/contract details were copied.",
+    "No passwords, tokens, bank numbers, or app data were exposed per Zoho. They've secured the accounts and are contacting affected users directly. Watch out for fake invoice or payment change requests using real renewal details."
+   ],
+   "source": "Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Zoho Confirms Hackers Stole Customer Data After Compromising Two Employee Accounts \ue804 Swati Khandelwal \ue802 Dec 31, 2026 Data Breach / Enterprise Security Attackers took over the work accounts of two Zoho employees through social engineering and used one of the accounts to \"copy information from the system where we keep our customer records,\" the business software maker said this week. No login credentials, including passwords and tokens, no payment card or bank account numbers, and none of the business data customers store in its applications were exposed, the company said. It has shut off the access and secured both employee accounts. The information that may have been exposed includes names, job titles, email addresses, phone numbers, and company names and addresses, as well as details of subscriptions, renewals, invoices, payments, and contracts. Records of customers' interactions with its sales and support teams may also be included. The company's security notice does not say how many customers are affected. Affected customers are being contacted directly, it says. Billing details make payment fraud easier to disguise. A request that cites a real invoice or a genuine renewal date looks more credible, and the copied information may include both. The company urged customers to ignore any message or call asking them to pay into a different bank account or use a different payment method, to verify payment requests before paying, and to share the warning with finance teams and account managers. The notice also spells out what the company says it will never do: Ask for passwords, one-time codes, or backup codes over a call or by email Ask customers to approve a sign-in they did not start Ask for payment to a personal account, by gift card, or in cryptocurrency The US toll-free number in the notice only accepts incoming calls, so any call that appears to originate from it is not from the company. Questions about the incident can go to breach-notification@zohocorp.com. Zoho says it is checking for other unusual activity and informing authorities where required, without naming which ones. Updates are promised as the investigation continues. It has not said when the attackers got in, which internal system holds the customer records, or what the second compromised account was used for. The FBI offers similar advice in its fraud guidance on business email compromise scams: verify any change to a bank account or payment procedure with the person requesting it, using a phone number you look up yourself rather than one provided in the message. If the money has already been sent, contact your financial institution immediately and ask it to contact the institution that received the transfer. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Account security , Cybercrime , data breach , enterprise security , Financial Fraud , Social Engineering \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN ",
+   "category": "Security"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
   "drafts": 0,
-  "majors": 25,
+  "majors": 26,
   "quotes": 11,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2026-12-31T08:05:00+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-30T23:03:31.180503+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-30T23:03:31.308560+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-30T23:03:31.423612+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-30T23:03:31.549857+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-30T23:03:31.669848+00:00",
-  "gemini-3.8-flash|0": "2026-12-30T23:02:25.524904+00:00",
-  "gemini-3.7-flash|0": "2026-12-30T23:03:40.636723+00:00",
-  "gemini-3.6-flash|0": "2026-12-30T23:05:55.798500+00:00",
-  "gemini-3.5-flash|0": "2026-12-30T23:06:24.165238+00:00"
+  "gemini-3.8-flash|0": "2026-12-31T03:42:50.082959+00:00",
+  "gemini-3.7-flash|0": "2026-12-31T03:44:01.176995+00:00",
+  "gemini-3.6-flash|0": "2026-12-31T03:44:01.397075+00:00",
+  "gemini-3.5-flash-lite|0": "2026-12-31T03:44:13.633215+00:00",
+  "search|gemini-3.8-flash|0": "2026-12-31T03:41:14.524029+00:00",
+  "search|gemini-3.7-flash|0": "2026-12-31T03:41:14.608890+00:00",
+  "search|gemini-3.6-flash|0": "2026-12-31T03:41:14.704916+00:00",
+  "search|gemini-3.5-flash|0": "2026-12-31T03:41:14.785604+00:00",
+  "search|gemini-3-flash-preview|0": "2026-12-31T03:41:14.872093+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -935,7 +922,8 @@
    14,
    17,
    20
-  ]
+  ],
+  "sec_calls": 1
  },
  "last_release_watch": "2026-12-30",
  "web_note": "Last web scan: Hacker News: 11 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 10 | free deals failed: no search-capable Gemini model is available right now (gemin | comparison ideas failed: 'list' object has no attribute 'get'",
@@ -4353,11 +4341,11 @@
   "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
   "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html",
   "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
-  "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+  "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
  ],
  "sec_init": true,
  "sec_sent": [
-  "somposompo vendor breach putting million",
   "casiocasio customer records exposed in y",
   "w3cw3c resets all account passwords foll",
   "digicert / barnes & nobledigicert and ba",
@@ -4396,7 +4384,8 @@
   "oscar healthoscar health data breach",
   "bytedancecritical bytedance ai agent vul",
   "eztaxreturneztaxreturn data breach",
-  "citrixcritical citrix netscaler flaw exp"
+  "citrixcritical citrix netscaler flaw exp",
+  "zohozoho confirms hackers stole customer"
  ],
  "repo_pool": [
   {
@@ -4988,7 +4977,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-31T11:01:45.667167+00:00",
  "img_warned": "2026-12-31",
- "diag_check": "22:57 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "03:37 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5719,6 +5708,10 @@
   "eztaxreturn": {
    "handle": "",
    "t": "2026-12-30T10:00:22.601499+00:00"
+  },
+  "zoho": {
+   "handle": "",
+   "t": "2026-12-31T03:39:15.348997+00:00"
   }
  },
  "diag_digest": "22:58 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
@@ -5740,9 +5733,9 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2026-12-30T23:01:47.062043+00:00",
- "last_dur": 234,
- "last_sent": "2026-12-30T23:01:47.062047+00:00",
+ "last_run": "2026-12-31T03:39:15.903990+00:00",
+ "last_dur": 123,
+ "last_sent": "2026-12-31T03:39:15.903995+00:00",
  "paused": false,
  "last_ft": "2026-12-24",
  "last_ideas": "2026-12-29",
@@ -5752,5 +5745,6 @@
  "hooks": [
   "Stop paying for AI agents. Build your own local desktop automation stack with th",
   "Build an entire AI video editing and motion graphics workflow with these free op"
- ]
+ ],
+ "gap_pending": "\u26a0\ufe0f I was not running for about 4h 35m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

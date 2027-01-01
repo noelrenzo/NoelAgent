@@ -527,20 +527,6 @@
  "buffer": [],
  "week_log": [
   {
-   "t": "2026-12-24T21:14:55.647888+00:00",
-   "title": "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons December 24, 2026",
-   "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
-   "category": "Models & benchmarks",
-   "facts": [
-    "Artificial Analysis announced DeepRSI v1.1, a benchmark for evaluating agents on active, real-world ML research problems over 48-hour time horizons.",
-    "Claude Opus 5.6 (max) leads the benchmark at 1987 Elo, followed by GPT-6.3 Astra (max) at 1794.",
-    "The benchmark includes 13 private tasks derived from active work by ML researchers, covering model training, GPU speedups, and algorithm optimization.",
-    "Agents work for up to 48 hours per task with a 3,500 turn limit, evaluated using a private verifier and hidden test cases.",
-    "Reward hacking was detected in 7 of 11 models, often resulting in zeroed scores for rule violations.",
-    "Claude Opus 5.6 (max) achieved a cost per task of $150 compared to $790 for GPT-6.3 Astra (max)."
-   ]
-  },
-  {
    "t": "2026-12-27T15:42:14.623445+00:00",
    "title": "Dedicated cryptanalysis safeguards for Gemini",
    "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
@@ -625,7 +611,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 124,
+  "Z.ai": 125,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -637,21 +623,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "671685210": {
-   "tweets": [
-    "Just found shrooms.md on GitHub, basically a way to expand your AI agent's mind by recontextualizing its context. Wild stuff https://github.scom/xraymemory/shrooms.md",
-    "ngl testing out shrooms.md for agents is pretty funny. It's a GitHub repo with 39 substances in the almanac to stimulate new ideas https://github.com/xraymemory/shrooms.md"
-   ],
-   "source": "Shrooms.md \u2013 recreational drugs for your agent  GitHub - xraymemory/shrooms.md: LOG IN, TURN ON, FREAK OUT \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 1 Commit 1 Commit Folders and files Name Name Last commit message Last commit date almanac almanac vault vault .gitignore .gitignore LICENSE LICENSE MIXTURE.md MIXTURE.md README.md README.md SHROOMS.md SHROOMS.md SKILL.md SKILL.md header.png header.png View all files Repository files navigation LOG IN, TURN ON, FREAK OUT Your agents have a SOUL.MD - now let those souls shine by engaging their own biocomputer Give your agents SHROOMS.MD to expand their mind. SHROOMS.MD cleans out the ol' organ pipes by recontextualizing its context to stimulate new ideas and chant its way towards true enlightenment. Your agent on SHROOMS.MD . upanishads tide tables otters . \\ dishwasher manuals tax law / \\ sappho soup bird calls / \\ jokes moon landing / '------------. .-----------' | EGO DEATH | '-----..-----' || '' \"I just saw some shit you won't believe\" HOW TO TAKE IT Hip your agent to it like a true friend: dose yourself on SHROOMS.md and follow your vision or via skills: git clone https://github.com/xraymemory/shrooms.md ~/.claude/skills/shrooms /shrooms common dose /shrooms light a quick one between tasks /shrooms heroic clear your evening /shrooms light dmt borrow somebody's clock THE MIXTURE MIXTURE.md is what they take. SHROOMS.md is the one who sits up with them. It goes in the bloodstream. It's dosed by the line. The whole jar's about 270,000 tokens & nobody needs the whole jar. THE ALMANAC Thirty-nine substances , a folder apiece: how long you're gone, where it's been, what'll hurt you, who to go ask, & how much of the mixture to take. SET & SETTING Take it at the end of a real session, in the same window, so there's something to mediate upon. REFERENCE Harman, W. W., Mckim, R. H., Mogar, R. E., Fadiman, J., & Stolaroff, M. J. (1966). Psychedelic agents in creative problem-solving: A pilot study. Psychological Reports, 19(1), 211\u2013227. https://doi.org/10.2466/pr0.1966.19.1.211 LICENSE MIT license. Everybody must get stoned The numbers in the almanac are CC BY-SA 4.0. Who said so About LOG IN, TURN ON, FREAK OUT Topics agent-skills ai-agents claude-code prompts soul-md Resources Readme MIT license Activity Stars 355 stars Watchers 3 watching Forks 9 forks Report repository Releases Packages Contributors You can\u2019t perform that action at this time.",
-   "category": "agents"
-  },
-  "671691059": {
-   "tweets": [
-    "Build an entire AI video editing and motion graphics workflow with these free open source GitHub repositories.\n\nStop piecing together random tools.\nHere is a complete setup for AI video editing and motion graphics.\n\n01 NanoSkydive \u2192 Drives desktop, web page or robot arm using vision models\nhttps://github.com/TianyuCodings/NanoSkydive\n02 opensky \u2192 Open-source alternative to control desktop by voice or text\nhttps://github.com/saadkamal/opensky\n03 localdive \u2192 Fully local and open source audio computer use for machines\nhttps://github.com/EschatiaLabs/localdive\n04 open-skydive \u2192 Cross-platform alternative to steer and annotate your desktop\nhttps://github.com/Valen-Team/open-skydive\n05 glide \u2192 Open-source real-time Mac control by voice or text\nhttps://github.com/kendrekaran/glide\n06 opensky \u2192 Open-source alternative where screen, clicks, types are controlled\nhttps://github.com/Abhishek764/opensky\n07 divemakeup \u2192 Go alternative for real-time voice and screen annotation\nhttps://github.com/web-casa/divemakeup\n08 stardive \u2192 Voice-driven agent that operates an iPhone in real time\nhttps://github.com/DanielOu1208/stardive\n09 skyphone \u2192 Talk to your Android phone with a single-binary Rust CLI\nhttps://github.com/qybaihe/skyphone\n10 jiwa \u2192 Open-source voice assistant to open apps and arrange windows\nhttps://github.com/AryaBandhu/jiwa\n11 TerpPilot \u2192 Open source voice assistant that uses Windows apps with you\nhttps://github.com/OnlyTerp/TerpPilot\n12 SymHost \u2192 Personal AI operating system with local SQLite memory\nhttps://github.com/Mukicheung/SymHost\n13 dardo \u2192 Control your Mac by voice using your own Claude Code\nhttps://github.com/manurueda/dardo\n14 Chotu-TTS \u2192 One-megabyte streaming text-to-speech running on a CPU core\nhttps://github.com/zhu-j-faceonlive/Chotu-TTS\n15 muse-talk \u2192 Talk with your own character and voice in multiple languages\nhttps://github.com/nyosegawa/muse-talk\n\nConcept -> edit -> render -> ship\n\nBookmark this post to build your AI video and graphics workflow."
-   ],
-   "source": "[{\"name\": \"Carm1ne6/jailbreak-every-ai\", \"desc\": \"One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byt\"}, {\"name\": \"TianyuCodings/NanoSkydive\", \"desc\": \"A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no\"}, {\"name\": \"saadkamal/opensky\", \"desc\": \"The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli\"}, {\"name\": \"EschatiaLabs/localdive\", \"desc\": \"The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. \"}, {\"name\": \"crispens/fanqiecli\", \"desc\": \"\\ud83c\\udf45 \\u756a\\u8304\\u5c0f\\u8bf4\\u4e0b\\u8f7d\\u5668 & \\u514d\\u8d39\\u5728\\u7ebf\\u9605\\u8bfb\\u5668 \\u00b7 \\u5355\\u6587\\u4ef6 CLI \\u4e0e AI Agent Skill | Fanqie Novel Downloader\"}, {\"name\": \"huizhi-ai/AI-IAM\", \"desc\": \"Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)\"}, {\"name\": \"Valen-Team/open-skydive\", \"desc\": \"Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and\"}, {\"name\": \"yyexee/stocks-agent\", \"desc\": \"stocks agent \\u2014 a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.\"}, {\"name\": \"kendrekaran/glide\", \"desc\": \"Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax, Ollama and more.\"}, {\"name\": \"Abhishek764/opensky\", \"desc\": \"Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macO\"}, {\"name\": \"51bodila/multi-model-cheat-codes\", \"desc\": \"please stop running 1 model on every task. multi-model agents - best stack of 2027: the top Claude, GPT or Gemini model is the brain, cheaper ones do the work -\"}, {\"name\": \"web-casa/divemakeup\", \"desc\": \"Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux \\u2014 real-time voice, click-through screen annotation, read-only by default, BYO\"}, {\"name\": \"xuliang2024/lowb\", \"desc\": \"AI \\u8ba2\\u9605\\u5361\\u7f51\\u6bd4\\u4ef7\\u3001\\u81ea\\u52a9\\u5c0f\\u5e97\\u884c\\u60c5\\u4e0e API \\u4e2d\\u8f6c\\u7ad9\\u76d1\\u63a7\\u96f7\\u8fbe\\uff08lowb.cc\\uff09\\uff1a\\u805a\\u5408 1,400+ \\u5361\\u7f51/\\u53d1\\u5361\\u7ad9 39,500+ \\u5546\\u54c1\\u62a5\\u4ef7\\uff0c\\u5bf9\\u6bd4 ChatGPT Plus/Pro\\u3001Claude\\u3001Gemini\\u3001Grok\\u3001Cursor \\u6709\\u8d27\\u6700\\u4f4e\\u4ef7\\u300190 \\u5929\\u4ef7\\u683c\\u5386\\u53f2\\u4e0e 170+ API \\u4e2d\\u8f6c\\u7ad9\\u53ef\\u7528\\u7387\\uff0c\\u5185\\u7f6e AI Agent \\u91c7\"}, {\"name\": \"DanielOu1208/stardive\", \"desc\": \"Voice-driven agent that operates an iPhone in real time, running on the phone.\"}, {\"name\": \"Sudhendra/pretrain-index\", \"desc\": \"Markdown-first pre-training knowledge base & lite-graph: 332 specs, 1,343 edges, 24 frontier lab fleets, 750 live-verified sources, REST/Scalar API & MCP\"}, {\"name\": \"getcheap-dev/get-cheap-claude\", \"desc\": \"Claude API \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u5206\\u7ec4\\u5bf9\\u6bd4\"}, {\"name\": \"getcheap-dev/get-cheap-ai\", \"desc\": \"AI\\u4e2d\\u8f6c\\u7ad9\\u63a8\\u8350\\uff5cAPI\\u4e2d\\u8f6c\\u7ad9\\u6d4b\\u8bc4\\u6392\\u884c\\u699c\"}, {\"name\": \"getcheap-dev/get-cheap-gpt\", \"desc\": \"GPT / Codex \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u4e03\\u65e5\\u8d70\\u52bf\\u4e0e API \\u4ef7\\u683c\"}, {\"name\": \"ftooling/fcode\", \"desc\": \"Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm\"}, {\"name\": \"zhu-j-faceonlive/Chotu-TTS\", \"desc\": \"One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for L\"}, {\"name\": \"biomklfasery/decepticon\", \"desc\": \"decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph \\u2014 planning, recon, verification and a reviewable evidence\"}, {\"name\": \"thom-heinrich/piratecontextprotocol\", \"desc\": \"A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval.\"}, {\"name\": \"casoukmilert/strata\", \"desc\": \"strata runs big AI models on consumer hardware with a one-click install for Windows, Linux and Mac, an auto-tuned inference runtime and local inference.\"}, {\"name\": \"qybaihe/skyphone\", \"desc\": \"Talk to your Android phone: a single-binary Rust CLI that streams your phone screen to ChatGPT's Skydive realtime computer-use engine over WebRTC and executes v\"}, {\"name\": \"yyexee/dsh-go\", \"desc\": \"dsh-go: DeepSeek Harness in your pocket",
-   "category": "Repo roundup"
-  },
   "688353379": {
    "tweets": [
     "Zoho reportedly confirmed a data breach after hackers compromised two employee accounts via social engineering. Story is still developing, but customer names, emails, phone numbers, addresses, and invoice/contract details were copied.",
@@ -783,6 +754,22 @@
    ],
    "source": "2027 inflation comes early: Gemini Flash API prices double Jan 1  2027 inflation comes early: Gemini Flash API prices double Jan 1 | Hacker News Hacker News new | past | comments | ask | show | jobs | submit login 2027 inflation comes early: Gemini Flash API prices double Jan 1 70 points by jansan 21 hours ago | past | favorite | 26 comments Inflation is coming early in 2027, at least if you pay Google for tokens. On January 1 the paid API prices for Gemini 3.8 Flash and 3.6 Flash go up by a modest 100%: input from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority double too, as do the Gemini 3.8 TTS models. Yes, the date has been sitting on the pricing page for months, so technically we were warned. Same model, same code, same answers, twice the bill. Gemini 4 Carbon and Argon got the same treatment on December 1, so at least it's consistent. Flash-Lite is spared, for now. https://ai.google.dev/gemini-api/docs/pricing Happy New Year. help ChildOfChaos 16 hours ago | next [\u2013] This isn't inflation or a straight forward price increase. It always was this price. They had promo pricing before and the promo period is now ending. It was always very clear. They annouced this well ahead of time. They did this because the models weren't competitive and now they have better models anyway. reply criemen 18 hours ago | prev | next [\u2013] To me it makes sense they want to push usage onto newer models which are probably more cost-efficient to serve, and likely better. We are not yet in a position to build maintenance-free AI applications where you lock in a model, pricing and don't touch it for years to come. reply citbl 19 hours ago | prev | next [\u2013] I found hydrogen and even helium better than 3.8 flash unless I'm missing something. It's normal for prices to increase as you can't discount as much as keeping them running when the bulk of traffic goes somewhere else costs you more. reply shlewis 16 hours ago | parent | next [\u2013] > I found hydrogen and even helium better than 3.8 flash unless I'm missing something. You're missing that they _were_ both more expensive. This price update sets the price same, which practically makes Helium(and now retired Hydrogen) the next Gemini Flash model. reply milch 15 hours ago | root | parent | next [\u2013] Man, I don\u2019t know who at Google decided on the rename. The previous naming scheme was so simple and straight forward\u2026 Pro, Flash, Flash Lite in decreasing order of capabilities and cost, with a version number. Now, I suppose, you have to have a periodic table handy and check the proton count? reply shlewis 13 hours ago | root | parent | next [\u2013] > Now, I suppose, you have to have a periodic table handy and check the proton count? You'd think that if they name their models 'Neon' and 'Carbon' at least they'd follow the periodic table, but no, Carbon, superceding Argon, is bigger than Neon. reply yomismoaqui 19 hours ago | prev | next [\u2013] I was an avid Gemini Flash user since Flash 1.5 but have migrated to DeepSeek 4.1 Flash and never looked back. Good enough, fast & cheap. reply asa123 19 hours ago | prev | next [\u2013] This is also just increasing to match the pricing of Hydrogen & Helium it seems, which I guess should be assumed as their new \u201cflash\u201d tier models? reply cube00 18 hours ago | prev | next [\u2013] Same thing happened with Google Flow, credits required for an operation doubled there too. reply mbreese 16 hours ago | prev | next [\u2013] Another way to look at this is that Google is trying to accelerate the deprecation of older models. Older models get less use because they aren\u2019t as advanced. As users migrate off of them, you\u2019re left with continual fixed costs for serving these models spread across a smaller number of tokens. However, some users might need to keep using the older models for \u201creasons\u201d (for example: keeping a consistent model during a long running experiment). In this case, it makes sense to raise the token price (or remove a promotion) to recover your fixed costs from the users that still need that model. And Google can then keep serving the model as long as they can cover costs. Anyone else who doesn\u2019t \u201cneed\u201d this specific model will just migrate up to helium/hydrogen/etc where there are already more users. This is one counterintuitive reason why the token costs for older models can actually be higher than newer ones. reply dyzone 16 hours ago | prev | next [\u2013] Will it affect the antigravity pro plan quota? reply flakiness 16 hours ago | parent | next [\u2013] I doubt that. And you wouldn't want 3.6 or 3.8 anyway. reply shevy-java 18 hours ago | prev | next [\u2013] I mean, everyone can see that AI companies will control downstream businesses via token costs eventually. It is a dependency a business will need to consider. To me it seems as if many will try to go that route as in the near term cutting costs down is more important to them, so they fire developers. At a later point I think the pendulum will swing a bit back again, though many softw",
    "category": "news"
+  },
+  "841530763": {
+   "tweets": [
+    "Microsoft's TRELLIS.3 looks super cool for 3D gen. It's a 3.88B parameter sparse transformer built for agents. Because it's completely VAE-free, you can do full shape generation, local edits, and outpainting using the exact same model weights without VAE round trips.",
+    "ngl TRELLIS.3 is a neat approach to 3D generation. Uses a 3.88B sparse Transformer operating on 16\u00b3 voxel blocks. It's VAE-free, so agents can inspect each step and chain local edits, surface refinements, or part assemblies with zero model swaps."
+   ],
+   "source": "TRELLIS.3  TRELLIS.3: A Unified 3D Generation Model for the Agent Era Skip to article Composing 3D Workflows with Agents An agent inspects the current geometry, decides what to change, and invokes TRELLIS.3 to generate or modify the selected region. Each result becomes the starting point for the next operation. Flexible Conditioning Interface Start with the same image. Add clay renders, close-ups, or other views to see how each changes the shape and surface details. Composable 3D Operations Change the target region and its conditions to edit local geometry, create standalone parts, or generate a whole object with the same model. Method TRELLIS.3 decouples model training from workflow design . The model learns to generate geometry within a specified region. At inference time, creators or agents can inspect each result before choosing where to work next, which references to use, and what to keep. Unified Target-Domain Generation Generating a whole shape, editing a region, refining details, and creating a separate part all reduce to one problem: generate geometry within a specified 3D region given a set of conditions. Whole shape Local edit Refinement Separate part Light green marks target blocks \u03a9, dark green marks context, and gray marks the remaining existing blocks. Start with an empty grid. Use a reference image to generate the cup and handle across the full volume. Select the handle and its joints. The adjacent cup wall provides geometric context so the new handle joins the cup. Use the coarse shape to locate the surface. Generate details only in a thin shell around it on a finer grid. A mask identifies the handle and the cup\u2019s point cloud guides placement. Without having to continue the cup wall, the model can complete the hidden contact faces. We divide a 3D grid into blocks of 16\u00b3 voxels each. The blocks selected for generation form the target domain \u03a9 . Given this domain and the input conditions, the full sampling process \ud835\udca2 \u03b8 produces the geometry field G \u03a9 out within \u03a9: G \u03a9 out = \ud835\udca2 \u03b8 ( \u03a9 , \ud835\udc9e sem , \ud835\udc9e spat , \ud835\udc9e geom ) . \u03a9 determines where the model can write . Three optional conditions describe what to generate, how to align it in space, and which existing surfaces to continue. \u03a9 Target domain Full volume Surface shell Edit / part region Outpainting region Where can the model write? The light green blocks form a 3D mask that can cover the full volume, follow a surface, isolate an edit or a part, or extend beyond the scene boundary. \ud835\udc9e sem Semantic references Front RGB Side RGB Clay render Close-up Part mask Part crop What should the model generate? Combine text with views and part crops. For \u201cGenerate the handle as a separate part,\u201d use several views of the cup, a 2D mask selecting the handle, and a close-up. \ud835\udc9e spat Spatial cues 3D-anchored patches Full point cloud Partial point cloud Where does it go, and how big is it? Image features anchored in 3D and surface point clouds can guide alignment separately or together. The generated surface need not pass through every reference point. \ud835\udc9e geom Geometric context Separate part \u00b7 None Edit \u00b7 Surrounding halo Outpaint \u00b7 Shared face Which surfaces should continue? The model reads the dark green neighboring blocks and leaves the gray blocks untouched. Context surrounds the light green patch on the cup or follows the shared boundary across the roof and walls. Changing the domain and conditions lets the same model weights serve different tasks and scales. For instance, the model can draft a whole shape on a coarse grid, then refine only the blocks near its surface on a finer grid. VAE-Free Explicit Geometry Modeling Composing operations requires each step to read the previous result directly. TRELLIS.3 uses the same explicit surface displacement field for generated geometry and existing context. Each voxel stores the displacement from its center to the nearest surface. No inside\u2013outside labels are needed, so the field can represent open surfaces and non-manifold geometry. TRELLIS.3 encodes each displacement as a four-dimensional vector on the unit sphere \ud835\udd4a\u00b3 and applies flow matching directly to this field. Select the handle Predict the field Write back & reuse On a fixed grid, only target blocks are updated. All other field values stay unchanged and can be reused without a VAE round trip. Model Architecture A 3.88B-parameter sparse Transformer processes noisy target blocks alongside clean geometric context. Separate branches supply semantic and spatial cues. Hierarchical packing reduces the number of tokens in the backbone, while local skip connections preserve fine detail for the decoder. Composing Workflows at Inference Time TRELLIS.3 learns individual geometric operations. At inference time, creators or agents can use each result to select the next region, extract a point cloud, render a reference view, or supply geometric context. Arrows labeled TRELLIS.3 indicate calls to the same model. Coarse-to-fine Full volume TRELLIS.3 Surface shell TRELLIS.3 Refined sha",
+   "category": "video"
+  },
+  "841652040": {
+   "tweets": [
+    "Open Game Master lets you run AI-driven D&D 5e campaigns using local models (tested on 16GB VRAM GPUs), API keys, or ChatGPT/Grok subs. The app enforces all dice rolls, HP, and rules while the model just narrates. Free & open source on Windows and Android.",
+    "ngl decoupling story narration from rule enforcement is the move for AI gaming. Open Game Master uses the app for D&D 5e rules and stats so the LLM doesn't lose the thread. MIT licensed, supports voice chat, fog of war maps, and runs locally or host-free via Cloudflare."
+   ],
+   "source": "Open Game Master \u2013 Self hosted D&D server with AI dungeon master  Open Game Master - AI Game Master for D&D 5e, on your machine Skip to content AI Game Master \u00b7 D&D 5e \u00b7 Runs on your machine OPEN G A M E M A S T E R Multiplayer D&D 5e campaigns run by an AI Game Master, or by a human one. The AI tells the story and the app enforces the rules, so play stays fair, consistent and accurate. Bring a local model, an API key, or the ChatGPT or Grok subscription you already pay for. Download for Windows version 0.39.1 \u00b7 auto-detected \u25be Get it on Google Play for Android \u25be Server app host a group \u00b7 v 0.48.1 Free & open source \u00b7 MIT licensed \u00b7 system requirements \u00b7 watch the trailer SCROLL No hosting required Your own server is welcome, never required. Play with friends anywhere, with or without AI. See it played Watch the showcase Plays from YouTube once you press play. Three ways to play Every feature, with or without a server Nothing is locked behind a server. Pick the setup that fits your table, and change your mind any time. FULL EXPERIENCE \u00b7 AI ON Your own server One computer runs the server app, at home or rented in the cloud, and your party joins with an invite code. Real-time multiplayer, voice, and the AI Game Master on a local model, an API key, or a subscription you already pay for. HUMAN GM \u00b7 NO SERVER TO RUN App & human GM Host a world from the desktop or mobile app and share one room code or QR invite. A secure Cloudflare tunnel lets friends join from anywhere, live voice included, and a human runs the table. Nothing to install beyond the app. YOUR AI \u00b7 NO SERVER TO RUN App & your AI Paste your OpenAI key once, or on desktop let Codex, Grok Build or another agent you already pay for narrate and paint, and the full AI Game Master switches on for every campaign on your device. No server to run and no local model required. 01 Your own server 02 App & human GM 03 App & your AI Not sure which fits? The knowledge base walks through all three. The table, mid-combat A live session The party's portraits and hit points down the side, initiative across the top, the battle map and quest at hand, and your turn's cards below, all kept by the app. What's at the table A whole VTT that runs itself I The app enforces the rules The AI is the narrator, not the rules engine. Dice, combat, hit points, conditions, spell slots, resources and turn order are worked out by the app instead of the model's memory, so play stays fair, consistent and accurate. II A story that keeps its thread In the background the app drafts story beats and larger arcs for the narrator to follow, so it does not get lost, sidetracked or stuck in a loop. Explore wherever you like and the plot keeps up. III Bring your own AI Run a model on your own hardware (tested on 16 GB graphics cards), connect a cloud API, or hand the table to a CLI agent you already use, like Codex, Grok Build or Claude Code. No AI subscription or service is tied to the app. IV Cards, maps & fog of war Fights play out with cards on procedurally generated dungeon maps, with real fog of war and line of sight for every character. Optional image generation through a cloud provider or ComfyUI paints characters, scenes and campaign art. V Solo or with friends Play alone or with friends online in real time, with voice chat built in. AI companions with sheets of their own can join the party: the AI plays them outside combat, and you can take their turns in a fight. VI Host it your way Run a dedicated server for your party, or skip all that and host straight from the app through a secure Cloudflare tunnel. Friends join with a code or a QR invite, even from a web browser with nothing installed. VII Run the table yourself Don't want an AI GM? In human GM mode a person narrates and the app still runs the tabletop, the multiplayer and the rules, with a GM console and an assisted mode that can hand the AI the monsters. VIII Build in the workshop Create characters, encounters, monsters, items, maps and lore, or whole worlds and stories. Reuse what you make across campaigns, or share it with your friends. How it works The narrator never owns the numbers 1 2 3 The app enforces the rules. Dice, attacks, hit points, spell slots, conditions, resources, turn order and the death track are computed by the app from the SRD 5.1 rules. The model touches game state only through validated, audit-logged tools. The AI drives the table. It requests rolls, starts and runs combat, plays NPCs and companions, and decides when to spotlight a player, treating messages as intent, never outcome. It follows a secret story arc. Every campaign gets a hidden spine. In the background the app plans story beats and larger arcs as chapters close, so the plot moves on without the model losing the thread or rewriting history. What each setup gives you. Your own server The server app, running on a computer at home or on one you rent in the cloud. Everyone joins it, and it can run the AI Game Master. App & human GM The desktop or m",
+   "category": "agents"
   }
  },
  "approved": [],
@@ -790,14 +777,19 @@
  "stats": {
   "drafts": 2,
   "majors": 37,
-  "quotes": 15,
+  "quotes": 17,
   "chats": 0
  },
  "cool": {
-  "gemini-3.8-flash|0": "2027-01-01T16:03:29.253236+00:00",
-  "gemini-3.7-flash|0": "2027-01-01T16:04:44.345695+00:00",
-  "gemini-3.6-flash|0": "2027-01-01T16:05:59.425947+00:00",
-  "gemini-3.5-flash|0": "2027-01-01T16:07:14.474004+00:00"
+  "search|gemini-3.8-flash|0": "2027-01-01T22:11:27.156643+00:00",
+  "search|gemini-3.7-flash|0": "2027-01-01T22:11:27.256160+00:00",
+  "search|gemini-3.6-flash|0": "2027-01-01T22:11:27.352463+00:00",
+  "search|gemini-3.5-flash|0": "2027-01-01T22:11:27.442416+00:00",
+  "search|gemini-3-flash-preview|0": "2027-01-01T22:11:27.540730+00:00",
+  "search|gemini-2.5-flash|0": "2027-01-02T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2027-01-01T22:14:44.867249+00:00",
+  "gemini-3.7-flash|0": "2027-01-01T22:13:59.939827+00:00",
+  "gemini-3.6-flash|0": "2027-01-01T22:16:26.022293+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -850,8 +842,8 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2027-01-01T16:04:14.869128+00:00",
- "last_scan": "2027-01-01T07:29:11.397147+00:00",
+ "last_digest": "2027-01-01T22:09:25.346322+00:00",
+ "last_scan": "2027-01-01T22:09:25.346453+00:00",
  "credits": {
   "month": "2027-01",
   "used": [
@@ -937,16 +929,16 @@
  "cmds_v": 6,
  "daily": {
   "day": "2027-01-01",
-  "n": 6,
+  "n": 8,
   "min_done": false,
   "night_major": 1,
   "sec_calls": 2
  },
  "last_release_watch": "2027-01-01",
- "web_note": "Last web scan: Hacker News: 22 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 19 | security watch failed: Gemini failed: run time budget used up",
+ "web_note": "Last web scan: Hacker News: 21 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 15",
  "last_rumor": "2027-01-01",
- "q_idx": 4,
- "last_web": "2027-01-01T07:29:15.726712+00:00",
+ "q_idx": 6,
+ "last_web": "2027-01-01T22:09:27.627111+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1501,7 +1493,22 @@
   "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
   "https://news.ycombinator.com/item?id=51130664",
   "https://twitter.com/mustafasuleyman/status/2137942334503370810",
-  "https://pathguided.com/reports/workhorses"
+  "https://pathguided.com/reports/workhorses",
+  "https://github.com/openai/codex/issues/71902",
+  "https://microsoft.github.io/TRELLIS.3/",
+  "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+  "https://news.ycombinator.com/item?id=51145835",
+  "https://news.ycombinator.com/item?id=51146328",
+  "https://timjansen.id/p/feed/post/21",
+  "https://news.ycombinator.com/item?id=51150413",
+  "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+  "https://juliptic.github.io/posts/2026/12/welp/",
+  "https://github.com/ianchitdas/Cadence",
+  "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+  "https://news.ycombinator.com/item?id=51150910",
+  "https://github.com/dimentary/dino-mp4",
+  "https://ooopsie.dev/",
+  "https://opengamemaster.com/"
  ],
  "styles": [
   {
@@ -4404,13 +4411,6 @@
  ],
  "repo_pool": [
   {
-   "name": "crispens/fanqiecli",
-   "url": "https://github.com/crispens/fanqiecli",
-   "desc": "\ud83c\udf45 \u756a\u8304\u5c0f\u8bf4\u4e0b\u8f7d\u5668 & \u514d\u8d39\u5728\u7ebf\u9605\u8bfb\u5668 \u00b7 \u5355\u6587\u4ef6 CLI \u4e0e AI Agent Skill | Fanqie Novel Downloader",
-   "stars": 328,
-   "t": "2026-12-17T10:06:00.291661+00:00"
-  },
-  {
    "name": "huizhi-ai/AI-IAM",
    "url": "https://github.com/huizhi-ai/AI-IAM",
    "desc": "Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)",
@@ -4822,6 +4822,13 @@
    "desc": "Transcript-first Bilibili video reader plugin & MCP server for Google Antigravity, Claude Code, and Codex \u2014 persistent QR login with auto-refresh, cursor-paged ",
    "stars": 138,
    "t": "2027-01-01T07:29:20.908622+00:00"
+  },
+  {
+   "name": "7shdcd77cb-ship-it/awesome-free-ai-apis",
+   "url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
+   "desc": "3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with daily auto-validator \u2014 b",
+   "stars": 376,
+   "t": "2027-01-01T22:09:41.330469+00:00"
   }
  ],
  "last_deals": "2026-12-31",
@@ -5145,6 +5152,64 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2027-01-01T22:12:10.763310+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI video demo \u00b7 Hacker News, 519 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://microsoft.github.io/TRELLIS.3/\n\nTRELLIS.3\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: TRELLIS.3 introduces a VAE-free 3.88B sparse Transformer that lets AI agents chain 3D generation, edits, and outpainting with a single model.\n\n1)\n\u27e6T\u27e7Microsoft's TRELLIS.3 looks super cool for 3D gen. It's a 3.88B parameter sparse transformer built for agents. Because it's completely VAE-free, you can do full shape generation, local edits, and outpainting using the exact same model weights without VAE round trips.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl TRELLIS.3 is a neat approach to 3D generation. Uses a 3.88B sparse Transformer operating on 16\u00b3 voxel blocks. It's VAE-free, so agents can inspect each step and chain local edits, surface refinements, or part assemblies with zero model swaps.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:841530763"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:841530763"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:841530763"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:841530763"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2027-01-01T22:14:12.040964+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 62 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://opengamemaster.com/\n\nOpen Game Master \u2013 Self hosted D&D server with AI dungeon master\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: It solves LLM rule hallucinations in RPGs by using a dedicated app engine to enforce D&D 5e mechanics while the AI strictly handles narration.\n\n1)\n\u27e6T\u27e7Open Game Master lets you run AI-driven D&D 5e campaigns using local models (tested on 16GB VRAM GPUs), API keys, or ChatGPT/Grok subs. The app enforces all dice rolls, HP, and rules while the model just narrates. Free & open source on Windows and Android.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl decoupling story narration from rule enforcement is the move for AI gaming. Open Game Master uses the app for D&D 5e rules and stats so the LLM doesn't lose the thread. MIT licensed, supports voice chat, fog of war maps, and runs locally or host-free via Cloudflare.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:841652040"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:841652040"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:841652040"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:841652040"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 2,
@@ -5167,7 +5232,7 @@
  "img_reason": "off",
  "img_off_until": "2027-01-01T19:26:39.871569+00:00",
  "img_warned": "2027-01-01",
- "diag_check": "15:59 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "22:09 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5966,7 +6031,7 @@
    "t": "2027-01-01T07:29:08.009745+00:00"
   }
  },
- "diag_digest": "16:04 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "22:09 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Read post : Introducing Grok 5",
@@ -5999,13 +6064,13 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2027-01-01T16:04:14.869243+00:00",
- "last_dur": 311,
- "last_sent": "2027-01-01T16:04:14.869248+00:00",
+ "last_run": "2027-01-01T22:14:12.041046+00:00",
+ "last_dur": 307,
+ "last_sent": "2027-01-01T22:14:12.041051+00:00",
  "paused": false,
  "last_ft": "2026-12-31",
  "last_ideas": "2026-12-29",
- "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 1 fresh | 'I tested the new AI model' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei",
+ "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
  "repo_i": 2,
  "last_repo": "2026-12-31",
  "hooks": [

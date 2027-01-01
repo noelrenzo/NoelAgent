@@ -507,7 +507,8 @@
   "https://openai.com/index/animating-worlds",
   "https://openai.com/index/surprising-agent-behavior-in-eim1",
   "https://artificialanalysis.ai/articles/deeprsi-v1-1",
-  "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "https://huggingface.co/blog/agentic-resource-discovery"
  ],
  "init": [
   "OpenAI",
@@ -521,22 +522,25 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [],
- "week_log": [
+ "buffer": [
   {
-   "t": "2026-12-23T21:39:28.796894+00:00",
-   "title": "Animating worlds",
-   "url": "https://openai.com/index/animating-worlds",
-   "category": "Creative AI (3D, animation, design)",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "text": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data Back to Articles Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data Published December 30, 2026 Update on GitHub Upvote - shaun smith evalstate Follow Ramanathan V Guha rvguha Follow guest TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and skills to data Back in June, we introduced Agentic Resource Discovery alongside hf discover , giving agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability in a config file or crowding thousands of tool descriptions into the context window. ARD reaches 1.0 , stabilizing the protocol around three core pieces: One entry model with AI Catalog ( ai-catalog.json ). Every ARD entry\u2014and every search result\u2014is now a standard AI Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic multi-version resolution, and trustManifests for contributor identity, provenance, and compliance attestations. Open vocabularies via JSON-LD ( @context ). Entries keep a compact default envelope while letting domains attach typed metadata\u2014such as okf:* fields for statistical tables and financial concepts\u2014that registries can index and filter on without changing the core specification. Built-in federation with provenance. Registries expose a simple HTTP POST /search baseline and can federate queries across upstream services while preserving source attribution and keeping credentials scoped to each boundary. Because ARD envelopes are keyed by media type, the exact same discovery layer that surfaces an MCP server or an Agent Skill can also surface a dataset . That's where OKF (the Open Knowledge Format ) comes in: if MCP describes tools and Skills describe instructions, OKF describes data \u2014what a variable measures, its units and caveats, where it comes from, and how to query it\u2014in plain Markdown and frontmatter that language models read naturally. To put ARD 1.0 and OKF to work together, we're making Banyan , which was first published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing Discover endpoint with it so agents can search across tools, skills, and open data in one place. See Banyan in action With Banyan connected, ask your agent a question\u2014without giving it any SEC or World Bank connectors, custom prompts, or pre-configured API docs: Did Apple spend more on R&D in 2023 than the whole of Spain? Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars. Instead of returning a scraped web page or a pre-chunked passage, Banyan returns the matching OKF data records \u2014concise variable cards paired with source-level access templates and caveats: --- type: Financial Statement Concept title: Research and Development Expense \u2014 SEC EDGAR description: Amount of expense for research and development. Includes cost for computer software product to be sold, leased, or otherwise marketed... source: ./ _access.md taxonomy: us-gaap concept: ResearchAndDevelopmentExpense periodType: duration unit: currency representativeQueries: - What is the total expense for research and development? - Can you tell me the amount spent on research and development this period? --- Reports `us-gaap:ResearchAndDevelopmentExpense` (duration) per company, by fiscal period, from SEC XBRL filings: GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json Caveats (from sec-edgar/_ access.md): - Zero-pad `cik` to 10 digits ( `{cik:0>10}` ) after resolving ticker via company _tickers.json. - Do not rely on `frame` (`CY < year > `) for non-calendar fiscal years; select `10-K` / `20-F` filings (~350\u2013380 day duration) and read the fiscal year from `end[:4]`. With the exact concept name, URL template, and filing caveats in hand\u2014plus the corresponding OKF cards for the World Bank's GB.XPD.RSDV.GD.ZS and NY.GDP.MKTP.CD indicators\u2014the agent calls the original publishers directly: GET https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/ResearchAndDevelopmentExpense.json GET https://api.worldbank.org/v2/country/ESP/indicator/GB.XPD.RSDV.GD.ZS;NY.GDP.MKTP.CD?format=json&source=2&date=2020:2023&per_page=1000 And synthesizes the answer: Apple's R&D expense for fiscal 2023 (year ended 2023-09-30) was $29.915B from its 10-K at the SEC. Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP\u2014about $24.2B \u2014from the World Bank WDI. So yes, by roughly $5.7B . Nothing about the SEC or the World Bank had to be hardcoded into the agent. Faster, leaner, and a big win for smaller models Banyan is retrieval-augmented generation, except what gets retrieved is a description of a data source rather than a passage of text\u2014the agent still goes straight to the publisher for live numbers. Even frontier models that can hunt down public data with a shell and an internet connection routinely burn turns rediscovering unfamiliar schemas from scratch. On one of our test questions about sled-dog populations in Greenland, a frontier model went straight to Statistics Greenland, checked \"farm animals\" , came up empty, and spent extra turns exploring before finding the table filed under \"tourism\" . Handing the model the right OKF record skips that guesswork. For smaller open-weight models, the effect is even more pronounced. Knowledge of which publisher holds which indicator, under what table code and API convention, no longer needs to sit inside model weights\u2014and adding new data sources requires zero retraining. Across 18 multi-step public-data questions (five runs per model, 720 attempts per setup), giving agents live discovery cut average wall time by 65% (130.8s to 45.9s), agent context and output tokens by 56% (41.2k to 18.3k uncached + output tokens, and 83% fewer cumulative input tokens across turns), and average inference cost by 50% (4.30\u00a2 to 2.15\u00a2, including discovery inference)\u2014while matching or improving accuracy on every model tested. Files on disk, CPU Spaces, and federated private data Looking at the OKF snippet above makes another finding easy to understand: at Banyan's current size, if you sync the huggingface/banyan-okf bucket straight to disk and let a coding agent access the directory, it already works remarkably well. Because OKF records are plain, self-contained Markdown files, even simple file search gets agents to the right API fast. Wrapping OKF in an ARD 1.0 service solves everything that breaks once you move past a single local directory: Catalogs grow, and not every agent has a filesystem. Syncing hundreds of thousands of files to every machine turns into hosts.txt before DNS\u2014and assistants in browsers, mobile apps, or remote MCP clients can't grep a local disk at all. Search can improve under the hood without touching the agent. ARD decouples clients from how a registry ranks entries. As a practical note on how huggingface/banyan-search is set up: the entire 125,000+ document index runs self-contained on a standard Hugging Face CPU Space, using BAAI/bge-small-en-v1.5 over precomputed float16 vectors in memory to serve both the typed MCP tool and ARD POST /search \u2014no external API keys, and queries never leave the Space. Pairing vector recall with a small decision-model reranker, as banyan.neuralweb.dev does, pushes retrieval precision higher still while speaking the exact same ARD 1.0 protocol. Your private data + the world's open data. Inside an organization, even knowing a table exists can be access-controlled. You can generate OKF descriptions from your existing warehouse metadata catalog, host an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, and federate outbound queries to public registries like Banyan and Hugging Face Discover. Your private data stays in your warehouse, open data stays with its publishers, and agents navigate both through one interface. What's in Banyan today? We're starting with over 125,000 variables spanning companies, countries, states, counties, industries, and ocean regions, described at the level of individual variables so an agent lands on the exact measure it needs rather than a top-level portal: Source Variables Entities Examp",
    "facts": [
-    "OpenAI announced a preview of OpenAI Voyager for creating and refining fully editable animations.",
-    "One of the first models in the program is GPT-Ada, which can write code and use professional 3D tools.",
-    "GPT-Ada can create characters, environments, and camera movements for animated films.",
-    "Artists can edit each element independently to revisit creative decisions throughout production.",
-    "GPT-Ada can simulate physics, lighting, and material interactions using code.",
-    "The underlying 3D world built by the model can also be adapted for game development."
-   ]
-  },
+    "Agentic Resource Discovery (ARD) 1.0 and Open Knowledge Format (OKF) have been released to give AI agents a standard way to find and use data.",
+    "Banyan, a discovery service built on ARD and OKF, covers over 125,000 public variables from publishers like the SEC, World Bank, Eurostat, and US Census.",
+    "OKF describes data variables, units, caveats, and query templates in plain Markdown and frontmatter.",
+    "The system allows AI agents to fetch live numbers directly from publishers without hardcoded connectors.",
+    "Banyan is hosted on Hugging Face as an MCP client-compatible search service.",
+    "Testing showed live discovery cut average wall time by 65% and average inference cost by 50% across 18 multi-step public-data questions."
+   ],
+   "category": "Agents",
+   "topic": "agentic-resource-discovery",
+   "t": "2027-01-01T00:21:09.699983+00:00"
+  }
+ ],
+ "week_log": [
   {
    "t": "2026-12-24T08:41:06.022462+00:00",
    "title": "A Sonnet for Another Machine",
@@ -580,6 +584,35 @@
     "Defenders can still use Gemini to port code to post-quantum cryptography.",
     "Academic research and mathematical proofs like AlphaProof Code remain supported.",
     "The initiative aligns with government advisories on migrating to post-quantum encryption."
+   ]
+  },
+  {
+   "t": "2027-01-01T00:21:09.699983+00:00",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "category": "Agents",
+   "facts": [
+    "Agentic Resource Discovery (ARD) 1.0 and Open Knowledge Format (OKF) have been released to give AI agents a standard way to find and use data.",
+    "Banyan, a discovery service built on ARD and OKF, covers over 125,000 public variables from publishers like the SEC, World Bank, Eurostat, and US Census.",
+    "OKF describes data variables, units, caveats, and query templates in plain Markdown and frontmatter.",
+    "The system allows AI agents to fetch live numbers directly from publishers without hardcoded connectors.",
+    "Banyan is hosted on Hugging Face as an MCP client-compatible search service.",
+    "Testing showed live discovery cut average wall time by 65% and average inference cost by 50% across 18 multi-step public-data questions."
+   ]
+  },
+  {
+   "t": "2027-01-01T00:21:15.356459+00:00",
+   "title": "Read post : Introducing Grok 5",
+   "url": "https://x.ai/news/grok-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "X.AI launched Grok 5 in beta, positioned as a new frontier model for coding, engineering, and knowledge work.",
+    "Grok 5 exceeds all publicly available models on real-world SpaceX and Tesla engineering benchmarks.",
+    "API pricing is 50% off during the beta with higher usage limits.",
+    "Grok 5 was tested on guidance, navigation, and control (GNC) fundamentals for aerospace and robotics.",
+    "Grok 5 sets a new record on TeslaBench for embedded vehicle and Optimus software tasks.",
+    "On CodeBench 4.1, Grok 5 cost is $4.27 compared to Opus 5.6 at $15.62.",
+    "Grok 5 features capabilities in 3D world creation, physics simulations, and specialized multi-agent helper harnesses."
    ]
   }
  ],
@@ -762,13 +795,10 @@
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2027-01-01T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2026-12-31T19:08:05.544454+00:00",
-  "gemini-3.7-flash|0": "2026-12-31T19:07:20.591980+00:00",
-  "search|gemini-3.8-flash|0": "2026-12-31T19:06:47.824443+00:00",
-  "search|gemini-3.7-flash|0": "2026-12-31T19:06:47.916392+00:00",
-  "search|gemini-3.6-flash|0": "2026-12-31T19:06:48.009185+00:00",
-  "search|gemini-3.5-flash|0": "2026-12-31T19:06:48.121179+00:00",
-  "search|gemini-3-flash-preview|0": "2026-12-31T19:06:48.209544+00:00"
+  "gemini-3.8-flash|0": "2027-01-01T00:25:30.462960+00:00",
+  "gemini-3.7-flash|0": "2027-01-01T00:26:45.567687+00:00",
+  "gemini-3.6-flash|0": "2027-01-01T00:28:00.621127+00:00",
+  "gemini-3.5-flash|0": "2027-01-01T00:29:15.739985+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -907,17 +937,10 @@
  "cfg": {},
  "cmds_v": 6,
  "daily": {
-  "day": "2026-12-31",
-  "n": 4,
+  "day": "2027-01-01",
+  "n": 0,
   "min_done": false,
-  "slots_done": [
-   7,
-   11,
-   14,
-   17,
-   20
-  ],
-  "sec_calls": 3
+  "night_major": 1
  },
  "last_release_watch": "2026-12-31",
  "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | free tools failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
@@ -3560,25 +3583,33 @@
     "The Generative AI Prohibited Use Policy is updated to explicitly ban reducing cryptography security.",
     "Safeguards are rolling out on Gemini models Carbon and Neon."
    ]
+  },
+  {
+   "t": "2027-01-01T00:21:09.699983+00:00",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "category": "Agents",
+   "facts": [
+    "Agentic Resource Discovery (ARD) 1.0 and Open Knowledge Format (OKF) have been released to give AI agents a standard way to find and use data.",
+    "Banyan, a discovery service built on ARD and OKF, covers over 125,000 public variables from publishers like the SEC, World Bank, Eurostat, and US Census.",
+    "OKF describes data variables, units, caveats, and query templates in plain Markdown and frontmatter.",
+    "The system allows AI agents to fetch live numbers directly from publishers without hardcoded connectors."
+   ]
+  },
+  {
+   "t": "2027-01-01T00:21:15.356459+00:00",
+   "title": "Read post : Introducing Grok 5",
+   "url": "https://x.ai/news/grok-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "X.AI launched Grok 5 in beta, positioned as a new frontier model for coding, engineering, and knowledge work.",
+    "Grok 5 exceeds all publicly available models on real-world SpaceX and Tesla engineering benchmarks.",
+    "API pricing is 50% off during the beta with higher usage limits.",
+    "Grok 5 was tested on guidance, navigation, and control (GNC) fundamentals for aerospace and robotics."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "gemini live",
-   "t": "2026-12-16T23:01:57.497311+00:00",
-   "urls": [
-    "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "tokenizers",
-   "t": "2026-12-16T23:02:09.540180+00:00",
-   "urls": [
-    "https://huggingface.co/blog/tokenizers-v1-release"
-   ],
-   "bundled": false
-  },
   {
    "topic": "smolswarm",
    "t": "2026-12-17T16:30:16.521310+00:00",
@@ -3802,9 +3833,25 @@
     "https://artificialanalysis.ai/articles/deeprsi-v1-1"
    ],
    "bundled": true
+  },
+  {
+   "topic": "agentic-resource-discovery",
+   "t": "2027-01-01T00:21:09.699983+00:00",
+   "urls": [
+    "https://huggingface.co/blog/agentic-resource-discovery"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "grok-5",
+   "t": "2027-01-01T00:21:15.356459+00:00",
+   "urls": [
+    "https://x.ai/news/grok-5"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 0,
+ "gem_fail": 1,
  "last_weekly": "2026-12-27T20:10:56.827710+00:00",
  "last_bundle": "2026-12-31",
  "job_err": {
@@ -3815,7 +3862,7 @@
   "free tools": "2026-12-31"
  },
  "avail": {
-  "t": "2026-12-30T22:57:52.482956+00:00",
+  "t": "2027-01-01T00:21:03.877965+00:00",
   "names": [
    "gemini-2.5-flash-preview-tts",
    "gemini-2.5-pro-preview-tts",
@@ -4942,7 +4989,7 @@
  "img_reason": "off",
  "img_off_until": "2026-12-31T11:01:45.667167+00:00",
  "img_warned": "2026-12-31",
- "diag_check": "19:01 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "00:26 UTC official sources: 2 new posts, 1 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5709,15 +5756,15 @@
  ],
  "picks_t": "2026-12-27T15:45:59.526341+00:00",
  "skipped_jobs": [
-  "daily ideas",
   "comparison ideas",
   "weekly recap",
   "monthly article",
   "evening roundup",
-  "posting windows"
+  "posting windows",
+  "security watch"
  ],
- "last_run": "2026-12-31T19:05:53.479223+00:00",
- "last_dur": 267,
+ "last_run": "2027-01-01T00:26:15.740268+00:00",
+ "last_dur": 311,
  "last_sent": "2026-12-31T19:05:53.479226+00:00",
  "paused": false,
  "last_ft": "2026-12-31",
@@ -5728,5 +5775,6 @@
  "hooks": [
   "Stop paying for AI agents. Build your own local desktop automation stack with th",
   "Build an entire AI video editing and motion graphics workflow with these free op"
- ]
+ ],
+ "gap_pending": "\u26a0\ufe0f I was not running for about 5h 15m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
 }

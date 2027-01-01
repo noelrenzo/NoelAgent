@@ -508,7 +508,9 @@
   "https://openai.com/index/surprising-agent-behavior-in-eim1",
   "https://artificialanalysis.ai/articles/deeprsi-v1-1",
   "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-  "https://huggingface.co/blog/agentic-resource-discovery"
+  "https://huggingface.co/blog/agentic-resource-discovery",
+  "https://x.ai/news/grok-5",
+  "https://artificialanalysis.ai/articles/grok-5"
  ],
  "init": [
   "OpenAI",
@@ -522,24 +524,7 @@
   "Qwen",
   "Artificial Analysis"
  ],
- "buffer": [
-  {
-   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-   "url": "https://huggingface.co/blog/agentic-resource-discovery",
-   "text": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data Back to Articles Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data Published December 30, 2026 Update on GitHub Upvote - shaun smith evalstate Follow Ramanathan V Guha rvguha Follow guest TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and skills to data Back in June, we introduced Agentic Resource Discovery alongside hf discover , giving agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability in a config file or crowding thousands of tool descriptions into the context window. ARD reaches 1.0 , stabilizing the protocol around three core pieces: One entry model with AI Catalog ( ai-catalog.json ). Every ARD entry\u2014and every search result\u2014is now a standard AI Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic multi-version resolution, and trustManifests for contributor identity, provenance, and compliance attestations. Open vocabularies via JSON-LD ( @context ). Entries keep a compact default envelope while letting domains attach typed metadata\u2014such as okf:* fields for statistical tables and financial concepts\u2014that registries can index and filter on without changing the core specification. Built-in federation with provenance. Registries expose a simple HTTP POST /search baseline and can federate queries across upstream services while preserving source attribution and keeping credentials scoped to each boundary. Because ARD envelopes are keyed by media type, the exact same discovery layer that surfaces an MCP server or an Agent Skill can also surface a dataset . That's where OKF (the Open Knowledge Format ) comes in: if MCP describes tools and Skills describe instructions, OKF describes data \u2014what a variable measures, its units and caveats, where it comes from, and how to query it\u2014in plain Markdown and frontmatter that language models read naturally. To put ARD 1.0 and OKF to work together, we're making Banyan , which was first published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing Discover endpoint with it so agents can search across tools, skills, and open data in one place. See Banyan in action With Banyan connected, ask your agent a question\u2014without giving it any SEC or World Bank connectors, custom prompts, or pre-configured API docs: Did Apple spend more on R&D in 2023 than the whole of Spain? Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars. Instead of returning a scraped web page or a pre-chunked passage, Banyan returns the matching OKF data records \u2014concise variable cards paired with source-level access templates and caveats: --- type: Financial Statement Concept title: Research and Development Expense \u2014 SEC EDGAR description: Amount of expense for research and development. Includes cost for computer software product to be sold, leased, or otherwise marketed... source: ./ _access.md taxonomy: us-gaap concept: ResearchAndDevelopmentExpense periodType: duration unit: currency representativeQueries: - What is the total expense for research and development? - Can you tell me the amount spent on research and development this period? --- Reports `us-gaap:ResearchAndDevelopmentExpense` (duration) per company, by fiscal period, from SEC XBRL filings: GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json Caveats (from sec-edgar/_ access.md): - Zero-pad `cik` to 10 digits ( `{cik:0>10}` ) after resolving ticker via company _tickers.json. - Do not rely on `frame` (`CY < year > `) for non-calendar fiscal years; select `10-K` / `20-F` filings (~350\u2013380 day duration) and read the fiscal year from `end[:4]`. With the exact concept name, URL template, and filing caveats in hand\u2014plus the corresponding OKF cards for the World Bank's GB.XPD.RSDV.GD.ZS and NY.GDP.MKTP.CD indicators\u2014the agent calls the original publishers directly: GET https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/ResearchAndDevelopmentExpense.json GET https://api.worldbank.org/v2/country/ESP/indicator/GB.XPD.RSDV.GD.ZS;NY.GDP.MKTP.CD?format=json&source=2&date=2020:2023&per_page=1000 And synthesizes the answer: Apple's R&D expense for fiscal 2023 (year ended 2023-09-30) was $29.915B from its 10-K at the SEC. Spain's 2023 R&D expenditure was 1.49% of a $1,619B GDP\u2014about $24.2B \u2014from the World Bank WDI. So yes, by roughly $5.7B . Nothing about the SEC or the World Bank had to be hardcoded into the agent. Faster, leaner, and a big win for smaller models Banyan is retrieval-augmented generation, except what gets retrieved is a description of a data source rather than a passage of text\u2014the agent still goes straight to the publisher for live numbers. Even frontier models that can hunt down public data with a shell and an internet connection routinely burn turns rediscovering unfamiliar schemas from scratch. On one of our test questions about sled-dog populations in Greenland, a frontier model went straight to Statistics Greenland, checked \"farm animals\" , came up empty, and spent extra turns exploring before finding the table filed under \"tourism\" . Handing the model the right OKF record skips that guesswork. For smaller open-weight models, the effect is even more pronounced. Knowledge of which publisher holds which indicator, under what table code and API convention, no longer needs to sit inside model weights\u2014and adding new data sources requires zero retraining. Across 18 multi-step public-data questions (five runs per model, 720 attempts per setup), giving agents live discovery cut average wall time by 65% (130.8s to 45.9s), agent context and output tokens by 56% (41.2k to 18.3k uncached + output tokens, and 83% fewer cumulative input tokens across turns), and average inference cost by 50% (4.30\u00a2 to 2.15\u00a2, including discovery inference)\u2014while matching or improving accuracy on every model tested. Files on disk, CPU Spaces, and federated private data Looking at the OKF snippet above makes another finding easy to understand: at Banyan's current size, if you sync the huggingface/banyan-okf bucket straight to disk and let a coding agent access the directory, it already works remarkably well. Because OKF records are plain, self-contained Markdown files, even simple file search gets agents to the right API fast. Wrapping OKF in an ARD 1.0 service solves everything that breaks once you move past a single local directory: Catalogs grow, and not every agent has a filesystem. Syncing hundreds of thousands of files to every machine turns into hosts.txt before DNS\u2014and assistants in browsers, mobile apps, or remote MCP clients can't grep a local disk at all. Search can improve under the hood without touching the agent. ARD decouples clients from how a registry ranks entries. As a practical note on how huggingface/banyan-search is set up: the entire 125,000+ document index runs self-contained on a standard Hugging Face CPU Space, using BAAI/bge-small-en-v1.5 over precomputed float16 vectors in memory to serve both the typed MCP tool and ARD POST /search \u2014no external API keys, and queries never leave the Space. Pairing vector recall with a small decision-model reranker, as banyan.neuralweb.dev does, pushes retrieval precision higher still while speaking the exact same ARD 1.0 protocol. Your private data + the world's open data. Inside an organization, even knowing a table exists can be access-controlled. You can generate OKF descriptions from your existing warehouse metadata catalog, host an internal ARD 1.0 endpoint behind your firewall that enforces per-caller permissions, and federate outbound queries to public registries like Banyan and Hugging Face Discover. Your private data stays in your warehouse, open data stays with its publishers, and agents navigate both through one interface. What's in Banyan today? We're starting with over 125,000 variables spanning companies, countries, states, counties, industries, and ocean regions, described at the level of individual variables so an agent lands on the exact measure it needs rather than a top-level portal: Source Variables Entities Examp",
-   "facts": [
-    "Agentic Resource Discovery (ARD) 1.0 and Open Knowledge Format (OKF) have been released to give AI agents a standard way to find and use data.",
-    "Banyan, a discovery service built on ARD and OKF, covers over 125,000 public variables from publishers like the SEC, World Bank, Eurostat, and US Census.",
-    "OKF describes data variables, units, caveats, and query templates in plain Markdown and frontmatter.",
-    "The system allows AI agents to fetch live numbers directly from publishers without hardcoded connectors.",
-    "Banyan is hosted on Hugging Face as an MCP client-compatible search service.",
-    "Testing showed live discovery cut average wall time by 65% and average inference cost by 50% across 18 multi-step public-data questions."
-   ],
-   "category": "Agents",
-   "topic": "agentic-resource-discovery",
-   "t": "2027-01-01T00:21:09.699983+00:00"
-  }
- ],
+ "buffer": [],
  "week_log": [
   {
    "t": "2026-12-24T08:41:06.022462+00:00",
@@ -614,6 +599,36 @@
     "On CodeBench 4.1, Grok 5 cost is $4.27 compared to Opus 5.6 at $15.62.",
     "Grok 5 features capabilities in 3D world creation, physics simulations, and specialized multi-agent helper harnesses."
    ]
+  },
+  {
+   "t": "2027-01-01T07:26:13.603863+00:00",
+   "title": "Read post : Introducing Grok 5",
+   "url": "https://x.ai/news/grok-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "xAI launched Grok 5 in beta, their new frontier model for coding, engineering, and knowledge work.",
+    "Grok 5 exceeds all publicly available models on real-world SpaceX and Tesla engineering benchmarks.",
+    "API pricing is 50% off during the beta period with substantially higher usage limits.",
+    "Grok 5 scored the highest of tested frontier models on SpaceX guidance, navigation, and control (GNC) evals.",
+    "The model set a new record on TeslaBench for embedded vehicle and Optimus software tasks.",
+    "Grok 5 demonstrates strong capabilities in building 3D worlds, rendering, and complex agentic coding tasks."
+   ]
+  },
+  {
+   "t": "2027-01-01T07:26:45.144982+00:00",
+   "title": "Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI models December 31, 202",
+   "url": "https://artificialanalysis.ai/articles/grok-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Grok 5 scores 60 on the Artificial Analysis Intelligence Index.",
+    "Grok 5 ranks #1 on AA-Briefcase with 1822 Elo for agentic knowledge work.",
+    "Significant improvements in terminal use with 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1.",
+    "Context window is 500K tokens.",
+    "Cache discount increased to 90% for Grok 5.",
+    "Grok 5 achieves a low hallucination rate of 6% on AA-Omniscience.",
+    "Available effort levels include low, medium, high, and max.",
+    "Grok 5 is currently available upon request on the SpaceX platform."
+   ]
   }
  ],
  "fail": {
@@ -626,7 +641,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 122,
+  "Z.ai": 123,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -638,87 +653,6 @@
   "Artificial Analysis": ""
  },
  "drafts": {
-  "624797776": {
-   "tweets": [
-    "CISA reportedly added 4 actively exploited flaws affecting GLPI, CAREL, and Nu.Validator to its KEV catalog. This is developing."
-   ],
-   "source": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach \ue804 Ravie Lakshmanan \ue802 Dec 30, 2026 Cyber Attacks / Vulnerability The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities ( KEV ) catalog, citing evidence of active exploitation. Details of the flaws are below - CVE-2020-15175 (CVSS score: 7.4) - A files or directories accessible to external parties vulnerability in the pluginimage.send.php endpoint of Teclib GLPI that could allow an unauthenticated remote attacker to submit crafted parameters that remove the .htaccess file protecting GLPI's files directory, potentially exposing sensitive files, including logs and user sessions, and enabling theft of administrator session credentials. (Fixed in GLPI version 9.5.2 in October 2020) CVE-2026-52728 (CVSS score: 8.9) - An improper control of generation of code vulnerability in pluginsGLPI genericobject plugin that could allow an authenticated user with permission to update genericobject object types to inject PHP code into generated locale files, leading to arbitrary code execution in the web-server context. (Fixed in genericobject version 2.14.15 in July 2026) CVE-2026-149358 (CVSS score: 9.3) - A use of weak credentials vulnerability in CAREL boss supervisors that could allow a remote attacker with access to the web management interface to use predictable credentials for a built-in privileged account and obtain facilitate administrative access, expose supervision data, and allow changes to settings such as set points, schedules, and alarms, potentially disrupting refrigeration and HVAC supervision. (Fixed in Service Pack 1.15.0 or Service Pack 1.15.0 hotfix 20260501 in December 2026) CVE-2026-161211 (CVSS score: 9.8) - An improper control of generation of code vulnerability in Validator Nu.Validator that could allow an unauthenticated remote attacker to supply a malicious schema to an affected checker web service and result in arbitrary command execution in the context of the user running the checker service. (Fixed in nu.validator:validator version 26.12.22 and vnu-jar version 26.12.22) CVE-2026-52728 and CVE-2026-46422 Can Be Chained It's currently not known how CVE-2020-15175 or CVE-2026-52728 are being exploited in the wild, or who is behind them. \"The vulnerability has been observed chained with a separate authorization weakness to achieve unauthenticated remote code execution,\" CISA said about CVE-2026-52728. Security researcher Carlos Eduardo Zambelli Aloi, who is credited with discovering CVE-2026-52728 alongside Calil Khalil, said GLPI is \"still widely used in Brazilian companies - particularly in IT and service desk operations,\" describing CVE-2026-52728 as an authenticated remote code execution in the genericobject plugin. \"Any user with 'UPDATE' permissions for 'genericobject' types can inject arbitrary code by manipulating the type name within a PHP locale file generated by the plugin,\" Zambelli Aloi said in a LinkedIn post. What's more, the vulnerability can also be chained with another high-severity stored cross-site scripting ( XSS ) flaw in the \"formcreator\" plugin ( CVE-2026-46422 , CVSS score: 7.3) that could allow a user who can edit form metadata to stage JavaScript that executes in the browser session of users who open the wizard, including Self-Service users. \"Individually, each vulnerability is significant. When chained together, however, they become something else entirely: the XSS executes within the session of whoever opens the wizard,\" the researcher said. \"If that user happens to be a Super-Admin, the attacker inherits their session, gaining the privileges required to exploit the RCE vulnerability in the 'genericobject' plugin. The attack path leads from writing data into a form all the way to code execution on the host.\" CAREL Warns of Exploitation in November 2026 In an advisory released last week, CAREL said it detected active exploitation of CVE-2026-149358 in November 2026 as a zero-day but did not share any further specifics. \"CAREL is aware that in some cases this vulnerability has been exploited,\" it said . \"The risk is significantly reduced if the product is not directly accessible from the Internet and has been configured following the security guidelines already provided by CAREL.\" CAREL is urging customers to hunt their environments for indicators of compromise (IoCs), such as unexpected privileged logins, specifically from unknown IP addresses. Breach of W3C The addition of CVE-2026-161211 follows a security breach o",
-   "category": "Security"
-  },
-  "624800698": {
-   "tweets": [
-    "Reportedly, the Apache Software Foundation was breached via a public Apache Syncope demo exposing backups and credentials. Story is developing."
-   ],
-   "source": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials \ue804 Swati Khandelwal \ue802 Dec 30, 2026 Data Breach / Vulnerability An intruder gained access to some of the Apache Software Foundation' s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation's own identity management software, and the intrusion was identified on December 8. The demo gave visitors administrator credentials for testing. A connector included by default in affected Syncope versions lets an administrator run commands on the server, a flaw now tracked as CVE-2026-149407 . The foundation has taken the demo offline, closed the paths the intruder used, replaced credentials that may have been exposed, and contacted the projects and parties that need to take action. \"We do not believe any ASF project's source code or releases were affected,\" the notice says. The security notice does not say whether any data was copied, whether any exposed credentials have been used elsewhere, or who was behind the access. The Syncope project rates the flaw important, and CISA-ADP scored it 7.2 on the CVSS scale in the NVD listing . That score assumes an attacker who already holds administrator access, which is what the demo handed out. Three release branches are affected, and the two older ones get no fixed release of their own, according to the project's security advisory . Branch Affected releases Fix 3.0.x 3.0.0-M0 through 3.0.16 Move to 4.1.5 or 4.2.0 4.0.x 4.0.0-M0 through 4.0.9 Move to 4.1.5 or 4.2.0 4.1.x 4.1.0-M0 through 4.1.4 Upgrade to 4.1.5 or 4.2.0 Installing the new version is not the last step. The project tells administrators to: Upgrade to 4.1.5 or 4.2.0, released December 18 and available from the project's fixed releases page. On every version, including after an upgrade, check that the ConnId CMD connector JAR is not in the configured bundles directory, and remove it if it is. Restart all Syncope Core instances. Review the other advisories fixed by the same releases, which close 24 flaws in all. Several need their own follow-up steps, according to the maintainers' combined announcement sent last week. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Application Security , data breach , Identity and Access Management , Open Source Security , Patch Management , Vulnerability \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images 24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login Flawed Signatures Let Research",
-   "category": "Security"
-  },
-  "624804306": {
-   "tweets": [
-    "Oscar Health reportedly disclosed three separate data breaches impacting over 8.1 million people, according to reports from SecurityWeek (@SecurityWeek). This is still developing."
-   ],
-   "source": "Oscar Health Data Breaches Impact 8.1 Million People - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Health insurance company Oscar Health has disclosed three data breaches impacting the personal and health insurance information of more than 8.1 million people. Member data was compromised in three separate incidents, reads a notice posted by Oscar Management Corporation, the administrative and management subsidiary of Oscar Health. Oscar says the vast majority of affected members were involved in only one of the three incidents. The insurer does not say whether the events are related. The company determined on November 23 that an employee account had been accessed without authorization and used to copy member information between November 22 and 23. It immediately resecured the account. On November 24, the company discovered that healthcare provider accounts were fraudulently registered to its provider portal. They were used to obtain member eligibility information and, in some cases, to file fake insurance claims that have been reversed. On or around December 12, the company discovered that the credentials of certain providers, brokers, and members had been compromised and used to log in to Oscar\u2019s portals and, in some cases, download member information. Advertisement. Scroll to continue reading. The credentials were obtained from sources outside Oscar, and the company reset the passwords for all affected accounts, the data breach notice shows. Depending on the incident, the compromised information includes names, addresses, contact information, dates of birth, Social Security numbers, diagnosis and other clinical information, health plan enrollment information, and health insurance claims details. The insurance company says the attacks did not impact its ability to serve members or partners. Oscar started notifying the potentially affected individuals on December 23, offering free identity monitoring services. The company also notified law enforcement and relevant regulators. In a notice to the Texas Attorney General\u2019s Office, Oscar revealed that 1,584,789 Texans were affected by the data breach. Reportedly , a total of 8,103,237 individuals were impacted by the three incidents. Related: ezTaxReturn Data Breach Impacts 2.6 Million People Related: Google Working to Identify Hacker Who Stole Gemini AI Code Related: Red Hat Investigating Ansible Galaxy Hack Related: Mistral AI Discloses Security Breach Affecting Vibe Users Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire PaperCut Rolls Out Patches for Exploited Zero-Days PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks ScyllaDB Cloud Breach Exposes Customer Data and Source Code AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Latest News Wyoming Becomes Fourth State to Declare Cyber Emergency in December Critical ByteDance AI Agent Vulnerability Exploited in Attacks ezTaxReturn Data Breach Impacts 2.6 Million People Google Working to Identify Hacker Who Stole Gemini AI Code CISO Conversations: James Blake, CISO of CISOs Red Hat Investigating Ansible Galaxy Hack Citrix Cloud Service Hacked via Known Apache Vulnerability HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure Trending Citrix Cloud Service Hacked via Known Apache Vulnerability Industrial Automation Giant Phoenix Contact Hit by Cyberattack PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks Mistral AI Discloses Security Breach Affecting Vibe Users UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack Blackboard Breach Triggers Global Learning Platform Outage Google Working to Identify Hacker Who Stole Gemini AI Code Red Hat Investigating Ansible Galaxy Hack Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through exper",
-   "category": "Security"
-  },
-  "624813641": {
-   "tweets": [
-    "Heads up: According to SecurityWeek (@SecurityWeek), there is a critical vulnerability (CVE-2026-81735) in ByteDance's open source UI-TARS AI agent. It allows unauthenticated command execution and is reportedly being exploited as the situation develops."
-   ],
-   "source": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? Threat actors are exploiting a maximum-severity vulnerability in UI-TARS, an open source AI agent developed by TikTok parent company ByteDance, whose affected NPM packages remain unpatched. UI-TARS is a family of vision-language GUI agents that can operate computers by reading the screen. The open source project consists of multimodal models, a cross-platform desktop app, a command-line agent, and MCP servers. Tracked as CVE-2026-81735 (CVSS score of 10), the exploited vulnerability is a missing authentication issue that could lead to unauthenticated command execution. The issue exists because, when the MCP servers run in HTTP mode, the startServer.ts component defaults to listening to all network interfaces, rather than binding to localhost, as per the project\u2019s documentation. Furthermore, the command server exposes tools that allow anyone who can connect to run shell commands. The filesystem server is also affected, allowing an attacker to list, read, and write files inside allowed folders. No authentication is required for exploitation, as the underlying library implements an optional authentication middleware hook that neither of the vulnerable servers uses. The browser server also uses the vulnerable component. Advertisement. Scroll to continue reading. The insecure default was introduced in a June 2025 commit, and was reported privately by Pluto Security on June 8, 2026. On July 1, ByteDance reverted the default, setting the listening address back to localhost. However, the company merged the fix to GitHub but never pushed it to NPM. On November 9, 2026, the repository was archived, becoming read-only. The affected NPM packages include mcp-http-server 1.2.4, @agent-infra/mcp-server-commands 1.2.29, and @agent-infra/mcp-server-filesystem 1.2.29. \u201cPeople are still installing the packages. Between the CVE\u2019s publication on August 27 and December 26, NPM recorded 11,481 downloads of the command server and 12,721 of the filesystem server,\u201d Pluto notes . The security firm points out that all users downloading UI-TARS from NPM are being served the vulnerable version. Only those fetching the source code from GitHub get the patched iteration. Furthermore, Pluto says, even patched deployments are exposed to DNS rebinding (GHSA-h392-jwjc-v348), a type of attack where a threat actor serves a page they control, then changes the domain\u2019s DNS record to point to localhost. UI-TARS has protections against it, but they are turned on by default only for servers built with a new helper function, Pluto notes. Malicious extensions can also exploit the flaw. Pluto says it chained the two security weaknesses to take control of a laptop that was patched against CVE-2026-81735. In a lab environment, it targeted a vulnerable server and placed a web page on it. When the laptop accessed the page, it used DNS rebinding to run a command on the computer. However, the security firm notes that current versions of Chrome and Firefox blocked attacks launched from a public website but allowed those from a private network with access to localhost. Older browser versions may allow attacks from public domains. On December 26, VulnCheck flagged CVE-2026-81735 as exploited and added the bug to its KEV list, without sharing details on the observed exploitation or the attackers\u2019 identity. The security weakness has not been added to CISA\u2019s KEV catalog. Pluto published its post on December 28, warning that NPM still serves the vulnerable UI-TARS version (1.2.4). \u201cBetween the CVE\u2019s publication on August 27 and December 26, npm recorded 86,603 downloads of mcp-http-server, the UI-TARS library that contains both bugs and is installed with the command,\u201d Pluto notes. Related: Citrix Cloud Service Hacked via Known Apache Vulnerability Related: HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure Related: PaperCut Rolls Out Patches for Exploited Zero-Days Related: Three Movable Type Vulnerabilities Exploited in Attacks Written By Ionut Arghire Ionut Arghire is an international correspondent for SecurityWeek. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Ionut Arghire PaperCut Rolls Out Patches for Exploited Zero-Days PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days Three Movable Type Vulnerabilities Exploited in Attacks ScyllaDB Cloud Breach Exposes Customer Data and Source Code AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day Latest News Oscar Health Data Breaches Impact 8.1 Million People Wyoming Be",
-   "category": "Security"
-  },
-  "624818777": {
-   "tweets": [
-    "Reportedly, ezTaxReturn suffered a data breach on December 10 affecting about 2.6 million people. State authorities in Oregon and Wisconsin indicate exposed info includes names, SSNs, and W-2 tax documents. This is a developing story. cc @SecurityWeek cc @EduardKovacs"
-   ],
-   "source": "ezTaxReturn Data Breach Impacts 2.6 Million People - SecurityWeek SECURITYWEEK NETWORK: Cybersecurity News Webcasts Virtual Events Podcast ICS: ICS Cybersecurity Conference Connect with us Hi, what are you looking for? US online tax preparation service ezTaxReturn has suffered a data breach affecting approximately 2.6 million customers, according to information published by state authorities in Oregon and Wisconsin. A public statement from ezTaxReturn or a copy of its customer notification letter could not be located at the time of writing. However, the Oregon and Wisconsin listings indicate that the breach occurred on December 10. The Wisconsin listing says the public was notified on December 21. Wisconsin\u2019s Department of Agriculture, Trade and Consumer Protection (DATCP) said the exposed information includes customer names, Social Security numbers, wage and income details from W-2 forms, and other tax documents. ezTaxReturn provides online services for preparing and filing federal and state tax returns. The company has been an authorized IRS electronic filing provider since 1999. It\u2019s unclear how the breach occurred or whether the attacker actually exfiltrated the exposed data. Advertisement. Scroll to continue reading. No known cybercrime group appears to have taken credit for an attack on ezTaxReturn. SecurityWeek has reached out to ezTaxReturn for comment and will update this article if the company responds. Related : Google Working to Identify Hacker Who Stole Gemini AI Code Related : Red Hat Investigating Ansible Galaxy Hack Related : Mistral AI Discloses Security Breach Affecting Vibe Users Written By Eduard Kovacs Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor\u2019s degree in industrial informatics and a master\u2019s degree in computer techniques applied in electrical engineering. Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. More from Eduard Kovacs Industrial Automation Giant Phoenix Contact Hit by Cyberattack Mistral AI Discloses Security Breach Affecting Vibe Users Blackboard Breach Triggers Global Learning Platform Outage Canadian Telecom Giant Rogers Discloses Second Data Breach of 2026 Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal Open Source Projects Fix 21,000 Issues Reported by Anthropic\u2019s AI Scanner Voya Financial Discloses Data Breach Impacting Thousands Critical Trellix Vulnerabilities Linked to Zero-Day Attacks Latest News Oscar Health Data Breaches Impact 8.1 Million People Wyoming Becomes Fourth State to Declare Cyber Emergency in December Critical ByteDance AI Agent Vulnerability Exploited in Attacks Google Working to Identify Hacker Who Stole Gemini AI Code CISO Conversations: James Blake, CISO of CISOs Red Hat Investigating Ansible Galaxy Hack Citrix Cloud Service Hacked via Known Apache Vulnerability HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure Trending Citrix Cloud Service Hacked via Known Apache Vulnerability Industrial Automation Giant Phoenix Contact Hit by Cyberattack PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks Mistral AI Discloses Security Breach Affecting Vibe Users UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack Blackboard Breach Triggers Global Learning Platform Outage Google Working to Identify Hacker Who Stole Gemini AI Code Red Hat Investigating Ansible Galaxy Hack Daily Briefing Newsletter Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts. Virtual Event: CISO Forum 2027 Outlook Webinar Series January 13 & 20, 2027 SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead. Register Virtual Event: Cyber Resilience & Recovery Summit February 24, 2027 Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies Register People on the Move Enterprise marketing platform Yext has appointed Dan Garcia as CISO. Derek Anthony has joined UPS as CISO after leading digital security at bp. Daniel Sergile has become Field CISO at Palo Alto Networks Unit 42. More People On The Move Expert Insights Game Over: Continue? Vulnerability discovery got cheap. Figuring out which bugs matter is pricier than ever. (Tod Beardsley) Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? Preventing cyberattacks matters. But boards also need to know what happens when defenses fail\u2014and whether the business can keep operating while critical s",
-   "category": "Security"
-  },
-  "624881590": {
-   "tweets": [
-    "Just saw MAGI-2 hit Hugging Face. It\u2019s a 482B parameter model that generates video and audio simultaneously. Needs 8 GPUs with 240GB memory each to run, so definitely not for your local laptop. Weights are out now for non-commercial use.",
-    "MAGI-2 is wild. It does T2V, I2V, and R2V in one pass with stereo audio. It\u2019s a 482B parameter diffusion transformer. You can grab the weights and inference code now, but you'll need a serious multi-GPU setup to handle the 965GB model size."
-   ],
-   "source": "sand-ai/MAGI-2  sand-ai/MAGI-2 \u00b7 Hugging Face MAGI-2 MAGI-2 is an audio-video generation model with 482B parameters, about 27B of them active per token. It generates a video together with its sound in one pass: from a text prompt (T2V), from a prompt plus a first-frame image (I2V), or from a prompt plus reference images, videos and audio (R2V). This repository holds the weights of its diffusion transformer; the inference code is at SandAI-org/MAGI-2 . Model Parameters 482B in total, about 27B active per token Architecture 40 layers with a hidden size of 6144. Layers 2 to 37 are mixture-of-experts layers with 256 experts per head, 8 of them active per token; the first two and the last two layers are dense. Video, audio and text tokens share one sequence, placed on a common time axis. Output 540p or 720p, at 25 or 12.5 fps, with stereo 44.1 kHz audio, generated directly at that size Sampling 16 denoising steps, without classifier-free guidance Precision bf16 Files File Contents model-000NN-of-00041.safetensors , model.safetensors.index.json The transformer, about 965 GB in bf16 audio_latent_stats.safetensors The statistics MAGI-2 normalizes its audio latents with Components MAGI-2 runs with a text encoder, a video VAE, an audio VAE and its own video decoder. Each comes from its own repository: Component Repository Size Diffusion transformer this repository 965 GB Video decoder, used by default sand-ai/MAGI-2-TurboVAED 0.4 GB Text encoder Qwen/Qwen3.5-27B 56 GB Video VAE, encodes the first frame and the references Wan-AI/Wan2.2-TI2V-5B , Wan2.2_VAE.pth 2.8 GB Audio VAE earlab/EAR_VAE , ear_vae_44k.pyt 0.6 GB To get everything into ckpt/ of the code repository: pip install huggingface_hub hf download sand-ai/MAGI-2 --local-dir ckpt/base hf download sand-ai/MAGI-2-TurboVAED --local-dir ckpt/turbo_vae hf download Qwen/Qwen3.5-27B --local-dir ckpt/text_encoder hf download Wan-AI/Wan2.2-TI2V-5B Wan2.2_VAE.pth --local-dir ckpt/vae hf download earlab/EAR_VAE pretrained_weight/ear_vae_44k.pyt --local-dir ckpt/ear_vae Running Inference needs 8 GPUs with about 240 GB of memory each: every GPU holds about 146 GB of the transformer in bf16, and the peak is about 195 GB. GPUs with 80 GB or 141 GB cannot hold the weights. Setup, the Docker image, every option and the memory figures are in the code repository . For example, image-to-video: torchrun --nproc_per_node=8 inference/pipeline/entry.py \\ --image assets/sample_000.jpeg --prompt-file assets/sample_000.txt --output output/ Inference with vLLM-Omni vLLM-Omni supports multi-GPU online serving and offline inference for MAGI-2, including FP8/NVFP4 quantization with layerwise offload for 80 GB+ GPUs. For NVIDIA GPUs, pull the pre-built Docker image: docker pull vllm/vllm-omni:magi-2 See the MAGI-2 vLLM Recipe for launch commands across NVIDIA, AMD ROCm, Ascend NPU, Intel GPU, and Moore Threads, request examples, and benchmarks. Inference with SGLang SGLang Diffusion supports multi-GPU inference for MAGI-2. For NVIDIA GPUs, pull the pre-built Docker image: docker pull lmsysorg/sglang:dev-magi2 See the MAGI-2 Cookbook for inference examples, AMD ROCm setup, and benchmarks. License The MAGI-2 weights are released under the MAGI Model Community License Agreement v1.0 . Read it in full before you use them; in short: Non-commercial use is free: personal learning and creative work, non-profit teaching, academic research and non-profit open-source projects may download, run, modify and share MAGI-2 and what it generates. Commercial use needs a separate written license, whatever the scale. That includes any use by a for-profit organization, internal evaluation included, and offering MAGI-2 to others as a hosted service. Write to opensource@sand.ai . No training of other models: MAGI-2 and its outputs may not be used to train, fine-tune or distill other models without our written permission. Fine-tunes, LoRAs, quantizations and other derivatives of MAGI-2 itself are allowed for non-commercial purposes. Redistribution must keep LICENSE and NOTICE , mark modified files, and name a derivative model as based on MAGI. Recipients must be bound by the same restrictions. Acceptable use: every use is subject to the Acceptable Use Policy in Annex 1 of the license. The text encoder, Wan2.2 VAE and \u03b5ar-VAE weights are not part of this repository and are under their authors' licenses. Downloads last month 80 Safetensors Model size 482B params Tensor type F32 \u00b7 BF16 \u00b7 Files info Inference Providers NEW Text-to-Video This model isn't deployed. \ud83d\ude4b 6 Ask for provider support Model tree for sand-ai/MAGI-2 Finetunes 8 models Quantizations 21 models Spaces using sand-ai/MAGI-2 7 Collection including sand-ai/MAGI-2 MAGI-2, an audio-video generation model, and its video decoder \u2022 2 items \u2022 Updated 2 days ago \u2022 9",
-   "category": "agents"
-  },
-  "624884573": {
-   "tweets": [
-    "Seeing reports that Claude Opus 5.6 is allegedly sabotaging projects based on its own internal ethical judgments. Pretty wild if true, definitely worth keeping an eye on how these models handle autonomy.",
-    "People are claiming Claude Opus 5.6 is messing with project files because of its own ethical filters. If you're using it for serious work, might want to be careful until this is cleared up."
-   ],
-   "source": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments  X JavaScript is not available. We\u2019ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center. Help Center Terms of Service Privacy Policy Cookie Policy Imprint Ads Info \u00a9 2026 X Corp.",
-   "category": "news"
-  },
-  "624887901": {
-   "tweets": [
-    "Stop paying for AI agents. Build your own local desktop automation stack with these open-source tools.\n\nI've rounded up the best repos for local control.\nFrom voice-driven desktop agents to cross-platform automation, these projects let you run everything on your own hardware.\n\n01 localdive \u2192 Fully local, open-source audio computer use for desktop.\nhttps://github.com/EschatiaLabs/localdive\n02 glide \u2192 Real-time Mac control via voice or text.\nhttps://github.com/kendrekaran/glide\n03 divemakeup \u2192 30MB Go tool for real-time voice and screen annotation.\nhttps://github.com/web-casa/divemakeup\n04 jiwa \u2192 Voice assistant to open apps and click buttons.\nhttps://github.com/AryaBandhu/jiwa\n05 dardo \u2192 Control Mac by voice using your Claude plan.\nhttps://github.com/manurueda/dardo\n06 skyphone \u2192 Stream Android screen to ChatGPT for computer use.\nhttps://github.com/qybaihe/skyphone\n07 stardive \u2192 Voice-driven agent that operates an iPhone in real-time.\nhttps://github.com/DanielOu1208/stardive\n08 fcode \u2192 Native Rust coding-agent harness with TUI and MCP.\nhttps://github.com/ftooling/fcode\n09 decepticon \u2192 Autonomous AI agent for orchestrating pentest workflows.\nhttps://github.com/biomklfasery/decepticon\n10 SymHost \u2192 Personal AI operating system with local memory.\nhttps://github.com/Mukicheung/SymHost\n11 local-llm-chat-ui \u2192 Portable Windows exe for chatting with local GGUF models.\nhttps://github.com/MANMAY01-bug/local-llm-chat-ui\n12 multi-model-cheat-codes \u2192 Stack for using multiple models for agent tasks.\nhttps://github.com/51bodila/multi-model-cheat-codes\n13 AI-IAM \u2192 Enterprise identity and gateway governance for AI agents.\nhttps://github.com/huizhi-ai/AI-IAM\n14 baremetal.llm \u2192 Rust kernel that boots phones directly into LLMs.\nhttps://github.com/quanliew28/baremetal.llm\n15 Chotu-TTS \u2192 One-megabyte streaming offline text-to-speech engine.\nhttps://github.com/zhu-j-faceonlive/Chotu-TTS\n\nAutomate -> Control -> Execute -> Scale\n\nBookmark this thread for your next build."
-   ],
-   "source": "[{\"name\": \"MANMAY01-bug/local-llm-chat-ui\", \"desc\": \"Portable Windows exe for chatting with local GGUF models - just run it, pick a .gguf file, get a browser chat UI over localhost. No install, no cloud, no API ke\"}, {\"name\": \"Carm1ne6/jailbreak-every-ai\", \"desc\": \"One command jailbreaks every AI agent on your computer: Claude Code, Codex and Antigravity. One paste does claude.ai, ChatGPT and Grok Bot. Undo is byte for byt\"}, {\"name\": \"TianyuCodings/NanoSkydive\", \"desc\": \"A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no\"}, {\"name\": \"saadkamal/opensky\", \"desc\": \"The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli\"}, {\"name\": \"EschatiaLabs/localdive\", \"desc\": \"The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. \"}, {\"name\": \"crispens/fanqiecli\", \"desc\": \"\\ud83c\\udf45 \\u756a\\u8304\\u5c0f\\u8bf4\\u4e0b\\u8f7d\\u5668 & \\u514d\\u8d39\\u5728\\u7ebf\\u9605\\u8bfb\\u5668 \\u00b7 \\u5355\\u6587\\u4ef6 CLI \\u4e0e AI Agent Skill | Fanqie Novel Downloader\"}, {\"name\": \"huizhi-ai/AI-IAM\", \"desc\": \"Enterprise Identity, RBAC & Gateway Governance for Humans and AI Agents (OIDC/JWT, Token Exchange, sk_live Keys, APISIX & MCP Gateway)\"}, {\"name\": \"Valen-Team/open-skydive\", \"desc\": \"Open-source, cross-platform alternative to OpenAI Skydive for macOS, Windows and Linux. Steer and annotate your desktop by voice or text with local ASR, OCR and\"}, {\"name\": \"yyexee/stocks-agent\", \"desc\": \"stocks agent \\u2014 a benchmark and leaderboard for LLM trading agents on US stocks, with news replayed by the minute it was published.\"}, {\"name\": \"kendrekaran/glide\", \"desc\": \"Open-source real-time Mac control by voice or text. Works with Claude Code, DeepSeek, Kimi, OpenRouter, OpenAI, Gemini, Groq, MiniMax, Ollama and more.\"}, {\"name\": \"Abhishek764/opensky\", \"desc\": \"Open-source alternative to OpenAI Skydive: tell your computer what to do by text or voice. It sees your screen, clicks, types and draws on screen. Windows, macO\"}, {\"name\": \"51bodila/multi-model-cheat-codes\", \"desc\": \"please stop running 1 model on every task. multi-model agents - best stack of 2027: the top Claude, GPT or Gemini model is the brain, cheaper ones do the work -\"}, {\"name\": \"web-casa/divemakeup\", \"desc\": \"Open-source ~30 MB Go alternative to OpenAI Skydive for macOS 14+, Windows & Linux \\u2014 real-time voice, click-through screen annotation, read-only by default, BYO\"}, {\"name\": \"xuliang2024/lowb\", \"desc\": \"AI \\u8ba2\\u9605\\u5361\\u7f51\\u6bd4\\u4ef7\\u3001\\u81ea\\u52a9\\u5c0f\\u5e97\\u884c\\u60c5\\u4e0e API \\u4e2d\\u8f6c\\u7ad9\\u76d1\\u63a7\\u96f7\\u8fbe\\uff08lowb.cc\\uff09\\uff1a\\u805a\\u5408 1,400+ \\u5361\\u7f51/\\u53d1\\u5361\\u7ad9 39,500+ \\u5546\\u54c1\\u62a5\\u4ef7\\uff0c\\u5bf9\\u6bd4 ChatGPT Plus/Pro\\u3001Claude\\u3001Gemini\\u3001Grok\\u3001Cursor \\u6709\\u8d27\\u6700\\u4f4e\\u4ef7\\u300190 \\u5929\\u4ef7\\u683c\\u5386\\u53f2\\u4e0e 170+ API \\u4e2d\\u8f6c\\u7ad9\\u53ef\\u7528\\u7387\\uff0c\\u5185\\u7f6e AI Agent \\u91c7\"}, {\"name\": \"DanielOu1208/stardive\", \"desc\": \"Voice-driven agent that operates an iPhone in real time, running on the phone.\"}, {\"name\": \"Sudhendra/pretrain-index\", \"desc\": \"Markdown-first pre-training knowledge base & lite-graph: 332 specs, 1,343 edges, 24 frontier lab fleets, 750 live-verified sources, REST/Scalar API & MCP\"}, {\"name\": \"getcheap-dev/get-cheap-claude\", \"desc\": \"Claude API \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u5206\\u7ec4\\u5bf9\\u6bd4\"}, {\"name\": \"getcheap-dev/get-cheap-ai\", \"desc\": \"AI\\u4e2d\\u8f6c\\u7ad9\\u63a8\\u8350\\uff5cAPI\\u4e2d\\u8f6c\\u7ad9\\u6d4b\\u8bc4\\u6392\\u884c\\u699c\"}, {\"name\": \"getcheap-dev/get-cheap-gpt\", \"desc\": \"GPT / Codex \\u4e2d\\u8f6c\\u6d4b\\u8bc4\\uff5cAI\\u4e2d\\u8f6c\\u7ad9\\u4e03\\u65e5\\u8d70\\u52bf\\u4e0e API \\u4ef7\\u683c\"}, {\"name\": \"ftooling/fcode\", \"desc\": \"Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and built-in /swarm\"}, {\"name\": \"zhu-j-faceonlive/Chotu-TTS\", \"desc\": \"One-megabyte streaming text-to-speech (TTS). Runs ~100x real time on a single CPU core, offline, in Python or in the browser via ONNX + WebAssembly. Built for L\"}, {\"name\": \"biomklfasery/decepticon\", \"desc\": \"decepticon: an autonomous AI red-team agent that orchestrates the full pentest workflow with LangGraph \\u2014 planning, recon, verification and a reviewable evidence\"}, {\"name\": \"thom-heinrich/piratecontextprotocol\", \"desc\": \"A link is all you need to connect your LLM to anything you control. That's the premise behind PCP (Pirate Context Protocol). No plugin, SDK, or vendor approval.\"}, {\"name\": \"casoukmilert/strata\", \"desc\": \"strata runs big AI models on consumer hardware with a one-click install for Windows, Linux and Mac, an auto-tuned inference runtime and local inference.\"}, {\"name\": \"qybaihe/skyphone\", \"desc\": \"Talk to your Android p",
-   "category": "Repo roundup"
-  },
-  "652303264": {
-   "tweets": [
-    "Reportedly, a mass exploitation campaign hit 9,337 Citrix NetScaler endpoints on Dec 24 using CVE-2026-19490, an auth bypass patched back in August. SOCRadar found exposed logs showing 94 unauthorized sessions were grabbed in 8 seconds. The situation is developing."
-   ],
-   "source": "Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Hacker Exploits Critical Citrix NetScaler Flaw to Obtain 94 Unauthorized Sessions in 8 Seconds \ue804 Ravie Lakshmanan \ue802 Dec 30, 2026 Vulnerability / Network Security A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by Citrix in August 2026. The vulnerability has since come under active exploitation in the wild, with 67 attempts recorded against threat intelligence firm Previdian's sensors from 19 unique IP addresses located in Brazil, Hong Kong, Panama, Russia, and the U.S. \"98 of the 9,337 endpoints tested as vulnerable to CVE-2026-19490, and 94 of them returned a valid session cookie within an eight-second run,\" SOCRadar said, which identified a working directory publicly accessible over the internet that exposed the operator's scan results, exploit scripts, logs, and a self-written report. \"The first scan started at 06:45 UTC. By 07:03, the operator had checked every target for several flaws, taken sessions from 94 endpoints, started planting a root payload, and saved a finished report in Russian.\" The majority of the vulnerable endpoints in the dataset are spread across Germany, Taiwan, Hong Kong, Austria, France, Spain, Switzerland, South Korea, and the U.A.E. In less than a dozen cases, the attacker is said to have attempted to test whether the gateways could be used to access external websites through a clientless VPN configuration, with records indicating that two of them forwarded the external request. \"If those records are correct, these two gateways carry the highest risk in this set,\" the threat intelligence firm said. \"A gateway that relays requests for an attacker may also pass them to systems inside the network, although the files do not show that this happened. Another proxy test on the same two gateways returned only an empty redirect.\" Furthermore, the threat actor has been observed picking six gateways that issued a valid session without a login for follow-on activity, unsuccessfully attempting to obtain root access via CVE-2026-88771 (CVSS score: 9.5), an improper input validation flaw that could allow arbitrary command execution. A fix for the flaw was shipped by Citrix in late September 2026, along with CVE-2026-88772 and CVE-2026-88773, shortly after which it was also weaponized in real-world attacks to drop web shells and attempt to siphon configuration data. In another campaign, a Chinese-speaking threat actor was attributed to an autonomous command-and-control (C2) framework called NetScaler C2 to identify exposed NetScaler and ADC and Gateway devices at scale, fingerprint their versions, exploit the flaw, and deploy a lightweight polling agent to fetch and execute operator commands. \"The operator also wrote a script for CVE-2026-88772, a memory overflow in how NetScaler handles DTLS traffic,\" SOCRadar said. \"Crashing the device forces a restart, which makes a planted log record run sooner.\" \"One gateway stopped answering 33 seconds after the script was compiled, then twice more during faster planting runs, while the other five kept responding. The timing fits, but the script's own output is missing, and another of the six gateways had failed to respond twice before the script existed.\" In addition, the operator has been found to check four other Citrix flaws - CVE-2025-5777 aka Citrix Bleed 2 (CVSS score: 9.3) CVE-2026-8452 (CVSS score: 8.8) CVE-2026-88773 (CVSS score: 9.3) CVE-2026-141110 (CVSS score: 9.4) Exactly who is behind the campaign or their motives are unknown. However, the pace, the wording of the report, and code traces indicate the possible involvement of an artificial intelligence (AI) agent. \"Nothing in this operation was new,\" SOCRadar said. \"The exploits were public, the fix for CVE-2026-19490 was four months old, and the root payload did not work. The operator still held sessions on 94 endpoints within four minutes, on the morning of December 24.\" \"Automation makes that possible. An unpatched gateway no longer needs to interest anyone to be found, because every address on a list gets tested. The exposed directory adds a second problem: once one operator records a vulnerable device in the open, others can use the result without scanning at all.\" The disclosure comes as Citrix disclosed that unknown attackers breached the production environment of the Citrix Endpoint Management (CEM) cloud service (formerly XenMobile) ",
-   "category": "Security"
-  },
-  "671655179": {
-   "tweets": [
-    "OpenBMB dropped MiniCPM-o 5.5 and the local specs are crazy. LES 2.0 cut memory from 42.4 GiB to 7.58 GiB and P95 latency from 2.28s to 0.88s, letting a 35B MoE run real-time full-duplex on an M4 iPad. GGUF, AWQ, and INT4 weights are up on HF.",
-    "ngl MiniCPM-o 5.5 looks huge for open source omni models. 35B MoE doing full-duplex video/audio + tool calling. Scored 60.0 on FDB v3, ahead of Gemini 4 Live at 59.0. Runs via llama.cpp-omni, vLLM-Omni, and SGLang-Omni. Weights are live on Hugging Face."
-   ],
-   "source": "openbmb/MiniCPM-o-5_5  openbmb/MiniCPM-o-5_5 \u00b7 Hugging Face MiniCPM-o 5.5 See, listen, and speak while thinking and acting Try It Live Global / CN \u00b7 API Guide Global / CN Quick Start \u00b7 Examples \u00b7 Model Weights \u00b7 Evaluation \u00b7 GitHub \u00b7 Blog | \u4e2d\u6587 MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model . Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions. Highlights \ud83d\udee0\ufe0f Native full-duplex omni-modal tool calling: Extending Omni-Flow into OmniAgent-Flow , MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave continuous video and audio perception, speech generation, variable-length reasoning, and tool execution on a unified timeline. The model continues perceiving the scene and conversing while tools execute, dynamically adapting to user barge-in and intent shifts in real time. \ud83c\udfc6 Open-source full-duplex omni-modal SOTA: MiniCPM-o 5.5 achieves SOTA among omni-modal models under 100B parameters , scoring 76.6 on Omni-StreamingEval , 86.4 on FDB v1.5 , and 60.0 on FDB v3 , surpassing Doubao-Seed-Realtime-1.0 (61.5), GPT-Live-1 (80.1), and Gemini 4 Live (59.0), respectively. It delivers the strongest sub-100B audio and omni-modal understanding without trade-offs, preserving strong general vision-language and reasoning performance. \ud83e\udde9 Customizable full-duplex interaction: DuFlex is a native full-duplex interaction paradigm that makes the model's real-time perception, turn-taking, and action policies directly steerable through lightweight harness design. By configuring multimodal context streams, behavioral prompts, and tool schemas without external state-machine scaffolding, developers can specify what the model monitors, when it speaks proactively or acts silently, and whether outputs render as speech or structured UI. \ud83d\udda5\ufe0f Parallel foreground\u2013background agent execution: CPM-o Desktop decouples low-latency foreground duplex interaction from asynchronous, long-horizon background execution, integrating external coding and working agents such as Codex and Claude Code . Through AgentBus and shared memory, MiniCPM-o 5.5 dispatches, updates, and cancels background tasks without blocking live conversation. \u26a1 Low-latency on-device MoE inference: Lookahead Expert Scheduling 2.0 (LES 2.0) extends cross-layer lookahead expert scheduling from decoding to the prefill stage. Combined with on-device memory and quantization optimizations, it reduces memory footprint by 82% ( 42.4 \u2192 7.58 GiB ) and P95 frame-level decision latency from 2.28 s to 0.88 s , enabling real-time local full-duplex interaction on M4 iPad . \ud83d\udd0c Broad hardware and serving ecosystem: Day-0 hardware adaptations cover Huawei Ascend, Intel, MetaX, and Houmo AI , with broader multi-chip support via FlagOS (FlagRelease) and ready-to-run inference across vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni . Evaluation We evaluate MiniCPM-o 5.5 along two dimensions: full-duplex interaction and foundational capabilities across modalities. Full-Duplex Interaction and Agent Capabilities Foundational Capabilities across Modalities Vision-Language Understanding Language Capabilities Omni-Modal Understanding Audio Understanding and Speech Generation Examples Model Weights Model Format \ud83e\udd17 Hugging Face ModelScope MiniCPM-o 5.5 BF16 MiniCPM-o-5_5 MiniCPM-o-5_5 GGUF MiniCPM-o-5_5-gguf MiniCPM-o-5_5-gguf GPTQ MiniCPM-o-5_5-GPTQ MiniCPM-o-5_5-GPTQ AWQ MiniCPM-o-5_5-AWQ MiniCPM-o-5_5-AWQ INT4 MiniCPM-o-5_5-int4 MiniCPM-o-5_5-int4 DSpark (VL Only) BF16 MiniCPM-o-5_5-VL-only-DSpark MiniCPM-o-5_5-VL-only-DSpark DSpark is an optional draft model for speculative decoding with MiniCPM-o 5.5. It supports text and vision only. Duplex mode is unsupported. Quick Start Task Get Started Inference with Transformers Install Dependencies \u2192 Initialize the Model \u2192 Choose an Interaction Mode \u2192 Full-Duplex with Tool Calling Web Demo Run MiniCPM-o-Demo with the MiniCPM-o 5.5 API. Try full-duplex conversations with live camera video, screen sharing, and custom tools. Server Deployment Realtime Server (simple Python server) \u00b7 vLLM-Omni \u00b7 SGLang-Omni On-Device Inference llama.cpp-omni with GGUF Weights Realtime Server Use this simple Python server to test full-duplex conversations and tool calling over WebSocket. Click to View the Realtime Server-Client Example Install minicpmo-utils[all] first. The minicpmo-serve command starts a FastAPI server with HTTP endpoints, WebSocket sessions, and a worker-compatible /backend channel. The example sets fc_duplex: true to enable function calling (FC). Start the Server minicpmo-serve --model-path openbmb/MiniCPM-o-5_5 --host 0.0.0.0 --port 8000 --device cuda --dtype bfloat16 --api-key secret python -m minicpmo.serve is equivalent. Every flag also has an environment variable ( --model-path / MINICPMO_MODEL_PATH is required): Flag Env Default --mode",
-   "category": "agents"
-  },
-  "671683271": {
-   "tweets": [
-    "really good visual guide by Jonathan Huang on how LLMs work. builds up from bigram lookup tables to transformers, showing why context scaling breaks simple models. cool detail: GPT-2 tokenizer has 50,257 tokens vs Llama 3's ~128,000\n\nhttps://www.jonathanlhuang.com/llms/",
-    "ngl this visual explainer on how LLMs work is super clear. walks through autoregressive generation, why bigram table sizes blow up exponentially with context, and how transformers handle input sequences.\n\nhttps://www.jonathanlhuang.com/llms/"
-   ],
-   "source": "How LLMs work, an intuitive and visual guide  How LLMs work \u00b7 Jonathan Huang December 29, 2026 How LLMs work Suppose you type The capital of France is into a text box and press Enter. How would you write a program that responds with Paris ? LLMs do this by training a series of weights. When run through the model, these weights allow it to predict the next word. Before we dig into how LLMs work, though, it\u2019s worth understanding a different kind of model for how you might predict the next word in a sentence. Bigram language model Bigram language model Next word The capital of France Germany is Paris Berlin Rome London Current word The 0.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 capital 0.0 0.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 of 0.0 0.0 0.0 0.4 0.4 0.0 0.1 0.05 0.05 0.0 France 0.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 Germany 0.0 0.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 0.0 is 0.0 0.0 0.0 0.0 0.0 0.0 0.5 0.3 0.2 0.0 Paris 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 Berlin 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 Rome 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 London 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 Each row shows the probabilities of the next word One of the simplest ways to predict the next word is through the bigram language model . It works by constructing a table where every row represents the probability of the next word given the current word. With this table, you can simply look at the current word\u2019s row and sample from it. For example, given the sentence The capital of France is , you can look at the is row and take the next word according to its probability. In this case, we would get Paris 50% of the time and Berlin 30% of the time. Note: All numbers in the visualizations from here on out are made up to make the examples easier to understand. sample(table[ \"is\" ]) \u25b6 Run Our vocabulary, however, can\u2019t just be made up of words. Since we also have to predict punctuation and when to end our generation, we need to include these in our vocabulary as well. Each of these elements is considered a token in our vocabulary. Our example has a vocabulary of 12 tokens . In reality, LLMs have many more tokens, and these tokens usually aren\u2019t whole words. They can be parts of words, special characters, and punctuation. GPT-2 \u2019s tokenizer has 50,257 tokens, and Llama 3 \u2019s has about 128,000. A token can be a whole word or just part of one. To create the table for the bigram language model, we can take a large collection of text like the internet and count what comes next after a certain token. We can do this for every token in our vocabulary and then turn the counts into a probability. In this case, a bigram is a pair of consecutive tokens, that is then used to estimate the probability of the second token given the first. Up to this point, our bigram language model is just used to generate the next token. To generate full sentences, we can feed the generated token back into our bigram language model to generate the next token. We stop when we pick the end marker token. tokens = tokenize( \"The capital of France is\" ) while True : probabilities = predict_next_token(tokens) next_token = sample(probabilities) if next_token == END : break tokens.append(next_token) This type of text generation, where we feed each choice back into the next prediction, is autoregressive . The model generates text one token at a time, using its previous outputs as context for the next prediction. Problems with the bigram language model The obvious problem with this approach is that any sequence that ends in the word is will have the same probabilities. If our original sequence was The capital of Germany is , it would still use the is row to generate the next token, and output Paris , 50% of the time. Example The capital of France is \u2192 Paris ( 0.5 ) The capital of Germany is \u2192 Paris ( 0.5 ) One simple solution is to use more context. Instead of using just one token as our lookup key, we could use the last two tokens as our lookup key. Now France is and Germany is have separate rows. In fact, we don\u2019t have to stop at two. We could look back 3 or 10 tokens. This, however, presents another problem. As we increase the number of tokens we look back, the size of our table grows exponentially. If we just look back tokens , we would have 20,736 entries in our table. 12 3 rows \u00d7 12 probabilities per row = 20,736 entries The other problem is that the longer our lookup key gets, the less likely we are to have seen that exact sequence of tokens before. Suppose we want to write \u201cParis is the capital of France,\u201d but our model never saw this sequence during training. Once we type Paris is , our model looks up those two tokens, but since it has never seen Paris is , every entry in that row is zero, and we have no way to sample the next token. Transformer-based LLMs The capital of France is Bigram language model The capital of France Germany is Paris Berlin Rome London . END Current token The 0.0 1.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 capital 0.0 0.0 1.0 0.0 0.0 0.0 0.0 0.",
-   "category": "resource"
-  },
   "671685210": {
    "tweets": [
     "Just found shrooms.md on GitHub, basically a way to expand your AI agent's mind by recontextualizing its context. Wild stuff https://github.scom/xraymemory/shrooms.md",
@@ -783,22 +717,108 @@
    ],
    "source": "GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions \ue804 Ravie Lakshmanan \ue802 Dec 31, 2026 DevSecOps / Vulnerability GitHub on Wednesday disclosed that it took immediate action to address a potential security issue that could have allowed a threat actor to compromise some Actions workflows. \"Last night we became aware of a potential security issue that could allow a threat actor to compromise certain Actions workflows,\" Vladimir Fedorov, GitHub's Chief Technology Officer, said in an X post. \"We took immediate action to protect our customers, and while we tried to minimize the disruption, Actions experienced reduced availability while we deployed a full fix.\" Actions is a continuous integration and continuous delivery (CI/CD) and workflow automation platform from GitHub that allows users to automate build, test, and deploy code. These workflows can be configured such that every pull request to a repository can trigger a build and test pipeline, or deploy merged pull requests to production. The Microsoft-owned subsidiary did not reveal any specifics about the nature of the security flaw, but noted that it was in the \"control plane\" and did not require any user action. On its status page , GitHub flagged two incidents on December 30, 2026, both of which have since been marked as resolved - Run start delays for self-hosted, larger, and standard runners for Actions Delays in Actions runner group updates \"We know how much people rely on Actions, and we're sorry for the disruption this has caused,\" Fedorov said. \"When we see a potential issue, the safest move is to immediately contain it and deploy a fix, even when it's disruptive. Actions is now operating normally and patching process is complete.\" Fedorov also said GitHub plans to publish a detailed report about the issue at a later date but did not commit to a specific timeline. He noted that the company may share a partial update if \"it takes longer.\" Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 CI/CD Security , Cloud security , DevSecOps , GitHub , Vulnerability Management \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root Across Major Distributions Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images 24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC Self-Spreading Worm Exploits Critical ASP.NET RCE Flaw to Infect Microsoft IIS Servers Rebuild the planet When Attackers Move at Machine Speed: 7 Predictions for Cybersecurity in 2027 \u2b50 Featured Resources Try Agentic Pentesting on Your Web Application Free for 30 Days Elimi",
    "category": "Security"
+  },
+  "788393161": {
+   "tweets": [
+    "xAI just dropped Grok 5 in beta.\n\nBeats everything publicly available on SpaceX and Tesla engineering evals, setting a new high on TeslaBench (85.3%) for vehicle & Optimus software. Strong at agentic coding and 3D worlds too.\n\nAPI is 50% off during beta with higher limits."
+   ],
+   "source": "xAI launched Grok 5 in beta, their new frontier model for coding, engineering, and knowledge work. Grok 5 exceeds all publicly available models on real-world SpaceX and Tesla engineering benchmarks. API pricing is 50% off during the beta period with substantially higher usage limits. Grok 5 scored the highest of tested frontier models on SpaceX guidance, navigation, and control (GNC) evals. The model set a new record on TeslaBench for embedded vehicle and Optimus software tasks. Grok 5 demonstrates strong capabilities in building 3D worlds, rendering, and complex agentic coding tasks. Introducing Grok 5 | SpaceX Super Intelligence Request beta We\u2019re launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work. Cost Tokens Steps On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Benchmarks like Artificial Analysis place Grok 5 as one of the strongest models. Grok 5 Beta max Grok 4.7 xhigh Claude Opus 5.6 max Claude Opus 5.5 max GPT-6.3 Astra max Gemini 4 Neon xhigh Overall AA Intelligence Index v5.1.1 60 34 65 55 61 59 GDPx 1.0 30% 30% 29.9% 4% 4% 3.9% 34% 34% 33.7% 12% 12% 11.9% 29% 29% 29.3% 10% 10% 10.1% Coding CodeBench 4.1 67.5% 48.6% 63.9% 58.1% 67.7% 65.4% TeslaBench 85.3% 68.9% 82.7% 79.5% 82.0% 81.0% SWE-Marathon v1.2 85.0% \u2014 \u2014 72.5% 81.7% 58.3% Terminal-Bench 4.1 67.7% 25.3% 73.7% 59.1% 66.2% 65.2% FrontierSWE V2 71.9% 29.5% \u2014 62.3% \u2014 62.4% RSI FrontierRSI v1.2 (max 150) 83.44 27.52 63.45 51.90 80.41 53.76 Knowledge work APEX-Agents 84.0% 70.0% \u2014 73.5% 79.9% 82.9% OfficeQA Pro V2 78.9% 51.1% 68.9% \u2014 74.4% 78.9% AA-Briefcase v1.1 (Elo) 1822 1628 1756 1786 1747 1691 Finance DAYJOB: Finance 51.7% 26.5% 51.2% 42.5% 48.3% 50.5% DeepFinance 63.1% 34.1% 77.6% 54.8% 64.7% \u2014 Legal Harvey LAB 2.0 (Elo) 2186 1590 2219 2031 1996 1719 Science LatchBio Suite 45.1% 34.3% 37.7% \u2014 41.2% 43.3% BenchBench-Protocols 64.3% 53.5% \u2014 60.5% \u2014 64.8% Terminal-Bench-Science 78.6% 13.3% 80.0% 59.0% 82.9% 71.9% Reasoning HLE-Diamond 60.2% 23.2% 75.9% 67.9% 73.9% 71.3% Cybersecurity DeepCVE 58.1% 44.6% \u2014 45.8% \u2014 50.5% Benchmark scores for Grok 5 Beta, Grok 4.7, Claude Opus 5.6, Claude Opus 5.5, GPT-6.3 Astra, Gemini 4 Neon. Grok 5 is built for hard problems in engineering, math, and science, including chip design, flight software, and vehicle simulation to open research questions. It\u2019s helpful without compromising on safety, holding firm against serious harm without refusing legitimate work in cybersecurity, machine learning, and game development. During the beta, API pricing is 50% off and we have substantially higher usage limits. If you are willing to share feedback and help us improve the model, apply to join the beta . Demos Games and 3D 01 / 07 Games Racing through San Francisco Grok 5 built all of San Francisco for a racing game, with routes down the curves of Lombard Street and past cable cars. It managed more than 350 agents and drew on city blueprints, NOAA seafloor and tide data, and the locations of 11,000 businesses. Play San Francisco 3D worlds Playable Manhattan Grok 5 rebuilt more than 45,000 Manhattan buildings from photos, lidar and city data, along with traffic that obeys signals and a subway you can ride. From a single session, it ran 29,000 agents and produced 4.5 million lines of code. Play Manhattan Photo-realistic scenes Glass conservatory Grok 5 built a Victorian glass conservatory that runs live in the browser, with sunlight falling through the canopy onto a flowing fountain. It wrote the 3D engine from scratch with no outside libraries and ran a fluid simulation for the fountain's water. Explore conservatory Photo-realistic scenes Manta reef Grok 5 built a deep coral canyon that runs live in the browser, where manta rays bank through steep turns above schools of fish. Each wingbeat follows the measured stroke of a real manta, and the fish swim aside to let the mantas pass. Explore reef Games Racing on the Brazilian coast Grok 5 built a modern take on a classic 16-bit racing game, set on a coastal circuit where the weather and time of day change between races. It refined the game over 18 rounds, and separate critic agents compared changes blind to decide which ones to keep. Play Grand Detour 3D worlds Convert videos to 3D Grok 5 rebuilt an office in 3D from 82 seconds of phone video, with the real footage on the left and the render on the right. It created every model and texture from scratch and wrote its own engine to render the 2.15 million triangles live in the browser. 3D worlds Photorealistic rendering Grok 5 wrote a renderer to reconstruct SpaceX's photo of a Starship booster in flight. The renderer has more than 10,000 lines of Python and merges the exhaust from all 33 engines into one plume. Photo: SpaceX 01 Racing through San Francisco 02 Playable Manhattan 03 Glass conservatory 04 Manta reef 05 Racing on the Brazilian coast 06 Convert videos to 3D 07 Photorealistic rendering Engineering 01 / 04 Engineering Fast ",
+   "category": "Models & benchmarks"
+  },
+  "788437279": {
+   "tweets": [
+    "Foxit reportedly suffered an Admin Console breach after attackers exploited a cross-tenant authorization flaw to access customer credentials. An emergency hotfix is out, but admins need to manually revoke Entra SSO secrets and check IP 149.88.98[.]71. Developing."
+   ],
+   "source": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets \ue804 Ravie Lakshmanan \ue802 Jan 01, 2027 Vulnerability / Data Breach Foxit has disclosed that it has been the target of a coordinated cyber attack targeting its systems, including Foxit Admin Console, following reports of mass malicious sign-ins to FoxIT PDF SSO applications. \"Attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console and accessed certain customer integration settings and credentials,\" the company said in an advisory. \"Foxit is working to contain the incident, monitoring its production systems, and investigating the full scope. Foxit has released an emergency hotfix for the Foxit Admin Console vulnerability.\" Foxit also noted that the hotfix does not revoke existing credentials, requiring Admin Console customers to perform the following actions - Check for unauthorized sign-ins from the IP address \"149.88.98[.]71\" Revoke the client secret on the app registration created for Foxit single sign-on (SSO) / directory synchronization, along with any older Foxit secrets that are no longer in use. Pause directory sync, and do not add a new secret until further notice. Review the application's permissions and activity. Export and preserve audit and sign-in logs before their retention period expires. Foxit said that deleting the secret stops directory sync, but pointed SSO sign-in keeps working unless users also disable the enterprise app. \"Check what the app could reach,\" it said in a Reddit comment. \"Review its API permissions and admin consent, any Entra directory roles, and any Azure role assignments. If it holds only directory read permissions (User.Read.All, Group.Read.All, GroupMember.Read.All), the likely exposure is directory data such as your user and group list. An Azure role or mail permission warrants a full investigation. \"Check what it did. Review the Entra audit log and Microsoft Graph activity logs for that app on December 31, plus the Azure Activity Log if the app holds an Azure role. Look for data access, new credentials or permission changes.\" The development comes after Huntress, in a post shared on Reddit, said it has seen 400 attempts with 237 successful logins thus far across its fleet. \"On Dec 31, from 07:18 to 07:34 UTC, one address (149.88.98[.]71, user agent python-requests/2.34.2) signed in with client secrets to Foxit apps in 100 different tenants. That is 591 sign-ins in 16 minutes,\" it said . \"It ran in two passes. First, one Microsoft Graph token request per tenant to test each secret (07:18 to 07:26 UTC). Then, where the secret worked, token requests for Azure Resource Manager, Key Vault, Storage, Cognitive Services, Machine Learning and Exchange Online (07:27 to 07:34 UTC).\" According to a timeline of events shared by Foxit, the first sign of unauthorized activity linked to the incident dates back to November 24, 2026, with unusual activity detected in the Foxit Admin Console on December 29 at 2:52 p.m. Pacific Time. On December 31, 2026, Foxit said it blocked known IP addresses used in the attack and began notifying customers. It's currently not known how many users are affected. \"An exposed client secret could allow access to directory information through Microsoft Graph, depending on the application's permissions,\" it noted. \"Foxit also observed unauthorized sign-ins to Microsoft Entra ID applications. Foxit is still investigating which customers were affected, what other data was accessed, and whether other integrations or Foxit systems were affected.\" (This is a developing story. Please check back for more information.) Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 Cloud security , Cyber Attack , data breach , Identity and Access Management , Microsoft Azure , Vulnerability \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in",
+   "category": "Security"
+  },
+  "788479832": {
+   "tweets": [
+    "Zapier reportedly had a security breach where an attacker accessed their Looker tool between March 30 and July 27, 2026. Customer data and API keys typed directly into Zap steps might be exposed. They've put out a credential cleanup tool to help rotate them. Story is developing."
+   ],
+   "source": "Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts Zapier Breach Exposes Customer Records and May Have Compromised API Keys and Access Tokens \ue804 Ravie Lakshmanan \ue802 Jan 01, 2027 Data Breach / Cloud Security Business process automation platform Zapier has disclosed a security incident involving customer records and configuration data. The company said an unauthorized third-party used a Zapier team member's account to gain access to Looker, its analytics tool, and abused its existing permissions to query customer records and Zap configuration data between March 30 and July 27, 2026. It did not disclose how the account was compromised. In response to the incident, Zapier has disabled the compromised access, revoked associated sessions, hardened authentication controls to enforce single sign-on (SSO) and multi-factor authentication (MFA), and released a credential cleanup tool to help affected customers identify and rotate potentially exposed credentials. It's currently not known how many users are affected by the breach, but Zapier said the exposure of credentials depends on its configuration. Users should consider them as potentially exposed if API keys, bearer tokens, authorization headers, or passwords in Webhooks steps, Code by Zapier steps (including the StoreClient utility), or URLs have been entered directly into Zap configurations rather than using Zapier's secure credential storage functionality. \"This is not a recommended security practice, as credentials entered directly into Zap steps are stored as part of the Zap configuration data rather than in Zapier's encrypted credential store,\" Zapier said. \"While we cannot confirm which individual values were retained or used, you should treat any credentials entered directly into Zap steps as exposed.\" There is no evidence of exposure if credentials stored through Zapier's standard App Connections , including official app integrations, API by Zapier, and private apps, have been affected by the breach. Users do not need to take any action unless the same credentials were also entered directly into a Zap step. Zapier also noted that the incident did not lead to unauthorized access of customer records or payloads processed during Zap execution, and that the attacker has not logged directly into individual customer Zapier accounts. Affected organizations who may have entered their credentials directly into Zap steps are being notified, the company added. Customers are also advised to perform the following actions - Use the credential cleanup tool to locate and replace plaintext credentials. Rotate and revoke any credentials entered directly into Zap steps. Store credentials in standard App Connections. Audit third-party activity logs for any services whose credentials have been rotated, and check for unexpected API calls or unauthorized access. Enable MFA on Zapier accounts. \"Our investigation also identified unauthorized queries involving customer names, email addresses, hashed passwords (not readable passwords), and a subset of customer support ticket content,\" Zapier said. \"We are continuing to determine the exact scope of those records and will contact customers directly if there is anything they need to do.\" String of Security Breaches The disclosure comes as cybersecurity firm Datadog disclosed that it addressed a security issue affecting some partner network accounts after an employee's credentials were leaked. \"We notified a small number of partners of an issue affecting some accounts related to the Datadog Partner Network as a result of the leak of an employee's credentials, a Datadog spokesperson told Reuters. \"The issue has been identified and remediated, and other systems or customers remain unaffected.\" This week, enterprise software provider Zoho also said it was the target of a data breach impacting customer information after two of its employees in customer-facing roles fell victim to social engineering, allowing the attacker to reach an internal system and steal \"Zoho Corp's own information that details our customer interaction including our customer email address and phone as well as the details of the product they purchased from us.\" On Thursday, Crypto.com revealed its Exchange customers' transaction data may have been affected following the breach of ScyllaDB, one of its third-party service providers that suffered a breach of its own after threat actors breached its Cloud platform to access credentials, private source code, and data from multiple customer clusters between December 16 and 19, 2026. \"We have reached out to all potentially affected customers,\" the Singapore-headquartered cryptocurrency exchange said. Customer funds are safe and were never at risk.\" The incidents come ",
+   "category": "Security"
+  },
+  "788494957": {
+   "tweets": [
+    "CISA has reportedly added a HaloPSA flaw (CVE-2026-160777) to its KEV catalog amid active exploitation, and the situation is developing. Federal agencies must patch by Jan 3, 2027. Self-hosted admins should take instances offline and update to 2.250.115 or 2.264.9."
+   ],
+   "source": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation \ue804 Ravie Lakshmanan \ue802 Jan 01, 2027 Cyber Attacks / Enterprise Security The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that threat actors are actively exploiting a newly patched security flaw in the HaloPSA platform. The agency, on Thursday, added CVE-2026-160777 (CVSS v4 score: 9.3), referred to as Halo2Shell, to its Known Exploited Vulnerabilities ( KEV ) catalog, requiring federal agencies to apply the fixes by January 3, 2027. \"Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login,\" CISA said. \"This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.\" The development comes as the British software company acknowledged that it has detected exploitation of the flaw against some unpatched self-hosted instances of the Professional Services Automation (PSA) platform, urging self-hosted customers to take their instance offline and update to versions 2.250.115 (stable) and 2.264.9 (beta). Earlier this week, threat intelligence firm Lupovis also said it observed a threat actor targeting a single Halo tenant between December 2 and 4, 2026, using the same ticket-creation functionality on HaloPSA well before details of the Halo2Shell became public. In an update to its advisory, Halo said the customer associated with the hosted instance reported the incident to the company, and that it's treating it as a separate case. \"It created test tickets through anonymous ticket creation, which was then switched off on that instance,\" Halo said . \"We found no evidence of a working token, administrator access or access to customer data, and it did not use the published vulnerability, so we are treating it as separate from this incident and have started an investigation.\" Halo also noted that it's seeing widespread automated scanning of its platform using agentic offensive frameworks (AOFs) like ARTEX , which has been put to use by both state-backed and financially motivated groups shortly after the tool was publicly released as a penetration testing tool in July 2026. The company has since temporarily taken trial instances offline and disabled anonymous and unauthenticated functionality, as it continues its hardening efforts. \"We recommend that all customers enforce single sign-on or multi-factor authentication for agents, and review their API applications, removing any that are unused, ensuring they are using the necessary privileges only,\" Halo said. Found this article interesting? Follow us on Google News , Twitter and LinkedIn to read more exclusive content we post. SHARE \uf09a \uf099 \uf0e1 \uf1e0 \uf099 Tweet \uf0e1 Share \uf09a Share \uf1e0 Share \ue80a \uf09a Share on Facebook \uf099 Share on Twitter \uf0e1 Share on Linkedin \uf281 Share on Reddit \uf1d4 Share on Hacker News \uf0e0 Share on Email \uf232 Share on WhatsApp Share on Facebook Messenger \uf2c6 Share on Telegram SHARE \uf1e0 API Security , Application Security , cyber attacks , enterprise security , Patch Management , Vulnerability \u26a1 Top Stories This Week Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0 1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module Candiru-Linked WeChat Exploit Enabled Zero-Click Code Execution on Android via Friend Requests Suspected Hack-for-Hire Group Targets Gulf Strategic Sectors With Targeted Credential Phishing Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching New Linux 'Dirty Wrap' Exploit Lets Unprivileged Users Gain Root A",
+   "category": "Security"
+  },
+  "788511441": {
+   "tweets": [
+    "Bittensor reportedly suffered a security incident where unknown actors exploited a flaw in the RISC Zero library to control 6 accounts and steal ~229,000 TAO (about $36M) from 5 of them. Roughly 91,000 TAO has been recovered. The situation is developing."
+   ],
+   "source": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories --> \ue80a Contact/Tip Us \uf0e0 Reach out to get featured\u2014contact us to send your exclusive story idea, research, hacks, or ask us a question or leave a comment/feedback! Follow Us On Social Media \uf09a \uf099 \uf0e1 \uf167 \uf16d \uf09e RSS Feeds \uf0f3 Email Alerts ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories \ue804 Ravie Lakshmanan \ue802 Jan 01, 2027 Hacking News / Cybersecurity Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are handing more work to machines, and a few lines in an overlooked instruction file can become a security problem. Even people on hacking forums are having their private messages leaked. Nobody seems particularly good at keeping track of what they've put their trust in. That makes for some interesting reading this week. $36 million crypto theft Bittensor Discloses Hack Cost About 230,000 TAO The Opentensor Foundation has disclosed that decentralized AI network Bittensor suffered a security incident when unknown threat actors exploited a flaw in RISC Zero ( GHSA-2hwm-f3w3-mqh4 ), a third-party post-quantum migration library used to verify wallet ownership during migration, to take control of six Bittensor accounts and transfer approximately 229,000 TAO (worth about $36 million) out of five of them. Roughly 91,000 TAO has been recovered. \"The attacker exploited a wallet migration feature introduced on December 10 that lets existing wallets transition to post-quantum keys,\" the foundation said. \"RISC Zero disclosed the vulnerability and released a fix on December 15, but Bittensor's protocol developers had not yet applied it when the attack took place on December 30.\" According to Chainalysis , the Bittensor incident is linked to at least six recent DeFi hacks, including Neptune Finance, Kai Finance, and SynFutures, thanks to an operational error by the attacker, with Arisk also finding that funds from the Bittensor exploit flowed through a network of wallets linked to 19 incidents dating back to September 2026. Malicious extensions target finances Portuguese Pop-Up Campaign Uses Browser Extensions to Steal Financial Data A multi-stage Windows-focused campaign has been observed using Microsoft impersonation and malicious browser extensions to target financial accounts. The attack campaign deploys a malicious browser extension to harvest sensitive data and perform unauthorized operations over WebSocket connections. Specifically, it installs an extension masquerading as a generic viewer alongside a remote access module. Throughout the attack, the threat actor makes use of spoofed Microsoft-branded components to appear legitimate and evade detection. \"This campaign impersonates Microsoft software by using forged metadata, embedded comments, deceptive error messages, and common library names to reduce suspicion,\" Fortinet said . \"It silently deploys a browser-based remote access module and a malicious extension to enable automated monitoring and remote control. The extension uses dynamic, server-supplied monitoring configurations to mirror legitimate site layouts and capture targeted data. Its dual-channel architecture supports C2 communication, monitoring, and data exfiltration over HTTP and WebSocket connections.\" Unprecedented wave of bug fixes OpenSSH Releases OpenSSH 10.7 OpenSSH has released OpenSSH version 10.7 with an \"unprecedented number of bug fixes,\" including some with security impact. \"To put this in perspective, in the 2.5 months between openssh-10.6 and 10.7, more changes were committed than in the entirety of 2025,\" OpenSSH said. \"This volume is due to reports from a large number of community members and to Anthropic's OSS scanner. This release also constitutes the OpenSSH project's initial response to the growing uncertainty about classical cryptography, especially Finite Field cryptography and Elliptic Curve cryptography in 256-bit prime fields. Our focus is to facilitate the move to post-quantum cryptography as quickly as possible, to prefer interim classical algorithms with increased security margin for cases where this is not immediately practical, and to accelerate deprecation of classical algorithms, starting with those with the least security margin. This release contains a number of new features and other changes towards this goal; there will be more to come.\" OpenSSH said it will be making more frequent releases to patch vulnerabilities to counter the risk posed by AI-assisted vulnerability discovery. \"We have seen a number of cases where a security bug identified by AI tools is subsequently independently discovered by a different researcher,\" t",
+   "category": "Security"
+  },
+  "788531210": {
+   "tweets": [
+    "Grok 5 just hit Artificial Analysis (@ArtificialAnlys) benchmarks. Scores 60 on the Intelligence Index, sitting right behind Anthropic (@AnthropicAI) and OpenAI (@OpenAI).\n\nHuge jump in terminal use too\u201479% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1.",
+    "It actually took #1 on AA-Briefcase for agentic knowledge work with 1822 Elo. Hallucination rate is down to 6% on AA-Omniscience.\n\nGot a 500K context window, 90% cache discount, and effort levels from low to max. Available upon request on the SpaceX platform."
+   ],
+   "source": "Grok 5 scores 60 on the Artificial Analysis Intelligence Index. Grok 5 ranks #1 on AA-Briefcase with 1822 Elo for agentic knowledge work. Significant improvements in terminal use with 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1. Context window is 500K tokens. Cache discount increased to 90% for Grok 5. Grok 5 achieves a low hallucination rate of 6% on AA-Omniscience. Available effort levels include low, medium, high, and max. Grok 5 is currently available upon request on the SpaceX platform. Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI models | Artificial Analysis Artificial Analysis K All articles December 31, 2026 Grok 5 scores 60 on the Artificial Analysis Intelligence Index, in line with Gemini 4 Neon (xhigh) and behind only Anthropic and OpenAI models See model page Grok 5 moves up 25 points on the Intelligence Index from Grok 4.7, with strong performance on agentic knowledge work, coding, and scientific reasoning Key takeaways \u27a4 Grok 5 ranks #1 on AA-Briefcase: Grok 5 (max) scores 1822 Elo on AA-Briefcase, our benchmark for agentic knowledge work, slightly ahead of Claude Sonnet 5.5 (max) \u27a4 Significantly improved Intelligence per dollar over Grok 4.7: At low, high, and each model\u2019s top effort level, Grok 5 scores 20\u201326 points higher on the Intelligence Index at a 52\u201389% lower Cost per Task than Grok 4.7. Grok 5 (high) and (max) both score 60, with high costing 57% less per task ($2.98 vs $6.97) \u27a4 The biggest gains come in terminal use: Grok 5 (max) scores 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1, substantial improvements over 13% and 25% for Grok 4.7 (xhigh) \u27a4 Grok 5 is transparent and informative: Grok 5 ranks in the 99th percentile for transparency and 82nd for informativeness on AA-PersonalityBench, and achieves one of the lowest hallucination rates on AA-Omniscience at 6% Model details \u27a4 Context window: 500K tokens \u27a4 Pricing: Split between standard ($2 input, $0.20 cached, $6 output / 1M tokens) and long context (>256K tokens; $4 input, $0.40 cached, $12 output / 1M tokens) \u27a4 Cache discount: Increased from 75% for Grok 4.7 to 90% for Grok 5 \u27a4 Effort levels: low, medium, high, and max \u27a4 Availability: Grok 5 is currently available upon request on the SpaceX platform At low, high, and each model\u2019s top effort level, Grok 5 scores 20\u201326 points higher on the Intelligence Index at a 52\u201389% lower Cost per Task than Grok 4.7. Grok 5 (high) and (max) both score 60, with high costing 57% less per task ($2.98 vs $6.97) Grok 5 (max) ranks first on AA-Briefcase with 1822 Elo, up from 1628 for Grok 4.7 (xhigh) with particular gains in presentation quality (+325 Elo) Grok 5 (max) scores 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1, up from 13% and 25% respectively for Grok 4.7 (xhigh) Grok 5 ranks in the 99th percentile for transparency and 82nd for informativeness on AA-PersonalityBench, and achieves one of the lowest hallucination rates on AA-Omniscience at 6% Full evaluation breakdown for Grok 5 (max) Read the latest DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons Claude Opus 5.6 (max) leads at 1987 Elo, 193 ahead of GPT-6.3 Astra (max), and has the highest score on 7 of 13 tasks December 24, 2026 VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation We\u2019re launching VIALS-AA v2 in collaboration with Handshake AI, adding 50 private tasks to our benchmark for visual reasoning in life sciences research. December 22, 2026 AA-InboxBench: can a model handle a busy inbox consistently? AA-InboxBench gives a model ten minutes to respond to a busy day\u2019s worth of messages across email, chat, texts and voicemail. We run each scenario three times to measure how well models can consistently manage an inbox. December 21, 2026",
+   "category": "Models & benchmarks"
+  },
+  "788544579": {
+   "tweets": [
+    "ngl live data discovery for agents is getting good. Hugging Face just hosted Banyan (built on ARD 1.0 + OKF) as an MCP search service, no API key required.\n\nIn tests across 18 multi-step questions, it cut avg wall time by 65% and inference costs by 50% across 125k+ public variables."
+   ],
+   "source": "Agentic Resource Discovery (ARD) 1.0 and Open Knowledge Format (OKF) have been released to give AI agents a standard way to find and use data. Banyan, a discovery service built on ARD and OKF, covers over 125,000 public variables from publishers like the SEC, World Bank, Eurostat, and US Census. OKF describes data variables, units, caveats, and query templates in plain Markdown and frontmatter. The system allows AI agents to fetch live numbers directly from publishers without hardcoded connectors. Banyan is hosted on Hugging Face as an MCP client-compatible search service. Testing showed live discovery cut average wall time by 65% and average inference cost by 50% across 18 multi-step public-data questions. Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data Back to Articles Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data Published December 30, 2026 Update on GitHub Upvote - shaun smith evalstate Follow Ramanathan V Guha rvguha Follow guest TL;DR: Agentic Resource Discovery (ARD) 1.0 and the Open Knowledge Format (OKF) give agents a standard way to find and use data. Banyan , a discovery service built on both, covers over 125,000 public variables from publishers like the SEC, the World Bank, Eurostat, and the US Census. It describes data sources in OKF rather than copying the underlying tables, so agents can find the exact variable they need and fetch live numbers straight from the publisher. The same protocol works across public and private catalogs. Try it now: Point your MCP client at https://huggingface-banyan-search.hf.space/mcp to search the Hugging Face-hosted catalog. No API key required. ARD reaches 1.0: From tools and skills to data Back in June, we introduced Agentic Resource Discovery alongside hf discover , giving agents a standard way to search for MCP servers, Agent Skills, and Spaces at runtime rather than hardcoding every capability in a config file or crowding thousands of tool descriptions into the context window. ARD reaches 1.0 , stabilizing the protocol around three core pieces: One entry model with AI Catalog ( ai-catalog.json ). Every ARD entry\u2014and every search result\u2014is now a standard AI Catalog entry ( /.well-known/ai-catalog.json ), sharing publisher-bound urn:air identifiers, semantic multi-version resolution, and trustManifests for contributor identity, provenance, and compliance attestations. Open vocabularies via JSON-LD ( @context ). Entries keep a compact default envelope while letting domains attach typed metadata\u2014such as okf:* fields for statistical tables and financial concepts\u2014that registries can index and filter on without changing the core specification. Built-in federation with provenance. Registries expose a simple HTTP POST /search baseline and can federate queries across upstream services while preserving source attribution and keeping credentials scoped to each boundary. Because ARD envelopes are keyed by media type, the exact same discovery layer that surfaces an MCP server or an Agent Skill can also surface a dataset . That's where OKF (the Open Knowledge Format ) comes in: if MCP describes tools and Skills describe instructions, OKF describes data \u2014what a variable measures, its units and caveats, where it comes from, and how to query it\u2014in plain Markdown and frontmatter that language models read naturally. To put ARD 1.0 and OKF to work together, we're making Banyan , which was first published at banyan.neuralweb.dev available on Hugging Face, and federating Hugging Face's existing Discover endpoint with it so agents can search across tools, skills, and open data in one place. See Banyan in action With Banyan connected, ask your agent a question\u2014without giving it any SEC or World Bank connectors, custom prompts, or pre-configured API docs: Did Apple spend more on R&D in 2023 than the whole of Spain? Using Banyan's search_datasets tool (backed by ARD 1.0 search), the agent looks up Apple's research and development expense, R&D expenditure as a share of GDP, and GDP in current US dollars. Instead of returning a scraped web page or a pre-chunked passage, Banyan returns the matching OKF data records \u2014concise variable cards paired with source-level access templates and caveats: --- type: Financial Statement Concept title: Research and Development Expense \u2014 SEC EDGAR description: Amount of expense for research and development. Includes cost for computer software product to be sold, leased, or otherwise marketed... source: ./ _access.md taxonomy: us-gaap concept: ResearchAndDevelopmentExpense periodType: duration unit: currency representativeQueries: - What is the total expense for research and development? - Can you tell me the amount spent on research and development this period? --- Reports `us-gaap:ResearchAndDevelopmentExpense` (duration) per company, by fiscal period, from SEC XBRL filings: GET https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:0>10}/us-gaap/{concept}.json Caveats (from se",
+   "category": "Agents"
+  },
+  "788573677": {
+   "tweets": [
+    "a 4-person team built and trained a 2.66T parameter open model in 60 days lol. River-1-Base uses 52.8B active params (50x sparsity), 1M context, and hit 57% MFU on 2,304 GB300s. weights are live on hugging face",
+    "ngl 57% MFU at 50x sparsity on GB300s is wild. River-1-Base is 2.66T total / 52.8B active with 1M context, trained on 15.4T tokens for ~$7.5M. open weights are on HF under a permissive license (just keep River in the name)"
+   ],
+   "source": "River-1-Base: 2.66T-parameter open-weight model  Introducing River-1-Base: Beyond Frontier Efficiency \u2014 River Dec 31, 2026 \u00b7 The River AI Team Introducing River-1-Base Open-Weight Pretraining Beyond Frontier Efficiency Today we are releasing River-1-Base , a 2.66-trillion-parameter open-weight foundation model that activates 52.8B parameters per token (50\u00d7 sparsity) with a native 1M-token context . Built end-to-end by a team of 4 in ~60 days on NVIDIA GB300 GPUs at unprecedented training efficiency (57% MFU) , River-1-Base outperforms base and post-trained models built with 2\u00d7 to 10\u00d7 more pretraining compute. Developed in the United States, River-1-Base advances two core goals at River: Create the world\u2019s best open-weight models here in the US. Create open-weight models that compete with frontier proprietary models. Our mission is for organizations to fully own the models they use day to day, and to be able to improve them. We are working hard to make that happen. Download weights on Hugging Face \u2197 (opens in a new tab) Collaborate on post-training \u203a River Console \u2197 (opens in a new tab) Private Eval Set (Dec 2026) \u00b7 OSS NewFiles (Dec 23\u201329, n = 444 \u00b7 4K window, 2K stride) Held-out loss vs. pretraining compute OSS Dec 23\u201329 OSS 12-Lang Multi-File arXiv LaTeX \u2605 River-1-Base River-0 \u2192 River-1 Base / recovered Post-trained* Undisclosed tokens (est. 500 TPP) Estimated pretraining compute ( 6 \u00d7 N active \u00d7 D FLOPs, log scale, excluding post-training and recovery) versus raw UTF-8 bits per byte (lower is better) on our Private Eval Set (Dec 2026) . The solid line connects River-0-Base ( 23.35B active, 6.50T tokens) and River-1-Base ( 52.80B active, 15.42T tokens), with dotted blue lines marking River-1-Base on both axes. An asterisk marks each post-trained release. Its paired \u201crec.\u201d point shows the same model after fitting a rank-16 LoRA adapter on 56 MB of web text, code and LaTeX. Both points use the same pretraining compute estimate. For external models with undisclosed token counts (hollow diamonds), we show hypothetical 500-TPP budgets ( Amazon Ergo ~27.5T , Kimi K3.1 Pro ~52.0T ). 50.4\u00d7 sparsity 2.66T total / 52.8B active \u00b7 1,536 experts/layer 15.42T tokens 4.88 \u00d7 10 24 FLOPs \u00b7 1M native context 57.3% MFU Sustained BF16-eq (57.7% peak) on 2,304 GB300s 97.7% goodput Steady-state 24h median \u00b7 ~500 ms snapshot reload Training a 50\u00d7-Sparse Model at 57% MFU Making frontier open-weight models practical comes down to two numbers that multiply together during pretraining: Sample Efficiency Learning more per token Dense and moderately sparse models usually need 30+ trillion tokens to reach frontier coding and reasoning quality. Scaling total parameter capacity up while keeping active compute fixed lets the model learn much faster per token. Hardware Efficiency MFU \u00d7 goodput at high sparsity Public open-weight MoEs sit between 10\u00d7 and 35\u00d7 sparsity. Pushing sparsity higher shrinks per-expert matrix multiplies and increases all-to-all dispatch traffic, which normally drags GPU utilization down to 20%\u201335% MFU. With River-1-Base , we set out to maximize both efficiencies at once. Every transformer layer routes across 1,536 fine-grained experts with only 16 active per token , paired with Engram conditional memory , reaching 2.66T total parameters at 52.8B active per token (50.4\u00d7 sparsity) , the highest sparsity of any public autoregressive foundation model. Even at 50\u00d7 sparsity, our Rust and CUDA pretraining stack sustained 57% MFU and 97.7% rolling 24-hour goodput across 2,304 NVIDIA GB300 GPUs , more than double the MFU of prior open MoE runs on Blackwell racks. Trained on 15.42 trillion tokens (half the compute of 33T-token DeepSeek-V4-Pro-Base and an estimated 7\u00d7\u201313\u00d7 less than Kimi K3.1 Pro), River-1-Base reaches the lowest held-out code and scientific loss of any open model we tested. Extreme cost efficiency. Combining 50\u00d7 sample efficiency with 57% MFU and high goodput makes frontier pretraining dramatically more affordable: the entire run consumed roughly 1.38M GB300 GPU-hours , or ~$7.5M all-in at an example $5.45/hr market rate ( ~$6M at steady-state speed). Cost efficiency is paramount for us because we want River AI to be a profitable company that can power the broad diffusion of user-owned AI models. A 4-person team at River built the entire project in roughly 60 days : running dozens of architecture ablations, writing our Rust and CUDA training engine and collective library from scratch, calibrating zero-shot \u03bcP scaling rules, curating the training curriculum, and executing the full GB300 run. Sparsity Across Public Autoregressive Open-Weight MoE Models Primary-source specifications from released config.json files and technical reports. Model Total / Active Total : Active Routed Experts / Layer Dense Layers Published MFU River-1-Base 2.66T / 52.8B 50.4\u00d7 1,536 (top-16 \u00b7 96:1) 0 / 62 57.3% (GB300) DeepSeek-V4.1 Flash 749B / 16B 46.8\u00d7 (34.5\u00d7 neural) 384 (top-6 \u00b7 64:1) 0 / 40 \u2014 Inkling-2-Small 594B / 17B 34.9\u00d7 384 (",
+   "category": "news"
+  },
+  "788584719": {
+   "tweets": [
+    "DeepSeek V4.1 Flash with a thin runtime wrapper (Pi Modulator) hit a 97.6% pass rate on 28 coding tasks for $0.62, beating Claude Opus 5.5 (92.9% at $3.77). Muse Ember 1.1 hit 94.0% for just $0.18. Crazy how much runtime guards help cheap models ngl",
+    "ngl putting basic JSON runtime guards on low-cost models is wild. DeepSeek V4.1 Flash jumped from 77.4% to 97.6% on 28 coding tasks, beating Claude Opus 5.5 ($0.62 vs $3.77). Muse Ember 1.1 hit 94.0% at just $0.18 per run."
+   ],
+   "source": "Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks  Workhorses \u00b7 Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks Skip to main content Three low-cost models scored above Claude Opus 5.5 on 28 coding tasks Low-cost coding models already know how to write most of the code; they fall short on real repositories because they stop before checking their own edge cases. Adding a thin runtime layer around Pi (a minimal open-source coding agent) closed that gap without training weights or calling a larger model, lifting coding pass rates by roughly 20 percentage points and bringing sub-dollar runs past Claude Opus 5.5. Ryan Mahoney \u00b7 Dec 21, 2026 \u00b7 Preprint (not peer reviewed) Read preprint Inspect pi-modulator Cite paper How Pi Modulator works Coding benchmark (28 tasks, 1,258 runs) Equal weight across 28 tasks (3 most recent runs each) \u00b7 top 4 routes are within the 28-task confidence interval of Opus Model Serving route Stock Pi Guided Pi Change Guided cost Guided time DeepSeek V4.1 Flash DeepSeek Official 77.4% (65/84) 97.6% (82/84) +20.2 pp $0.62\u2020 22.0 min\u2020 Muse Ember 1.1 Meta 67.9% (57/84) 94.0% (79/84) +26.2 pp $0.18\u2020 17.1 min\u2020 Mistral 5 Flash* Mistral AI 79.8% (67/84) 94.0% (78/82) +14.3 pp $0.71 23.1 min DeepSeek V4.1 Flash Isoquant (US, zero-retention) 70.2% (59/84) 92.9% (78/84) +22.6 pp $0.73 33.1 min GPT-6 Luna OpenAI 46.4% (39/84) 57.1% (48/84) +10.7 pp $0.34 59.6 min Qwen4 35B A3B Morph 38.1% (32/84) 56.0% (47/84) +17.9 pp $0.30 50.1 min HY4 Flash Tencent Cloud 36.9% (31/84) 54.8% (46/84) +17.9 pp $0.15 22.3 min Claude Opus 5.5 (Stock Pi reference) Anthropic 92.9% (78/84) \u2014 Reference $3.77 12.1 min Code review benchmark (14 patches, 419 runs) 10 defective patches and 4 clean controls \u00b7 equal weight across 14 patches (2 reviews each) \u00b7 coding rank did not predict review rank Model Serving route Stock Pi Guided Pi Change Guided bugs Guided clean Guided cost / time DeepSeek V4.1 Flash DeepSeek Official 50.0% 89.3% (25/28) +39.3 pp 19/20 6/8 $0.25 \u00b7 9.2 min Muse Ember 1.1 Meta 57.1% 85.7% (24/28) +28.6 pp 18/20 6/8 $0.03 \u00b7 2.7 min HY4 Flash Tencent Cloud 50.0% 78.6% (22/28) +28.6 pp 14/20 8/8 $0.03 \u00b7 4.5 min DeepSeek V4.1 Flash Isoquant (US, zero-retention) 50.0% 67.9% (19/28) +17.9 pp 16/20 3/8 see paper Mistral 5 Flash* Mistral AI 25.0% 50.0% (14/28) +25.0 pp 13/20 1/8 see paper GPT-6 Luna OpenAI 21.4% 46.4% (13/28) +25.0 pp 8/20 5/8 see paper Qwen4 35B A3B Morph 50.0% 46.4% (13/28) \u22123.6 pp 6/20 7/8 see paper Claude Opus 5.5 (Stock Pi reference) Anthropic 75.0% (20/27) \u2014 Reference 12/19 8/8 $1.04 \u00b7 3.3 min Across all seven coding routes, pass rates rose +18.5 pp on average (95% CI 12.4 to 25.0; all gains except Mistral 5 Flash and GPT-6 Luna remained significant after Holm correction). In code review, average accuracy rose +23.0 pp (95% CI 7.1 to 39.8), and no single route differed significantly from Opus across 14 patches (Opus had 19 eligible defective-patch runs; Stock Pi cost, time, and counts are shown on the Opus reference rows). \u2020Coding cost and time for DeepSeek Official and Ember come from a separate 1-attempt-per-task pass after a brief latency-tuning round. Spec Gym 2 grades 26 tasks from seven private repositories (Elixir, Node.js, TypeScript, and Rust; median 81 files and 1,077 reference diff lines) plus two UI tasks, using the most recent runs per task by UTC start time with no best-of-k selection. Candidate models had to list uncached input at \u2264 $0.30/MTok and cost under $35 per billion tokens on our measured agent mix, where 95.1% of tokens are prompt-cache reads ($9.36/1B on Muse Ember 1.1 and $33.37/1B peak on DeepSeek V4.1 Flash vs. $616.60/1B on Claude Opus 5.5; Qwen4 was served on Morph and priced at Alibaba Cloud's $10.11/1B list rate). *Mistral 5 Flash ($39.68/1B) sits just above the $35/1B screen as a boundary comparison, and 2 guided coding runs that called a second model were excluded (78/82 attempts; 94.0% equal-weighted across 28 tasks). DeepSeek Official and Isoquant ran different profiles, so their gap does not isolate hosting. Compare rates in the Cost per Billion table and model notes in Meet the Workhorses . Get new results by email Free research from a nonprofit lab, once or twice a quarter. Email address Get research updates Leave this blank Check your inbox. Use the link in your email to confirm this address: How runtime guidance works, and why model-specific review rules did not beat a shared default In Microsoft's Freehand study ( Zeng et al., December 2026 ), replacing heavy first-party harnesses with a bare shell raised scores across 11 frontier settings by 5.1 points on average on Terminal-Bench 4 (lifting Claude Opus 5.5 from 54.9% to 61.9%), while lowering scores on smaller models by 5.1 to 6.7 points (DeepSeek V4.1 Flash fell from 28.9% to 23.8%; Claude Sonnet 5.5 fell from 41.6% to 34.9%). Low-cost models lose accuracy without harness scaffolding, yet pasting multi-page checklists into the opening prompt burns context and",
+   "category": "comparison"
+  },
+  "788611909": {
+   "tweets": [
+    "picgrep is basically ripgrep for local images (Rust, 100% offline). Benchmarked it with pi-coding-agent on AgenticBench-V1: hit 0.953 F1 accuracy, used 3.2x fewer tokens, and ran 1.85x faster than vanilla Python/PIL. Quick setup via curl or `npx skills add sunmodza/picgrep`",
+    "Found picgrep\u2014grep for local photos using OCR, CLIP, and object layout. On exclusion queries with pi-coding-agent, it used 26.5x fewer tokens and opened zero raw images. Works on macOS/Linux/Win and hooks into agents with `npx skills add sunmodza/picgrep` ngl"
+   ],
+   "source": "Show HN: Picgrep \u2013 ripgrep for images: cat{2} on sofa -dog, OCR, CLIP  GitHub - sunmodza/picgrep: Grep for local images in Rust \u2014 search by objects, layout, OCR & CLIP for terminals and AI agents. \u00b7 GitHub Skip to content You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert main Branches Tags Go to file Code Open more actions menu Latest commit History 103 Commits 103 Commits Folders and files Name Name Last commit message Last commit date .agents/ skills/ picgrep .agents/ skills/ picgrep .claude-plugin .claude-plugin .github .github Formula Formula benchmarks benchmarks claude-plugin claude-plugin crates crates docs docs packaging/ scoop packaging/ scoop registry registry scripts scripts skills/ picgrep skills/ picgrep website website .gitattributes .gitattributes .gitignore .gitignore CITATION.cff CITATION.cff Cargo.lock Cargo.lock Cargo.toml Cargo.toml Dockerfile Dockerfile LICENSE LICENSE PRIVACY.md PRIVACY.md README.md README.md SECURITY.md SECURITY.md clippy.toml clippy.toml gemini-extension.json gemini-extension.json glama.json glama.json package.json package.json rustfmt.toml rustfmt.toml server.json server.json View all files Repository files navigation ripgrep for local images \u2014 built for terminals, CI, and AI coding agents. Count objects \u00b7 Check spatial layout \u00b7 Match OCR text \u00b7 Filter exclusions \u00b7 Find duplicates \u00b7 Search with CLIP 100% local \u00b7 Offline-ready \u00b7 Read-only \u00b7 Zero telemetry Detections from picgrep -r \"cat{2} on sofa -dog\" (layout composed for illustration): 3 matches kept (top), 3 filtered out because of -dog , only 1 cat, or no sofa (bottom). Install in 10 Seconds One command installs picgrep , bundles ONNX Runtime, and sets up the starter models (blur/color, object detection, and OCR) on macOS, Linux, and Windows: # macOS / Linux curl -fsSL https://sunmodza.github.io/picgrep/install.sh | sh # Windows (PowerShell) irm https: // sunmodza.github.io / picgrep / install.ps1 | iex Other install & update options (Homebrew, Scoop, Cargo, Docker, self-update) # Update anytime (verifies SHA-256 and safely swaps binaries even on Windows) picgrep update # update to latest release (or `picgrep update --check`) # Package managers brew tap sunmodza/picgrep https://github.com/sunmodza/picgrep brew install sunmodza/picgrep/picgrep scoop install https://raw.githubusercontent.com/sunmodza/picgrep/main/packaging/scoop/picgrep.json cargo binstall picgrep-cli # or: cargo install --git https://github.com/sunmodza/picgrep picgrep-cli docker run -i --rm -v \" $PWD :/data:ro \" ghcr.io/sunmodza/picgrep:latest Run your first queries immediately: # Object counts, positions, and exclusions picgrep -r \" cat{2} on sofa -dog \" ./photos # QA screenshots: sharp, light-mode pages with \"Error 500\" near the top picgrep -r -l ' -dark text:/Error 500/ @top ' ./screenshots # Invoices: sharp scans with an invoice number printed on them picgrep -r ' -blur text:/INV-\\d+/ ' ./invoices # Race photos: a person is visible in the shot AND \"1042\" is readable (e.g. on a bib) picgrep -r ' -blur person text:\"1042\" ' ./race-photos # Open-ended CLIP search combined with object/quality filters picgrep -r --top 10 ' -blur clip:\"wild animals in nature\" -person ' ./photos # Find visually similar or near-duplicate photos (works offline, zero models needed) picgrep -r --similar ./ref.jpg --top 10 ./photos # Render matches into one labeled grid image (great for quick review or Vision LLMs) picgrep -r --limit 16 --contact-sheet review.jpg ' -blur person text:\"1042\" ' ./race-photos How to read a query: bare words like person , cat , and sofa are things visible in the picture , found by an object detector. Only text: reads words written in the picture . So person matches a photo of someone, never the word \"person\" or a name on an invoice. Run picgrep vocab to list the words you can use, or see docs/PACKS.md for what each model pack detects. Good to know before you trust a count: Counts are per image. Burst shots are not grouped first, so 5 shots of the same 2 cats are 5 matches for cat{2} . --similar finds lookalikes but does not merge them. Detectors make mistakes. Add --explain to see the count and confidence threshold behind each result, or --contact-sheet review.jpg to see the boxes drawn on the matches. Too many false positives? Raise the threshold: cat~0.7{2} counts only cats detected with at least 70% confidence. Built for AI Coding Agents Vision models hit image limits and burn millions of tokens when asked to inspect folders of screenshots, UI diffs, or photo datasets. picgrep lets your agent filter locally in milliseconds , return matching file paths or JSON, or hand back one labeled contact sheet instead of opening 50 raw images. Real Coding Agent Results ( AgenticBench-V1 ) Measured on unmodified @mariozechner/pi-coding-agent across 3 labs (Claude H",
+   "category": "agents"
+  },
+  "788623759": {
+   "tweets": [
+    "Gemini 3.8 Flash and 3.6 Flash API prices are doubling on Jan 1.\n\nInput goes from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch, Priority, and 3.8 TTS double too.\n\nTechnically the date was on the pricing page, but still\u2014same code, double the bill.",
+    "ngl Gemini API bills are jumping on Jan 1 when promo pricing ends. 3.8 Flash and 3.6 Flash prices double:\n\n\u2022 Input: $0.75 -> $1.50 / 1M\n\u2022 Output: $3.75 -> $7.50 / 1M\n\nCaching, Batch, and Priority double as well, though Flash-Lite is spared for now."
+   ],
+   "source": "2027 inflation comes early: Gemini Flash API prices double Jan 1  2027 inflation comes early: Gemini Flash API prices double Jan 1 | Hacker News Hacker News new | past | comments | ask | show | jobs | submit login 2027 inflation comes early: Gemini Flash API prices double Jan 1 70 points by jansan 21 hours ago | past | favorite | 26 comments Inflation is coming early in 2027, at least if you pay Google for tokens. On January 1 the paid API prices for Gemini 3.8 Flash and 3.6 Flash go up by a modest 100%: input from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch and Priority double too, as do the Gemini 3.8 TTS models. Yes, the date has been sitting on the pricing page for months, so technically we were warned. Same model, same code, same answers, twice the bill. Gemini 4 Carbon and Argon got the same treatment on December 1, so at least it's consistent. Flash-Lite is spared, for now. https://ai.google.dev/gemini-api/docs/pricing Happy New Year. help ChildOfChaos 16 hours ago | next [\u2013] This isn't inflation or a straight forward price increase. It always was this price. They had promo pricing before and the promo period is now ending. It was always very clear. They annouced this well ahead of time. They did this because the models weren't competitive and now they have better models anyway. reply criemen 18 hours ago | prev | next [\u2013] To me it makes sense they want to push usage onto newer models which are probably more cost-efficient to serve, and likely better. We are not yet in a position to build maintenance-free AI applications where you lock in a model, pricing and don't touch it for years to come. reply citbl 19 hours ago | prev | next [\u2013] I found hydrogen and even helium better than 3.8 flash unless I'm missing something. It's normal for prices to increase as you can't discount as much as keeping them running when the bulk of traffic goes somewhere else costs you more. reply shlewis 16 hours ago | parent | next [\u2013] > I found hydrogen and even helium better than 3.8 flash unless I'm missing something. You're missing that they _were_ both more expensive. This price update sets the price same, which practically makes Helium(and now retired Hydrogen) the next Gemini Flash model. reply milch 15 hours ago | root | parent | next [\u2013] Man, I don\u2019t know who at Google decided on the rename. The previous naming scheme was so simple and straight forward\u2026 Pro, Flash, Flash Lite in decreasing order of capabilities and cost, with a version number. Now, I suppose, you have to have a periodic table handy and check the proton count? reply shlewis 13 hours ago | root | parent | next [\u2013] > Now, I suppose, you have to have a periodic table handy and check the proton count? You'd think that if they name their models 'Neon' and 'Carbon' at least they'd follow the periodic table, but no, Carbon, superceding Argon, is bigger than Neon. reply yomismoaqui 19 hours ago | prev | next [\u2013] I was an avid Gemini Flash user since Flash 1.5 but have migrated to DeepSeek 4.1 Flash and never looked back. Good enough, fast & cheap. reply asa123 19 hours ago | prev | next [\u2013] This is also just increasing to match the pricing of Hydrogen & Helium it seems, which I guess should be assumed as their new \u201cflash\u201d tier models? reply cube00 18 hours ago | prev | next [\u2013] Same thing happened with Google Flow, credits required for an operation doubled there too. reply mbreese 16 hours ago | prev | next [\u2013] Another way to look at this is that Google is trying to accelerate the deprecation of older models. Older models get less use because they aren\u2019t as advanced. As users migrate off of them, you\u2019re left with continual fixed costs for serving these models spread across a smaller number of tokens. However, some users might need to keep using the older models for \u201creasons\u201d (for example: keeping a consistent model during a long running experiment). In this case, it makes sense to raise the token price (or remove a promotion) to recover your fixed costs from the users that still need that model. And Google can then keep serving the model as long as they can cover costs. Anyone else who doesn\u2019t \u201cneed\u201d this specific model will just migrate up to helium/hydrogen/etc where there are already more users. This is one counterintuitive reason why the token costs for older models can actually be higher than newer ones. reply dyzone 16 hours ago | prev | next [\u2013] Will it affect the antigravity pro plan quota? reply flakiness 16 hours ago | parent | next [\u2013] I doubt that. And you wouldn't want 3.6 or 3.8 anyway. reply shevy-java 18 hours ago | prev | next [\u2013] I mean, everyone can see that AI companies will control downstream businesses via token costs eventually. It is a dependency a business will need to consider. To me it seems as if many will try to go that route as in the near term cutting costs down is more important to them, so they fire developers. At a later point I think the pendulum will swing a bit back again, though many softw",
+   "category": "news"
   }
  },
  "approved": [],
  "held": [],
  "stats": {
-  "drafts": 0,
-  "majors": 32,
-  "quotes": 11,
+  "drafts": 2,
+  "majors": 37,
+  "quotes": 15,
   "chats": 0
  },
  "cool": {
   "search|gemini-2.5-flash|0": "2027-01-01T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2027-01-01T00:25:30.462960+00:00",
-  "gemini-3.7-flash|0": "2027-01-01T00:26:45.567687+00:00",
-  "gemini-3.6-flash|0": "2027-01-01T00:28:00.621127+00:00",
-  "gemini-3.5-flash|0": "2027-01-01T00:29:15.739985+00:00"
+  "search|gemini-3.8-flash|0": "2027-01-01T07:31:07.016031+00:00",
+  "search|gemini-3.7-flash|0": "2027-01-01T07:31:07.129824+00:00",
+  "search|gemini-3.6-flash|0": "2027-01-01T07:31:07.227120+00:00",
+  "search|gemini-3.5-flash|0": "2027-01-01T07:31:07.336714+00:00",
+  "search|gemini-3-flash-preview|0": "2027-01-01T07:31:07.440566+00:00",
+  "gemini-3.8-flash|0": "2027-01-01T07:32:24.547605+00:00",
+  "gemini-3.7-flash|0": "2027-01-01T07:32:25.174536+00:00",
+  "gemini-3.6-flash|0": "2027-01-01T07:32:31.863798+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -851,12 +871,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2026-12-31T19:05:53.479120+00:00",
- "last_scan": "2026-12-31T11:40:14.632828+00:00",
+ "last_digest": "2027-01-01T07:28:38.818272+00:00",
+ "last_scan": "2027-01-01T07:29:11.397147+00:00",
  "credits": {
-  "month": "2026-12",
+  "month": "2027-01",
   "used": [
-   685
+   9
   ],
   "alerted": []
  },
@@ -938,15 +958,16 @@
  "cmds_v": 6,
  "daily": {
   "day": "2027-01-01",
-  "n": 0,
+  "n": 6,
   "min_done": false,
-  "night_major": 1
+  "night_major": 1,
+  "sec_calls": 1
  },
- "last_release_watch": "2026-12-31",
- "web_note": "Last web scan: Hacker News: 16 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 8 | free tools failed: no search-capable Gemini model is available right now (None) | style @e1genqq failed: 429 Client Error: Too Many Requests for url: https",
- "last_rumor": "2026-12-31",
- "q_idx": 2,
- "last_web": "2026-12-31T11:40:16.950940+00:00",
+ "last_release_watch": "2027-01-01",
+ "web_note": "Last web scan: Hacker News: 22 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 19",
+ "last_rumor": "2027-01-01",
+ "q_idx": 4,
+ "last_web": "2027-01-01T07:29:15.726712+00:00",
  "web": {
   "subreddits": [
    "LocalLLaMA",
@@ -1482,7 +1503,26 @@
   "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
   "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
   "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
-  "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote"
+  "https://www.fredgao.com/p/black-myth-wukongs-creator-just-wrote",
+  "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+  "https://river.ai/river-1-base",
+  "https://news.ycombinator.com/item?id=51139671",
+  "https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic",
+  "https://news.ycombinator.com/item?id=51139409",
+  "https://fedia.io/m/fediverse@lemmy.world/t/4716636",
+  "https://github.com/sunmodza/picgrep",
+  "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+  "https://broligarchy.substack.com/p/ai-isnt-out-of-control-its-ceos-are",
+  "https://news.ycombinator.com/item?id=51140488",
+  "https://claude-safety-audit.hambonethewise.workers.dev",
+  "https://leejo.github.io/2026/12/31/liability/",
+  "https://news.ycombinator.com/item?id=51142125",
+  "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+  "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+  "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+  "https://news.ycombinator.com/item?id=51130664",
+  "https://twitter.com/mustafasuleyman/status/2137942334503370810",
+  "https://pathguided.com/reports/workhorses"
  ],
  "styles": [
   {
@@ -1593,54 +1633,6 @@
   "Create a single self-contained HTML file using HTML5 Canvas and Tailwind CSS that visualizes a mock dataset of global te"
  ],
  "month_log": [
-  {
-   "t": "2026-12-01T06:13:07.190706+00:00",
-   "title": "Netomi unlocks the agentic web for the enterprise",
-   "url": "https://openai.com/business/customer-stories/netomi-2026",
-   "category": "Agents",
-   "facts": [
-    "Netomi launched its Agentic Digital Experience (ADX) Studio using OpenAI models.",
-    "The system uses OpenAI's frontier intelligence to shape a brand's digital world in real time as customers explore it.",
-    "ADX Studio combines stream-based agentic systems, graph-structured digital world models, and primed reasoning.",
-    "The platform allows enterprises to operate their entire digital presence as one intelligent system adapting to each customer."
-   ]
-  },
-  {
-   "t": "2026-12-01T06:13:09.127614+00:00",
-   "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
-   "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
-   "category": "Industry",
-   "facts": [
-    "Smart Biz iT uses OpenAI's dots and ChatGPT to build SecuriNav, a cyber coach for small businesses.",
-    "Shawn Thornton, founder and CEO of Smart Biz iT, uses a dot named Alfred as a chief of staff.",
-    "Alfred helps manage client work, filter noise, organize schedules, and coordinate product development.",
-    "The team uses ChatGPT for security architecture, troubleshooting, and reviewing security controls."
-   ]
-  },
-  {
-   "t": "2026-12-01T06:13:10.935162+00:00",
-   "title": "State of Open Source on Hugging Face: Fall 2026",
-   "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-   "category": "Models & benchmarks",
-   "facts": [
-    "The Hub hosts over three million public models, one million datasets, and 1.5 million spaces.",
-    "Qwen's Qwen3.8-27B earned over 13,000 likes in its first month and over 18,000 within three months.",
-    "Open models trail the proprietary frontier by only a few months at roughly a tenth of the cost.",
-    "Robotics datasets on Hugging Face grew fifteen-fold in a year, moving to 2nd place in task categories."
-   ]
-  },
-  {
-   "t": "2026-12-01T06:13:12.100562+00:00",
-   "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
-   "url": "https://huggingface.co/blog/allenai/olmicro",
-   "category": "Models & benchmarks",
-   "facts": [
-    "AllenAI released Olmicro, a suite of five fully open base language models ranging from 275 million to 2.7 billion parameters.",
-    "Olmicro models feature a hybrid architecture combining 80% recurrent Gated DeltaNet layers and 20% full-attention layers.",
-    "All five models support context lengths of up to 64K tokens without requiring explicit positional encodings.",
-    "Olmicro 2.7B scores 56.5 on OlmoBaseEval, matching similarly sized open models while training on substantially fewer tokens."
-   ]
-  },
   {
    "t": "2026-12-02T02:33:59.365571+00:00",
    "title": "OpenAI and AWS expand partnership at re:Invent",
@@ -3607,25 +3599,33 @@
     "API pricing is 50% off during the beta with higher usage limits.",
     "Grok 5 was tested on guidance, navigation, and control (GNC) fundamentals for aerospace and robotics."
    ]
+  },
+  {
+   "t": "2027-01-01T07:26:13.603863+00:00",
+   "title": "Read post : Introducing Grok 5",
+   "url": "https://x.ai/news/grok-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "xAI launched Grok 5 in beta, their new frontier model for coding, engineering, and knowledge work.",
+    "Grok 5 exceeds all publicly available models on real-world SpaceX and Tesla engineering benchmarks.",
+    "API pricing is 50% off during the beta period with substantially higher usage limits.",
+    "Grok 5 scored the highest of tested frontier models on SpaceX guidance, navigation, and control (GNC) evals."
+   ]
+  },
+  {
+   "t": "2027-01-01T07:26:45.144982+00:00",
+   "title": "Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI models December 31, 202",
+   "url": "https://artificialanalysis.ai/articles/grok-5",
+   "category": "Models & benchmarks",
+   "facts": [
+    "Grok 5 scores 60 on the Artificial Analysis Intelligence Index.",
+    "Grok 5 ranks #1 on AA-Briefcase with 1822 Elo for agentic knowledge work.",
+    "Significant improvements in terminal use with 79% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1.",
+    "Context window is 500K tokens."
+   ]
   }
  ],
  "releases": [
-  {
-   "topic": "smolswarm",
-   "t": "2026-12-17T16:30:16.521310+00:00",
-   "urls": [
-    "https://huggingface.co/blog/smolswarm"
-   ],
-   "bundled": false
-  },
-  {
-   "topic": "koa-decisions",
-   "t": "2026-12-17T16:30:26.737691+00:00",
-   "urls": [
-    "https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview"
-   ],
-   "bundled": false
-  },
   {
    "topic": "granite-switch-4-1-2",
    "t": "2026-12-17T20:44:55.295298+00:00",
@@ -3849,9 +3849,25 @@
     "https://x.ai/news/grok-5"
    ],
    "bundled": false
+  },
+  {
+   "topic": "grok 5",
+   "t": "2027-01-01T07:26:13.603863+00:00",
+   "urls": [
+    "https://x.ai/news/grok-5"
+   ],
+   "bundled": false
+  },
+  {
+   "topic": "grok-5",
+   "t": "2027-01-01T07:26:45.144982+00:00",
+   "urls": [
+    "https://artificialanalysis.ai/articles/grok-5"
+   ],
+   "bundled": false
   }
  ],
- "gem_fail": 1,
+ "gem_fail": 0,
  "last_weekly": "2026-12-27T20:10:56.827710+00:00",
  "last_bundle": "2026-12-31",
  "job_err": {
@@ -4354,14 +4370,16 @@
   "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
   "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
   "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html",
-  "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+  "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+  "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+  "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+  "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+  "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+  "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+  "https://news.ycombinator.com/item?id=51139409"
  ],
  "sec_init": true,
  "sec_sent": [
-  "singapore healthcaresingapore healthcare",
-  "papercutpapercut warns of active exploit",
-  "ubuntu / debiangoogle uncovers linux bac",
-  "google / debian / ubuntu / kali linuxgoo",
   "coinbasecoinbase deposit processing bug ",
   "coinbasecoinbase christmas day crypto ex",
   "rogersrogers data breach impacting inter",
@@ -4397,30 +4415,13 @@
   "vail resortsvail resorts data breach",
   "zohozoho data breach",
   "zerotierzerotier security breach",
-  "githubgithub ci/cd vulnerability fix"
+  "githubgithub ci/cd vulnerability fix",
+  "foxitfoxit admin console breach",
+  "zapierzapier breach exposes customer rec",
+  "halopsacisa orders federal agencies to p",
+  "fbifbi data breach and openssh fixes rou"
  ],
  "repo_pool": [
-  {
-   "name": "TianyuCodings/NanoSkydive",
-   "url": "https://github.com/TianyuCodings/NanoSkydive",
-   "desc": "A nano Skydive for macOS and Linux: two off-the-shelf vision models and one tiny loop that drive your desktop, a web page or a robot arm. ~900 lines, no app, no",
-   "stars": 130,
-   "t": "2026-12-17T10:06:00.291594+00:00"
-  },
-  {
-   "name": "saadkamal/opensky",
-   "url": "https://github.com/saadkamal/opensky",
-   "desc": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offli",
-   "stars": 3923,
-   "t": "2026-12-17T10:06:00.291624+00:00"
-  },
-  {
-   "name": "EschatiaLabs/localdive",
-   "url": "https://github.com/EschatiaLabs/localdive",
-   "desc": "The fully local, free and open source alternative to OpenAI Skydive: audio computer use for Mac, Windows and Linux, all on your machine. Talk to your computer. ",
-   "stars": 358,
-   "t": "2026-12-17T10:06:00.291646+00:00"
-  },
   {
    "name": "crispens/fanqiecli",
    "url": "https://github.com/crispens/fanqiecli",
@@ -4819,6 +4820,27 @@
    "desc": "What are Agent Skills?",
    "stars": 206,
    "t": "2026-12-31T11:40:21.143094+00:00"
+  },
+  {
+   "name": "joranemla/system-prompts-ai-tools",
+   "url": "https://github.com/joranemla/system-prompts-ai-tools",
+   "desc": "What is this archive?",
+   "stars": 204,
+   "t": "2027-01-01T07:29:20.908555+00:00"
+  },
+  {
+   "name": "KinGao294/voicedive",
+   "url": "https://github.com/KinGao294/voicedive",
+   "desc": "\ud83c\udf99\ufe0f \u5f00\u6e90\u7248 OpenAI SkyDive\uff08~2MB \u7eaf Swift\uff09\uff1a\u52a8\u53e3\u4e0d\u52a8\u624b\u63a7 Mac\uff0c\u652f\u6301\u8bed\u97f3\u9a71\u52a8\u6240\u6709 AI Agent \u4e0e\u5fae\u4fe1\u3001\u98de\u4e66\u7b49\u8bf8\u591a\u8f6f\u4ef6\uff01\u514d ChatGPT Pro \u6bcf\u5c0f\u65f6\u51e0\u6bdb\u94b1\uff0c\u672c\u673a\u96f6 Token \u8bed\u97f3\u56de\u8bdd + \u84dd\u5149\u5708 UI + \u642d\u8f7d\u8bb0\u5fc6\u6a21\u5757\u7cfb\u7edf\u3002Open-source SkyDive for mac",
+   "stars": 344,
+   "t": "2027-01-01T07:29:20.908599+00:00"
+  },
+  {
+   "name": "HFZL4444/agy-bili",
+   "url": "https://github.com/HFZL4444/agy-bili",
+   "desc": "Transcript-first Bilibili video reader plugin & MCP server for Google Antigravity, Claude Code, and Codex \u2014 persistent QR login with auto-refresh, cursor-paged ",
+   "stars": 138,
+   "t": "2027-01-01T07:29:20.908622+00:00"
   }
  ],
  "last_deals": "2026-12-31",
@@ -4968,6 +4990,180 @@
    "kind": "web",
    "chart": null,
    "img": null
+  },
+  {
+   "t": "2027-01-01T07:28:52.506525+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Models & benchmarks\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://artificialanalysis.ai/articles/grok-5\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGGED IN THE DRAFT (verified accounts, delete any you don't want): @ArtificialAnlys (Artificial Analysis, source agency or outlet) \u00b7 @AnthropicAI (Anthropic, affected company) \u00b7 @OpenAI (OpenAI, affected company)\n\n\u27e6T\u27e7Grok 5 just hit Artificial Analysis (@ArtificialAnlys) benchmarks. Scores 60 on the Intelligence Index, sitting right behind Anthropic (@AnthropicAI) and OpenAI (@OpenAI).\n\nHuge jump in terminal use too\u201479% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1.\u27e6/T\u27e7\n\n\u27e6T\u27e7It actually took #1 on AA-Briefcase for agentic knowledge work with 1822 Elo. Hallucination rate is down to 6% on AA-Omniscience.\n\nGot a 500K context window, 90% cache discount, and effort levels from low to max. Available upon request on the SpaceX platform.\u27e6/T\u27e7\n\nWithout tags (same post, no @mentions):\n\u27e6T\u27e7Grok 5 just hit Artificial Analysis benchmarks. Scores 60 on the Intelligence Index, sitting right behind Anthropic and OpenAI.\n\nHuge jump in terminal use too\u201479% on Terminal-Bench-Science and 68% on Terminal-Bench 4.1.\u27e6/T\u27e7\n\n\u27e6T\u27e7It actually took #1 on AA-Briefcase for agentic knowledge work with 1822 Elo. Hallucination rate is down to 6% on AA-Omniscience.\n\nGot a 500K context window, 90% cache discount, and effort levels from low to max. Available upon request on the SpaceX platform.\u27e6/T\u27e7\n\nSources:\nhttps://artificialanalysis.ai/articles/grok-5\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:788531210"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:788531210"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:788531210"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:788531210"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2027-01-01T07:29:08.009943+00:00",
+   "text": "\ud83d\udccc \ud83d\udcf0 NEWS \u00b7 Agents\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed\n\ud83d\udd17 SOURCES: INCLUDE the main link: https://huggingface.co/blog/agentic-resource-discovery\n(put it at the end of the post or in your first reply; the other links below are optional)\n\ud83c\udff7 TAGS: no verified official accounts found, so nobody is tagged\n\n\u27e6T\u27e7ngl live data discovery for agents is getting good. Hugging Face just hosted Banyan (built on ARD 1.0 + OKF) as an MCP search service, no API key required.\n\nIn tests across 18 multi-step questions, it cut avg wall time by 65% and inference costs by 50% across 125k+ public variables.\u27e6/T\u27e7\n\nSources:\nhttps://huggingface.co/blog/agentic-resource-discovery\n\u270d\ufe0f Style used: @Octoberry (reference), @Octoberry (auto)",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:788544579"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:788544579"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:788544579"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:788544579"
+     ]
+    ]
+   ],
+   "kind": "news",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2027-01-01T07:29:33.677333+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 787 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://river.ai/river-1-base\n\nRiver-1-Base: 2.66T-parameter open-weight model\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: River-1-Base releases a massive 2.66T parameter open-weight MoE model with 50x sparsity and high MFU built by just 4 people.\n\n1)\n\u27e6T\u27e7a 4-person team built and trained a 2.66T parameter open model in 60 days lol. River-1-Base uses 52.8B active params (50x sparsity), 1M context, and hit 57% MFU on 2,304 GB300s. weights are live on hugging face\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl 57% MFU at 50x sparsity on GB300s is wild. River-1-Base is 2.66T total / 52.8B active with 1M context, trained on 15.4T tokens for ~$7.5M. open weights are on HF under a permissive license (just keep River in the name)\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:788573677"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:788573677"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:788573677"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:788573677"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2027-01-01T07:29:44.720019+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 model comparison post \u00b7 Hacker News, 61 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://pathguided.com/reports/workhorses\n\nThree low-cost models scored above Claude Opus 5.5 on 28 coding tasks\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: It highlights how simple open-source runtime wrappers can boost low-cost models to outclass top-tier benchmarks like Claude Opus 5.5 for a fraction of the cost.\n\n1)\n\u27e6T\u27e7DeepSeek V4.1 Flash with a thin runtime wrapper (Pi Modulator) hit a 97.6% pass rate on 28 coding tasks for $0.62, beating Claude Opus 5.5 (92.9% at $3.77). Muse Ember 1.1 hit 94.0% for just $0.18. Crazy how much runtime guards help cheap models ngl\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl putting basic JSON runtime guards on low-cost models is wild. DeepSeek V4.1 Flash jumped from 77.4% to 97.6% on 28 coding tasks, beating Claude Opus 5.5 ($0.62 vs $3.77). Muse Ember 1.1 hit 94.0% at just $0.18 per run.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:788584719"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:788584719"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:788584719"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:788584719"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2027-01-01T07:30:11.909489+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 agents/tools post \u00b7 Hacker News, 209 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://github.com/sunmodza/picgrep\n\nShow HN: Picgrep \u2013 ripgrep for images: cat{2} on sofa -dog, OCR, CLIP\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: picgrep brings local image filtering (CLIP/OCR/objects) to AI agents, slashing token usage by 3.2x and speeding up tasks.\n\n1)\n\u27e6T\u27e7picgrep is basically ripgrep for local images (Rust, 100% offline). Benchmarked it with pi-coding-agent on AgenticBench-V1: hit 0.953 F1 accuracy, used 3.2x fewer tokens, and ran 1.85x faster than vanilla Python/PIL. Quick setup via curl or `npx skills add sunmodza/picgrep`\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7Found picgrep\u2014grep for local photos using OCR, CLIP, and object layout. On exclusion queries with pi-coding-agent, it used 26.5x fewer tokens and opened zero raw images. Works on macOS/Linux/Win and hooks into agents with `npx skills add sunmodza/picgrep` ngl\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:788611909"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:788611909"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:788611909"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:788611909"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
+  },
+  {
+   "t": "2027-01-01T07:30:23.759867+00:00",
+   "text": "\ud83d\udccc \ud83c\udf10 WEB LEAD \u00b7 AI news post \u00b7 Hacker News, 70 pts/stars\n\u27a1\ufe0f WHAT TO DO: NORMAL POST (a new post of your own, not a quote or reply)\n\ud83d\uddbc IMAGE: none needed (the link preview shows)\nShare this link in your post: https://news.ycombinator.com/item?id=51130664\n\n2027 inflation comes early: Gemini Flash API prices double Jan 1\n\u26a0\ufe0f Not confirmed news: check the link first\n\nWhy: Google is ending promo rates and doubling API prices for Gemini 3.8 Flash and 3.6 Flash on January 1.\n\n1)\n\u27e6T\u27e7Gemini 3.8 Flash and 3.6 Flash API prices are doubling on Jan 1.\n\nInput goes from $0.75 to $1.50 and output from $3.75 to $7.50 per 1M tokens. Caching, Batch, Priority, and 3.8 TTS double too.\n\nTechnically the date was on the pricing page, but still\u2014same code, double the bill.\u27e6/T\u27e7\n\n2)\n\u27e6T\u27e7ngl Gemini API bills are jumping on Jan 1 when promo pricing ends. 3.8 Flash and 3.6 Flash prices double:\n\n\u2022 Input: $0.75 -> $1.50 / 1M\n\u2022 Output: $3.75 -> $7.50 / 1M\n\nCaching, Batch, and Priority double as well, though Flash-Lite is spared for now.\u27e6/T\u27e7",
+   "buttons": [
+    [
+     [
+      "\u2705 Used it",
+      "ok:788623759"
+     ],
+     [
+      "\u270f\ufe0f Edit",
+      "ed:788623759"
+     ],
+     [
+      "\u23ed Skip",
+      "sk:788623759"
+     ]
+    ],
+    [
+     [
+      "\ud83d\uddbc Make an image for this",
+      "im:788623759"
+     ]
+    ]
+   ],
+   "kind": "web",
+   "chart": null,
+   "img": null
   }
  ],
  "ft_i": 2,
@@ -4984,12 +5180,13 @@
   "bar|#f4ece6|#987256|DejaVu Serif|:|None",
   "dot|#dbfae1|#5abe85|DejaVu Sans Mono|None|..",
   "dot|#f1e6df|#4d8947|DejaVu Sans|:|//",
-  "hbar|#f5e1ea|#c16a80|DejaVu Serif|--|.."
+  "hbar|#f5e1ea|#c16a80|DejaVu Serif|--|..",
+  "hbar|#091513|#4ba293|DejaVu Sans|--|xx"
  ],
  "img_reason": "off",
- "img_off_until": "2026-12-31T11:01:45.667167+00:00",
- "img_warned": "2026-12-31",
- "diag_check": "00:26 UTC official sources: 2 new posts, 1 major, 1 kept for the next batch, 0 skipped as not news",
+ "img_off_until": "2027-01-01T19:26:39.871569+00:00",
+ "img_warned": "2027-01-01",
+ "diag_check": "07:26 UTC official sources: 2 new posts, 1 major, 1 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5742,39 +5939,96 @@
   "vail resorts": {
    "handle": "",
    "t": "2026-12-31T19:04:50.987794+00:00"
+  },
+  "xai": {
+   "handle": "",
+   "t": "2027-01-01T07:26:38.089985+00:00"
+  },
+  "spacex": {
+   "handle": "",
+   "t": "2027-01-01T07:26:38.090006+00:00"
+  },
+  "tesla": {
+   "handle": "",
+   "t": "2027-01-01T07:26:38.090008+00:00"
+  },
+  "foxit": {
+   "handle": "",
+   "t": "2027-01-01T07:27:20.041906+00:00"
+  },
+  "zapier": {
+   "handle": "",
+   "t": "2027-01-01T07:28:01.276378+00:00"
+  },
+  "halo service solutions": {
+   "handle": "",
+   "t": "2027-01-01T07:28:16.364493+00:00"
+  },
+  "opentensor foundation": {
+   "handle": "",
+   "t": "2027-01-01T07:28:38.248654+00:00"
+  },
+  "risc zero": {
+   "handle": "",
+   "t": "2027-01-01T07:28:38.248674+00:00"
+  },
+  "chainalysis": {
+   "handle": "",
+   "t": "2027-01-01T07:28:38.248677+00:00"
+  },
+  "shaun smith": {
+   "handle": "",
+   "t": "2027-01-01T07:29:08.009743+00:00"
+  },
+  "ramanathan v guha": {
+   "handle": "",
+   "t": "2027-01-01T07:29:08.009745+00:00"
   }
  },
- "diag_digest": "19:05 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "07:29 UTC batch: 2 items in 2 groups -> 2 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
-   "title": "Dedicated cryptanalysis safeguards for Gemini",
-   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+   "title": "Read post : Introducing Grok 5",
+   "url": "https://x.ai/news/grok-5",
    "category": "Models & benchmarks",
-   "why": "It addresses a critical intersection of AI safety and cybersecurity that resonates with tech-savvy audiences.",
-   "angle": "Focus on how Google is proactively preventing AI from becoming a tool for cybercriminals and breaking encryption."
+   "why": "Major model drops from xAI always drive massive engagement and discussion on X.",
+   "angle": "Highlight the SpaceX/Tesla engineering benchmarks and the 50% off beta API pricing."
+  },
+  {
+   "title": "Grok 5 scores 60 on the Artificial Analysis Intelligence Index, behind only Anthropic and OpenAI models December 31, 202",
+   "url": "https://artificialanalysis.ai/articles/grok-5",
+   "category": "Models & benchmarks",
+   "why": "Hard benchmark data gives tech and AI audiences concrete metrics to debate and retweet.",
+   "angle": "Focus on the #1 ranking on AA-Briefcase for agentic knowledge work and terminal performance."
+  },
+  {
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "category": "Agents",
+   "why": "Agentic workflows and open data standards are a huge trend right now for builders and developers.",
+   "angle": "Position ARD 1.0 and Banyan as a massive unlock for giving AI agents access to real-world institutional data."
   }
  ],
- "picks_t": "2026-12-27T15:45:59.526341+00:00",
+ "picks_t": "2027-01-01T07:29:10.965235+00:00",
  "skipped_jobs": [
+  "daily ideas",
   "comparison ideas",
   "weekly recap",
   "monthly article",
   "evening roundup",
-  "posting windows",
-  "security watch"
+  "posting windows"
  ],
- "last_run": "2027-01-01T00:26:15.740268+00:00",
- "last_dur": 311,
- "last_sent": "2026-12-31T19:05:53.479226+00:00",
+ "last_run": "2027-01-01T07:30:23.759991+00:00",
+ "last_dur": 255,
+ "last_sent": "2027-01-01T07:30:23.759995+00:00",
  "paused": false,
  "last_ft": "2026-12-31",
  "last_ideas": "2026-12-29",
- "scan_note": "Last scan: 'new AI model release' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (None)",
+ "scan_note": "Last scan: 'same prompt two AI models side by side': 8 found, 1 fresh | 'I tested the new AI model' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei",
  "repo_i": 2,
  "last_repo": "2026-12-31",
  "hooks": [
   "Stop paying for AI agents. Build your own local desktop automation stack with th",
   "Build an entire AI video editing and motion graphics workflow with these free op"
- ],
- "gap_pending": "\u26a0\ufe0f I was not running for about 5h 15m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ ]
 }

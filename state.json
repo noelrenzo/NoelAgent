@@ -611,7 +611,7 @@
   "xAI": 0,
   "DeepSeek": 0,
   "Qwen": 0,
-  "Z.ai": 126,
+  "Z.ai": 127,
   "Artificial Analysis": 0
  },
  "feeds": {
@@ -776,18 +776,18 @@
  "stats": {
   "drafts": 2,
   "majors": 38,
-  "quotes": 17,
+  "quotes": 19,
   "chats": 0
  },
  "cool": {
-  "search|gemini-2.5-flash|0": "2027-01-02T08:05:00+00:00",
-  "gemini-3.8-flash|0": "2027-01-02T02:46:52.704934+00:00",
-  "gemini-3.7-flash|0": "2027-01-02T02:48:56.815153+00:00",
-  "search|gemini-3.8-flash|0": "2027-01-02T02:46:58.811770+00:00",
-  "search|gemini-3.7-flash|0": "2027-01-02T02:46:58.898761+00:00",
-  "search|gemini-3.6-flash|0": "2027-01-02T02:46:58.980730+00:00",
-  "search|gemini-3.5-flash|0": "2027-01-02T02:46:59.068370+00:00",
-  "search|gemini-3-flash-preview|0": "2027-01-02T02:46:59.156124+00:00"
+  "search|gemini-3.8-flash|0": "2027-01-02T09:43:45.911206+00:00",
+  "search|gemini-3.7-flash|0": "2027-01-02T09:43:45.987602+00:00",
+  "search|gemini-3.6-flash|0": "2027-01-02T09:43:46.062340+00:00",
+  "search|gemini-3.5-flash|0": "2027-01-02T09:43:46.135567+00:00",
+  "search|gemini-3-flash-preview|0": "2027-01-02T09:43:46.211213+00:00",
+  "search|gemini-2.5-flash|0": "2027-01-03T08:05:00+00:00",
+  "gemini-3.8-flash|0": "2027-01-02T09:43:30.469321+00:00",
+  "gemini-3.7-flash|0": "2027-01-02T09:46:22.016743+00:00"
  },
  "tg_offset": 694012140,
  "chat": [
@@ -840,12 +840,12 @@
    "text": "Here are the 3 best verified items from the last 6 hours:\n\n1. **Alibaba: Qwen4-35B-A3B Released (Apache 2.0)**\n   \u2022 **Why it lands:** Native multimodal MoE with 1M context that runs with only 3.8B active parameters per token, featuring day-0 llama.cpp and MLX support.\n   \u2022 **Angle:** High-efficiency MoE models are dominating local LLM setups\u20143.8B active parameters with massive performance gains.\n\n2. **Google: Gemini 4 Live & Live Translate**\n   \u2022 **Why it lands:** Audio latency drops 3x down to 0.39s with adjustable thinking levels for real-time voice reasoning and proactive camera analysis.\n   \u2022 **Angle:** Sub-400ms latency is the threshold where conversational voice AI stops feeling laggy and starts feeling real-time.\n\n3. **AllenAI: Molmo 3 Open 3D Vision-Language Models**\n   \u2022 **Why it lands:** 4B & 8B open-weight models featuring native 3D spatial grounding, depth estimation, and robotics policy support.\n   \u2022 **Angle:** Open vision models are jumping from 2D pixel labeling directly to full 3D spatial awareness for robotics.\n\n---\n\n\ud83d\udd25 **Model Showdown Idea**\n\u2022 **Prompt:** *\"Identify every object in this image and output their relative 3D depth positions from the camera lens.\"*\n\u2022 **Compare:** Molmo 3 vs. Claude 3.5 Sonnet\n\u2022 **Post format:** Side-by-side screenshots with a short caption on open 3D spatial grounding vs. general multimodal models.\n\nReply 'draft 1/2/3' to continue."
   }
  ],
- "last_digest": "2027-01-01T22:09:25.346322+00:00",
- "last_scan": "2027-01-01T22:09:25.346453+00:00",
+ "last_digest": "2027-01-02T09:39:07.771824+00:00",
+ "last_scan": "2027-01-02T09:39:08.328580+00:00",
  "credits": {
   "month": "2027-01",
   "used": [
-   9
+   36
   ],
   "alerted": []
  },
@@ -915,7 +915,10 @@
   "2136251829847810465",
   "2138184689110405281",
   "2137969036814418340",
-  "2137998658465567151"
+  "2137998658465567151",
+  "2139260419394974059",
+  "2139211257718976925",
+  "2139145826601697314"
  ],
  "style_accounts": [
   "Octoberry",
@@ -931,10 +934,10 @@
   "min_done": false,
   "sec_calls": 1
  },
- "last_release_watch": "2027-01-01",
- "web_note": "Last web scan: Hacker News: 21 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 15",
- "last_rumor": "2027-01-01",
- "q_idx": 6,
+ "last_release_watch": "2027-01-02",
+ "web_note": "Last web scan: Hacker News: 21 | Reddit failed: 404 Client Error: Not Found for url: htt | GitHub: 12 | Hugging Face: 8 | Web search failed: no search-capable Gemini model is availa | new: 15 | release watch failed: no search-capable Gemini model is available right  | rumor watch failed: no search-capable Gemini model is available right ",
+ "last_rumor": "2027-01-02",
+ "q_idx": 1,
  "last_web": "2027-01-01T22:09:27.627111+00:00",
  "web": {
   "subreddits": [
@@ -5146,7 +5149,7 @@
  "img_reason": "off",
  "img_off_until": "2027-01-01T19:26:39.871569+00:00",
  "img_warned": "2027-01-01",
- "diag_check": "02:42 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
+ "diag_check": "09:39 UTC official sources: 0 new posts, 0 major, 0 kept for the next batch, 0 skipped as not news",
  "handles": {
   "cisa": {
    "handle": "",
@@ -5953,7 +5956,7 @@
    "t": "2027-01-02T02:44:59.639311+00:00"
   }
  },
- "diag_digest": "22:09 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
+ "diag_digest": "09:39 UTC batch: 0 items in 0 groups -> 0 drafts queued, 0 kept for later (daily limit of 8)",
  "picks": [
   {
    "title": "Read post : Introducing Grok 5",
@@ -5986,18 +5989,17 @@
   "evening roundup",
   "posting windows"
  ],
- "last_run": "2027-01-02T02:45:00.272092+00:00",
- "last_dur": 154,
- "last_sent": "2027-01-02T02:45:00.272097+00:00",
+ "last_run": "2027-01-02T09:43:22.016838+00:00",
+ "last_dur": 264,
+ "last_sent": "2027-01-02T09:43:22.016844+00:00",
  "paused": false,
  "last_ft": "2026-12-31",
  "last_ideas": "2026-12-29",
- "scan_note": "Last scan: 'AI agents new tool' failed: 429 Client Error: Too Many Requests for url: https://api.wei | watchlist failed: 429 Client Error: Too Many Requests for url: https://api.wei | Google fallback failed: no search-capable Gemini model is available right now (gemin",
+ "scan_note": "Last scan: 'Claude Gemini GPT Grok DeepSeek update': 8 found, 8 fresh | 'new AI model release': 8 found, 5 fresh | watchlist: 8 found, 8 fresh",
  "repo_i": 2,
  "last_repo": "2026-12-31",
  "hooks": [
   "Stop paying for AI agents. Build your own local desktop automation stack with th",
   "Build an entire AI video editing and motion graphics workflow with these free op"
- ],
- "gap_pending": "\u26a0\ufe0f I was not running for about 4h 28m before this run (GitHub delayed or skipped my scheduled runs). Messages you sent meanwhile are handled now."
+ ]
 }
